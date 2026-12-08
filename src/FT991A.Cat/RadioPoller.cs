@@ -55,6 +55,7 @@ public sealed class RadioState
     public bool? BkIn;      // BI
     public bool? Keyer;     // KR
     public int? KeySpeed;   // KS, WPM
+    public int? KeyPitch;   // KP: 00-75 (300-1050 Hz)
     public int? Tuner;      // AC: 0 off, 1 on, 2 sintonia in corso
 
     public int Timeouts;
@@ -162,6 +163,7 @@ public sealed class RadioPoller
                     s.Mox = Bool(await Q("MX;", s, ct), "MX") ?? s.Mox;
                     s.BkIn = Bool(await Q("BI;", s, ct), "BI") ?? s.BkIn;
                     s.Keyer = Bool(await Q("KR;", s, ct), "KR") ?? s.Keyer;
+                    s.KeyPitch = Ft991.ParseInt(await Q("KP;", s, ct), "KP") ?? s.KeyPitch;
                     s.Tuner = Ft991.ParseInt(await Q("AC;", s, ct), "AC") ?? s.Tuner;
                 }
             }

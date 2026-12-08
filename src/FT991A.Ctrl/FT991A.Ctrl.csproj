@@ -10,10 +10,12 @@
     <Version>0.2.0</Version>
     <Product>FT991A-CTRL</Product>
     <Authors>IC8TEM</Authors>
+    <Copyright>Copyright (C) 2026 IC8TEM · GPL-3.0-or-later</Copyright>
     <ApplicationIcon>app.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\FT991A.Cat\FT991A.Cat.csproj" />
+    <ProjectReference Include="..\FT991A.Cw\FT991A.Cw.csproj" />
     <Resource Include="app.ico" />
   </ItemGroup>
 </Project>

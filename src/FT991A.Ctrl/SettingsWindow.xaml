@@ -39,13 +39,45 @@
     <TextBlock Grid.Row="6" Text="Log su file" Style="{StaticResource Lbl}"/>
     <StackPanel Grid.Row="6" Grid.Column="1" Orientation="Horizontal">
      <ComboBox x:Name="FileLogCombo" Width="230" Margin="2"
-               ToolTip="File giornalieri in %AppData%FT991A-CTRLogs, conservati 14 giorni">
+               ToolTip="File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni">
       <ComboBoxItem Content="spento"/>
       <ComboBoxItem Content="eventi ed errori (consigliato)"/>
       <ComboBoxItem Content="tutto il traffico (prove con la radio)"/>
      </ComboBox>
      <Button Content="Apri cartella" Click="OpenLogs_Click"/>
     </StackPanel>
+   </Grid>
+  </Border>
+
+  <!-- Audio -->
+  <Border Background="{StaticResource PanelBrush}" CornerRadius="6" Padding="10,6" Margin="0,0,0,8">
+   <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="130"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+    <TextBlock Text="AUDIO PER IL DECODER CW" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" Grid.ColumnSpan="2" Margin="0,0,0,4"/>
+    <TextBlock Grid.Row="1" Text="Driver" Style="{StaticResource Lbl}"/>
+    <ComboBox Grid.Row="1" Grid.Column="1" x:Name="AudioApiCombo" Width="300" Margin="2" HorizontalAlignment="Left"
+              SelectionChanged="AudioApi_Changed">
+     <ComboBoxItem Content="MME  (il più compatibile)"/>
+     <ComboBoxItem Content="WASAPI  (consigliato)"/>
+     <ComboBoxItem Content="WDM-KS  (latenza minima, a volte capriccioso)"/>
+    </ComboBox>
+    <TextBlock Grid.Row="2" Text="Ingresso RX" Style="{StaticResource Lbl}"/>
+    <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal">
+     <ComboBox x:Name="AudioDeviceCombo" Width="300" Margin="2" IsEditable="False"
+               ToolTip="La scheda audio della radio si chiama «USB Audio CODEC»"/>
+     <Button Content="↻" Click="RefreshAudio_Click" ToolTip="Rileggi le schede audio"/>
+    </StackPanel>
+    <TextBlock Grid.Row="3" Text="Prova" Style="{StaticResource Lbl}"/>
+    <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal">
+     <Button x:Name="AudioTestButton" Content="Prova 5 s" Click="AudioTest_Click"
+             ToolTip="Apre la scheda per 5 secondi e mostra il livello"/>
+     <ProgressBar x:Name="AudioLevelBar" Width="160" Height="12" Margin="6,0" Minimum="-60" Maximum="0" Value="-60"
+                  VerticalAlignment="Center"/>
+     <TextBlock x:Name="AudioLevelText" Style="{StaticResource Lbl}" Margin="4,0"/>
+    </StackPanel>
+    <TextBlock Grid.Row="4" Grid.ColumnSpan="2" TextWrapping="Wrap" Style="{StaticResource Lbl}" Margin="0,4,0,0"
+               Text="Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé."/>
    </Grid>
   </Border>
 

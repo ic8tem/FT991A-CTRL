@@ -36,6 +36,7 @@ public sealed partial class Ft991Simulator
     public int Preamp { get; set; } = 1;        // PA0: 0 IPO, 1 AMP1, 2 AMP2
     public int AutoInfo { get; set; } = 1;      // AI
     public int KeySpeed { get; set; } = 20;     // KS
+    public int KeyPitch { get; set; } = 30;     // KP: 00-75 = 300-1050 Hz (30 = 600 Hz)
     public int Width { get; set; } = 10;        // SH0
     public int Narrow { get; set; }             // NA0
     public int PowerOn { get; set; } = 1;       // PS
@@ -103,6 +104,7 @@ public sealed partial class Ft991Simulator
             case "PC": return Level(p, "PC", 3, 5, 100, () => Power, v => Power = v, prefixParam: false);
             case "MG": return Level(p, "MG", 3, 0, 100, () => MicGain, v => MicGain = v, prefixParam: false);
             case "KS": return Level(p, "KS", 3, 4, 60, () => KeySpeed, v => KeySpeed = v, prefixParam: false);
+            case "KP": return Level(p, "KP", 2, 0, 75, () => KeyPitch, v => KeyPitch = v, prefixParam: false);
             case "NB": return Level(p, "NB0", 1, 0, 1, () => Nb, v => Nb = v);
             case "NR": return Level(p, "NR0", 1, 0, 1, () => Nr, v => Nr = v);
             case "RA": return Level(p, "RA0", 1, 0, 1, () => Att, v => Att = v);

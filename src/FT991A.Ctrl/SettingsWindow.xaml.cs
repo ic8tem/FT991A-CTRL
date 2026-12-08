@@ -3,10 +3,12 @@ using System.IO.Ports;
 using System.Windows;
 using System.Windows.Controls;
 using FT991A.Ctrl.Cat;
+using FT991A.Ctrl.Cw;
+using System.Windows.Threading;
 
 namespace FT991A.Ctrl;
 
-/// <summary>Impostazioni: radio, server rigctld, ponti com0com. Con OK modifica l'oggetto AppSettings ricevuto.</summary>
+/// <summary>Impostazioni: radio, audio del decoder CW, server rigctld, ponti com0com. Con OK modifica l'oggetto AppSettings ricevuto.</summary>
 public partial class SettingsWindow : Window
 {
     private static readonly (BridgePttLine Line, string Text)[] PttChoices =
@@ -40,6 +42,12 @@ public partial class SettingsWindow : Window
         RigctlBox.IsChecked = settings.RigctlEnabled;
         RigctlPortBox.Text = settings.RigctlPort.ToString(CultureInfo.InvariantCulture);
         RigctlRemoteBox.IsChecked = settings.RigctlRemote;
+
+        _audioLoading = true;
+        AudioApiCombo.SelectedIndex = (int)settings.AudioApi;
+        _audioLoading = false;
+        LoadAudioDevices(settings.AudioDevice);
+        Closed += (_, _) => StopAudioTest();
 
         Load(Bridge1Box, Bridge1Port, Bridge1Ptt, settings.Bridges[0]);
         Load(Bridge2Box, Bridge2Port, Bridge2Ptt, settings.Bridges[1]);
@@ -96,6 +104,8 @@ public partial class SettingsWindow : Window
         _settings.RigctlEnabled = RigctlBox.IsChecked == true;
         _settings.RigctlPort = rport;
         _settings.RigctlRemote = RigctlRemoteBox.IsChecked == true;
+        _settings.AudioApi = (AudioApi)Math.Max(0, AudioApiCombo.SelectedIndex);
+        _settings.AudioDevice = (AudioDeviceCombo.SelectedItem as AudioDevice)?.Name ?? _settings.AudioDevice;
         Store(_settings.Bridges[0], on1, b1, Bridge1Ptt);
         Store(_settings.Bridges[1], on2, b2, Bridge2Ptt);
         _settings.Save();
@@ -113,5 +123,96 @@ public partial class SettingsWindow : Window
         b.Enabled = enabled;
         b.Port = port.Length > 0 ? port : null;
         b.PttLine = ptt.SelectedIndex >= 0 ? PttChoices[ptt.SelectedIndex].Line : BridgePttLine.None;
+    }
+
+    // ---- Audio ----------------------------------------------------------------------------------------
+    private bool _audioLoading;
+    private AudioInput? _test;
+    private DispatcherTimer? _testTimer;
+    private DateTime _testEnd;
+    private double _testPeak = -120;
+
+    private AudioApi SelectedApi => (AudioApi)Math.Max(0, AudioApiCombo.SelectedIndex);
+
+    /// <summary>Elenca le schede del driver scelto e seleziona quella salvata, altrimenti la «USB Audio CODEC».</summary>
+    private void LoadAudioDevices(string? wanted)
+    {
+        AudioDeviceCombo.ItemsSource = null;
+        try
+        {
+            var list = AudioDevices.List(SelectedApi);
+            AudioDeviceCombo.ItemsSource = list;
+            var pick = (wanted is null ? null : list.FirstOrDefault(d => string.Equals(d.Name, wanted, StringComparison.OrdinalIgnoreCase))
+                        ?? list.FirstOrDefault(d => d.Name.Contains(wanted, StringComparison.OrdinalIgnoreCase) || wanted.Contains(d.Name, StringComparison.OrdinalIgnoreCase)))
+                       ?? AudioDevices.SuggestRadio(list);
+            AudioDeviceCombo.SelectedItem = pick;
+            AudioLevelText.Text = list.Count == 0 ? $"nessuna scheda di registrazione con {AudioDevices.Label(SelectedApi)}" : "";
+        }
+        catch (Exception ex)
+        {
+            AudioLevelText.Text = "PortAudio non disponibile: " + ex.Message;
+        }
+    }
+
+    private void AudioApi_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (_audioLoading || !IsInitialized) return;
+        StopAudioTest();
+        LoadAudioDevices((AudioDeviceCombo.SelectedItem as AudioDevice)?.Name ?? _settings.AudioDevice);
+    }
+
+    private void RefreshAudio_Click(object sender, RoutedEventArgs e)
+    {
+        StopAudioTest();
+        if (!AudioDevices.Refresh()) AudioLevelText.Text = "audio in uso dalla finestra CW: elenco non riletto";
+        LoadAudioDevices((AudioDeviceCombo.SelectedItem as AudioDevice)?.Name ?? _settings.AudioDevice);
+    }
+
+    private void AudioTest_Click(object sender, RoutedEventArgs e)
+    {
+        if (_test != null) { StopAudioTest(); return; }
+        if (AudioDeviceCombo.SelectedItem is not AudioDevice dev) { AudioLevelText.Text = "scegli una scheda"; return; }
+        try
+        {
+            _test = AudioInput.Open(dev);
+            _test.Samples += (block, n) =>
+            {
+                float peak = 0;
+                for (int i = 0; i < n; i++) peak = Math.Max(peak, Math.Abs(block[i]));
+                double db = 20 * Math.Log10(Math.Max(1e-6, peak));
+                if (db > _testPeak) _testPeak = db;
+            };
+            _test.Start();
+        }
+        catch (Exception ex)
+        {
+            _test?.Dispose(); _test = null;
+            AudioLevelText.Text = ex.Message;
+            return;
+        }
+        _testPeak = -120;
+        _testEnd = DateTime.UtcNow.AddSeconds(5);
+        AudioTestButton.Content = "Ferma";
+        _testTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
+        _testTimer.Tick += (_, _) =>
+        {
+            if (_test is null) return;
+            double peak = _testPeak;
+            _testPeak = -120;
+            AudioLevelBar.Value = Math.Clamp(peak, -60, 0);
+            AudioLevelText.Text = peak <= -119 ? "nessun audio" :
+                $"{peak:0} dBFS · {_test.SampleRate} Hz" + (peak > -1 ? " · SATURA: abbassa DATA OUT LEVEL" : peak < -45 ? " · molto basso" : "");
+            if (DateTime.UtcNow >= _testEnd) StopAudioTest();
+        };
+        _testTimer.Start();
+    }
+
+    private void StopAudioTest()
+    {
+        _testTimer?.Stop();
+        _testTimer = null;
+        _test?.Dispose();
+        _test = null;
+        if (IsInitialized) AudioTestButton.Content = "Prova 5 s";
     }
 }

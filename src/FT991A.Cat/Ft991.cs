@@ -167,6 +167,22 @@ public static class Ft991
     /// <summary>RM8 grezzo → volt (tabella Hamlib a due punti, da verificare).</summary>
     public static double SupplyVolts(int raw) => raw * VddCal[1].Value / VddCal[1].Raw;
 
+    /// <summary>Pitch CW: `KPnn;` con nn 00-75 = 300-1050 Hz a passi di 10 Hz (manuale CAT 1711-D).</summary>
+    public static int CwPitchHz(int raw) => 300 + 10 * Math.Clamp(raw, 0, 75);
+
+    /// <summary>Modo CW: `3` = CW (USB), `7` = CW-R (LSB).</summary>
+    public static bool IsCwMode(char? code) => code is '3' or '7';
+
+    /// <summary>
+    /// QSY sul segnale sentito a <paramref name="audioHz"/> nell'audio: in CW il segnale a battimento zero suona al pitch,
+    /// quindi la frequenza va spostata di (audio − pitch), in su in CW e in giù in CW-R.
+    /// </summary>
+    public static long CwQsy(long vfoHz, char? mode, double audioHz, int pitchHz)
+    {
+        double delta = audioHz - pitchHz;
+        return vfoHz + (long)Math.Round(mode == '7' ? -delta : delta);
+    }
+
     /// <summary>Testo «13.8 V · 18.5 A» per il pannello; la corrente solo se letta (in trasmissione).</summary>
     public static string DcLabel(int? vddRaw, int? idRaw)
     {

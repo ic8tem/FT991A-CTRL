@@ -1,6 +1,7 @@
 using System.IO;
 using System.Text.Json;
 using FT991A.Ctrl.Cat;
+using FT991A.Ctrl.Cw;
 
 namespace FT991A.Ctrl;
 
@@ -22,7 +23,7 @@ public sealed class AppSettings
     public bool AutoConnect { get; set; }
     public bool AutoReconnect { get; set; } = true;   // riprova ogni 3 s se la porta sparisce (cavo, radio spenta)
 
-    // Log su file in %AppData%FT991A-CTRLogs
+    // Log su file in %AppData%\FT991A-CTRL\logs
     public FileLogLevel FileLog { get; set; } = FileLogLevel.Events;
 
     // Server rigctld (WSJT-X, JTDX, MSHV: «Hamlib NET rigctl», 127.0.0.1:4532)
@@ -32,6 +33,21 @@ public sealed class AppSettings
 
     // Ponti CAT su coppie com0com
     public List<BridgeSettings> Bridges { get; set; } = new() { new BridgeSettings(), new BridgeSettings() };
+
+    // Audio per il decoder CW: driver e nome del dispositivo (il nome, non l'indice: Windows cambia l'ordine)
+    public AudioApi AudioApi { get; set; } = AudioApi.Wasapi;
+    public string? AudioDevice { get; set; }
+
+    // Finestra CW
+    public CwDecoderMode CwMode { get; set; } = CwDecoderMode.DeepCw;
+    public double CwSeconds { get; set; } = 10;      // secondi visibili nella cascata
+    public double CwIntensity { get; set; } = 50;
+    public double CwWhite { get; set; } = 40;
+    public bool CwAutoTrack { get; set; } = true;
+    public double? CwLeft { get; set; }
+    public double? CwTop { get; set; }
+    public double? CwWidth { get; set; }
+    public double? CwHeight { get; set; }
 
     // Finestra principale
     public double? Left { get; set; }
@@ -55,6 +71,11 @@ public sealed class AppSettings
         if (s.PollMs is < 50 or > 2000) s.PollMs = 150;
         if (s.RigctlPort is < 1 or > 65535) s.RigctlPort = 4532;
         if (!Enum.IsDefined(s.FileLog)) s.FileLog = FileLogLevel.Events;
+        if (!Enum.IsDefined(s.AudioApi)) s.AudioApi = AudioApi.Wasapi;
+        if (!Enum.IsDefined(s.CwMode)) s.CwMode = CwDecoderMode.DeepCw;
+        s.CwSeconds = Math.Clamp(s.CwSeconds, 3, 20);
+        s.CwIntensity = Math.Clamp(s.CwIntensity, 0, 100);
+        s.CwWhite = Math.Clamp(s.CwWhite, 0, 100);
         return s;
     }
 

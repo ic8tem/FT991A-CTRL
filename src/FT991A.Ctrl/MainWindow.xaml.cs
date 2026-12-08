@@ -315,6 +315,7 @@ public partial class MainWindow : Window
             _pollCts?.Cancel();
             _pollCts = null;
             _state = null;
+            _cw?.UpdateRadio(null, false);
             TxBadge.Visibility = TxBBadge.Visibility = SwrAlarm.Visibility = Visibility.Collapsed;
             DcText.Text = "—";
             PttButton.ClearValue(BackgroundProperty);
@@ -346,6 +347,7 @@ public partial class MainWindow : Window
     private void Apply(RadioState s)
     {
         _state = s;
+        _cw?.UpdateRadio(s, _cat.IsConnected);
         _updating = true;
         try
         {
@@ -582,26 +584,39 @@ public partial class MainWindow : Window
 
     // ------------------------------------------------------------------ finestre
 
-    private async void OpenSettings_Click(object sender, RoutedEventArgs e)
+    private async void OpenSettings_Click(object sender, RoutedEventArgs e) => await OpenSettingsAsync(this);
+
+    private async Task OpenSettingsAsync(Window owner)
     {
-        var w = new SettingsWindow(_settings, _cat.IsConnected) { Owner = this };
+        var w = new SettingsWindow(_settings, _cat.IsConnected) { Owner = owner };
         if (w.ShowDialog() != true) return;
         if (FileLog.Shared is { } log) log.Level = _settings.FileLog;
         if (!_settings.AutoReconnect && _reconnectTimer.IsEnabled) { StopReconnect(); ShowStatus("Riconnessione automatica disattivata."); }
         UpdatePortInfo();
         await RestartServicesAsync();
         if (_cat.IsConnected) StartPolling();   // nuovo intervallo di lettura
+        _cw?.ApplyAudioSettings();
     }
 
     private void OpenCw_Click(object sender, RoutedEventArgs e)
     {
         if (_cw is null)
         {
-            _cw = new CwWindow();           // finestra indipendente: non ha Owner, può stare su un altro monitor
+            _cw = new CwWindow(_settings, SetVfoAFromCwAsync);   // finestra indipendente: non ha Owner, può stare su un altro monitor
             _cw.Closed += (_, _) => _cw = null;
+            _cw.OpenSettingsRequested += async () => { if (_cw is { } cw) await OpenSettingsAsync(cw); };
+            _cw.UpdateRadio(_state, _cat.IsConnected);
             _cw.Show();
         }
         else { _cw.WindowState = WindowState.Normal; _cw.Activate(); }
+    }
+
+    /// <summary>QSY dalla finestra CW (clic sulla cascata): passa dalla coda CAT come ogni altro comando.</summary>
+    private async Task<bool> SetVfoAFromCwAsync(long hz)
+    {
+        if (!_cat.IsConnected) return false;
+        try { await _cat.SetAsync(Ft991.SetFrequency('A', hz)); return true; }
+        catch (Exception ex) { ShowStatus(ex.Message, true); return false; }
     }
 
     private void OpenMenu_Click(object sender, RoutedEventArgs e)

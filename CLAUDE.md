@@ -63,7 +63,9 @@ Struttura:
 - Log su file: `TrafficFileWriter` (libreria Cat, thread dedicato) in `%AppData%FT991A-CTRLogst-aaaammgg.log`, 14 giorni; livelli spento / eventi ed errori (default) / tutto il traffico; errori imprevisti in `crash-*.txt` (`FileLog.Crash`).
 - `LogWindow` — log, test 1000 × `FA;`, comandi manuali, **istantanee EX001–153 per lo studio DT GAIN**.
 - `MenuWindow` (pulsante **MENU**) — legge in **sola lettura** EX001–153 con nome, valore decodificato, grezzo, valore precedente e valori ammessi (tabella `src/FT991A.Cat/Ft991Menu.cs`, dal manuale); evidenzia le voci cambiate, filtro, copia/salva TSV, doppio clic rilegge una voce. Non scrive mai i menu.
-- `CwWindow` — segnaposto.
+- `CwWindow` (pulsante CW) — finestra indipendente, nessun Owner: cascata orizzontale (`CwWaterfall`, 200–1400 Hz, rotella = secondi 3–20, Ctrl = intensità, Maiusc = bianco), testo definitivo + provvisorio grigio di DeepCW, selettore **DeepCW / Classico**, «Aggancio» (segue il segnale entro ±100 Hz senza toccare la radio), WPM · rapporto linea/punto · peso · S/N misurati, Pulisci (Ctrl+Canc), livello audio, pulsante Audio… → Impostazioni. Pitch dalla radio con `KP` (00–75 = 300–1050 Hz, letto dal poller ogni 10 cicli); clic sulla cascata = QSY `FA` = VFO + (audio − pitch), al contrario in CW-R (`Ft991.CwQsy`), solo in CW/CW-R. Posizione, dimensioni e vista salvate.
+- `src/FT991A.Cw/` (libreria `FT991A.Cw`, namespace `FT991A.Ctrl.Cw`): DSP ripreso da CWKey (`Dsp/CwDecoder.cs`, `DeepCw.cs`, `CwReceiver.cs`, `Spectrum.cs` con `PitchTracker`, `Resampler.cs`, `WavFile.cs`, `Morse/MorseCode.cs`, `MorseSynth.cs`; intestazione con l'origine), modello `models/model_narrow.onnx` incorporato (MIT, `models/LICENSE-DeepCW.txt`), ONNX Runtime 1.20.1; `Audio/AudioInput.cs` con **PortAudioSharp2** 1.0.6 (MME, WASAPI, WDM-KS; tipo di host con `Pa_GetHostApiInfo`; primo canale; coda verso un thread dedicato; `Stopped` se l'audio tace 2 s); `CwEngine` (audio → ricevitore, riconnessione ogni 3 s, scheda cercata per nome).
+- Impostazioni › **Audio per il decoder CW**: driver, scheda (proposta la «USB Audio CODEC»), «Prova 5 s» con livello in dBFS e avviso di saturazione (menu 073 DATA OUT LEVEL).
 - `AppSettings` — porta, baud, RTS, intervallo lettura, connessione all'avvio, riconnessione, livello del log su file, rigctld, due ponti, posizione finestra e scheda, in `%AppData%\FT991A-CTRL\settings.json`.
 - Icona: `src/FT991A.Ctrl/app.ico` («991» e onda verde su fondo scuro), generata da `tools/make-icon.ps1`; assegnata all'exe (`ApplicationIcon`) e a tutte le finestre.
 - `SettingsWindow` — finestra Impostazioni (radio, rigctld, ponti com0com); porta/baud/RTS bloccati con radio collegata.
@@ -74,7 +76,8 @@ Struttura:
 - Bande: `BS` per tutte le bande secondo il manuale CAT: 00–10 per 160–6 m, **02 = 60 m, 15 = 2 m, 16 = 430 MHz** (Hamlib segna BS02 come inutilizzato e numera diversamente VHF/UHF: vale il manuale, da verificare sulla radio).
 - SWR e ALC mostrati come valori grezzi finché non vengono calibrati; RM6 è poco affidabile su VHF/UHF.
 - WPF per ora. IP-TRX-CTRL è in Avalonia: se l'utente vuole una sola base per i due programmi, va deciso prima di far crescere la grafica.
-- Licenza: l'utente ha accettato la GPL-3.0, ma IP-TRX-CTRL dalla 0.3.6 è AGPL-3.0-or-later: scelta finale da confermare con l'utente prima di aggiungere LICENSE.
+- Licenza: **GPL-3.0-or-later** (scelta dell'utente, file `LICENSE`); terze parti elencate nel README.
+- Decoder CW: si riusa **CWKey** (github.com/IZ0JNY/CWKey, GPL-3.0, C# .NET 8/Avalonia, l'utente ne è co-sviluppatore): `HfSunSdr.Core/Dsp` — `DeepCw.cs` (DeepCW e04/deepcw-engine, modello `model_narrow.onnx`, MIT, con ONNX Runtime), `CwDecoder.cs` (classico con **rapporto linea/punto e peso autoadattivi**), `CwReceiver.cs`, `Resampler.cs`, `Spectrum.cs`, `Fft.cs`, `Skimmer.cs`; cascata `HfSunSdr.App/HWaterfall.cs` (adattata a WPF in `CwWaterfall.cs`). **Cascata orizzontale** (richiesta dell'utente, come CWKey/DeepCW): tempo verso destra, frequenza in verticale, lettere sotto allineate ai segni (grigie finché DeepCW non è sicuro, poi bianche). Qui l'audio arriva dalla scheda USB con driver a scelta dell'utente **MME, WASAPI o WDM-KS** (PortAudio per tutti e tre), scheda salvata per nome, il pitch da `KP` (non da EX059, che è solo il modo di visualizzazione), il QSY da `FA` sulla coda CAT. Non ripresi (per ora): skimmer multi-segnale (in CWKey lavora sull'IQ), stima del pitch dal filtro (qui il pitch si legge dalla radio). Ogni file ripreso indica l'origine nell'intestazione.
 - Release: un tag `v0.x.y` fa pubblicare alla GitHub Action una Release con lo zip dell'exe (versione presa dal tag).
 
 ## DT GAIN
@@ -97,9 +100,9 @@ L'utente vuole controllare DT GAIN, oggi regolabile solo dalla radio.
 3. Risultato dello studio DT GAIN, poi eventuale controllo nella finestra principale.
 4. Calibrazione di SWR e ALC.
 5. ~~Filtri, AGC, notch, contour, VOX, memorie~~ (fatto, da provare sulla radio); split, rigctld e ponti com0com (fatto, da provare con WSJT-X/JTDX/MSHV reali); memorie CW (`KY`/`KM`) da implementare.
-6. Audio USB e porting del decoder CW di IP-TRX-CTRL nella CwWindow (waterfall 0–2000/3000 Hz, pitch, WPM automatico 5–60, multi-segnale, QSY).
+6. ~~Audio USB e decoder CW nella CwWindow~~ (fatto: DeepCW + classico da CWKey, cascata orizzontale, pitch KP, QSY; da provare con la radio). Restano: multi-segnale nella banda audio, registrazione WAV dei casi difficili.
 7. ~~Riconnessione automatica, istanza unica, log su file, release~~ (fatto, da provare sulla radio).
-8. Richiesti dall'utente: taratura ROS/ALC nelle Impostazioni; studio DT GAIN automatico; memorie CW (`KY`/`KM`, anche scrittura delle memorie della radio con conferma); quick split per modo; decoder CW (IP-TRX-CTRL ed eventualmente «deepcw» con peso linea-punto). Non servono: elenco memorie, FM/ponti.
+8. Richiesti dall'utente: taratura ROS/ALC nelle Impostazioni; studio DT GAIN automatico; memorie CW (`KY`/`KM`, anche scrittura delle memorie della radio con conferma); quick split per modo; decoder CW (fatto, da CWKey: DeepCW e classico con peso autoadattivo). Non servono: elenco memorie, FM/ponti.
 
 ## Riferimenti
 - `docs/reference/hamlib/` — `ft991.c`, `ft991.h` (driver Hamlib, LGPL-2.1) e `simft991.c` (simulatore Hamlib), forniti dall'utente.

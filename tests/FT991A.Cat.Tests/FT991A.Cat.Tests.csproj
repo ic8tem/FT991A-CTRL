@@ -15,6 +15,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\FT991A.Cat\FT991A.Cat.csproj" />
     <ProjectReference Include="..\..\src\FT991A.Sim\FT991A.Sim.csproj" />
+    <ProjectReference Include="..\..\src\FT991A.Cw\FT991A.Cw.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Decoder CW (classico e DeepCW), spettro e ingresso audio. Senza grafica: usato dall'app WPF e dai test.
+       DSP ripreso da CWKey (github.com/IZ0JNY/CWKey, GPL-3.0); modello DeepCW di e04 (MIT). -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>FT991A.Ctrl.Cw</RootNamespace>
+    <AssemblyName>FT991A.Cw</AssemblyName>
+    <Authors>IC8TEM</Authors>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.20.1" />
+    <PackageReference Include="PortAudioSharp2" Version="1.0.6" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- modello DeepCW «narrow» (MIT, e04) dentro la DLL -->
+    <EmbeddedResource Include="..\..\models\model_narrow.onnx" LogicalName="DeepCw.model_narrow.onnx" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="FT991A.Cat.Tests" />
+  </ItemGroup>
+</Project>

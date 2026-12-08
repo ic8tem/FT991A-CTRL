@@ -60,6 +60,17 @@ Nella barra del titolo: versione, potenza impostata, velocità CW, SPLIT e ora U
 
 I formati dei comandi seguono il driver `newcat` di Hamlib per il FT-991; non sono ancora stati provati sulla radio.
 
+## Finestra CW
+
+Pulsante **CW** nella finestra principale: finestra indipendente, si può spostare su un altro monitor, ridimensionare e ridurre a icona.
+
+- **Audio**: dalla scheda USB della radio (Impostazioni › Audio per il decoder CW): driver **MME, WASAPI o WDM-KS**, scheda proposta in automatico («USB Audio CODEC»), pulsante **Prova 5 s** con il livello. Il livello si regola sulla radio con il menu 073 DATA OUT LEVEL. Se la scheda sparisce (radio spenta, cavo staccato) il programma la ricerca ogni 3 s.
+- **Cascata orizzontale**: il tempo scorre verso destra, la frequenza è in verticale (200–1400 Hz); sotto, le lettere allineate ai segni che le hanno prodotte. Rotella: secondi visibili (3–20); Ctrl + rotella: intensità; Maiusc + rotella: bianco dei segnali forti.
+- **Decoder**: **DeepCW** (rete neurale di e04, più precisa nel rumore, circa 2 s di ritardo; il testo provvisorio compare in grigio) o **Classico** (immediato). Il classico misura sempre velocità, **rapporto linea/punto e peso** e si adatta da solo (da 2:1 a 4:1, peso ±30 %): per esempio «24 WPM 2,8:1 peso +10%».
+- **Pitch**: letto dalla radio (`KP`); con **Aggancio** il decoder segue il segnale più vicino entro ±100 Hz senza toccare la radio.
+- **QSY**: un clic su una traccia porta la radio su quel segnale (`FA`), in CW e CW-R.
+- **Pulisci** (Ctrl + Canc) svuota testo e decoder.
+
 ## Collegamento con altri programmi
 
 **Server rigctld** (⚙ Impostazioni, attivo di default su `127.0.0.1:4532`). In WSJT-X, JTDX o MSHV: Radio = *Hamlib NET rigctl*,
@@ -119,9 +130,23 @@ Il simulatore **non sostituisce** la prova con la radio: non può verificare il 
 1. Superare il test 1000 × FA; con la radio reale.
 2. Taratura di ROS e ALC (procedura guidata nelle Impostazioni).
 3. Memorie CW (`KY`/`KM`), quick split per modo, studio DT GAIN automatico.
-4. Audio USB e decoder CW (dal decoder di IP-TRX-CTRL) nella finestra CW.
+4. Prova del decoder CW con la radio; multi-segnale nella banda audio.
 
 ## Riferimenti
 
 - Yaesu FT-991A CAT Operation Reference Manual
 - Hamlib `rigs/yaesu/ft991.c`, `ft991.h` (LGPL-2.1): parametri seriali, calibrazioni, codici modo
+
+## Licenza
+
+FT991A-CTRL è software libero: GNU General Public License v3.0 o successiva (file [LICENSE](LICENSE)).
+Copyright (C) 2026 IC8TEM. Nessuna garanzia.
+
+### Terze parti
+
+- **Hamlib** (`rigs/yaesu/ft991.c`, `newcat.c`, `simft991.c`, LGPL-2.1): riferimento per comandi, tabelle di calibrazione (ROS, tensione, corrente, S-meter, PO) e simulatore; nessun file copiato nel programma.
+- **CWKey** (github.com/IZ0JNY/CWKey) e **IP-TRX-CTRL** (github.com/ic8tem/IP-TRX-CTRL), GPL-3.0: decoder CW classico, DeepCW in C#, spettro e cascata (`src/FT991A.Cw`, `CwWaterfall.cs`).
+- **DeepCW** (github.com/e04/deepcw-engine), licenza MIT: modello neurale `models/model_narrow.onnx` (`models/LICENSE-DeepCW.txt`).
+- **PortAudio** e **PortAudioSharp2**, licenza MIT: ingresso audio MME, WASAPI e WDM-KS.
+- **ONNX Runtime** (Microsoft), licenza MIT.
+- **.NET 8 / WPF** (Microsoft), licenza MIT.
