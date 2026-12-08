@@ -1,0 +1,107 @@
+using System.Globalization;
+using System.IO.Ports;
+using System.Windows;
+using System.Windows.Controls;
+using FT991A.Ctrl.Cat;
+
+namespace FT991A.Ctrl;
+
+/// <summary>Impostazioni: radio, server rigctld, ponti com0com. Con OK modifica l'oggetto AppSettings ricevuto.</summary>
+public partial class SettingsWindow : Window
+{
+    private static readonly (BridgePttLine Line, string Text)[] PttChoices =
+    {
+        (BridgePttLine.None, "nessuno (solo PTT via CAT)"),
+        (BridgePttLine.Rts, "RTS del programma"),
+        (BridgePttLine.Dtr, "DTR del programma"),
+    };
+
+    private readonly AppSettings _settings;
+
+    public SettingsWindow(AppSettings settings, bool radioConnected)
+    {
+        InitializeComponent();
+        _settings = settings;
+
+        foreach (var baud in new[] { 4800, 9600, 19200, 38400 }) BaudCombo.Items.Add(baud);
+        BaudCombo.SelectedItem = settings.Baud;
+        if (BaudCombo.SelectedIndex < 0) BaudCombo.SelectedItem = 38400;
+        RtsCombo.SelectedIndex = settings.RtsCts ? 1 : 0;
+        PollBox.Text = settings.PollMs.ToString(CultureInfo.InvariantCulture);
+        AutoConnectBox.IsChecked = settings.AutoConnect;
+        RefreshPorts();
+
+        // con la radio collegata porta, velocità e handshake non si cambiano
+        PortCombo.IsEnabled = BaudCombo.IsEnabled = RtsCombo.IsEnabled = !radioConnected;
+        if (radioConnected) PortCombo.ToolTip = "Disconnetti la radio per cambiare porta, velocità o handshake";
+
+        RigctlBox.IsChecked = settings.RigctlEnabled;
+        RigctlPortBox.Text = settings.RigctlPort.ToString(CultureInfo.InvariantCulture);
+        RigctlRemoteBox.IsChecked = settings.RigctlRemote;
+
+        Load(Bridge1Box, Bridge1Port, Bridge1Ptt, settings.Bridges[0]);
+        Load(Bridge2Box, Bridge2Port, Bridge2Ptt, settings.Bridges[1]);
+    }
+
+    private static void Load(CheckBox box, ComboBox port, ComboBox ptt, BridgeSettings b)
+    {
+        box.IsChecked = b.Enabled;
+        port.ItemsSource = PortNames();
+        port.Text = b.Port ?? "";
+        foreach (var (_, text) in PttChoices) ptt.Items.Add(text);
+        ptt.SelectedIndex = Array.FindIndex(PttChoices, c => c.Line == b.PttLine);
+    }
+
+    private static string[] PortNames() => SerialPort.GetPortNames().Distinct()
+        .OrderBy(p => p.Length).ThenBy(p => p, StringComparer.OrdinalIgnoreCase).ToArray();
+
+    private void RefreshPorts()
+    {
+        var ports = PortNames();
+        PortCombo.ItemsSource = ports;
+        if (_settings.Port is not null && ports.Contains(_settings.Port)) PortCombo.SelectedItem = _settings.Port;
+        else if (ports.Length > 0) PortCombo.SelectedIndex = 0;
+    }
+
+    private void RefreshPorts_Click(object sender, RoutedEventArgs e)
+    {
+        RefreshPorts();
+        Bridge1Port.ItemsSource = Bridge2Port.ItemsSource = PortNames();
+    }
+
+    private void Ok_Click(object sender, RoutedEventArgs e)
+    {
+        if (!int.TryParse(PollBox.Text, NumberStyles.None, CultureInfo.InvariantCulture, out var poll) || poll is < 50 or > 2000)
+        { ErrorText.Text = "Lettura stato: da 50 a 2000 ms"; return; }
+        if (!int.TryParse(RigctlPortBox.Text, NumberStyles.None, CultureInfo.InvariantCulture, out var rport) || rport is < 1024 or > 65535)
+        { ErrorText.Text = "Porta rigctld: da 1024 a 65535"; return; }
+
+        var b1 = Bridge1Port.Text.Trim().ToUpperInvariant();
+        var b2 = Bridge2Port.Text.Trim().ToUpperInvariant();
+        var radioPort = PortCombo.SelectedItem as string ?? _settings.Port;
+        bool on1 = Bridge1Box.IsChecked == true, on2 = Bridge2Box.IsChecked == true;
+        if ((on1 && b1.Length == 0) || (on2 && b2.Length == 0)) { ErrorText.Text = "Scegli la porta del ponte attivo"; return; }
+        if (on1 && on2 && b1 == b2) { ErrorText.Text = "I due ponti devono usare porte diverse"; return; }
+        if ((on1 && b1 == radioPort) || (on2 && b2 == radioPort)) { ErrorText.Text = "Un ponte non può usare la porta della radio"; return; }
+
+        _settings.Port = radioPort;
+        _settings.Baud = BaudCombo.SelectedItem is int baud ? baud : 38400;
+        _settings.RtsCts = RtsCombo.SelectedIndex == 1;
+        _settings.PollMs = poll;
+        _settings.AutoConnect = AutoConnectBox.IsChecked == true;
+        _settings.RigctlEnabled = RigctlBox.IsChecked == true;
+        _settings.RigctlPort = rport;
+        _settings.RigctlRemote = RigctlRemoteBox.IsChecked == true;
+        Store(_settings.Bridges[0], on1, b1, Bridge1Ptt);
+        Store(_settings.Bridges[1], on2, b2, Bridge2Ptt);
+        _settings.Save();
+        DialogResult = true;
+    }
+
+    private static void Store(BridgeSettings b, bool enabled, string port, ComboBox ptt)
+    {
+        b.Enabled = enabled;
+        b.Port = port.Length > 0 ? port : null;
+        b.PttLine = ptt.SelectedIndex >= 0 ? PttChoices[ptt.SelectedIndex].Line : BridgePttLine.None;
+    }
+}

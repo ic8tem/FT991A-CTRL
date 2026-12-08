@@ -1,6 +1,5 @@
 using System.ComponentModel;
 using System.Globalization;
-using System.IO.Ports;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -14,57 +13,143 @@ namespace FT991A.Ctrl;
 public partial class MainWindow : Window
 {
     private readonly CatController _cat = new();
+    private readonly Ft991Rig _rig;
     private readonly TrafficLog _traffic = new();
     private readonly AppSettings _settings = AppSettings.Load();
     private readonly Dictionary<string, string> _pendingSets = new();
     private readonly Dictionary<string, DateTime> _userTouched = new();
     private readonly DispatcherTimer _setTimer;
+    private readonly DispatcherTimer _clockTimer;
+
+    // Controlli generici: Tag "PREFISSO|LARGHEZZA" (es. "AG0|3", "IS0|±4")
+    private readonly Dictionary<string, Slider> _sliders = new();
+    private readonly Dictionary<string, ToggleButton> _toggles = new();
 
     private CancellationTokenSource? _pollCts;
     private RadioState? _state;
     private long? _shownVfoA;
+    private long? _shownVfoB;
     private bool _updating;
     private bool _closeReady;
     private CwWindow? _cw;
     private LogWindow? _log;
+    private MenuWindow? _menu;
+
+    private RigctlServer? _rigctl;
+    private readonly List<CatBridge> _bridges = new();
 
     public MainWindow()
     {
         InitializeComponent();
+        _rig = new Ft991Rig(_cat);
 
         _setTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(120) };
         _setTimer.Tick += SetTimer_Tick;
-
-        foreach (var baud in new[] { 4800, 9600, 19200, 38400 }) BaudCombo.Items.Add(baud);
-        BaudCombo.SelectedItem = _settings.Baud;
-        if (BaudCombo.SelectedIndex < 0) BaudCombo.SelectedItem = 38400;
-        RtsCombo.SelectedIndex = _settings.RtsCts ? 1 : 0;
-        RefreshPorts();
+        _clockTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(15) };
+        _clockTimer.Tick += (_, _) => UpdateTitle();
+        _clockTimer.Start();
 
         foreach (var band in Ft991.Bands)
         {
-            var b = new Button { Content = band.Label, Tag = band, MinWidth = 38 };
+            var b = new Button { Content = band.Label, Tag = band, MinWidth = 36 };
             b.Click += Band_Click;
             BandPanel.Children.Add(b);
         }
+        CollectControls(this);
+
+        if (_settings.Left is double left && _settings.Top is double top
+            && left >= SystemParameters.VirtualScreenLeft && top >= SystemParameters.VirtualScreenTop
+            && left < SystemParameters.VirtualScreenLeft + SystemParameters.VirtualScreenWidth - 100
+            && top < SystemParameters.VirtualScreenTop + SystemParameters.VirtualScreenHeight - 100)
+        {
+            WindowStartupLocation = WindowStartupLocation.Manual;
+            Left = left; Top = top;
+        }
+        else WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        Tabs.SelectedIndex = Math.Clamp(_settings.Tab, 0, Tabs.Items.Count - 1);
 
         _cat.Traffic += _traffic.Add;
         _cat.ConnectionChanged += c => Dispatcher.InvokeAsync(() => OnConnectionChanged(c));
+
+        UpdatePortInfo();
+        UpdateTitle();
+        Loaded += async (_, _) =>
+        {
+            await RestartServicesAsync();
+            if (_settings.AutoConnect && _settings.Port is not null) await ConnectAsync();
+        };
+    }
+
+    private void CollectControls(DependencyObject parent)
+    {
+        foreach (var child in LogicalTreeHelper.GetChildren(parent).OfType<DependencyObject>())
+        {
+            if (child is Slider { Tag: string st } s && st.Contains('|')) _sliders[st.Split('|')[0]] = s;
+            else if (child is ToggleButton { Tag: string tt } t && tt.Contains('|')) _toggles[tt.Split('|')[0]] = t;
+            CollectControls(child);
+        }
+    }
+
+    // ------------------------------------------------------------------ titolo e stato
+
+    private void UpdateTitle()
+    {
+        var parts = new List<string> { "FT-991A CTRL" };
+        if (_state?.Power is int pwr) parts.Add($"PWR {pwr} W");
+        if (_state?.KeySpeed is int wpm) parts.Add($"{wpm} WPM");
+        if (_state?.Split == true) parts.Add("SPLIT");
+        parts.Add($"{DateTime.UtcNow:HH:mm} UTC");
+        Title = string.Join("  ·  ", parts);
+    }
+
+    private void UpdatePortInfo() =>
+        PortInfo.Text = _settings.Port is null
+            ? "nessuna porta: apri ⚙ Impostazioni"
+            : $"{_settings.Port} · {_settings.Baud} · {(_settings.RtsCts ? "RTS/CTS" : "RTS off")}";
+
+    private void UpdateServicesText()
+    {
+        var parts = new List<string>();
+        if (_rigctl is { IsRunning: true } r)
+            parts.Add($"rigctld :{r.Port}{(r.ClientCount > 0 ? $" ({r.ClientCount})" : "")}");
+        foreach (var b in _bridges) parts.Add($"ponte {b.Name}");
+        ServicesText.Text = string.Join("  ·  ", parts);
+    }
+
+    // ------------------------------------------------------------------ servizi: rigctld e ponti com0com
+
+    private async Task RestartServicesAsync()
+    {
+        await StopServicesAsync();
+
+        if (_settings.RigctlEnabled)
+        {
+            var server = new RigctlServer(_rig);
+            server.Log += m => _traffic.Add(new CatTraffic(DateTime.Now, CatTrafficKind.Info, m));
+            server.ClientsChanged += _ => Dispatcher.BeginInvoke(UpdateServicesText);
+            try { server.Start(_settings.RigctlPort, _settings.RigctlRemote); _rigctl = server; }
+            catch (Exception ex) { ShowStatus($"rigctld non avviato sulla porta {_settings.RigctlPort}: {ex.Message} (porta già usata?)", true); }
+        }
+
+        foreach (var b in _settings.Bridges.Where(b => b.Enabled && !string.IsNullOrWhiteSpace(b.Port)))
+        {
+            var bridge = new CatBridge(_cat, new BridgeSerialPort(b.Port!, _settings.Baud), b.PttLine);
+            bridge.Log += m => _traffic.Add(new CatTraffic(DateTime.Now, CatTrafficKind.Info, m));
+            try { bridge.Start(); _bridges.Add(bridge); }
+            catch (Exception ex) { ShowStatus($"Ponte {b.Port} non avviato: {ex.Message} (coppia com0com esistente? porta libera?)", true); }
+        }
+        UpdateServicesText();
+    }
+
+    private async Task StopServicesAsync()
+    {
+        if (_rigctl is not null) { await _rigctl.StopAsync(); _rigctl = null; }
+        foreach (var b in _bridges) await b.StopAsync();
+        _bridges.Clear();
+        UpdateServicesText();
     }
 
     // ------------------------------------------------------------------ collegamento
-
-    private void RefreshPorts()
-    {
-        var current = PortCombo.SelectedItem as string ?? _settings.Port;
-        var ports = SerialPort.GetPortNames().Distinct()
-            .OrderBy(p => p.Length).ThenBy(p => p, StringComparer.OrdinalIgnoreCase).ToArray();
-        PortCombo.ItemsSource = ports;
-        if (current is not null && ports.Contains(current)) PortCombo.SelectedItem = current;
-        else if (ports.Length > 0) PortCombo.SelectedIndex = 0;
-    }
-
-    private void RefreshPorts_Click(object sender, RoutedEventArgs e) => RefreshPorts();
 
     private async void Connect_Click(object sender, RoutedEventArgs e)
     {
@@ -75,22 +160,24 @@ public partial class MainWindow : Window
             ConnectButton.IsEnabled = true;
             return;
         }
+        await ConnectAsync();
+    }
 
-        if (PortCombo.SelectedItem is not string port) { ShowStatus("Nessuna porta COM selezionata.", true); return; }
-        var baud = BaudCombo.SelectedItem is int b ? b : 38400;
-        var rtsCts = RtsCombo.SelectedIndex == 1;
-
-        try
+    private async Task ConnectAsync()
+    {
+        if (_settings.Port is not string port)
         {
-            _cat.Connect(port, baud, rtsCts);
+            ShowStatus("Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.", true);
+            OpenSettings_Click(this, new RoutedEventArgs());
+            return;
         }
+
+        try { _cat.Connect(port, _settings.Baud, _settings.RtsCts); }
         catch (Exception ex)
         {
             ShowStatus($"Impossibile aprire {port}: {ex.Message}  (porta occupata da un altro programma?)", true);
             return;
         }
-
-        _settings.Port = port; _settings.Baud = baud; _settings.RtsCts = rtsCts; _settings.Save();
 
         ConnectButton.IsEnabled = false;
         try
@@ -102,7 +189,7 @@ public partial class MainWindow : Window
         catch (TimeoutException)
         {
             ShowStatus("La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, " +
-                       "opzione RTS coerente con il menu 033, nessun altro programma sulla porta.", true);
+                       "handshake coerente con il menu 033, nessun altro programma sulla porta.", true);
         }
         catch (Exception ex)
         {
@@ -121,7 +208,7 @@ public partial class MainWindow : Window
         _pollCts?.Cancel();
         var cts = new CancellationTokenSource();
         _pollCts = cts;
-        var poller = new RadioPoller(_cat);
+        var poller = new RadioPoller(_cat) { Interval = TimeSpan.FromMilliseconds(_settings.PollMs) };
         poller.StateUpdated += s => Dispatcher.InvokeAsync(() => { if (!cts.IsCancellationRequested) Apply(s); });
         _ = Task.Run(() => poller.RunAsync(cts.Token));
     }
@@ -130,7 +217,7 @@ public partial class MainWindow : Window
     {
         _pollCts?.Cancel();
         _pollCts = null;
-        if (_cat.IsConnected && _state?.Tx == true)
+        if (_cat.IsConnected && (_state?.Tx == true || _state?.Mox == true))
         {
             try { await _cat.SetAsync("TX0;").WaitAsync(TimeSpan.FromSeconds(1)); } catch { }
         }
@@ -141,7 +228,6 @@ public partial class MainWindow : Window
     {
         RadioPanel.IsEnabled = connected;
         ConnectButton.Content = connected ? "Disconnetti" : "Connetti";
-        PortCombo.IsEnabled = BaudCombo.IsEnabled = RtsCombo.IsEnabled = !connected;
         CatStatus.Text = connected ? $"● CAT {_cat.PortName}" : "● DISCONNESSO";
         CatStatus.Foreground = connected ? (Brush)FindResource("AccentBrush") : (Brush)FindResource("WarnBrush");
         if (!connected)
@@ -149,8 +235,9 @@ public partial class MainWindow : Window
             _pollCts?.Cancel();
             _pollCts = null;
             _state = null;
-            TxBadge.Visibility = Visibility.Collapsed;
+            TxBadge.Visibility = TxBBadge.Visibility = SwrAlarm.Visibility = Visibility.Collapsed;
             PttButton.ClearValue(BackgroundProperty);
+            UpdateTitle();
             if (!StatusText.Text.StartsWith("Errore", StringComparison.Ordinal)) ShowStatus("CAT disconnesso.");
         }
     }
@@ -159,6 +246,20 @@ public partial class MainWindow : Window
 
     private bool Recently(string key, int ms = 1500) =>
         _userTouched.TryGetValue(key, out var t) && (DateTime.UtcNow - t).TotalMilliseconds < ms;
+
+    private static Dictionary<string, int?> Values(RadioState s) => new()
+    {
+        ["AG0"] = s.AfGain, ["RG0"] = s.RfGain, ["SQ0"] = s.Squelch, ["MG"] = s.MicGain, ["PC"] = s.Power,
+        ["NB0"] = B(s.Nb), ["NR0"] = B(s.Nr), ["RA0"] = B(s.Att), ["NA0"] = B(s.Nar),
+        ["SH0"] = s.Width, ["IS0"] = s.Shift, ["NL0"] = s.NbLevel, ["RL0"] = s.DnrLevel,
+        ["BC0"] = B(s.Dnf), ["BP00"] = B(s.Notch), ["BP01"] = s.NotchFreq,
+        ["CO00"] = B(s.Contour), ["CO01"] = s.ContourFreq, ["CO02"] = B(s.Apf),
+        ["ML0"] = B(s.Monitor), ["ML1"] = s.MonitorLevel, ["PR0"] = B(s.Proc), ["PR1"] = B(s.MicEq), ["PL"] = s.ProcLevel,
+        ["VX"] = B(s.Vox), ["VG"] = s.VoxGain, ["VD"] = s.VoxDelay, ["MX"] = B(s.Mox), ["BI"] = B(s.BkIn),
+        ["KR"] = B(s.Keyer), ["KS"] = s.KeySpeed, ["AC"] = s.Tuner, ["RT"] = B(s.Rit), ["XT"] = B(s.Xit),
+    };
+
+    private static int? B(bool? b) => b is bool v ? (v ? 1 : 0) : null;
 
     private void Apply(RadioState s)
     {
@@ -171,33 +272,45 @@ public partial class MainWindow : Window
                 _shownVfoA = s.VfoA;
                 VfoAText.Text = Ft991.FormatHz(s.VfoA);
             }
-            VfoBText.Text = Ft991.FormatHz(s.VfoB);
+            if (!Recently("FB", 800))
+            {
+                _shownVfoB = s.VfoB;
+                VfoBText.Text = Ft991.FormatHz(s.VfoB);
+            }
             ModeText.Text = Ft991.ModeName(s.Mode);
             BandText.Text = Ft991.BandName(s.VfoA);
 
-            TxBadge.Visibility = s.Tx ? Visibility.Visible : Visibility.Collapsed;
+            var split = s.Split == true;
+            if (!Recently("FT")) SplitToggle.IsChecked = split;
+            TxBadge.Visibility = s.Tx && !split ? Visibility.Visible : Visibility.Collapsed;
+            TxBBadge.Visibility = split ? Visibility.Visible : Visibility.Collapsed;
+            TxBBadge.Opacity = s.Tx ? 1.0 : 0.45;
             if (s.Tx) PttButton.Background = (Brush)FindResource("TxBrush");
             else PttButton.ClearValue(BackgroundProperty);
 
             SBar.Value = s.Tx ? 0 : s.SMeter ?? 0;
             SText.Text = s.Tx ? "—" : Ft991.SMeterLabel(s.SMeter);
-            PoBar.Value = s.PoRaw ?? 0;
-            PoText.Text = s.Tx && s.PoRaw is int po ? $"≈{Ft991.PowerWatts(po):0} W" : "—";
+            var watts = s.Tx && s.PoRaw is int po ? Math.Clamp(Ft991.PowerWatts(po), 0, 100) : 0;
+            PoBar.Value = watts;
+            PoText.Text = s.Tx && s.PoRaw is not null ? $"{watts:0} W" : "—";
             SwrBar.Value = s.Tx ? s.SwrRaw ?? 0 : 0;
             SwrText.Text = s.Tx && s.SwrRaw is int swr ? swr.ToString(CultureInfo.InvariantCulture) : "—";
             AlcBar.Value = s.AlcRaw ?? 0;
             AlcText.Text = s.Tx && s.AlcRaw is int alc ? alc.ToString(CultureInfo.InvariantCulture) : "—";
+            // Allarme indicativo: RM6 grezzo ≥ 100 ≈ SWR 2,2 con la tabella generica Yaesu (da verificare).
+            SwrAlarm.Visibility = s.Tx && s.SwrRaw >= 100 ? Visibility.Visible : Visibility.Collapsed;
 
-            SetSlider(AfSlider, s.AfGain);
-            SetSlider(RfSlider, s.RfGain);
-            SetSlider(SqlSlider, s.Squelch);
-            SetSlider(MicSlider, s.MicGain);
-            SetSlider(PwrSlider, s.Power);
-
-            if (!Recently("NB0") && s.Nb is bool nb) NbToggle.IsChecked = nb;
-            if (!Recently("NR0") && s.Nr is bool nr) NrToggle.IsChecked = nr;
-            if (!Recently("RA0") && s.Att is bool att) AttToggle.IsChecked = att;
+            foreach (var (key, value) in Values(s))
+            {
+                if (value is not int v || Recently(key)) continue;
+                if (_sliders.TryGetValue(key, out var slider)) slider.Value = Math.Clamp(v, slider.Minimum, slider.Maximum);
+                if (_toggles.TryGetValue(key, out var toggle)) toggle.IsChecked = v != 0;
+            }
             if (!Recently("PA0") && s.Preamp is int pa && pa is >= 0 and <= 2) PreampCombo.SelectedIndex = pa;
+            if (!Recently("GT0") && s.Agc is int agc) AgcCombo.SelectedIndex = Math.Clamp(agc, 0, 4);
+            if (s.ClarOffset is int clar) ClarText.Text = clar.ToString("+0;-0;0", CultureInfo.InvariantCulture);
+
+            UpdateTitle();
 
             var problems = s.Timeouts + s.Errors;
             if (problems > 0 && !StatusText.Text.StartsWith("Errore", StringComparison.Ordinal))
@@ -207,12 +320,6 @@ public partial class MainWindow : Window
         {
             _updating = false;
         }
-    }
-
-    private void SetSlider(Slider slider, int? value)
-    {
-        if (value is not int v || Recently((string)slider.Tag)) return;
-        slider.Value = Math.Clamp(v, slider.Minimum, slider.Maximum);
     }
 
     private void ShowStatus(string text, bool error = false)
@@ -247,21 +354,39 @@ public partial class MainWindow : Window
         foreach (var c in commands) Send(c);
     }
 
+    /// <summary>"AG0|3" + 80 → "AG0080;"; "IS0|±4" + -250 → "IS0-0250;".</summary>
+    private static string Format(string tag, int value)
+    {
+        var parts = tag.Split('|');
+        var prefix = parts[0];
+        var spec = parts.Length > 1 ? parts[1] : "3";
+        if (spec.StartsWith('±'))
+        {
+            var width = int.Parse(spec[1..], CultureInfo.InvariantCulture);
+            return $"{prefix}{(value < 0 ? '-' : '+')}{Math.Abs(value).ToString("D" + width, CultureInfo.InvariantCulture)};";
+        }
+        return $"{prefix}{value.ToString("D" + int.Parse(spec, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture)};";
+    }
+
     private void Level_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
     {
         if (_updating || !IsLoaded || !_cat.IsConnected) return;
         var slider = (Slider)sender;
-        var prefix = (string)slider.Tag;
-        var v = (int)Math.Round(slider.Value);
-        QueueSet(prefix, $"{prefix}{v:D3};");
+        var tag = (string)slider.Tag;
+        QueueSet(tag.Split('|')[0], Format(tag, (int)Math.Round(slider.Value)));
+    }
+
+    private void ResetSlider_DoubleClick(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is Slider s) s.Value = 0;
     }
 
     private void Toggle_Click(object sender, RoutedEventArgs e)
     {
         var t = (ToggleButton)sender;
-        var prefix = (string)t.Tag;
-        _userTouched[prefix] = DateTime.UtcNow;
-        Send($"{prefix}{(t.IsChecked == true ? 1 : 0)};");
+        var tag = (string)t.Tag;
+        _userTouched[tag.Split('|')[0]] = DateTime.UtcNow;
+        Send(Format(tag, t.IsChecked == true ? 1 : 0));
     }
 
     private void Preamp_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -271,39 +396,89 @@ public partial class MainWindow : Window
         Send($"PA0{PreampCombo.SelectedIndex};");
     }
 
+    private void Agc_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_updating || !IsLoaded || AgcCombo.SelectedIndex < 0) return;
+        _userTouched["GT0"] = DateTime.UtcNow;
+        Send($"GT0{AgcCombo.SelectedIndex};");
+    }
+
     private void Band_Click(object sender, RoutedEventArgs e)
     {
         if (((Button)sender).Tag is not Ft991.Band band) return;
         if (band.BsCode is not null) Send($"BS{band.BsCode};");
-        else SetVfoA(band.DefaultHz, immediate: true);
+        else SetVfo('A', band.DefaultHz, immediate: true);
     }
 
     private void Mode_Click(object sender, RoutedEventArgs e) => Send($"MD0{(string)((Button)sender).Tag};");
-
     private void AtoB_Click(object sender, RoutedEventArgs e) => Send("AB;");
-
+    private void BtoA_Click(object sender, RoutedEventArgs e) => Send("BA;");
     private void Swap_Click(object sender, RoutedEventArgs e) => Send("SV;");
-
     private void Ptt_Click(object sender, RoutedEventArgs e) => Send(_state?.Tx == true ? "TX0;" : "TX1;");
+    private void Tune_Click(object sender, RoutedEventArgs e) => Send("AC002;");
+    private void ZeroIn_Click(object sender, RoutedEventArgs e) => Send("ZI;");
+    private void Raw_Click(object sender, RoutedEventArgs e) => Send((string)((Button)sender).Tag);
+    private void Message_Click(object sender, RoutedEventArgs e) => Send($"PB0{(string)((Button)sender).Tag};");
+    private void FilterReset_Click(object sender, RoutedEventArgs e) { _updating = true; ShiftSlider.Value = 0; _updating = false; Send("IS0+0000;"); }
+    private void ClarClear_Click(object sender, RoutedEventArgs e) { ClarText.Text = "0"; Send("RC;"); }
 
-    private void SetVfoA(long hz, bool immediate)
+    private void Clar_Click(object sender, RoutedEventArgs e)
+    {
+        var step = int.Parse((string)((Button)sender).Tag, CultureInfo.InvariantCulture);
+        if ((Keyboard.Modifiers & ModifierKeys.Shift) != 0) step *= 10;
+        if (int.TryParse(ClarText.Text, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var cur))
+            ClarText.Text = Math.Clamp(cur + step, -9999, 9999).ToString("+0;-0;0", CultureInfo.InvariantCulture);
+        Send($"{(step > 0 ? "RU" : "RD")}{Math.Abs(step):D4};");
+    }
+
+    // ------------------------------------------------------------------ SPLIT
+
+    private void Split_Click(object sender, RoutedEventArgs e)
+    {
+        _userTouched["FT"] = DateTime.UtcNow;
+        Send(SplitToggle.IsChecked == true ? Ft991.SplitOn : Ft991.SplitOff);
+    }
+
+    /// <summary>UP 1 / UP 5: trasmissione su VFO A + offset, ascolto invariato su VFO A.</summary>
+    private void SplitUp_Click(object sender, RoutedEventArgs e)
+    {
+        if ((_shownVfoA ?? _state?.VfoA) is not long a) return;
+        var offset = long.Parse((string)((Button)sender).Tag, CultureInfo.InvariantCulture);
+        SetVfo('B', a + offset, immediate: true);
+        _userTouched["FT"] = DateTime.UtcNow;
+        SplitToggle.IsChecked = true;
+        Send(Ft991.SplitOn);
+    }
+
+    // ------------------------------------------------------------------ sintonia
+
+    private void SetVfo(char vfo, long hz, bool immediate)
     {
         if (!Ft991.IsValidFrequency(hz)) { ShowStatus($"Frequenza fuori gamma: {hz} Hz", true); return; }
-        _shownVfoA = hz;
-        VfoAText.Text = Ft991.FormatHz(hz);
-        _userTouched["FA"] = DateTime.UtcNow;
-        var cmd = Ft991.SetFrequency('A', hz);
-        if (immediate) Send(cmd); else QueueSet("FA", cmd);
+        var key = "F" + vfo;
+        if (vfo == 'A') { _shownVfoA = hz; VfoAText.Text = Ft991.FormatHz(hz); }
+        else { _shownVfoB = hz; VfoBText.Text = Ft991.FormatHz(hz); }
+        _userTouched[key] = DateTime.UtcNow;
+        var cmd = Ft991.SetFrequency(vfo, hz);
+        if (immediate) Send(cmd); else QueueSet(key, cmd);
     }
+
+    private static long WheelStep() =>
+        (Keyboard.Modifiers & ModifierKeys.Control) != 0 ? 1000 : (Keyboard.Modifiers & ModifierKeys.Shift) != 0 ? 10 : 100;
 
     private void VfoA_MouseWheel(object sender, MouseWheelEventArgs e)
     {
         if (!_cat.IsConnected || (_shownVfoA ?? _state?.VfoA) is not long hz) return;
-        long step = (Keyboard.Modifiers & ModifierKeys.Control) != 0 ? 1000
-                  : (Keyboard.Modifiers & ModifierKeys.Shift) != 0 ? 10 : 100;
-        var dir = e.Delta > 0 ? 1 : -1;
-        var next = (hz / step) * step + dir * step;
-        SetVfoA(next, immediate: false);
+        var step = WheelStep();
+        SetVfo('A', (hz / step) * step + (e.Delta > 0 ? step : -step), immediate: false);
+        e.Handled = true;
+    }
+
+    private void VfoB_MouseWheel(object sender, MouseWheelEventArgs e)
+    {
+        if (!_cat.IsConnected || (_shownVfoB ?? _state?.VfoB) is not long hz) return;
+        var step = WheelStep();
+        SetVfo('B', (hz / step) * step + (e.Delta > 0 ? step : -step), immediate: false);
         e.Handled = true;
     }
 
@@ -313,13 +488,23 @@ public partial class MainWindow : Window
         var text = FreqEntry.Text.Trim().Replace(',', '.');
         if (decimal.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out var khz))
         {
-            SetVfoA((long)Math.Round(khz * 1000m), immediate: true);
+            var vfo = (Keyboard.Modifiers & ModifierKeys.Shift) != 0 ? 'B' : 'A';
+            SetVfo(vfo, (long)Math.Round(khz * 1000m), immediate: true);
             FreqEntry.Clear();
         }
         else ShowStatus("Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5", true);
     }
 
     // ------------------------------------------------------------------ finestre
+
+    private async void OpenSettings_Click(object sender, RoutedEventArgs e)
+    {
+        var w = new SettingsWindow(_settings, _cat.IsConnected) { Owner = this };
+        if (w.ShowDialog() != true) return;
+        UpdatePortInfo();
+        await RestartServicesAsync();
+        if (_cat.IsConnected) StartPolling();   // nuovo intervallo di lettura
+    }
 
     private void OpenCw_Click(object sender, RoutedEventArgs e)
     {
@@ -330,6 +515,17 @@ public partial class MainWindow : Window
             _cw.Show();
         }
         else { _cw.WindowState = WindowState.Normal; _cw.Activate(); }
+    }
+
+    private void OpenMenu_Click(object sender, RoutedEventArgs e)
+    {
+        if (_menu is null)
+        {
+            _menu = new MenuWindow(_cat) { Owner = this };
+            _menu.Closed += (_, _) => _menu = null;
+            _menu.Show();
+        }
+        else { _menu.WindowState = WindowState.Normal; _menu.Activate(); }
     }
 
     private void OpenLog_Click(object sender, RoutedEventArgs e)
@@ -343,10 +539,18 @@ public partial class MainWindow : Window
         else { _log.WindowState = WindowState.Normal; _log.Activate(); }
     }
 
+    private void Tabs_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (e.Source == Tabs) _settings.Tab = Tabs.SelectedIndex;
+    }
+
     protected override async void OnClosing(CancelEventArgs e)
     {
         if (_closeReady) { base.OnClosing(e); return; }
         e.Cancel = true;
+        _settings.Left = Left; _settings.Top = Top;
+        _settings.Save();
+        try { await StopServicesAsync(); } catch { }
         try { await DisconnectAsync(); } catch { }
         _closeReady = true;
         _cw?.Close();

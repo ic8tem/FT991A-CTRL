@@ -34,6 +34,28 @@ public static class Ft991
         return int.TryParse(frame.AsSpan(prefix.Length, len), NumberStyles.None, CultureInfo.InvariantCulture, out var v) ? v : null;
     }
 
+    /// <summary>Valore con segno, es. "IS0+0100;" → 100, "IS0-0250;" → -250.</summary>
+    public static int? ParseSigned(string? frame, string prefix)
+    {
+        if (!Valid(frame, prefix)) return null;
+        var f = frame!;
+        var body = f.AsSpan(prefix.Length, f.Length - prefix.Length - 1);
+        return int.TryParse(body, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var v) ? v : null;
+    }
+
+    public readonly record struct IfInfo(long Freq, int ClarOffset, bool Rit, bool Xit, char Mode);
+
+    /// <summary>
+    /// Risposta IF: "IF" memoria(3) frequenza(9) clarifier(±4) RX-clar(1) TX-clar(1) modo(1) VFO/MEM(1) CTCSS(1) 00 shift(1) ";".
+    /// </summary>
+    public static IfInfo? ParseIf(string? frame)
+    {
+        if (frame is null || frame.Length < 27 || !frame.StartsWith("IF", StringComparison.Ordinal) || !frame.EndsWith(';')) return null;
+        if (!long.TryParse(frame.AsSpan(5, 9), NumberStyles.None, CultureInfo.InvariantCulture, out var hz)) return null;
+        if (!int.TryParse(frame.AsSpan(14, 5), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var clar)) return null;
+        return new IfInfo(hz, clar, frame[19] == '1', frame[20] == '1', frame[21]);
+    }
+
     public static char? ParseChar(string? frame, string prefix)
         => Valid(frame, prefix) && frame!.Length == prefix.Length + 2 ? frame[prefix.Length] : null;
 
@@ -53,15 +75,15 @@ public static class Ft991
         (hz >= 30_000 && hz <= 56_000_000) || (hz >= 118_000_000 && hz <= 164_000_000) || (hz >= 420_000_000 && hz <= 470_000_000);
 
     // Pulsanti banda. Code = codice BS (band stack della radio) oppure null = imposta direttamente la frequenza.
-    // Hamlib ft991 elenca BS02 (60 m) come inutilizzato e numera diversamente VHF/UHF:
-    // per 60 m, 2 m e 70 cm si usa quindi FA con una frequenza fissa.
+    // Codici BS dal manuale CAT FT-991A (1711-D): 02 = 5 MHz, 15 = 144 MHz, 16 = 430 MHz.
+    // (Hamlib ft991 segna BS02 come inutilizzato e numera diversamente VHF/UHF: vale il manuale, da verificare sulla radio.)
     public sealed record Band(string Label, string? BsCode, long DefaultHz, long MinHz, long MaxHz);
 
     public static readonly IReadOnlyList<Band> Bands = new[]
     {
         new Band("160", "00",   1_840_000,   1_800_000,   2_000_000),
         new Band("80",  "01",   3_573_000,   3_500_000,   4_000_000),
-        new Band("60",  null,   5_354_000,   5_250_000,   5_450_000),
+        new Band("60",  "02",   5_354_000,   5_250_000,   5_450_000),
         new Band("40",  "03",   7_074_000,   7_000_000,   7_300_000),
         new Band("30",  "04",  10_136_000,  10_100_000,  10_150_000),
         new Band("20",  "05",  14_074_000,  14_000_000,  14_350_000),
@@ -70,8 +92,8 @@ public static class Ft991
         new Band("12",  "08",  24_915_000,  24_890_000,  24_990_000),
         new Band("10",  "09",  28_074_000,  28_000_000,  29_700_000),
         new Band("6",   "10",  50_313_000,  50_000_000,  54_000_000),
-        new Band("2m",  null, 144_300_000, 144_000_000, 148_000_000),
-        new Band("70cm",null, 432_200_000, 430_000_000, 450_000_000),
+        new Band("2m",  "15", 144_300_000, 144_000_000, 148_000_000),
+        new Band("70cm","16", 432_200_000, 430_000_000, 450_000_000),
     };
 
     public static string BandName(long? hz)
@@ -123,4 +145,93 @@ public static class Ft991
     }
 
     public static double PowerWatts(int raw) => Interpolate(PowerCal, raw);
+
+    /// <summary>SM0 grezzo → dB rispetto a S9 (livello Hamlib STRENGTH).</summary>
+    public static int SMeterDb(int raw) => (int)Math.Round(Interpolate(StrCal, raw));
+
+    // Tabella SWR generica Yaesu di Hamlib (newcat): il FT-991 non ne ha una propria. Provvisoria.
+    private static readonly (int Raw, double Value)[] SwrCal =
+    {
+        (0, 1.0), (26, 1.2), (52, 1.5), (89, 2.0), (126, 3.0), (173, 4.0), (236, 5.0), (255, 25.0),
+    };
+
+    /// <summary>RM6 grezzo → rapporto SWR (tabella generica, da verificare sulla radio).</summary>
+    public static double SwrRatio(int raw) => Interpolate(SwrCal, raw);
+
+    // ------------------------------------------------------------------ SPLIT
+
+    /// <summary>Trasmissione su VFO A (split off). Hamlib newcat per il FT-991 usa FT2/FT3, la lettura risponde FT0/FT1.</summary>
+    public const string SplitOff = "FT2;";
+    /// <summary>Trasmissione su VFO B (split on).</summary>
+    public const string SplitOn = "FT3;";
+
+    /// <summary>Risposta a "FT;": true se la radio trasmette sul VFO B.</summary>
+    public static bool? ParseSplit(string? frame) => ParseChar(frame, "FT") switch
+    {
+        '1' or '3' => true,
+        '0' or '2' => false,
+        _ => null,
+    };
+
+    // ------------------------------------------------------------------ modi Hamlib
+
+    private static readonly (char Code, string Hamlib)[] HamlibModes =
+    {
+        ('1', "LSB"), ('2', "USB"), ('3', "CW"), ('4', "FM"), ('5', "AM"), ('6', "RTTY"), ('7', "CWR"),
+        ('8', "PKTLSB"), ('9', "RTTYR"), ('A', "PKTFM"), ('B', "FMN"), ('C', "PKTUSB"), ('D', "AMN"), ('E', "C4FM"),
+    };
+
+    public static string ToHamlibMode(char? code)
+    {
+        foreach (var (c, h) in HamlibModes) if (c == code) return h;
+        return "USB";
+    }
+
+    public static char? FromHamlibMode(string? mode)
+    {
+        if (string.IsNullOrWhiteSpace(mode)) return null;
+        var m = mode.Trim().ToUpperInvariant();
+        foreach (var (c, h) in HamlibModes) if (h == m) return c;
+        return m switch
+        {
+            "PKTAM" => '5',
+            "CWN" => '3',
+            "DIGU" or "DATA-U" or "DATAU" => 'C',
+            "DIGL" or "DATA-L" or "DATAL" => '8',
+            _ => null,
+        };
+    }
+
+    // ------------------------------------------------------------------ lettura o impostazione
+
+    // Lunghezza del selettore che fa parte della forma di lettura (es. "MD0;", "RM5;", "EX031;").
+    private static readonly Dictionary<string, int> ReadSelector = new(StringComparer.Ordinal)
+    {
+        ["AG"] = 1, ["BC"] = 1, ["CT"] = 1, ["DT"] = 1, ["GT"] = 1, ["IS"] = 1, ["MD"] = 1, ["ML"] = 1,
+        ["NA"] = 1, ["NB"] = 1, ["NL"] = 1, ["NR"] = 1, ["OS"] = 1, ["PA"] = 1, ["PR"] = 1, ["RA"] = 1,
+        ["RG"] = 1, ["RL"] = 1, ["RM"] = 1, ["SH"] = 1, ["SM"] = 1, ["SQ"] = 1,
+        ["KM"] = 1, ["LM"] = 1, ["PB"] = 1, ["RI"] = 1,
+        ["BP"] = 2, ["CN"] = 2, ["CO"] = 2,
+        ["EX"] = 3, ["MR"] = 3, ["MT"] = 3,
+    };
+
+    // Azioni senza parametri: la radio non risponde (A→B, B→A, scambio, zero-in, V/M, QMB, clear clarifier, su/giù…).
+    private static readonly HashSet<string> ActionCommands = new(StringComparer.Ordinal)
+    {
+        "AB", "BA", "SV", "ZI", "VM", "QI", "QR", "RC", "UP", "DN", "BU", "BD", "AM", "MA", "QS", "EK",
+    };
+
+    /// <summary>
+    /// true se il comando (con ';') è una lettura, cioè la radio risponde.
+    /// Si basa sulla forma di lettura del manuale CAT: nome di due lettere più l'eventuale selettore fisso.
+    /// </summary>
+    public static bool IsReadCommand(string command)
+    {
+        var body = command.EndsWith(';') ? command[..^1] : command;
+        if (body.Length < 2) return false;
+        var name = body[..2].ToUpperInvariant();
+        if (ActionCommands.Contains(name)) return false;
+        ReadSelector.TryGetValue(name, out var selector);
+        return body.Length == 2 + selector;
+    }
 }

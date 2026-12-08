@@ -19,7 +19,7 @@ Programma di controllo CAT **compatto e snello** per Yaesu FT-991A su **Windows 
 - Causa più probabile: menu **033 CAT RTS** non coerente con l'handshake del programma (Hamlib usa handshake hardware RTS/CTS). Il programma offre entrambe le opzioni.
 
 ## Stato (v0.1 + simulatore)
-Compila (GitHub Actions verde, SDK .NET 8 e 10 installati sul PC dell'utente) ma **mai provato con la radio**: l'utente al momento non può fare prove con la radio. Il motore CAT è verificato contro il FT-991A simulato (`dotnet test`, 66 test).
+Compila (GitHub Actions verde, SDK .NET 8 e 10 installati sul PC dell'utente) ma **mai provato con la radio**: l'utente al momento non può fare prove con la radio. Il motore CAT è verificato contro il FT-991A simulato (`dotnet test`).
 
 Struttura:
 - `src/FT991A.Cat/CatController.cs` (libreria `FT991A.Cat`, net8.0, senza grafica; namespace `FT991A.Ctrl.Cat`)
@@ -43,26 +43,36 @@ Struttura:
 - `src/FT991A.Sim/` — `Ft991Simulator` (FT-991A lato CAT, da `simft991.c` di Hamlib: FA/FB, MD, TX, SM0, RM4-6, livelli, NB/NR/RA/PA, BS, EX001–153, ID, IF, AI, PS; impostazioni senza risposta, errori `?;`) e `SimulatedTransport` con `SimFaults` (risposte a pezzi, ritardi, risposte tardive, frame non richiesti, spazzatura, radio muta, perdite, scrittura bloccata, cavo scollegato).
 - `tests/FT991A.Cat.Tests/` — xUnit: CatController, RadioPoller, parsing, simulatore. I test usano `PostWriteDelayMs = 0` e timeout brevi.
   Il simulatore non sostituisce la radio: menu 033/RTS reale, codici `BS` reali e DT GAIN restano da verificare sulla radio.
+- `src/FT991A.Cat/Ft991Rig.cs` — operazioni di alto livello (frequenza, modo, PTT, split) con errori `RigException` → codici RPRT Hamlib.
+- `src/FT991A.Cat/RigctlServer.cs` — server rigctld (TCP, default 127.0.0.1:4532) per WSJT-X/JTDX/MSHV; `\dump_state` protocollo 0 preso da NBMODES-IC8TEM (`widgets/NbmRigServer.cpp`, provato con Hamlib 4.7), comandi come `Rig/TciRigctl.cs` di IP-TRX-CTRL. Non provato con WSJT-X reale.
+- `src/FT991A.Cat/CatBridge.cs` — ponte CAT su coppia com0com (`BridgeSerialPort`): letture → `QueryAsync` e risposta inoltrata, impostazioni → `SetAsync`, `AI` neutralizzato, PTT opzionale da RTS/DTR del programma (com0com: arrivano come CTS/DSR). Lettura vs impostazione decisa da `Ft991.IsReadCommand` (nome + selettore fisso; azioni senza risposta in `ActionCommands`).
+- SPLIT: `FT3;` = TX su VFO B, `FT2;` = TX su VFO A, lettura `FT;` → `FT0/FT1` (Hamlib newcat per FT-991, simft991.c accetta solo 2/3).
+- Comandi dei controlli secondari verificati sul driver Hamlib `newcat.c` (FT-991): GT0, SH0nn, IS0±nnnn, NA0, NL0nnn, RL0nn, BC0, BP00nnn, BP01nnn, CO00/01/02/03 + 4 cifre, ML0nnn, ML1nnn, PR0n, PR1n, PLnnn, VX, VGnnn, VDnnnn, MX, BI, KR, KSnnn, ZI, AC00n, RT, XT, RC, RUnnnn, RDnnnn, VM, QI, QR, PB0n. Non verificati sulla radio. Verifica completa sul manuale CAT (1711-D): formati e campi coincidono. PR: il manuale dice 1=OFF/2=ON, Hamlib (newcat.c) dice che il manuale sbaglia e usa 0/1: si usa 0/1, da verificare sulla radio. Memorie CW: `KY1..5` = memorie keyer, `KY6..9,A` = message keyer; testo con `KMn testo;` (lettura `KMn;`); non ancora gestite.
 - `MainWindow`
-  - interfaccia compatta;
+  - compatta per 1366×768 (≈940×400), niente strumenti ad ago (richiesta dell'utente); titolo con PWR impostata, WPM, SPLIT, ora UTC;
+  - controlli generici con `Tag="PREFISSO|LARGHEZZA"` (es. `AG0|3`, `IS0|±4`): slider e toggle si aggiornano da `RadioState` via `Values()`;
+  - schede RX, FILTRI, TX, CW · CLAR · MEM; colonna fissa PTT/MOX/TUNER/TUNE;
+  - servizi (rigctld, ponti) avviati all'apertura secondo le impostazioni, indipendenti dalla connessione della radio;
   - impostazioni raggruppate con un `DispatcherTimer` da 120 ms;
   - `_userTouched` evita che il poller sovrascriva un controllo appena toccato;
   - chiusura asincrona senza deadlock, `TX0;` in chiusura.
 - `LogWindow` — log, test 1000 × `FA;`, comandi manuali, **istantanee EX001–153 per lo studio DT GAIN**.
+- `MenuWindow` (pulsante **MENU**) — legge in **sola lettura** EX001–153 con nome, valore decodificato, grezzo, valore precedente e valori ammessi (tabella `src/FT991A.Cat/Ft991Menu.cs`, dal manuale); evidenzia le voci cambiate, filtro, copia/salva TSV, doppio clic rilegge una voce. Non scrive mai i menu.
 - `CwWindow` — segnaposto.
-- `AppSettings` — porta, baud e RTS in `%AppData%\FT991A-CTRL\settings.json`.
+- `AppSettings` — porta, baud, RTS, intervallo lettura, connessione all'avvio, rigctld, due ponti, posizione finestra e scheda, in `%AppData%\FT991A-CTRL\settings.json`.
+- `SettingsWindow` — finestra Impostazioni (radio, rigctld, ponti com0com); porta/baud/RTS bloccati con radio collegata.
 
 ## Decisioni prese
 - Una sola coda CAT; nessun componente legge la porta direttamente.
 - `AI0;` alla connessione: lo stato viene letto dal poller, non dall'Auto-Information.
-- Bande: `BS` per 160–6 m; 60 m, 2 m e 70 cm impostando direttamente `FA`, perché Hamlib segna BS02 come inutilizzato e numera diversamente i codici VHF/UHF (da verificare sulla radio).
+- Bande: `BS` per tutte le bande secondo il manuale CAT: 00–10 per 160–6 m, **02 = 60 m, 15 = 2 m, 16 = 430 MHz** (Hamlib segna BS02 come inutilizzato e numera diversamente VHF/UHF: vale il manuale, da verificare sulla radio).
 - SWR e ALC mostrati come valori grezzi finché non vengono calibrati; RM6 è poco affidabile su VHF/UHF.
 - WPF per ora. IP-TRX-CTRL è in Avalonia: se l'utente vuole una sola base per i due programmi, va deciso prima di far crescere la grafica.
 - Licenza non ancora scelta (IP-TRX-CTRL usa GPL-3.0): chiedi all'utente.
 
 ## DT GAIN
 L'utente vuole controllare DT GAIN, oggi regolabile solo dalla radio.
-- Non esiste un comando nel manuale CAT del FT-991A.
+- Non esiste un comando nel manuale CAT del FT-991A (1711-D) e **DT GAIN non è nella tabella menu EX001–153** del manuale (ci sono solo 049 AM DATA GAIN e 078 FM PKT TX GAIN). `MG` è MIC GAIN 000–100.
 - Il firmware DSP `AH067_V0112.dat` (v01-12) è compresso o cifrato, senza testo leggibile, e il CAT non è gestito dal DSP: non è utile. Non suggerire di modificare il firmware.
 - Procedura di studio (solo letture), nella finestra LOG / TEST:
   1. Istantanea A;
@@ -79,13 +89,13 @@ L'utente vuole controllare DT GAIN, oggi regolabile solo dalla radio.
 2. Test con la radio: test 1000 × `FA;` senza timeout; verificare i codici BS e PA0/RA0/NB0/NR0.
 3. Risultato dello studio DT GAIN, poi eventuale controllo nella finestra principale.
 4. Calibrazione di SWR e ALC.
-5. Filtri (SH0 larghezza, NA0), AGC (GT0), notch, contour, VOX, memorie; pannello secondario.
+5. ~~Filtri, AGC, notch, contour, VOX, memorie~~ (fatto, da provare sulla radio); split, rigctld e ponti com0com (fatto, da provare con WSJT-X/JTDX/MSHV reali); memorie CW (`KY`/`KM`) da implementare.
 6. Audio USB e porting del decoder CW di IP-TRX-CTRL nella CwWindow (waterfall 0–2000/3000 Hz, pitch, WPM automatico 5–60, multi-segnale, QSY).
 7. Riconnessione automatica.
 
 ## Riferimenti
 - `docs/reference/hamlib/` — `ft991.c`, `ft991.h` (driver Hamlib, LGPL-2.1) e `simft991.c` (simulatore Hamlib), forniti dall'utente.
-- Manuale Yaesu «FT-991A CAT Operation Reference Manual».
+- Manuale Yaesu «FT-991A CAT Operation Reference Manual» (1711-D), fornito dall'utente come PDF: fonte della tabella menu e dei codici BS.
 - Repository studiati all'inizio del progetto:
   - FT991AudioManager (DK8DE)
   - FT-991a-Companion (cwpowell)

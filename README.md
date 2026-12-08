@@ -42,11 +42,31 @@ CwWindow   ──┘   (unico proprietario └── thread lettore: frame fino 
 
 ## Funzioni della finestra principale
 
-- VFO A grande (rotella: 100 Hz, Shift 10 Hz, Ctrl 1 kHz; inserimento diretto in kHz), VFO B, A→B, A⇄B
-- S-meter in unità S (calibrazione Hamlib, indicata come provvisoria), PO in watt, SWR e ALC (valori grezzi 0-255)
-- Bande 160–6 m tramite band stack (`BS`); 60 m, 2 m e 70 cm impostando la frequenza (Hamlib numera diversamente questi codici BS)
-- Modi LSB, USB, CW, CW-R, AM, FM, DATA-L, DATA-U, RTTY, C4FM
-- AF, RF, SQL, MIC, potenza; NB, DNR, ATT, preamplificatore IPO/AMP1/AMP2; PTT
+Finestra compatta (circa 940×400, pensata per schermi 1366×768), solo barre, niente strumenti ad ago.
+Nella barra del titolo: potenza impostata, velocità CW, SPLIT e ora UTC (es. `FT-991A CTRL · PWR 100 W · 20 WPM · 16:00 UTC`).
+
+- VFO A grande (rotella: 100 Hz, Shift 10 Hz, Ctrl 1 kHz), VFO B con rotella, kHz + Invio = VFO A, Shift+Invio = VFO B
+- **SPLIT**: ascolto su A, trasmissione su B (`FT3;` / `FT2;`, lettura `FT;`); UP 1 / UP 5 = B = A + 1/5 kHz e split; A→B, B→A, A⇄B
+- S-meter in unità S (calibrazione Hamlib, provvisoria), PO in watt, SWR e ALC (valori grezzi 0-255), avviso SWR ALTO
+- Colonna fissa: PTT, MOX, TUNER on/off, TUNE (`AC002;`)
+- Scheda **RX**: bande 160 m–70 cm (tutte via `BS`, codici del manuale CAT), modi, AF, RF, SQL, AGC, NB, DNR, ATT, NAR, preamplificatore
+- Scheda **FILTRI**: larghezza (`SH0`), shift (`IS0`), livello NB (`NL0`) e DNR (`RL0`), notch manuale (`BP00/BP01`), DNF (`BC0`), contour (`CO00/CO01`), APF (`CO02`)
+- Scheda **TX**: potenza, MIC, processore e livello (`PR0`, `PL`), M-EQ (`PR1`), monitor (`ML0/ML1`), VOX, guadagno e ritardo (`VX/VG/VD`), messaggi vocali 1–5 (`PB01–05`)
+- Scheda **CW · CLAR · MEM**: velocità keyer (`KS`), keyer (`KR`), break-in (`BI`), zero-in (`ZI`), clarifier RX/TX con ±10 Hz e CLR (`RT/XT/RU/RD/RC`), V/M, QMB salva/richiama (`QI/QR`)
+
+I formati dei comandi seguono il driver `newcat` di Hamlib per il FT-991; non sono ancora stati provati sulla radio.
+
+## Collegamento con altri programmi
+
+**Server rigctld** (⚙ Impostazioni, attivo di default su `127.0.0.1:4532`). In WSJT-X, JTDX o MSHV: Radio = *Hamlib NET rigctl*,
+server `127.0.0.1:4532`, PTT = CAT, Split = *Rig* (o *Fake It*). Gestisce frequenza, modo, PTT, split (`s/S/i/I`), A→B e scambio,
+livelli (STRENGTH, RFPOWER, RFPOWER_METER(_WATTS), SWR, ALC, AF, RF, SQL, MICGAIN, KEYSPD), NB e NR. Più programmi insieme.
+
+**Ribaltamento CAT su COM virtuali** (fino a due ponti). Con com0com si creano coppie di porte (es. COM11↔COM12, COM13↔COM14):
+FT991A-CTRL apre un capo (COM11, COM13), l'altro programma apre l'altro capo come se fosse il FT-991A. Ogni comando passa dalla
+coda unica e la risposta della radio torna al programma; `AI1;` viene ignorato. PTT opzionale dalle linee RTS o DTR del programma.
+
+In entrambi i casi la porta vera della radio resta solo di FT991A-CTRL, quindi non ci sono conflitti.
 
 ## Finestra Log / Test
 
@@ -57,13 +77,13 @@ CwWindow   ──┘   (unico proprietario └── thread lettore: frame fino 
 
 ## Studio DT GAIN
 
-DT GAIN non compare tra i comandi del manuale CAT del FT-991A. Il firmware DSP fornito (`AH067_V0112.dat`) è un'immagine compressa/cifrata senza testo leggibile e non contiene la gestione CAT, quindi non è utile.
+DT GAIN non compare tra i comandi del manuale CAT del FT-991A né nella sua tabella menu EX001–153 (ci sono solo 049 AM DATA GAIN e 078 FM PKT TX GAIN). Il firmware DSP fornito (`AH067_V0112.dat`) è un'immagine compressa/cifrata senza testo leggibile e non contiene la gestione CAT, quindi non è utile.
 
 Procedura (solo letture, nessuna scrittura nella radio):
 
-1. collega la radio, apri **LOG / TEST**, premi **Istantanea A**;
+1. collega la radio, apri **MENU** e premi **Leggi tutti** (oppure **LOG / TEST** → **Istantanea A**, che include anche MG e i livelli);
 2. sulla radio cambia DT GAIN (per esempio da 50 a 20);
-3. premi **Istantanea B e confronta**.
+3. premi di nuovo **Leggi tutti** (le voci cambiate diventano gialle; spunta «Solo cambiate») oppure **Istantanea B e confronta**.
 
 Possibili esiti:
 - compare una voce `EXnnn` → DT GAIN è un menu leggibile e si potrà impostare con `EXnnn…;`;

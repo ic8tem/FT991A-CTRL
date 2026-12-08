@@ -146,6 +146,9 @@ public class Ft991ParsingTests
     public void Codici_banda_BS_accettati_dal_simulatore()
     {
         var radio = new Ft991Simulator();
+        // Codici del manuale CAT: 60 m = 02, 2 m = 15, 70 cm = 16.
+        Assert.Equal(new[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "15", "16" }, Ft991.Bands.Select(b => b.BsCode));
+        Assert.Equal("?;", radio.Process("BS13;"));
         foreach (var band in Ft991.Bands.Where(b => b.BsCode is not null))
             Assert.Null(radio.Process($"BS{band.BsCode};"));
         foreach (var band in Ft991.Bands)

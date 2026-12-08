@@ -1,0 +1,80 @@
+<Window x:Class="FT991A.Ctrl.SettingsWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="FT-991A CTRL — Impostazioni" Width="560" SizeToContent="Height" ResizeMode="NoResize"
+ Background="{StaticResource WindowBrush}" Foreground="{StaticResource TextBrush}"
+ FontFamily="Segoe UI" FontSize="12" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+ <StackPanel Margin="10">
+
+  <!-- Radio -->
+  <Border Background="{StaticResource PanelBrush}" CornerRadius="6" Padding="10,6" Margin="0,0,0,8">
+   <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="130"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+    <TextBlock Text="RADIO" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" Grid.ColumnSpan="2" Margin="0,0,0,4"/>
+    <TextBlock Grid.Row="1" Text="Porta CAT" Style="{StaticResource Lbl}"/>
+    <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
+     <ComboBox x:Name="PortCombo" Width="110" Margin="2" ToolTip="Enhanced COM Port del CP210x (non la Standard)"/>
+     <Button Content="↻" Click="RefreshPorts_Click" ToolTip="Aggiorna elenco porte"/>
+    </StackPanel>
+    <TextBlock Grid.Row="2" Text="Velocità" Style="{StaticResource Lbl}"/>
+    <ComboBox Grid.Row="2" Grid.Column="1" x:Name="BaudCombo" Width="110" Margin="2" HorizontalAlignment="Left"
+              ToolTip="Deve coincidere con il menu 031 CAT RATE"/>
+    <TextBlock Grid.Row="3" Text="Handshake" Style="{StaticResource Lbl}"/>
+    <ComboBox Grid.Row="3" Grid.Column="1" x:Name="RtsCombo" Width="230" Margin="2" HorizontalAlignment="Left"
+              ToolTip="Deve essere coerente con il menu 033 CAT RTS della radio">
+     <ComboBoxItem Content="RTS off  (menu 033 = DISABLE)"/>
+     <ComboBoxItem Content="RTS/CTS  (menu 033 = ENABLE)"/>
+    </ComboBox>
+    <TextBlock Grid.Row="4" Text="Lettura stato ogni" Style="{StaticResource Lbl}"/>
+    <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal">
+     <TextBox x:Name="PollBox" Width="60" Margin="2" VerticalAlignment="Center"/>
+     <TextBlock Text="ms  (50–2000; 150 consigliato)" Style="{StaticResource Lbl}" Margin="4,0"/>
+    </StackPanel>
+    <CheckBox Grid.Row="5" Grid.Column="1" x:Name="AutoConnectBox" Content="Connetti all'avvio"/>
+   </Grid>
+  </Border>
+
+  <!-- rigctld -->
+  <Border Background="{StaticResource PanelBrush}" CornerRadius="6" Padding="10,6" Margin="0,0,0,8">
+   <StackPanel>
+    <TextBlock Text="SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" Margin="0,0,0,4"/>
+    <StackPanel Orientation="Horizontal">
+     <CheckBox x:Name="RigctlBox" Content="Attivo sulla porta"/>
+     <TextBox x:Name="RigctlPortBox" Width="60" Margin="6,2" VerticalAlignment="Center"/>
+     <CheckBox x:Name="RigctlRemoteBox" Content="accetta anche da altri PC della rete" Margin="12,2,2,2"
+               ToolTip="Di norma solo 127.0.0.1: i programmi digitali girano su questo PC"/>
+    </StackPanel>
+    <TextBlock TextWrapping="Wrap" Style="{StaticResource Lbl}" Margin="0,4,0,0"
+               Text="Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma."/>
+   </StackPanel>
+  </Border>
+
+  <!-- Ponti COM -->
+  <Border Background="{StaticResource PanelBrush}" CornerRadius="6" Padding="10,6" Margin="0,0,0,8">
+   <StackPanel>
+    <TextBlock Text="RIBALTAMENTO CAT SU COM VIRTUALI  (com0com)" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" Margin="0,0,0,4"/>
+    <Grid>
+     <Grid.ColumnDefinitions><ColumnDefinition Width="80"/><ColumnDefinition Width="130"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+     <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+     <TextBlock Grid.Column="1" Text="Porta (lato radio)" Style="{StaticResource Lbl}"/>
+     <TextBlock Grid.Column="2" Text="PTT dalle linee del programma" Style="{StaticResource Lbl}"/>
+     <CheckBox Grid.Row="1" x:Name="Bridge1Box" Content="Ponte 1"/>
+     <ComboBox Grid.Row="1" Grid.Column="1" x:Name="Bridge1Port" IsEditable="True" Margin="2"/>
+     <ComboBox Grid.Row="1" Grid.Column="2" x:Name="Bridge1Ptt" Margin="2" Width="200" HorizontalAlignment="Left"/>
+     <CheckBox Grid.Row="2" x:Name="Bridge2Box" Content="Ponte 2"/>
+     <ComboBox Grid.Row="2" Grid.Column="1" x:Name="Bridge2Port" IsEditable="True" Margin="2"/>
+     <ComboBox Grid.Row="2" Grid.Column="2" x:Name="Bridge2Ptt" Margin="2" Width="200" HorizontalAlignment="Left"/>
+    </Grid>
+    <TextBlock TextWrapping="Wrap" Style="{StaticResource Lbl}" Margin="0,4,0,0"
+               Text="Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato."/>
+   </StackPanel>
+  </Border>
+
+  <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+   <TextBlock x:Name="ErrorText" Foreground="{StaticResource WarnBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+   <Button Content="OK" MinWidth="80" IsDefault="True" Click="Ok_Click"/>
+   <Button Content="Annulla" MinWidth="80" IsCancel="True"/>
+  </StackPanel>
+ </StackPanel>
+</Window>

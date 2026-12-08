@@ -68,11 +68,11 @@ public class CatControllerTests
     public async Task Risposta_tardiva_non_finisce_al_comando_successivo()
     {
         await using var h = new CatHarness();
-        h.Faults.ExtraDelayByPrefix["FA"] = TimeSpan.FromMilliseconds(400);   // FA arriva dopo il timeout (250 ms)
-        h.Faults.ExtraDelayByPrefix["MD"] = TimeSpan.FromMilliseconds(250);   // MD0 arriva dopo il FA tardivo
+        h.Faults.ExtraDelayByPrefix["FA"] = TimeSpan.FromMilliseconds(1000);  // FA arriva ben dopo il timeout (250 ms)
+        h.Faults.ExtraDelayByPrefix["MD"] = TimeSpan.FromMilliseconds(1500);  // MD0 arriva dopo il FA tardivo (margini ampi: test in parallelo)
 
         await Assert.ThrowsAsync<TimeoutException>(() => h.Cat.QueryAsync("FA;"));
-        var md = await h.Cat.QueryAsync("MD0;", TimeSpan.FromSeconds(2));
+        var md = await h.Cat.QueryAsync("MD0;", TimeSpan.FromSeconds(4));
 
         Assert.Equal("MD02;", md);
         Assert.True(h.LogContains("FA014074000;  (inatteso per MD0;, scartato)"));
@@ -82,12 +82,12 @@ public class CatControllerTests
     public async Task Risposta_tardiva_arrivata_tra_due_comandi_viene_scartata_prima_del_nuovo_invio()
     {
         await using var h = new CatHarness();
-        h.Faults.ExtraDelayByPrefix["FA"] = TimeSpan.FromMilliseconds(300);
+        h.Faults.ExtraDelayByPrefix["FA"] = TimeSpan.FromMilliseconds(800);   // arriva ben dopo il timeout (250 ms)
 
         await Assert.ThrowsAsync<TimeoutException>(() => h.Cat.QueryAsync("FA;"));
-        await Task.Delay(200);   // il FA tardivo è ora nel buffer
+        await Task.Delay(900);   // il FA tardivo (≈800 ms) è ora nel buffer
         h.Faults.ExtraDelayByPrefix.Clear();
-        var md = await h.Cat.QueryAsync("MD0;");
+        var md = await h.Cat.QueryAsync("MD0;", TimeSpan.FromSeconds(2));
 
         Assert.Equal("MD02;", md);
         Assert.True(h.LogContains("FA014074000;  (non richiesto, scartato)"));

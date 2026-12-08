@@ -8,6 +8,7 @@ public sealed class RadioState
     public long? VfoB;
     public char? Mode;
     public bool Tx;
+    public bool? Split;     // FT: TX su VFO B
     public int? SMeter;     // SM0, 0-255
     public int? PoRaw;      // RM5, 0-255
     public int? SwrRaw;     // RM6, 0-255 (poco affidabile su VHF/UHF)
@@ -21,6 +22,39 @@ public sealed class RadioState
     public bool? Nr;        // NR0
     public bool? Att;       // RA0
     public int? Preamp;     // PA0: 0 IPO, 1 AMP1, 2 AMP2
+
+    // Filtri (gruppo letto ogni 10 cicli)
+    public int? Agc;        // GT0: 0 OFF, 1 FAST, 2 MID, 3 SLOW, 4-6 AUTO
+    public int? Width;      // SH0: indice 00-21
+    public int? Shift;      // IS0: ±1200 Hz
+    public bool? Nar;       // NA0
+    public int? NbLevel;    // NL0: 0-10
+    public int? DnrLevel;   // RL0: 1-15
+    public bool? Dnf;       // BC0
+    public bool? Notch;     // BP00
+    public int? NotchFreq;  // BP01: ×10 Hz
+    public bool? Contour;   // CO00
+    public int? ContourFreq;// CO01: Hz
+    public bool? Apf;       // CO02
+    public int? ClarOffset; // IF: Hz
+    public bool? Rit;       // IF / RT
+    public bool? Xit;       // IF / XT
+
+    // Trasmissione e CW (gruppo letto ogni 10 cicli)
+    public bool? Monitor;   // ML0
+    public int? MonitorLevel; // ML1
+    public bool? Proc;      // PR0
+    public bool? MicEq;     // PR1
+    public int? ProcLevel;  // PL
+    public bool? Vox;       // VX
+    public int? VoxGain;    // VG
+    public int? VoxDelay;   // VD, ms
+    public bool? Mox;       // MX
+    public bool? BkIn;      // BI
+    public bool? Keyer;     // KR
+    public int? KeySpeed;   // KS, WPM
+    public int? Tuner;      // AC: 0 off, 1 on, 2 sintonia in corso
+
     public int Timeouts;
     public int Errors;
     public double CycleMs;
@@ -67,6 +101,7 @@ public sealed class RadioPoller
                 {
                     s.VfoB = Ft991.ParseLong(await Q("FB;", s, ct), "FB") ?? s.VfoB;
                     s.Mode = Ft991.ParseChar(await Q("MD0;", s, ct), "MD0") ?? s.Mode;
+                    s.Split = Ft991.ParseSplit(await Q("FT;", s, ct)) ?? s.Split;
                 }
 
                 if (cycle % 10 == 0)
@@ -76,10 +111,47 @@ public sealed class RadioPoller
                     s.Squelch = Ft991.ParseInt(await Q("SQ0;", s, ct), "SQ0") ?? s.Squelch;
                     s.Power = Ft991.ParseInt(await Q("PC;", s, ct), "PC") ?? s.Power;
                     s.MicGain = Ft991.ParseInt(await Q("MG;", s, ct), "MG") ?? s.MicGain;
-                    var nb = Ft991.ParseInt(await Q("NB0;", s, ct), "NB0"); if (nb is int a) s.Nb = a != 0;
-                    var nr = Ft991.ParseInt(await Q("NR0;", s, ct), "NR0"); if (nr is int b) s.Nr = b != 0;
-                    var ra = Ft991.ParseInt(await Q("RA0;", s, ct), "RA0"); if (ra is int c) s.Att = c != 0;
+                    s.Nb = Bool(await Q("NB0;", s, ct), "NB0") ?? s.Nb;
+                    s.Nr = Bool(await Q("NR0;", s, ct), "NR0") ?? s.Nr;
+                    s.Att = Bool(await Q("RA0;", s, ct), "RA0") ?? s.Att;
                     s.Preamp = Ft991.ParseInt(await Q("PA0;", s, ct), "PA0") ?? s.Preamp;
+                    s.KeySpeed = Ft991.ParseInt(await Q("KS;", s, ct), "KS") ?? s.KeySpeed;
+                }
+
+                if (cycle % 10 == 4)
+                {
+                    s.Agc = Ft991.ParseInt(await Q("GT0;", s, ct), "GT0") ?? s.Agc;
+                    s.Width = Ft991.ParseInt(await Q("SH0;", s, ct), "SH0") ?? s.Width;
+                    s.Shift = Ft991.ParseSigned(await Q("IS0;", s, ct), "IS0") ?? s.Shift;
+                    s.Nar = Bool(await Q("NA0;", s, ct), "NA0") ?? s.Nar;
+                    s.NbLevel = Ft991.ParseInt(await Q("NL0;", s, ct), "NL0") ?? s.NbLevel;
+                    s.DnrLevel = Ft991.ParseInt(await Q("RL0;", s, ct), "RL0") ?? s.DnrLevel;
+                    s.Dnf = Bool(await Q("BC0;", s, ct), "BC0") ?? s.Dnf;
+                    s.Notch = Bool(await Q("BP00;", s, ct), "BP00") ?? s.Notch;
+                    s.NotchFreq = Ft991.ParseInt(await Q("BP01;", s, ct), "BP01") ?? s.NotchFreq;
+                    s.Contour = Bool(await Q("CO00;", s, ct), "CO00") ?? s.Contour;
+                    s.ContourFreq = Ft991.ParseInt(await Q("CO01;", s, ct), "CO01") ?? s.ContourFreq;
+                    s.Apf = Bool(await Q("CO02;", s, ct), "CO02") ?? s.Apf;
+                    if (Ft991.ParseIf(await Q("IF;", s, ct)) is { } info)
+                    {
+                        s.ClarOffset = info.ClarOffset; s.Rit = info.Rit; s.Xit = info.Xit;
+                    }
+                }
+
+                if (cycle % 10 == 7)
+                {
+                    s.Monitor = Bool(await Q("ML0;", s, ct), "ML0") ?? s.Monitor;
+                    s.MonitorLevel = Ft991.ParseInt(await Q("ML1;", s, ct), "ML1") ?? s.MonitorLevel;
+                    s.Proc = Bool(await Q("PR0;", s, ct), "PR0") ?? s.Proc;
+                    s.MicEq = Bool(await Q("PR1;", s, ct), "PR1") ?? s.MicEq;
+                    s.ProcLevel = Ft991.ParseInt(await Q("PL;", s, ct), "PL") ?? s.ProcLevel;
+                    s.Vox = Bool(await Q("VX;", s, ct), "VX") ?? s.Vox;
+                    s.VoxGain = Ft991.ParseInt(await Q("VG;", s, ct), "VG") ?? s.VoxGain;
+                    s.VoxDelay = Ft991.ParseInt(await Q("VD;", s, ct), "VD") ?? s.VoxDelay;
+                    s.Mox = Bool(await Q("MX;", s, ct), "MX") ?? s.Mox;
+                    s.BkIn = Bool(await Q("BI;", s, ct), "BI") ?? s.BkIn;
+                    s.Keyer = Bool(await Q("KR;", s, ct), "KR") ?? s.Keyer;
+                    s.Tuner = Ft991.ParseInt(await Q("AC;", s, ct), "AC") ?? s.Tuner;
                 }
             }
             catch (InvalidOperationException) { break; }   // CAT non connesso
@@ -92,6 +164,8 @@ public sealed class RadioPoller
             catch (OperationCanceledException) { break; }
         }
     }
+
+    private static bool? Bool(string? frame, string prefix) => Ft991.ParseInt(frame, prefix) is int v ? v != 0 : null;
 
     private async Task<string?> Q(string command, RadioState s, CancellationToken ct)
     {

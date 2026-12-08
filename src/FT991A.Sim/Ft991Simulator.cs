@@ -38,6 +38,8 @@ public sealed partial class Ft991Simulator
     public int Narrow { get; set; }             // NA0
     public int PowerOn { get; set; } = 1;       // PS
     public int LastBand { get; private set; } = -1;
+    public bool Split { get; set; }             // FT: TX su VFO B
+    public int Clarifier { get; set; }          // offset RIT/XIT in Hz
 
     /// <summary>Menu EX001–153: valore memorizzato come stringa di cifre, larghezza fissa per voce.</summary>
     public Dictionary<int, string> Menu { get; } = CreateDefaultMenu();
@@ -106,18 +108,42 @@ public sealed partial class Ft991Simulator
             case "AI": return Level(p, "AI", 1, 0, 1, () => AutoInfo, v => AutoInfo = v, prefixParam: false);
             case "PS": return Level(p, "PS", 1, 0, 1, () => PowerOn, v => PowerOn = v, prefixParam: false);
             case "ID": return p.Length == 0 ? $"ID{RadioId};" : "?;";
-            case "IF": return p.Length == 0 ? $"IF001{FreqA:D9}+000000{ModeA}00000;" : "?;";
+            case "IF":
+                // IF: memoria(3) freq(9) clarifier(±4) RX-clar(1) TX-clar(1) modo(1) VFO/MEM(1) CTCSS(1) 00 shift(1)
+                return p.Length == 0
+                    ? $"IF001{FreqA:D9}{(Clarifier < 0 ? '-' : '+')}{Math.Abs(Clarifier):D4}{Generic["RT"]}{Generic["XT"]}{ModeA}00000;"
+                    : "?;";
             case "BS":
                 // Solo impostazione: la radio non risponde a "BS;".
                 if (p.Length == 2 && int.TryParse(p, NumberStyles.None, CultureInfo.InvariantCulture, out var band)
-                    && band is >= 0 and <= 16 && band != 2)
+                    && band is >= 0 and <= 16 && band != 13)
                 {
                     LastBand = band;
                     return null;
                 }
                 return "?;";
             case "EX": return Ex(p);
-            default: return "?;";
+            case "FT":
+                // Lettura FT0/FT1; impostazione FT2 (TX su A) / FT3 (TX su B), come in simft991.c.
+                if (p.Length == 0) return $"FT{(Split ? 1 : 0)};";
+                if (p is "2" or "3") { Split = p == "3"; return null; }
+                return "?;";
+            case "AB": if (p.Length != 0) return "?;"; FreqB = FreqA; ModeB = ModeA; return null;
+            case "BA": if (p.Length != 0) return "?;"; FreqA = FreqB; ModeA = ModeB; return null;
+            case "SV":
+                if (p.Length != 0) return "?;";
+                (FreqA, FreqB) = (FreqB, FreqA);
+                (ModeA, ModeB) = (ModeB, ModeA);
+                return null;
+            case "ZI": case "VM": case "QI": case "QR": case "RC":
+                return p.Length == 0 ? null : "?;";
+            case "RU": case "RD":
+                if (p.Length != 4 || !int.TryParse(p, NumberStyles.None, CultureInfo.InvariantCulture, out var step)) return "?;";
+                Clarifier = Math.Clamp(Clarifier + (name == "RU" ? step : -step), -9999, 9999);
+                return null;
+            case "PB":
+                return p.Length == 2 && p[0] == '0' && p[1] is >= '1' and <= '5' ? null : "?;";
+            default: return HandleGeneric(name, p);
         }
     }
 
@@ -157,9 +183,39 @@ public sealed partial class Ft991Simulator
             return "?;";
         var value = p[3..];
         if (value.Length == 0) return $"EX{item:D3}{current};";
-        if (value.Length != current.Length || !DigitsOnly().IsMatch(value)) return "?;";
+        if (item == 87 || value.Length != current.Length || !DigitsOnly().IsMatch(value)) return "?;";  // 087 RADIO ID: sola lettura
         Menu[item] = value;
         return null;
+    }
+
+    /// <summary>
+    /// Comandi «semplici» memorizzati come testo: chiave = forma di lettura (es. "GT0", "CO02"),
+    /// valore = parametro con larghezza fissa. Lettura → chiave+valore; impostazione → solo se la larghezza coincide.
+    /// </summary>
+    public Dictionary<string, string> Generic { get; } = new(StringComparer.Ordinal)
+    {
+        ["GT0"] = "4", ["IS0"] = "+0000", ["NL0"] = "005", ["RL0"] = "08", ["BC0"] = "0",
+        ["BP00"] = "000", ["BP01"] = "100", ["CO00"] = "0000", ["CO01"] = "1000", ["CO02"] = "0000", ["CO03"] = "0025",
+        ["ML0"] = "000", ["ML1"] = "050", ["PR0"] = "0", ["PR1"] = "0", ["PL"] = "050",
+        ["VX"] = "0", ["VG"] = "050", ["VD"] = "0500", ["MX"] = "0", ["BI"] = "0", ["KR"] = "1",
+        ["AC"] = "000", ["RT"] = "0", ["XT"] = "0", ["CT0"] = "0", ["LK"] = "0",
+    };
+
+    private string? HandleGeneric(string name, string p)
+    {
+        foreach (var (key, current) in Generic)
+        {
+            if (!key.StartsWith(name, StringComparison.Ordinal)) continue;
+            var selector = key[2..];
+            if (!p.StartsWith(selector, StringComparison.Ordinal)) continue;
+            var value = p[selector.Length..];
+            if (value.Length == 0) return $"{key}{current};";
+            if (value.Length != current.Length || !DigitsOnly().IsMatch(value)) return "?;";
+            Generic[key] = value;
+            if (key == "AC" && value == "002") Generic[key] = "001";   // sintonia avviata: il tuner resta acceso
+            return null;
+        }
+        return "?;";
     }
 
     private static bool IsMode(char m) => m is >= '1' and <= '9' or >= 'A' and <= 'E';
@@ -171,9 +227,11 @@ public sealed partial class Ft991Simulator
 
     private static Dictionary<int, string> CreateDefaultMenu()
     {
-        // Valori fittizi ma con larghezza plausibile; alcune voci note dal manuale/Hamlib.
+        // Larghezze dalla tabella del manuale (Ft991Menu); valori fittizi a zero, salvo alcune voci note.
         var menu = new Dictionary<int, string>();
-        for (var i = 1; i <= 153; i++) menu[i] = "0";
+        foreach (var item in FT991A.Ctrl.Cat.Ft991Menu.Items)
+            menu[item.Number] = item.Digits == 0 ? "D00000" : new string('0', item.Digits);
+        menu[1] = "0300";    // AGC FAST DELAY 300 ms
         menu[31] = "3";      // CAT RATE: 0=4800 1=9600 2=19200 3=38400 (configurazione dell'utente)
         menu[32] = "1";      // CAT TOT
         menu[33] = "0";      // CAT RTS

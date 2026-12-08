@@ -3,77 +3,85 @@
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  Title="FT-991A CTRL" Width="940" SizeToContent="Height" ResizeMode="CanMinimize"
  Background="{StaticResource WindowBrush}" Foreground="{StaticResource TextBrush}"
- FontFamily="Segoe UI" FontSize="12" WindowStartupLocation="CenterScreen">
- <StackPanel Margin="10">
+ FontFamily="Segoe UI" FontSize="12">
+ <!-- Compatta per schermi 1366×768: circa 940×400. Niente strumenti ad ago: solo barre. -->
+ <StackPanel Margin="8,6,8,6">
 
   <!-- Barra di collegamento -->
-  <DockPanel Margin="0,0,0,8" LastChildFill="False">
-   <TextBlock Text="FT-991A" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
-   <TextBlock Text=" CTRL" FontSize="18" Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,14,0"/>
-   <ComboBox x:Name="PortCombo" Width="80" VerticalAlignment="Center" ToolTip="Enhanced COM Port della radio (non la Standard)"/>
-   <Button Content="↻" Click="RefreshPorts_Click" ToolTip="Aggiorna elenco porte"/>
-   <ComboBox x:Name="BaudCombo" Width="70" VerticalAlignment="Center" Margin="2,0" ToolTip="Deve coincidere con il menu 031 CAT RATE"/>
-   <ComboBox x:Name="RtsCombo" Width="175" VerticalAlignment="Center" Margin="2,0" ToolTip="Deve essere coerente con il menu 033 CAT RTS della radio">
-    <ComboBoxItem Content="RTS off  (033 = DISABLE)"/>
-    <ComboBoxItem Content="RTS/CTS  (033 = ENABLE)"/>
-   </ComboBox>
-   <Button x:Name="ConnectButton" Content="Connetti" Click="Connect_Click" MinWidth="86" Margin="6,2,2,2"/>
-   <Button DockPanel.Dock="Right" Content="CW" Click="OpenCw_Click" MinWidth="44" ToolTip="Finestra CW decoder indipendente"/>
+  <DockPanel Margin="0,0,0,6" LastChildFill="False">
+   <TextBlock Text="FT-991A" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+   <TextBlock Text=" CTRL" FontSize="16" Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+   <Button x:Name="ConnectButton" Content="Connetti" Click="Connect_Click" MinWidth="86"/>
+   <TextBlock x:Name="PortInfo" Style="{StaticResource Lbl}" Margin="8,0,0,0"/>
+   <Button DockPanel.Dock="Right" Content="CW" Click="OpenCw_Click" MinWidth="40" ToolTip="Finestra CW decoder indipendente"/>
    <Button DockPanel.Dock="Right" Content="LOG / TEST" Click="OpenLog_Click"/>
+   <Button DockPanel.Dock="Right" Content="MENU" Click="OpenMenu_Click" ToolTip="Legge tutti i menu EX001–153 (sola lettura)"/>
+   <Button DockPanel.Dock="Right" Content="⚙ Impostazioni" Click="OpenSettings_Click"
+           ToolTip="Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali"/>
    <TextBlock DockPanel.Dock="Right" x:Name="CatStatus" Text="● DISCONNESSO" Foreground="{StaticResource WarnBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
   </DockPanel>
 
   <StackPanel x:Name="RadioPanel" IsEnabled="False">
 
    <!-- Display -->
-   <Border Background="{StaticResource PanelBrush}" CornerRadius="8" Padding="14,8" Margin="0,0,0,8">
+   <Border Background="{StaticResource PanelBrush}" CornerRadius="8" Padding="12,4" Margin="0,0,0,6">
     <Grid>
-     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="320"/></Grid.ColumnDefinitions>
+     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="300"/></Grid.ColumnDefinitions>
      <StackPanel>
       <StackPanel Orientation="Horizontal">
-       <TextBlock Text="VFO A" Foreground="{StaticResource DimBrush}" VerticalAlignment="Center"/>
-       <Border x:Name="TxBadge" Background="{StaticResource TxBrush}" CornerRadius="3" Padding="6,0" Margin="10,0,0,0" Visibility="Collapsed">
+       <TextBlock Text="VFO A" Style="{StaticResource Lbl}"/>
+       <Border x:Name="TxBadge" Background="{StaticResource TxBrush}" CornerRadius="3" Padding="6,0" Margin="8,0,0,0" Visibility="Collapsed">
         <TextBlock Text="TX" FontWeight="Bold"/>
        </Border>
-       <TextBlock x:Name="ModeText" Text="—" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center"/>
-       <TextBlock x:Name="BandText" Text="" Foreground="{StaticResource DimBrush}" Margin="10,0,0,0" VerticalAlignment="Center"/>
+       <TextBlock x:Name="ModeText" Text="—" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" Margin="8,0,0,0" VerticalAlignment="Center"/>
+       <TextBlock x:Name="BandText" Text="" Style="{StaticResource Lbl}" Margin="8,0,0,0"/>
+       <TextBlock Text="     kHz" Style="{StaticResource Lbl}"/>
+       <TextBox x:Name="FreqEntry" Width="90" Margin="4,0" VerticalAlignment="Center" KeyDown="FreqEntry_KeyDown"
+                ToolTip="Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B"/>
       </StackPanel>
-      <TextBlock x:Name="VfoAText" Text="--.---.---" FontFamily="Consolas" FontSize="44" FontWeight="SemiBold"
+      <TextBlock x:Name="VfoAText" Text="--.---.---" FontFamily="Consolas" FontSize="40" FontWeight="SemiBold"
                  Background="Transparent" Cursor="SizeNS" MouseWheel="VfoA_MouseWheel"
                  ToolTip="Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz"/>
       <StackPanel Orientation="Horizontal">
-       <TextBlock Text="VFO B " Foreground="{StaticResource DimBrush}" VerticalAlignment="Center"/>
-       <TextBlock x:Name="VfoBText" Text="--.---.---" FontFamily="Consolas" FontSize="16" VerticalAlignment="Center" MinWidth="110"/>
-       <Button Content="A→B" Click="AtoB_Click" Margin="10,2,2,2" ToolTip="Copia VFO A in VFO B (AB;)"/>
+       <TextBlock Text="VFO B " Style="{StaticResource Lbl}"/>
+       <Border x:Name="TxBBadge" Background="{StaticResource TxBrush}" CornerRadius="3" Padding="4,0" Margin="0,0,4,0" Visibility="Collapsed"
+               ToolTip="In split la radio trasmette sul VFO B">
+        <TextBlock Text="TX" FontWeight="Bold" FontSize="10"/>
+       </Border>
+       <TextBlock x:Name="VfoBText" Text="--.---.---" FontFamily="Consolas" FontSize="16" VerticalAlignment="Center" MinWidth="110"
+                  Background="Transparent" Cursor="SizeNS" MouseWheel="VfoB_MouseWheel" ToolTip="Rotella: sintonia del VFO B"/>
+       <ToggleButton x:Name="SplitToggle" Content="SPLIT" Click="Split_Click" Margin="8,2,2,2" FontWeight="SemiBold"
+                     ToolTip="Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)"/>
+       <Button Content="UP 1" Tag="1000" Click="SplitUp_Click" ToolTip="VFO B = VFO A + 1 kHz e SPLIT"/>
+       <Button Content="UP 5" Tag="5000" Click="SplitUp_Click" ToolTip="VFO B = VFO A + 5 kHz e SPLIT"/>
+       <Button Content="A→B" Click="AtoB_Click" ToolTip="Copia VFO A in VFO B (AB;)"/>
+       <Button Content="B→A" Click="BtoA_Click" ToolTip="Copia VFO B in VFO A (BA;)"/>
        <Button Content="A⇄B" Click="Swap_Click" ToolTip="Scambia VFO A e B (SV;)"/>
-       <TextBlock Text="   kHz" Foreground="{StaticResource DimBrush}" VerticalAlignment="Center"/>
-       <TextBox x:Name="FreqEntry" Width="95" Margin="4,0" VerticalAlignment="Center" KeyDown="FreqEntry_KeyDown"
-                ToolTip="Scrivi la frequenza in kHz (es. 14074 oppure 144300,5) e premi Invio"/>
       </StackPanel>
      </StackPanel>
 
      <StackPanel Grid.Column="1" VerticalAlignment="Center">
       <Grid Margin="0,2">
-       <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/><ColumnDefinition Width="70"/></Grid.ColumnDefinitions>
-       <TextBlock Text="S" Foreground="{StaticResource DimBrush}"/>
+       <Grid.ColumnDefinitions><ColumnDefinition Width="36"/><ColumnDefinition Width="*"/><ColumnDefinition Width="62"/></Grid.ColumnDefinitions>
+       <TextBlock Text="S" Style="{StaticResource Lbl}"/>
        <ProgressBar x:Name="SBar" Grid.Column="1"/>
        <TextBlock x:Name="SText" Grid.Column="2" Text="—" HorizontalAlignment="Right" FontWeight="SemiBold"/>
       </Grid>
       <Grid Margin="0,2">
-       <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/><ColumnDefinition Width="70"/></Grid.ColumnDefinitions>
-       <TextBlock Text="PO" Foreground="{StaticResource DimBrush}"/>
-       <ProgressBar x:Name="PoBar" Grid.Column="1" Foreground="#E0A040"/>
+       <Grid.ColumnDefinitions><ColumnDefinition Width="36"/><ColumnDefinition Width="*"/><ColumnDefinition Width="62"/></Grid.ColumnDefinitions>
+       <TextBlock Text="PO" Style="{StaticResource Lbl}"/>
+       <ProgressBar x:Name="PoBar" Grid.Column="1" Foreground="#E0A040" Maximum="100" ToolTip="Potenza in uscita in watt (RM5 convertito con la tabella Hamlib), fondo scala 100 W"/>
        <TextBlock x:Name="PoText" Grid.Column="2" Text="—" HorizontalAlignment="Right"/>
       </Grid>
       <Grid Margin="0,2">
-       <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/><ColumnDefinition Width="70"/></Grid.ColumnDefinitions>
-       <TextBlock Text="SWR" Foreground="{StaticResource DimBrush}"/>
+       <Grid.ColumnDefinitions><ColumnDefinition Width="36"/><ColumnDefinition Width="*"/><ColumnDefinition Width="62"/></Grid.ColumnDefinitions>
+       <TextBlock Text="SWR" Style="{StaticResource Lbl}"/>
        <ProgressBar x:Name="SwrBar" Grid.Column="1" Foreground="#D9534F" ToolTip="Valore grezzo RM6 (0-255), non ancora calibrato; poco affidabile su VHF/UHF"/>
        <TextBlock x:Name="SwrText" Grid.Column="2" Text="—" HorizontalAlignment="Right"/>
       </Grid>
       <Grid Margin="0,2">
-       <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/><ColumnDefinition Width="70"/></Grid.ColumnDefinitions>
-       <TextBlock Text="ALC" Foreground="{StaticResource DimBrush}"/>
+       <Grid.ColumnDefinitions><ColumnDefinition Width="36"/><ColumnDefinition Width="*"/><ColumnDefinition Width="62"/></Grid.ColumnDefinitions>
+       <TextBlock Text="ALC" Style="{StaticResource Lbl}"/>
        <ProgressBar x:Name="AlcBar" Grid.Column="1" Foreground="#5B9BD5" ToolTip="Valore grezzo RM4 (0-255)"/>
        <TextBlock x:Name="AlcText" Grid.Column="2" Text="—" HorizontalAlignment="Right"/>
       </Grid>
@@ -81,87 +89,227 @@
     </Grid>
    </Border>
 
-   <!-- Controlli -->
+   <!-- Controlli: schede compatte + colonna TX sempre visibile -->
    <Grid>
-    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="270"/><ColumnDefinition Width="160"/></Grid.ColumnDefinitions>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="130"/></Grid.ColumnDefinitions>
 
-    <Border Background="{StaticResource PanelBrush}" CornerRadius="8" Padding="10,6" Margin="0,0,8,0">
-     <StackPanel>
-      <TextBlock Text="BANDA" Foreground="{StaticResource DimBrush}" FontSize="11"/>
-      <WrapPanel x:Name="BandPanel" Margin="0,2,0,6"/>
-      <TextBlock Text="MODO" Foreground="{StaticResource DimBrush}" FontSize="11"/>
-      <WrapPanel Margin="0,2,0,0">
-       <Button Content="LSB" Tag="1" Click="Mode_Click" MinWidth="44"/>
-       <Button Content="USB" Tag="2" Click="Mode_Click" MinWidth="44"/>
-       <Button Content="CW" Tag="3" Click="Mode_Click" MinWidth="44"/>
-       <Button Content="CW-R" Tag="7" Click="Mode_Click" MinWidth="44"/>
-       <Button Content="AM" Tag="5" Click="Mode_Click" MinWidth="44"/>
-       <Button Content="FM" Tag="4" Click="Mode_Click" MinWidth="44"/>
-       <Button Content="DATA-L" Tag="8" Click="Mode_Click" MinWidth="44"/>
-       <Button Content="DATA-U" Tag="C" Click="Mode_Click" MinWidth="44"/>
-       <Button Content="RTTY" Tag="6" Click="Mode_Click" MinWidth="44"/>
-       <Button Content="C4FM" Tag="E" Click="Mode_Click" MinWidth="44"/>
-      </WrapPanel>
-     </StackPanel>
-    </Border>
+    <TabControl x:Name="Tabs" Height="168" Margin="0,0,6,0" SelectionChanged="Tabs_SelectionChanged">
 
-    <Border Grid.Column="1" Background="{StaticResource PanelBrush}" CornerRadius="8" Padding="10,6" Margin="0,0,8,0">
-     <StackPanel>
-      <Grid Margin="0,1">
-       <Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition Width="*"/><ColumnDefinition Width="34"/></Grid.ColumnDefinitions>
-       <TextBlock Text="AF" Foreground="{StaticResource DimBrush}" VerticalAlignment="Center"/>
-       <Slider x:Name="AfSlider" Grid.Column="1" Minimum="0" Maximum="255" Tag="AG0" ValueChanged="Level_ValueChanged" IsMoveToPointEnabled="True" VerticalAlignment="Center"/>
-       <TextBlock Grid.Column="2" Text="{Binding Value, ElementName=AfSlider, StringFormat={}{0:0}}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+     <!-- RX: banda, modo, livelli ricezione -->
+     <TabItem Header="RX">
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="190"/><ColumnDefinition Width="118"/></Grid.ColumnDefinitions>
+       <StackPanel>
+        <WrapPanel x:Name="BandPanel"/>
+        <WrapPanel Margin="0,4,0,0">
+         <Button Content="LSB" Tag="1" Click="Mode_Click" MinWidth="44"/>
+         <Button Content="USB" Tag="2" Click="Mode_Click" MinWidth="44"/>
+         <Button Content="CW" Tag="3" Click="Mode_Click" MinWidth="44"/>
+         <Button Content="CW-R" Tag="7" Click="Mode_Click" MinWidth="44"/>
+         <Button Content="AM" Tag="5" Click="Mode_Click" MinWidth="44"/>
+         <Button Content="FM" Tag="4" Click="Mode_Click" MinWidth="44"/>
+         <Button Content="RTTY-L" Tag="6" Click="Mode_Click" MinWidth="44"/>
+         <Button Content="RTTY-U" Tag="9" Click="Mode_Click" MinWidth="44"/>
+         <Button Content="DATA-L" Tag="8" Click="Mode_Click" MinWidth="44"/>
+         <Button Content="DATA-U" Tag="C" Click="Mode_Click" MinWidth="44"/>
+         <Button Content="DATA-FM" Tag="A" Click="Mode_Click" MinWidth="44"/>
+         <Button Content="C4FM" Tag="E" Click="Mode_Click" MinWidth="44"/>
+        </WrapPanel>
+       </StackPanel>
+       <StackPanel Grid.Column="1" Margin="8,0,0,0">
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="32"/><ColumnDefinition/><ColumnDefinition Width="30"/></Grid.ColumnDefinitions>
+         <TextBlock Text="AF" Style="{StaticResource Lbl}"/>
+         <Slider x:Name="AfSlider" Grid.Column="1" Minimum="0" Maximum="255" Tag="AG0|3" ValueChanged="Level_ValueChanged"/>
+         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=AfSlider, StringFormat={}{0:0}}"/></Grid>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="32"/><ColumnDefinition/><ColumnDefinition Width="30"/></Grid.ColumnDefinitions>
+         <TextBlock Text="RF" Style="{StaticResource Lbl}"/>
+         <Slider x:Name="RfSlider" Grid.Column="1" Minimum="0" Maximum="255" Tag="RG0|3" ValueChanged="Level_ValueChanged"/>
+         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=RfSlider, StringFormat={}{0:0}}"/></Grid>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="32"/><ColumnDefinition/><ColumnDefinition Width="30"/></Grid.ColumnDefinitions>
+         <TextBlock Text="SQL" Style="{StaticResource Lbl}"/>
+         <Slider x:Name="SqlSlider" Grid.Column="1" Minimum="0" Maximum="100" Tag="SQ0|3" ValueChanged="Level_ValueChanged"/>
+         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=SqlSlider, StringFormat={}{0:0}}"/></Grid>
+        <Grid Margin="0,4,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="32"/><ColumnDefinition/></Grid.ColumnDefinitions>
+         <TextBlock Text="AGC" Style="{StaticResource Lbl}"/>
+         <ComboBox x:Name="AgcCombo" Grid.Column="1" Margin="2" SelectionChanged="Agc_SelectionChanged" ToolTip="AGC (GT0)">
+          <ComboBoxItem Content="OFF"/><ComboBoxItem Content="FAST"/><ComboBoxItem Content="MID"/><ComboBoxItem Content="SLOW"/><ComboBoxItem Content="AUTO"/>
+         </ComboBox></Grid>
+       </StackPanel>
+       <StackPanel Grid.Column="2" Margin="6,0,0,0">
+        <UniformGrid Columns="2">
+         <ToggleButton Content="NB" Tag="NB0|1" Click="Toggle_Click" ToolTip="Noise blanker"/>
+         <ToggleButton Content="DNR" Tag="NR0|1" Click="Toggle_Click" ToolTip="Riduzione digitale del rumore"/>
+         <ToggleButton Content="ATT" Tag="RA0|1" Click="Toggle_Click" ToolTip="Attenuatore 12 dB"/>
+         <ToggleButton Content="NAR" Tag="NA0|1" Click="Toggle_Click" ToolTip="Filtro stretto"/>
+        </UniformGrid>
+        <ComboBox x:Name="PreampCombo" Margin="2,4" SelectionChanged="Preamp_SelectionChanged" ToolTip="Preamplificatore (PA0)">
+         <ComboBoxItem Content="IPO"/><ComboBoxItem Content="AMP 1"/><ComboBoxItem Content="AMP 2"/>
+        </ComboBox>
+       </StackPanel>
       </Grid>
-      <Grid Margin="0,1">
-       <Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition Width="*"/><ColumnDefinition Width="34"/></Grid.ColumnDefinitions>
-       <TextBlock Text="RF" Foreground="{StaticResource DimBrush}" VerticalAlignment="Center"/>
-       <Slider x:Name="RfSlider" Grid.Column="1" Minimum="0" Maximum="255" Tag="RG0" ValueChanged="Level_ValueChanged" IsMoveToPointEnabled="True" VerticalAlignment="Center"/>
-       <TextBlock Grid.Column="2" Text="{Binding Value, ElementName=RfSlider, StringFormat={}{0:0}}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-      </Grid>
-      <Grid Margin="0,1">
-       <Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition Width="*"/><ColumnDefinition Width="34"/></Grid.ColumnDefinitions>
-       <TextBlock Text="SQL" Foreground="{StaticResource DimBrush}" VerticalAlignment="Center"/>
-       <Slider x:Name="SqlSlider" Grid.Column="1" Minimum="0" Maximum="100" Tag="SQ0" ValueChanged="Level_ValueChanged" IsMoveToPointEnabled="True" VerticalAlignment="Center"/>
-       <TextBlock Grid.Column="2" Text="{Binding Value, ElementName=SqlSlider, StringFormat={}{0:0}}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-      </Grid>
-      <Grid Margin="0,1">
-       <Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition Width="*"/><ColumnDefinition Width="34"/></Grid.ColumnDefinitions>
-       <TextBlock Text="MIC" Foreground="{StaticResource DimBrush}" VerticalAlignment="Center"/>
-       <Slider x:Name="MicSlider" Grid.Column="1" Minimum="0" Maximum="100" Tag="MG" ValueChanged="Level_ValueChanged" IsMoveToPointEnabled="True" VerticalAlignment="Center"
-               ToolTip="MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea"/>
-       <TextBlock Grid.Column="2" Text="{Binding Value, ElementName=MicSlider, StringFormat={}{0:0}}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-      </Grid>
-      <Grid Margin="0,1">
-       <Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition Width="*"/><ColumnDefinition Width="34"/></Grid.ColumnDefinitions>
-       <TextBlock Text="PWR" Foreground="{StaticResource DimBrush}" VerticalAlignment="Center"/>
-       <Slider x:Name="PwrSlider" Grid.Column="1" Minimum="5" Maximum="100" Tag="PC" ValueChanged="Level_ValueChanged" IsMoveToPointEnabled="True" VerticalAlignment="Center"
-               ToolTip="Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W"/>
-       <TextBlock Grid.Column="2" Text="{Binding Value, ElementName=PwrSlider, StringFormat={}{0:0}}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-      </Grid>
-     </StackPanel>
-    </Border>
+     </TabItem>
 
-    <Border Grid.Column="2" Background="{StaticResource PanelBrush}" CornerRadius="8" Padding="8,6">
+     <!-- FILTRI -->
+     <TabItem Header="FILTRI">
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition Width="150"/></Grid.ColumnDefinitions>
+       <StackPanel>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+         <TextBlock Text="WIDTH" Style="{StaticResource Lbl}"/>
+         <Slider x:Name="WidthSlider" Grid.Column="1" Minimum="0" Maximum="21" IsSnapToTickEnabled="True" TickFrequency="1" Tag="SH0|2" ValueChanged="Level_ValueChanged"
+                 ToolTip="Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)"/>
+         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=WidthSlider, StringFormat={}{0:0}}"/></Grid>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+         <TextBlock Text="SHIFT" Style="{StaticResource Lbl}"/>
+         <Slider x:Name="ShiftSlider" Grid.Column="1" Minimum="-1200" Maximum="1200" SmallChange="20" LargeChange="100" TickFrequency="20" IsSnapToTickEnabled="True" Tag="IS0|±4" ValueChanged="Level_ValueChanged"
+                 ToolTip="IF shift (IS0) in Hz · doppio clic = 0" MouseDoubleClick="ResetSlider_DoubleClick"/>
+         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=ShiftSlider, StringFormat={}{0:0}}"/></Grid>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+         <TextBlock Text="NB LIV" Style="{StaticResource Lbl}"/>
+         <Slider Grid.Column="1" x:Name="NbLevelSlider" Minimum="0" Maximum="10" IsSnapToTickEnabled="True" TickFrequency="1" Tag="NL0|3" ValueChanged="Level_ValueChanged" ToolTip="Livello noise blanker (NL0)"/>
+         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=NbLevelSlider, StringFormat={}{0:0}}"/></Grid>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+         <TextBlock Text="DNR LIV" Style="{StaticResource Lbl}"/>
+         <Slider Grid.Column="1" x:Name="DnrLevelSlider" Minimum="1" Maximum="15" IsSnapToTickEnabled="True" TickFrequency="1" Tag="RL0|2" ValueChanged="Level_ValueChanged" ToolTip="Livello DNR (RL0)"/>
+         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=DnrLevelSlider, StringFormat={}{0:0}}"/></Grid>
+       </StackPanel>
+       <StackPanel Grid.Column="1" Margin="8,0,0,0">
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+         <TextBlock Text="NOTCH" Style="{StaticResource Lbl}"/>
+         <Slider Grid.Column="1" x:Name="NotchSlider" Minimum="1" Maximum="320" Tag="BP01|3" ValueChanged="Level_ValueChanged" ToolTip="Frequenza notch manuale (BP01) × 10 Hz"/>
+         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=NotchSlider, StringFormat='{}{0:0}0'}"/></Grid>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+         <TextBlock Text="CONTOUR" Style="{StaticResource Lbl}"/>
+         <Slider Grid.Column="1" x:Name="ContourSlider" Minimum="10" Maximum="3200" SmallChange="10" LargeChange="100" Tag="CO01|4" ValueChanged="Level_ValueChanged" ToolTip="Frequenza contour (CO01) in Hz"/>
+         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=ContourSlider, StringFormat={}{0:0}}"/></Grid>
+        <UniformGrid Columns="3" Margin="0,6,0,0">
+         <ToggleButton Content="NOTCH" Tag="BP00|3" Click="Toggle_Click" ToolTip="Notch manuale (BP00)"/>
+         <ToggleButton Content="DNF" Tag="BC0|1" Click="Toggle_Click" ToolTip="Notch automatico (BC0)"/>
+         <ToggleButton Content="CONT" Tag="CO00|4" Click="Toggle_Click" ToolTip="Contour (CO00)"/>
+         <ToggleButton Content="APF" Tag="CO02|4" Click="Toggle_Click" ToolTip="Audio peak filter, CW (CO02)"/>
+         <Button Content="RESET" Click="FilterReset_Click" ToolTip="Shift a 0 Hz (IS0+0000)"/>
+        </UniformGrid>
+       </StackPanel>
+       <TextBlock Grid.Column="2" Margin="8,0,0,0" TextWrapping="Wrap" Style="{StaticResource Lbl}"
+                  Text="Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA)."/>
+      </Grid>
+     </TabItem>
+
+     <!-- TX -->
+     <TabItem Header="TX">
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition Width="150"/></Grid.ColumnDefinitions>
+       <StackPanel>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+         <TextBlock Text="PWR" Style="{StaticResource Lbl}"/>
+         <Slider x:Name="PwrSlider" Grid.Column="1" Minimum="5" Maximum="100" Tag="PC|3" ValueChanged="Level_ValueChanged" ToolTip="Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W"/>
+         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=PwrSlider, StringFormat='{}{0:0} W'}"/></Grid>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+         <TextBlock Text="MIC" Style="{StaticResource Lbl}"/>
+         <Slider x:Name="MicSlider" Grid.Column="1" Minimum="0" Maximum="100" Tag="MG|3" ValueChanged="Level_ValueChanged"
+                 ToolTip="MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea"/>
+         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=MicSlider, StringFormat={}{0:0}}"/></Grid>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+         <TextBlock Text="PROC" Style="{StaticResource Lbl}"/>
+         <Slider Grid.Column="1" x:Name="ProcSlider" Minimum="0" Maximum="100" Tag="PL|3" ValueChanged="Level_ValueChanged" ToolTip="Livello processore (PL)"/>
+         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=ProcSlider, StringFormat={}{0:0}}"/></Grid>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+         <TextBlock Text="MONI" Style="{StaticResource Lbl}"/>
+         <Slider Grid.Column="1" x:Name="MoniSlider" Minimum="0" Maximum="100" Tag="ML1|3" ValueChanged="Level_ValueChanged" ToolTip="Livello monitor (ML1)"/>
+         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=MoniSlider, StringFormat={}{0:0}}"/></Grid>
+       </StackPanel>
+       <StackPanel Grid.Column="1" Margin="8,0,0,0">
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+         <TextBlock Text="VOX G" Style="{StaticResource Lbl}"/>
+         <Slider Grid.Column="1" x:Name="VoxGainSlider" Minimum="0" Maximum="100" Tag="VG|3" ValueChanged="Level_ValueChanged" ToolTip="Guadagno VOX (VG)"/>
+         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=VoxGainSlider, StringFormat={}{0:0}}"/></Grid>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+         <TextBlock Text="VOX D" Style="{StaticResource Lbl}"/>
+         <Slider Grid.Column="1" x:Name="VoxDelaySlider" Minimum="30" Maximum="3000" SmallChange="10" LargeChange="100" TickFrequency="10" IsSnapToTickEnabled="True" Tag="VD|4" ValueChanged="Level_ValueChanged" ToolTip="Ritardo VOX (VD) in ms"/>
+         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=VoxDelaySlider, StringFormat={}{0:0}}"/></Grid>
+        <UniformGrid Columns="3" Margin="0,6,0,0">
+         <ToggleButton Content="PROC" Tag="PR0|1" Click="Toggle_Click" ToolTip="Processore di parola (PR0)"/>
+         <ToggleButton Content="M-EQ" Tag="PR1|1" Click="Toggle_Click" ToolTip="Equalizzatore parametrico microfono (PR1)"/>
+         <ToggleButton Content="MONI" Tag="ML0|3" Click="Toggle_Click" ToolTip="Monitor (ML0)"/>
+         <ToggleButton Content="VOX" Tag="VX|1" Click="Toggle_Click" ToolTip="VOX (VX)"/>
+        </UniformGrid>
+       </StackPanel>
+       <StackPanel Grid.Column="2" Margin="8,0,0,0">
+        <TextBlock Text="MESSAGGI VOCALI" Style="{StaticResource Lbl}"/>
+        <UniformGrid Columns="5">
+         <Button Content="1" Tag="1" Click="Message_Click" Padding="2,3"/>
+         <Button Content="2" Tag="2" Click="Message_Click" Padding="2,3"/>
+         <Button Content="3" Tag="3" Click="Message_Click" Padding="2,3"/>
+         <Button Content="4" Tag="4" Click="Message_Click" Padding="2,3"/>
+         <Button Content="5" Tag="5" Click="Message_Click" Padding="2,3"/>
+        </UniformGrid>
+        <TextBlock TextWrapping="Wrap" Style="{StaticResource Lbl}" Margin="0,4,0,0"
+                   Text="Riproduce le memorie del voice keyer (PB01–PB05). Le memorie CW non sono ancora gestite."/>
+       </StackPanel>
+      </Grid>
+     </TabItem>
+
+     <!-- CW · CLAR · MEM -->
+     <TabItem Header="CW · CLAR · MEM">
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition Width="160"/></Grid.ColumnDefinitions>
+       <StackPanel>
+        <TextBlock Text="CW" Style="{StaticResource Lbl}"/>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="50"/></Grid.ColumnDefinitions>
+         <TextBlock Text="SPEED" Style="{StaticResource Lbl}"/>
+         <Slider Grid.Column="1" x:Name="KeySpeedSlider" Minimum="4" Maximum="60" IsSnapToTickEnabled="True" TickFrequency="1" Tag="KS|3" ValueChanged="Level_ValueChanged" ToolTip="Velocità keyer (KS) in WPM"/>
+         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=KeySpeedSlider, StringFormat='{}{0:0} WPM'}"/></Grid>
+        <UniformGrid Columns="3" Margin="0,4,0,0">
+         <ToggleButton Content="KEYER" Tag="KR|1" Click="Toggle_Click" ToolTip="Keyer elettronico (KR)"/>
+         <ToggleButton Content="BK-IN" Tag="BI|1" Click="Toggle_Click" ToolTip="Break-in (BI)"/>
+         <Button Content="ZERO-IN" Click="ZeroIn_Click" ToolTip="Allinea il segnale CW al pitch (ZI;)"/>
+        </UniformGrid>
+       </StackPanel>
+       <StackPanel Grid.Column="1" Margin="8,0,0,0">
+        <TextBlock Text="CLARIFIER" Style="{StaticResource Lbl}"/>
+        <StackPanel Orientation="Horizontal">
+         <ToggleButton x:Name="RitToggle" Content="RX" Tag="RT|1" Click="Toggle_Click" ToolTip="Clarifier in ricezione (RT)"/>
+         <ToggleButton x:Name="XitToggle" Content="TX" Tag="XT|1" Click="Toggle_Click" ToolTip="Clarifier in trasmissione (XT)"/>
+         <Button Content="−" Tag="-10" Click="Clar_Click" MinWidth="26" ToolTip="−10 Hz (RD) · Shift = −100 Hz"/>
+         <TextBlock x:Name="ClarText" Text="0" FontFamily="Consolas" FontSize="15" MinWidth="58" TextAlignment="Center" VerticalAlignment="Center"/>
+         <Button Content="+" Tag="10" Click="Clar_Click" MinWidth="26" ToolTip="+10 Hz (RU) · Shift = +100 Hz"/>
+         <Button Content="CLR" Click="ClarClear_Click" ToolTip="Azzera il clarifier (RC;)"/>
+        </StackPanel>
+       </StackPanel>
+       <StackPanel Grid.Column="2" Margin="8,0,0,0">
+        <TextBlock Text="MEMORIE" Style="{StaticResource Lbl}"/>
+        <UniformGrid Columns="3">
+         <Button Content="V/M" Click="Raw_Click" Tag="VM;" ToolTip="VFO / memoria (VM;)"/>
+         <Button Content="QMB STO" Click="Raw_Click" Tag="QI;" ToolTip="Salva nel Quick Memory Bank (QI;)" Padding="2,3"/>
+         <Button Content="QMB RCL" Click="Raw_Click" Tag="QR;" ToolTip="Richiama il Quick Memory Bank (QR;)" Padding="2,3"/>
+        </UniformGrid>
+       </StackPanel>
+      </Grid>
+     </TabItem>
+    </TabControl>
+
+    <!-- Colonna TX -->
+    <Border Grid.Column="1" Background="{StaticResource PanelBrush}" CornerRadius="8" Padding="6">
      <StackPanel>
-      <UniformGrid Columns="3">
-       <ToggleButton x:Name="NbToggle" Content="NB" Tag="NB0" Click="Toggle_Click"/>
-       <ToggleButton x:Name="NrToggle" Content="DNR" Tag="NR0" Click="Toggle_Click"/>
-       <ToggleButton x:Name="AttToggle" Content="ATT" Tag="RA0" Click="Toggle_Click"/>
-      </UniformGrid>
-      <ComboBox x:Name="PreampCombo" Margin="2,4" SelectionChanged="Preamp_SelectionChanged" ToolTip="Preamplificatore (PA0)">
-       <ComboBoxItem Content="IPO"/>
-       <ComboBoxItem Content="AMP 1"/>
-       <ComboBoxItem Content="AMP 2"/>
-      </ComboBox>
-      <Button x:Name="PttButton" Content="PTT" Height="42" FontSize="16" FontWeight="Bold" Margin="2,6,2,2" Click="Ptt_Click"
+      <Button x:Name="PttButton" Content="PTT" Height="44" FontSize="16" FontWeight="Bold" Click="Ptt_Click"
               ToolTip="TX1; / TX0; — il PTT viene sempre rilasciato alla chiusura"/>
+      <UniformGrid Columns="2" Margin="0,4,0,0">
+       <ToggleButton Content="MOX" Tag="MX|1" Click="Toggle_Click" ToolTip="Trasmissione manuale (MX)"/>
+       <ToggleButton x:Name="TunerToggle" Content="TUNER" Tag="AC|3" Click="Toggle_Click" ToolTip="Accordatore interno acceso/spento (AC001/AC000)"/>
+      </UniformGrid>
+      <Button Content="TUNE" Click="Tune_Click" ToolTip="Avvia la sintonia dell'accordatore (AC002;)"/>
+      <Border x:Name="SwrAlarm" Background="{StaticResource TxBrush}" CornerRadius="3" Margin="2,6,2,0" Padding="4,1" Visibility="Collapsed">
+       <TextBlock Text="SWR ALTO" FontWeight="Bold" HorizontalAlignment="Center"/>
+      </Border>
      </StackPanel>
     </Border>
    </Grid>
   </StackPanel>
 
-  <TextBlock x:Name="StatusText" Text="Seleziona la Enhanced COM Port e premi Connetti." Foreground="{StaticResource DimBrush}"
-             FontSize="11" Margin="2,8,0,0" TextTrimming="CharacterEllipsis"/>
+  <DockPanel Margin="2,6,0,0">
+   <TextBlock DockPanel.Dock="Right" x:Name="ServicesText" Style="{StaticResource Lbl}" Margin="10,0,0,0"/>
+   <TextBlock x:Name="StatusText" Text="Premi Connetti (porta e velocità in ⚙ Impostazioni)." Foreground="{StaticResource DimBrush}"
+              FontSize="11" TextTrimming="CharacterEllipsis"/>
+  </DockPanel>
  </StackPanel>
 </Window>
