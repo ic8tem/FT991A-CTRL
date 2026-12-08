@@ -76,7 +76,7 @@
       <Grid Margin="0,2">
        <Grid.ColumnDefinitions><ColumnDefinition Width="36"/><ColumnDefinition Width="*"/><ColumnDefinition Width="62"/></Grid.ColumnDefinitions>
        <TextBlock Text="SWR" Style="{StaticResource Lbl}"/>
-       <ProgressBar x:Name="SwrBar" Grid.Column="1" Foreground="#D9534F" ToolTip="Valore grezzo RM6 (0-255), non ancora calibrato; poco affidabile su VHF/UHF"/>
+       <ProgressBar x:Name="SwrBar" Grid.Column="1" Foreground="#D9534F" ToolTip="Barra: RM6 grezzo (0-255). Testo: ROS con la tabella Hamlib (FT-991, da verificare sul 991A); poco affidabile su VHF/UHF"/>
        <TextBlock x:Name="SwrText" Grid.Column="2" Text="—" HorizontalAlignment="Right"/>
       </Grid>
       <Grid Margin="0,2">

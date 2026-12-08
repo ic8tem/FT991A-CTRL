@@ -294,10 +294,11 @@ public partial class MainWindow : Window
             PoBar.Value = watts;
             PoText.Text = s.Tx && s.PoRaw is not null ? $"{watts:0} W" : "—";
             SwrBar.Value = s.Tx ? s.SwrRaw ?? 0 : 0;
-            SwrText.Text = s.Tx && s.SwrRaw is int swr ? swr.ToString(CultureInfo.InvariantCulture) : "—";
+            SwrText.Text = s.Tx && s.SwrRaw is int swr ? Ft991.SwrLabel(swr) : "—";
+            SwrText.ToolTip = s.Tx && s.SwrRaw is int swrRaw ? $"RM6 grezzo {swrRaw}" : null;
             AlcBar.Value = s.AlcRaw ?? 0;
             AlcText.Text = s.Tx && s.AlcRaw is int alc ? alc.ToString(CultureInfo.InvariantCulture) : "—";
-            // Allarme indicativo: RM6 grezzo ≥ 100 ≈ SWR 2,2 con la tabella generica Yaesu (da verificare).
+            // Allarme indicativo: RM6 grezzo ≥ 100 ≈ ROS 2,2:1 con la tabella Hamlib (da verificare).
             SwrAlarm.Visibility = s.Tx && s.SwrRaw >= 100 ? Visibility.Visible : Visibility.Collapsed;
 
             foreach (var (key, value) in Values(s))

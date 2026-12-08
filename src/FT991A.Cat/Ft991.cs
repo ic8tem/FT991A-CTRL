@@ -149,14 +149,20 @@ public static class Ft991
     /// <summary>SM0 grezzo → dB rispetto a S9 (livello Hamlib STRENGTH).</summary>
     public static int SMeterDb(int raw) => (int)Math.Round(Interpolate(StrCal, raw));
 
-    // Tabella SWR generica Yaesu di Hamlib (newcat): il FT-991 non ne ha una propria. Provvisoria.
+    // Tabella SWR di Hamlib (newcat.c, yaesu_default_swr_cal): «first cut», misurata da M7OTP su un FT-991.
+    // Il driver ft991 non ne ha una propria. Interpolazione lineare; oltre 242 resta 5,0 come in Hamlib.
+    // Da verificare sul FT-991A con carichi noti (50/75/100 Ω).
     private static readonly (int Raw, double Value)[] SwrCal =
     {
-        (0, 1.0), (26, 1.2), (52, 1.5), (89, 2.0), (126, 3.0), (173, 4.0), (236, 5.0), (255, 25.0),
+        (12, 1.0), (39, 1.35), (65, 1.5), (89, 2.0), (242, 5.0),
     };
 
-    /// <summary>RM6 grezzo → rapporto SWR (tabella generica, da verificare sulla radio).</summary>
+    /// <summary>RM6 grezzo → rapporto SWR con la tabella Hamlib (da verificare sulla radio).</summary>
     public static double SwrRatio(int raw) => Interpolate(SwrCal, raw);
+
+    /// <summary>Testo del ROS per il pannello: "1.4:1", oppure "≥5:1" a fondo tabella.</summary>
+    public static string SwrLabel(int raw) =>
+        raw >= SwrCal[^1].Raw ? "≥5:1" : SwrRatio(raw).ToString("0.0", CultureInfo.InvariantCulture) + ":1";
 
     // ------------------------------------------------------------------ SPLIT
 

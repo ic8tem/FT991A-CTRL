@@ -192,3 +192,35 @@ public class SimulatorTests
         Assert.Equal("PS0;", r.Process("PS;"));
     }
 }
+
+public class SwrTests
+{
+    // Punti della tabella Hamlib yaesu_default_swr_cal e interpolazione lineare tra i punti.
+    [Theory]
+    [InlineData(0, 1.0)]
+    [InlineData(12, 1.0)]
+    [InlineData(39, 1.35)]
+    [InlineData(52, 1.425)]
+    [InlineData(65, 1.5)]
+    [InlineData(89, 2.0)]
+    [InlineData(242, 5.0)]
+    [InlineData(255, 5.0)]
+    public void SwrRatio_tabella_Hamlib(int raw, double expected) => Assert.Equal(expected, Ft991.SwrRatio(raw), 3);
+
+    [Theory]
+    [InlineData(12, "1.0:1")]
+    [InlineData(65, "1.5:1")]
+    [InlineData(100, "2.2:1")]
+    [InlineData(241, "5.0:1")]
+    [InlineData(242, "≥5:1")]
+    public void SwrLabel(int raw, string expected) => Assert.Equal(expected, Ft991.SwrLabel(raw));
+
+    [Fact]
+    public async Task rigctld_SWR_usa_la_tabella_Hamlib()
+    {
+        await using var h = new CatHarness();
+        h.Radio.Tx = 1; h.Radio.SwrMeter = 65;
+        var server = new RigctlServer(new Ft991Rig(h.Cat));
+        Assert.Equal("1.5\n", await server.AnswerAsync("l SWR"));
+    }
+}
