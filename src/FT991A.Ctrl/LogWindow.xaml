@@ -1,0 +1,46 @@
+<Window x:Class="FT991A.Ctrl.LogWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="FT-991A CTRL — Log CAT e test" Width="760" Height="560" MinWidth="560" MinHeight="380"
+ Background="{StaticResource WindowBrush}" Foreground="{StaticResource TextBrush}"
+ FontFamily="Segoe UI" FontSize="12" WindowStartupLocation="CenterOwner">
+ <DockPanel Margin="10">
+
+  <!-- Test e strumenti -->
+  <Border DockPanel.Dock="Top" Background="{StaticResource PanelBrush}" CornerRadius="6" Padding="8" Margin="0,0,0,8">
+   <StackPanel>
+    <StackPanel Orientation="Horizontal">
+     <Button x:Name="TestButton" Content="Test 1000 × FA;" Click="Test_Click"
+             ToolTip="Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori"/>
+     <TextBlock x:Name="TestResult" Text="" VerticalAlignment="Center" Margin="10,0,0,0"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+     <TextBlock Text="Comando" VerticalAlignment="Center" Foreground="{StaticResource DimBrush}"/>
+     <TextBox x:Name="ManualCommand" Width="160" Margin="6,0" VerticalAlignment="Center" FontFamily="Consolas"
+              ToolTip="Esempio: IF;  EX031;  MG;"/>
+     <Button Content="Leggi" Click="ManualQuery_Click" ToolTip="Invia e attende la risposta con lo stesso prefisso"/>
+     <Button Content="Imposta" Click="ManualSet_Click" ToolTip="Invia senza attendere risposta (comandi di impostazione)"/>
+     <TextBlock x:Name="ManualResult" FontFamily="Consolas" VerticalAlignment="Center" Margin="10,0,0,0"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+     <Button x:Name="SnapshotButton" Content="Istantanea A" Click="SnapshotA_Click"
+             ToolTip="Legge (solo lettura) tutti i menu EX001-EX153 e i livelli principali"/>
+     <Button x:Name="CompareButton" Content="Istantanea B e confronta" Click="SnapshotB_Click" IsEnabled="False"/>
+     <TextBlock x:Name="SnapshotInfo" VerticalAlignment="Center" Margin="10,0,0,0" Foreground="{StaticResource DimBrush}"
+                Text="Studio DT GAIN: istantanea A → cambia DT GAIN sulla radio → istantanea B"/>
+    </StackPanel>
+   </StackPanel>
+  </Border>
+
+  <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,6,0,0">
+   <CheckBox x:Name="AutoScroll" Content="Scorrimento automatico" IsChecked="True" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
+   <CheckBox x:Name="HidePolling" Content="Nascondi traffico normale (solo errori e scarti)" Foreground="{StaticResource TextBrush}"
+             VerticalAlignment="Center" Margin="12,0,0,0" Click="HidePolling_Click"/>
+   <Button Content="Copia" Click="Copy_Click" Margin="12,2,2,2"/>
+   <Button Content="Pulisci" Click="Clear_Click"/>
+  </StackPanel>
+
+  <ListBox x:Name="LogList" Background="#0E141A" Foreground="#CFE3DA" BorderThickness="0" FontFamily="Consolas" FontSize="12"
+           VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"/>
+ </DockPanel>
+</Window>
