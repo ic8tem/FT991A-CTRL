@@ -43,11 +43,15 @@ CwWindow   ──┘   (unico proprietario └── thread lettore: frame fino 
 ## Funzioni della finestra principale
 
 Finestra compatta (circa 940×400, pensata per schermi 1366×768), solo barre, niente strumenti ad ago.
-Nella barra del titolo: potenza impostata, velocità CW, SPLIT e ora UTC (es. `FT-991A CTRL · PWR 100 W · 20 WPM · 16:00 UTC`).
+Nella barra del titolo: versione, potenza impostata, velocità CW, SPLIT e ora UTC (es. `FT-991A CTRL 0.2.0 · PWR 100 W · 20 WPM · 16:00 UTC`).
 
 - VFO A grande (rotella: 100 Hz, Shift 10 Hz, Ctrl 1 kHz), VFO B con rotella, kHz + Invio = VFO A, Shift+Invio = VFO B
 - **SPLIT**: ascolto su A, trasmissione su B (`FT3;` / `FT2;`, lettura `FT;`); UP 1 / UP 5 = B = A + 1/5 kHz e split; A→B, B→A, A⇄B
-- S-meter in unità S (calibrazione Hamlib, provvisoria), PO in watt, SWR e ALC (valori grezzi 0-255), avviso SWR ALTO
+- S-meter in unità S (calibrazione Hamlib, provvisoria), PO in watt, ROS come rapporto (tabella Hamlib), ALC grezzo 0-255, avviso SWR ALTO
+- riga DC: tensione di alimentazione e, in trasmissione, corrente assorbita (tabelle Hamlib, da verificare)
+- una sola copia aperta alla volta: la seconda avvisa «È già aperta una sessione di FT991A-CTRL: mi chiudo.»
+- riconnessione automatica ogni 3 s se il cavo si stacca o la radio si spegne (pulsante Stop per annullare)
+- log su file in `%AppData%FT991A-CTRLogs` (eventi ed errori, oppure tutto il traffico per le prove con la radio): mandalo per la diagnosi
 - Colonna fissa: PTT, MOX, TUNER on/off, TUNE (`AC002;`)
 - Scheda **RX**: bande 160 m–70 cm (tutte via `BS`, codici del manuale CAT), modi, AF, RF, SQL, AGC, NB, DNR, ATT, NAR, preamplificatore
 - Scheda **FILTRI**: larghezza (`SH0`), shift (`IS0`), livello NB (`NL0`) e DNR (`RL0`), notch manuale (`BP00/BP01`), DNF (`BC0`), contour (`CO00/CO01`), APF (`CO02`)
@@ -99,6 +103,7 @@ dotnet publish .\src\FT991A.Ctrl\FT991A.Ctrl.csproj -c Release -r win-x64 --self
 ```
 
 Ogni push su `main` avvia la GitHub Action `build`, che esegue i test e pubblica l'eseguibile come artefatto `FT991A-CTRL-win-x64`.
+Un tag `v0.x.y` (es. `git tag v0.2.0 && git push origin v0.2.0`) crea anche una **Release** con lo zip dell'exe, che non scade.
 
 ## Test senza radio (simulatore)
 
@@ -112,8 +117,8 @@ Il simulatore **non sostituisce** la prova con la radio: non può verificare il 
 ## Prossimi passi
 
 1. Superare il test 1000 × FA; con la radio reale.
-2. Calibrare SWR e ALC.
-3. Filtri (SH0, NA0), AGC, notch, contour, VOX, memorie.
+2. Taratura di ROS e ALC (procedura guidata nelle Impostazioni).
+3. Memorie CW (`KY`/`KM`), quick split per modo, studio DT GAIN automatico.
 4. Audio USB e decoder CW (dal decoder di IP-TRX-CTRL) nella finestra CW.
 
 ## Riferimenti

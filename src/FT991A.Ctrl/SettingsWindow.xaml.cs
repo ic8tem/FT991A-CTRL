@@ -29,6 +29,8 @@ public partial class SettingsWindow : Window
         RtsCombo.SelectedIndex = settings.RtsCts ? 1 : 0;
         PollBox.Text = settings.PollMs.ToString(CultureInfo.InvariantCulture);
         AutoConnectBox.IsChecked = settings.AutoConnect;
+        AutoReconnectBox.IsChecked = settings.AutoReconnect;
+        FileLogCombo.SelectedIndex = (int)settings.FileLog;
         RefreshPorts();
 
         // con la radio collegata porta, velocità e handshake non si cambiano
@@ -89,6 +91,8 @@ public partial class SettingsWindow : Window
         _settings.RtsCts = RtsCombo.SelectedIndex == 1;
         _settings.PollMs = poll;
         _settings.AutoConnect = AutoConnectBox.IsChecked == true;
+        _settings.AutoReconnect = AutoReconnectBox.IsChecked == true;
+        _settings.FileLog = (FileLogLevel)Math.Max(0, FileLogCombo.SelectedIndex);
         _settings.RigctlEnabled = RigctlBox.IsChecked == true;
         _settings.RigctlPort = rport;
         _settings.RigctlRemote = RigctlRemoteBox.IsChecked == true;
@@ -96,6 +100,12 @@ public partial class SettingsWindow : Window
         Store(_settings.Bridges[1], on2, b2, Bridge2Ptt);
         _settings.Save();
         DialogResult = true;
+    }
+
+    private void OpenLogs_Click(object sender, RoutedEventArgs e)
+    {
+        System.IO.Directory.CreateDirectory(FileLog.Directory);
+        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(FileLog.Directory) { UseShellExecute = true });
     }
 
     private static void Store(BridgeSettings b, bool enabled, string port, ComboBox ptt)

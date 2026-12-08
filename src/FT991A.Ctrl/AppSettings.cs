@@ -20,6 +20,10 @@ public sealed class AppSettings
     public bool RtsCts { get; set; } = true;   // default Hamlib per FT-991: handshake hardware
     public int PollMs { get; set; } = 150;
     public bool AutoConnect { get; set; }
+    public bool AutoReconnect { get; set; } = true;   // riprova ogni 3 s se la porta sparisce (cavo, radio spenta)
+
+    // Log su file in %AppData%FT991A-CTRLogs
+    public FileLogLevel FileLog { get; set; } = FileLogLevel.Events;
 
     // Server rigctld (WSJT-X, JTDX, MSHV: «Hamlib NET rigctl», 127.0.0.1:4532)
     public bool RigctlEnabled { get; set; } = true;
@@ -50,6 +54,7 @@ public sealed class AppSettings
         while (s.Bridges.Count < 2) s.Bridges.Add(new BridgeSettings());
         if (s.PollMs is < 50 or > 2000) s.PollMs = 150;
         if (s.RigctlPort is < 1 or > 65535) s.RigctlPort = 4532;
+        if (!Enum.IsDefined(s.FileLog)) s.FileLog = FileLogLevel.Events;
         return s;
     }
 

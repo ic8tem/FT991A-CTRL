@@ -18,7 +18,7 @@ Programma di controllo CAT **compatto e snello** per Yaesu FT-991A su **Windows 
 - Problema originale: «ricevo dati incompleti o nessuna risposta».
 - Causa più probabile: menu **033 CAT RTS** non coerente con l'handshake del programma (Hamlib usa handshake hardware RTS/CTS). Il programma offre entrambe le opzioni.
 
-## Stato (v0.1 + simulatore)
+## Stato (v0.2 + simulatore)
 Compila (GitHub Actions verde, SDK .NET 8 e 10 installati sul PC dell'utente) ma **mai provato con la radio**: l'utente al momento non può fare prove con la radio. Il motore CAT è verificato contro il FT-991A simulato (`dotnet test`).
 
 Struttura:
@@ -56,10 +56,16 @@ Struttura:
   - impostazioni raggruppate con un `DispatcherTimer` da 120 ms;
   - `_userTouched` evita che il poller sovrascriva un controllo appena toccato;
   - chiusura asincrona senza deadlock, `TX0;` in chiusura.
+  - **istanza unica** (mutex `LocalFT991A-CTRL.single-instance` in `App.OnStartup`): la seconda copia mostra «È già aperta una sessione di FT991A-CTRL: mi chiudo.» ed esce;
+  - **riconnessione automatica** (`AutoReconnect`, default sì): se il collegamento cade senza che l'utente abbia premuto Disconnetti, riprova ogni 3 s aspettando che la COM ricompaia; il pulsante diventa «Stop»; vale anche per «Connetti all'avvio» con la radio spenta;
+  - riga **DC**: tensione RM8 (sempre) e corrente RM7 (in TX), tabelle Hamlib `FT991_VD_CAL` (2 punti, «TBC») e `FT991_ID_CAL` (fino a 10 A; oltre estrapolata e segnata «≈»);
+  - versione nel titolo (`AppVersion`, dal campo `Version` o dal tag della release).
+- Log su file: `TrafficFileWriter` (libreria Cat, thread dedicato) in `%AppData%FT991A-CTRLogst-aaaammgg.log`, 14 giorni; livelli spento / eventi ed errori (default) / tutto il traffico; errori imprevisti in `crash-*.txt` (`FileLog.Crash`).
 - `LogWindow` — log, test 1000 × `FA;`, comandi manuali, **istantanee EX001–153 per lo studio DT GAIN**.
 - `MenuWindow` (pulsante **MENU**) — legge in **sola lettura** EX001–153 con nome, valore decodificato, grezzo, valore precedente e valori ammessi (tabella `src/FT991A.Cat/Ft991Menu.cs`, dal manuale); evidenzia le voci cambiate, filtro, copia/salva TSV, doppio clic rilegge una voce. Non scrive mai i menu.
 - `CwWindow` — segnaposto.
-- `AppSettings` — porta, baud, RTS, intervallo lettura, connessione all'avvio, rigctld, due ponti, posizione finestra e scheda, in `%AppData%\FT991A-CTRL\settings.json`.
+- `AppSettings` — porta, baud, RTS, intervallo lettura, connessione all'avvio, riconnessione, livello del log su file, rigctld, due ponti, posizione finestra e scheda, in `%AppData%\FT991A-CTRL\settings.json`.
+- Icona: `src/FT991A.Ctrl/app.ico` («991» e onda verde su fondo scuro), generata da `tools/make-icon.ps1`; assegnata all'exe (`ApplicationIcon`) e a tutte le finestre.
 - `SettingsWindow` — finestra Impostazioni (radio, rigctld, ponti com0com); porta/baud/RTS bloccati con radio collegata.
 
 ## Decisioni prese
@@ -68,7 +74,8 @@ Struttura:
 - Bande: `BS` per tutte le bande secondo il manuale CAT: 00–10 per 160–6 m, **02 = 60 m, 15 = 2 m, 16 = 430 MHz** (Hamlib segna BS02 come inutilizzato e numera diversamente VHF/UHF: vale il manuale, da verificare sulla radio).
 - SWR e ALC mostrati come valori grezzi finché non vengono calibrati; RM6 è poco affidabile su VHF/UHF.
 - WPF per ora. IP-TRX-CTRL è in Avalonia: se l'utente vuole una sola base per i due programmi, va deciso prima di far crescere la grafica.
-- Licenza non ancora scelta (IP-TRX-CTRL usa GPL-3.0): chiedi all'utente.
+- Licenza: l'utente ha accettato la GPL-3.0, ma IP-TRX-CTRL dalla 0.3.6 è AGPL-3.0-or-later: scelta finale da confermare con l'utente prima di aggiungere LICENSE.
+- Release: un tag `v0.x.y` fa pubblicare alla GitHub Action una Release con lo zip dell'exe (versione presa dal tag).
 
 ## DT GAIN
 L'utente vuole controllare DT GAIN, oggi regolabile solo dalla radio.
@@ -91,7 +98,8 @@ L'utente vuole controllare DT GAIN, oggi regolabile solo dalla radio.
 4. Calibrazione di SWR e ALC.
 5. ~~Filtri, AGC, notch, contour, VOX, memorie~~ (fatto, da provare sulla radio); split, rigctld e ponti com0com (fatto, da provare con WSJT-X/JTDX/MSHV reali); memorie CW (`KY`/`KM`) da implementare.
 6. Audio USB e porting del decoder CW di IP-TRX-CTRL nella CwWindow (waterfall 0–2000/3000 Hz, pitch, WPM automatico 5–60, multi-segnale, QSY).
-7. Riconnessione automatica.
+7. ~~Riconnessione automatica, istanza unica, log su file, release~~ (fatto, da provare sulla radio).
+8. Richiesti dall'utente: taratura ROS/ALC nelle Impostazioni; studio DT GAIN automatico; memorie CW (`KY`/`KM`, anche scrittura delle memorie della radio con conferma); quick split per modo; decoder CW (IP-TRX-CTRL ed eventualmente «deepcw» con peso linea-punto). Non servono: elenco memorie, FM/ponti.
 
 ## Riferimenti
 - `docs/reference/hamlib/` — `ft991.c`, `ft991.h` (driver Hamlib, LGPL-2.1) e `simft991.c` (simulatore Hamlib), forniti dall'utente.

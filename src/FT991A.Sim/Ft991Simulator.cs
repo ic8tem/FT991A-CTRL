@@ -23,6 +23,8 @@ public sealed partial class Ft991Simulator
     public int PoMeter { get; set; } = 100;     // RM5
     public int SwrMeter { get; set; } = 20;     // RM6
     public int AlcMeter { get; set; } = 40;     // RM4
+    public int IdMeter { get; set; } = 98;      // RM7 (≈ 9 A)
+    public int VddMeter { get; set; } = 192;    // RM8 (≈ 13,8 V)
     public int AfGain { get; set; } = 80;       // AG0, 0-255
     public int RfGain { get; set; } = 255;      // RG0, 0-255
     public int Squelch { get; set; }            // SQ0, 0-100
@@ -90,6 +92,8 @@ public sealed partial class Ft991Simulator
                     '4' => $"RM4{Clamp255(AlcMeter):D3}000;",
                     '5' => $"RM5{Clamp255(PoMeter):D3}000;",
                     '6' => $"RM6{Clamp255(SwrMeter):D3}000;",
+                    '7' => $"RM7{Clamp255(IdMeter):D3}000;",
+                    '8' => $"RM8{Clamp255(VddMeter):D3}000;",
                     >= '1' and <= '8' => $"RM{p}000000;",
                     _ => "?;",
                 };

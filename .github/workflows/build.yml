@@ -3,8 +3,12 @@ name: build
 on:
   push:
     branches: [main]
+    tags: ['v*']          # un tag v0.x.y pubblica una Release con l'exe allegato
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: write         # necessario solo per creare la Release sui tag
 
 jobs:
   build:
@@ -16,16 +20,44 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
+      # Versione: dal tag (v0.2.0 -> 0.2.0) oppure quella del progetto.
+      - name: Version
+        id: ver
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq 'tag') { $v = $env:GITHUB_REF_NAME.TrimStart('v') } else { $v = '' }
+          "version=$v" >> $env:GITHUB_OUTPUT
+
       - name: Build
-        run: dotnet build FT991A-CTRL.sln -c Release
+        shell: pwsh
+        run: |
+          $p = @()
+          if ('${{ steps.ver.outputs.version }}') { $p += '-p:Version=${{ steps.ver.outputs.version }}' }
+          dotnet build FT991A-CTRL.sln -c Release @p
 
       - name: Test (FT-991A simulato)
         run: dotnet test FT991A-CTRL.sln -c Release --no-build --logger "console;verbosity=normal"
 
       - name: Publish win-x64 single file
-        run: dotnet publish src/FT991A.Ctrl/FT991A.Ctrl.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
+        shell: pwsh
+        run: |
+          $p = @()
+          if ('${{ steps.ver.outputs.version }}') { $p += '-p:Version=${{ steps.ver.outputs.version }}' }
+          dotnet publish src/FT991A.Ctrl/FT991A.Ctrl.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish @p
 
       - uses: actions/upload-artifact@v7
         with:
           name: FT991A-CTRL-win-x64
           path: publish/
+
+      - name: Zip per la Release
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        run: Compress-Archive -Path publish/FT991A-CTRL.exe, README.md -DestinationPath "FT991A-CTRL-${{ github.ref_name }}-win-x64.zip"
+
+      - name: Release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: FT991A-CTRL-${{ github.ref_name }}-win-x64.zip
+          generate_release_notes: true

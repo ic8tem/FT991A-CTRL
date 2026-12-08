@@ -7,11 +7,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>FT991A.Ctrl</RootNamespace>
     <AssemblyName>FT991A-CTRL</AssemblyName>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <Product>FT991A-CTRL</Product>
     <Authors>IC8TEM</Authors>
+    <ApplicationIcon>app.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\FT991A.Cat\FT991A.Cat.csproj" />
+    <Resource Include="app.ico" />
   </ItemGroup>
 </Project>

@@ -1,7 +1,7 @@
 <Window x:Class="FT991A.Ctrl.MainWindow"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- Title="FT-991A CTRL" Width="940" SizeToContent="Height" ResizeMode="CanMinimize"
+ Icon="app.ico" Title="FT-991A CTRL" Width="940" SizeToContent="Height" ResizeMode="CanMinimize"
  Background="{StaticResource WindowBrush}" Foreground="{StaticResource TextBrush}"
  FontFamily="Segoe UI" FontSize="12">
  <!-- Compatta per schermi 1366×768: circa 940×400. Niente strumenti ad ago: solo barre. -->
@@ -84,6 +84,12 @@
        <TextBlock Text="ALC" Style="{StaticResource Lbl}"/>
        <ProgressBar x:Name="AlcBar" Grid.Column="1" Foreground="#5B9BD5" ToolTip="Valore grezzo RM4 (0-255)"/>
        <TextBlock x:Name="AlcText" Grid.Column="2" Text="—" HorizontalAlignment="Right"/>
+      </Grid>
+      <Grid Margin="0,2">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="36"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+       <TextBlock Text="DC" Style="{StaticResource Lbl}"/>
+       <TextBlock x:Name="DcText" Grid.Column="1" Text="—" HorizontalAlignment="Right"
+                  ToolTip="Tensione di alimentazione (RM8) e corrente assorbita in trasmissione (RM7), con le tabelle Hamlib del FT-991: da verificare con un voltmetro e un amperometro"/>
       </Grid>
      </StackPanel>
     </Grid>

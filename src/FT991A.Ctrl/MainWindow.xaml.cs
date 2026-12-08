@@ -31,6 +31,13 @@ public partial class MainWindow : Window
     private long? _shownVfoB;
     private bool _updating;
     private bool _closeReady;
+    private bool _closing;
+
+    // Riconnessione automatica: _wantConnected = l'utente vuole la radio collegata (non ha premuto Disconnetti).
+    private readonly DispatcherTimer _reconnectTimer = new() { Interval = TimeSpan.FromSeconds(3) };
+    private bool _wantConnected;
+    private int _reconnectAttempts;
+
     private CwWindow? _cw;
     private LogWindow? _log;
     private MenuWindow? _menu;
@@ -70,13 +77,29 @@ public partial class MainWindow : Window
 
         _cat.Traffic += _traffic.Add;
         _cat.ConnectionChanged += c => Dispatcher.InvokeAsync(() => OnConnectionChanged(c));
+        _reconnectTimer.Tick += ReconnectTimer_Tick;
+
+        // Log su file: tutto ciò che passa dal TrafficLog (CAT, rigctld, ponti) secondo il livello scelto.
+        try
+        {
+            FileLog.Shared = new TrafficFileWriter(FileLog.Directory, _settings.FileLog);
+            _traffic.Added += t => FileLog.Shared?.Write(t);
+            FileLog.Shared.Note($"Avvio FT991A-CTRL {AppVersion.Text} · porta {_settings.Port ?? "-"} · {_settings.Baud} · " +
+                                $"{(_settings.RtsCts ? "RTS/CTS" : "RTS off")} · poll {_settings.PollMs} ms · " +
+                                $"{Environment.OSVersion.VersionString}");
+        }
+        catch (Exception ex) { ShowStatus("Log su file non disponibile: " + ex.Message, true); }
 
         UpdatePortInfo();
         UpdateTitle();
         Loaded += async (_, _) =>
         {
             await RestartServicesAsync();
-            if (_settings.AutoConnect && _settings.Port is not null) await ConnectAsync();
+            if (_settings.AutoConnect && _settings.Port is not null)
+            {
+                _wantConnected = true;
+                if (!await ConnectAsync(automatic: true)) StartReconnect("Radio non trovata all'avvio");
+            }
         };
     }
 
@@ -94,7 +117,7 @@ public partial class MainWindow : Window
 
     private void UpdateTitle()
     {
-        var parts = new List<string> { "FT-991A CTRL" };
+        var parts = new List<string> { $"FT-991A CTRL {AppVersion.Text}" };
         if (_state?.Power is int pwr) parts.Add($"PWR {pwr} W");
         if (_state?.KeySpeed is int wpm) parts.Add($"{wpm} WPM");
         if (_state?.Split == true) parts.Add("SPLIT");
@@ -153,30 +176,41 @@ public partial class MainWindow : Window
 
     private async void Connect_Click(object sender, RoutedEventArgs e)
     {
+        if (_reconnectTimer.IsEnabled)
+        {
+            // «Stop» durante la riconnessione
+            StopReconnect();
+            _wantConnected = false;
+            ShowStatus("Riconnessione annullata.");
+            return;
+        }
         if (_cat.IsConnected)
         {
+            _wantConnected = false;     // disconnessione voluta: niente riconnessione
             ConnectButton.IsEnabled = false;
             await DisconnectAsync();
             ConnectButton.IsEnabled = true;
             return;
         }
-        await ConnectAsync();
+        if (await ConnectAsync()) _wantConnected = true;
     }
 
-    private async Task ConnectAsync()
+    /// <summary>Apre la porta e verifica la radio. automatic = tentativo di riconnessione: nessuna finestra, messaggi brevi.</summary>
+    private async Task<bool> ConnectAsync(bool automatic = false)
     {
         if (_settings.Port is not string port)
         {
             ShowStatus("Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.", true);
-            OpenSettings_Click(this, new RoutedEventArgs());
-            return;
+            if (!automatic) OpenSettings_Click(this, new RoutedEventArgs());
+            return false;
         }
 
         try { _cat.Connect(port, _settings.Baud, _settings.RtsCts); }
         catch (Exception ex)
         {
-            ShowStatus($"Impossibile aprire {port}: {ex.Message}  (porta occupata da un altro programma?)", true);
-            return;
+            if (!automatic) ShowStatus($"Impossibile aprire {port}: {ex.Message}  (porta occupata da un altro programma?)", true);
+            else FileLog.Shared?.Note($"Riconnessione: {port} non si apre ({ex.Message})");
+            return false;
         }
 
         ConnectButton.IsEnabled = false;
@@ -200,7 +234,53 @@ public partial class MainWindow : Window
             ConnectButton.IsEnabled = true;
         }
 
-        if (_cat.IsConnected) StartPolling();
+        if (!_cat.IsConnected) return false;
+        StartPolling();
+        return true;
+    }
+
+    // ------------------------------------------------------------------ riconnessione automatica
+
+    private void StartReconnect(string reason)
+    {
+        if (!_settings.AutoReconnect || !_wantConnected || _closing || _reconnectTimer.IsEnabled) return;
+        _reconnectAttempts = 0;
+        FileLog.Shared?.Note($"{reason}: riconnessione automatica ogni 3 s");
+        ShowStatus($"{reason}: riprovo ogni 3 s (premi Stop per annullare).", true);
+        ConnectButton.Content = "Stop";
+        _reconnectTimer.Start();
+    }
+
+    private void StopReconnect()
+    {
+        _reconnectTimer.Stop();
+        if (!_cat.IsConnected) ConnectButton.Content = "Connetti";
+    }
+
+    private async void ReconnectTimer_Tick(object? sender, EventArgs e)
+    {
+        _reconnectTimer.Stop();
+        if (!_wantConnected || _closing || _cat.IsConnected) { StopReconnect(); return; }
+        _reconnectAttempts++;
+
+        // La porta del CP210x sparisce quando la radio si spegne o il cavo si stacca: si aspetta che ricompaia.
+        var port = _settings.Port;
+        if (port is null || !System.IO.Ports.SerialPort.GetPortNames().Contains(port, StringComparer.OrdinalIgnoreCase))
+        {
+            ShowStatus($"In attesa di {port ?? "una porta"} (radio spenta o cavo staccato?) · tentativo {_reconnectAttempts}", true);
+            _reconnectTimer.Start();
+            return;
+        }
+
+        ShowStatus($"Riconnessione a {port} · tentativo {_reconnectAttempts}…");
+        if (await ConnectAsync(automatic: true))
+        {
+            FileLog.Shared?.Note($"Riconnesso a {port} dopo {_reconnectAttempts} tentativi");
+            StopReconnect();
+            return;
+        }
+        if (_wantConnected && !_closing) _reconnectTimer.Start();
+        else StopReconnect();
     }
 
     private void StartPolling()
@@ -236,9 +316,11 @@ public partial class MainWindow : Window
             _pollCts = null;
             _state = null;
             TxBadge.Visibility = TxBBadge.Visibility = SwrAlarm.Visibility = Visibility.Collapsed;
+            DcText.Text = "—";
             PttButton.ClearValue(BackgroundProperty);
             UpdateTitle();
             if (!StatusText.Text.StartsWith("Errore", StringComparison.Ordinal)) ShowStatus("CAT disconnesso.");
+            StartReconnect("Collegamento perso");   // solo se non è stato l'utente a disconnettere
         }
     }
 
@@ -298,6 +380,7 @@ public partial class MainWindow : Window
             SwrText.ToolTip = s.Tx && s.SwrRaw is int swrRaw ? $"RM6 grezzo {swrRaw}" : null;
             AlcBar.Value = s.AlcRaw ?? 0;
             AlcText.Text = s.Tx && s.AlcRaw is int alc ? alc.ToString(CultureInfo.InvariantCulture) : "—";
+            DcText.Text = Ft991.DcLabel(s.VddRaw, s.Tx ? s.IdRaw : null);
             // Allarme indicativo: RM6 grezzo ≥ 100 ≈ ROS 2,2:1 con la tabella Hamlib (da verificare).
             SwrAlarm.Visibility = s.Tx && s.SwrRaw >= 100 ? Visibility.Visible : Visibility.Collapsed;
 
@@ -326,6 +409,7 @@ public partial class MainWindow : Window
     private void ShowStatus(string text, bool error = false)
     {
         StatusText.Text = error ? "Errore: " + text : text;
+        if (error) FileLog.Shared?.Note("Errore: " + text);
         StatusText.Foreground = error ? (Brush)FindResource("WarnBrush") : (Brush)FindResource("DimBrush");
     }
 
@@ -502,6 +586,8 @@ public partial class MainWindow : Window
     {
         var w = new SettingsWindow(_settings, _cat.IsConnected) { Owner = this };
         if (w.ShowDialog() != true) return;
+        if (FileLog.Shared is { } log) log.Level = _settings.FileLog;
+        if (!_settings.AutoReconnect && _reconnectTimer.IsEnabled) { StopReconnect(); ShowStatus("Riconnessione automatica disattivata."); }
         UpdatePortInfo();
         await RestartServicesAsync();
         if (_cat.IsConnected) StartPolling();   // nuovo intervallo di lettura
@@ -549,6 +635,11 @@ public partial class MainWindow : Window
     {
         if (_closeReady) { base.OnClosing(e); return; }
         e.Cancel = true;
+        if (_closing) return;   // chiusura già in corso
+        _closing = true;
+        _wantConnected = false;
+        _reconnectTimer.Stop();
+        FileLog.Shared?.Note("Chiusura del programma");
         _settings.Left = Left; _settings.Top = Top;
         _settings.Save();
         try { await StopServicesAsync(); } catch { }

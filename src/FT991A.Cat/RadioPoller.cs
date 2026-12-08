@@ -13,6 +13,8 @@ public sealed class RadioState
     public int? PoRaw;      // RM5, 0-255
     public int? SwrRaw;     // RM6, 0-255 (poco affidabile su VHF/UHF)
     public int? AlcRaw;     // RM4, 0-255
+    public int? IdRaw;      // RM7, corrente assorbita (solo in TX)
+    public int? VddRaw;     // RM8, tensione di alimentazione
     public int? AfGain;     // AG0, 0-255
     public int? RfGain;     // RG0, 0-255
     public int? Squelch;    // SQ0, 0-100
@@ -94,8 +96,17 @@ public sealed class RadioPoller
                 else
                 {
                     s.SMeter = Ft991.ParseInt(await Q("SM0;", s, ct), "SM0", 3) ?? s.SMeter;
-                    s.PoRaw = 0; s.AlcRaw = 0;
+                    s.PoRaw = 0; s.AlcRaw = 0; s.IdRaw = null;
                 }
+
+                // Alimentazione: in TX ogni 3 cicli tensione e corrente, in RX la tensione ogni 10 cicli.
+                if (s.Tx && cycle % 3 == 1)
+                {
+                    s.IdRaw = Ft991.ParseInt(await Q("RM7;", s, ct), "RM7", 3) ?? s.IdRaw;
+                    s.VddRaw = Ft991.ParseInt(await Q("RM8;", s, ct), "RM8", 3) ?? s.VddRaw;
+                }
+                else if (!s.Tx && cycle % 10 == 1)
+                    s.VddRaw = Ft991.ParseInt(await Q("RM8;", s, ct), "RM8", 3) ?? s.VddRaw;
 
                 if (cycle % 3 == 0)
                 {

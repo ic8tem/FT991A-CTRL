@@ -146,6 +146,37 @@ public static class Ft991
 
     public static double PowerWatts(int raw) => Interpolate(PowerCal, raw);
 
+    // Corrente assorbita RM7 (Hamlib ft991.h, FT991_ID_CAL): misurata solo fino a 10 A.
+    // Oltre l'ultimo punto si prosegue con la pendenza dell'ultimo tratto (stima, segnata con «≈»).
+    private static readonly (int Raw, double Value)[] IdCal =
+    {
+        (0, 0.0), (53, 5.0), (65, 6.0), (78, 7.0), (86, 8.0), (98, 9.0), (107, 10.0),
+    };
+
+    /// <summary>RM7 grezzo → ampere (tabella Hamlib; oltre 107 estrapolato).</summary>
+    public static double CurrentAmps(int raw)
+    {
+        var (r0, v0) = IdCal[^2];
+        var (r1, v1) = IdCal[^1];
+        return raw <= r1 ? Interpolate(IdCal, raw) : v1 + (v1 - v0) * (raw - r1) / (double)(r1 - r0);
+    }
+
+    // Tensione RM8 (Hamlib ft991.h, FT991_VD_CAL, «TBC»): retta per 0 → 0 V e 192 → 13,8 V.
+    private static readonly (int Raw, double Value)[] VddCal = { (0, 0.0), (192, 13.8) };
+
+    /// <summary>RM8 grezzo → volt (tabella Hamlib a due punti, da verificare).</summary>
+    public static double SupplyVolts(int raw) => raw * VddCal[1].Value / VddCal[1].Raw;
+
+    /// <summary>Testo «13.8 V · 18.5 A» per il pannello; la corrente solo se letta (in trasmissione).</summary>
+    public static string DcLabel(int? vddRaw, int? idRaw)
+    {
+        var parts = new List<string>();
+        if (vddRaw is int v) parts.Add(SupplyVolts(v).ToString("0.0", CultureInfo.InvariantCulture) + " V");
+        if (idRaw is int i)
+            parts.Add((i > IdCal[^1].Raw ? "≈" : "") + CurrentAmps(i).ToString("0.0", CultureInfo.InvariantCulture) + " A");
+        return parts.Count == 0 ? "—" : string.Join(" · ", parts);
+    }
+
     /// <summary>SM0 grezzo → dB rispetto a S9 (livello Hamlib STRENGTH).</summary>
     public static int SMeterDb(int raw) => (int)Math.Round(Interpolate(StrCal, raw));
 

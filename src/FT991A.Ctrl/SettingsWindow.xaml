@@ -1,7 +1,7 @@
 <Window x:Class="FT991A.Ctrl.SettingsWindow"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- Title="FT-991A CTRL — Impostazioni" Width="560" SizeToContent="Height" ResizeMode="NoResize"
+ Icon="app.ico" Title="FT-991A CTRL — Impostazioni" Width="560" SizeToContent="Height" ResizeMode="NoResize"
  Background="{StaticResource WindowBrush}" Foreground="{StaticResource TextBrush}"
  FontFamily="Segoe UI" FontSize="12" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
  <StackPanel Margin="10">
@@ -10,7 +10,7 @@
   <Border Background="{StaticResource PanelBrush}" CornerRadius="6" Padding="10,6" Margin="0,0,0,8">
    <Grid>
     <Grid.ColumnDefinitions><ColumnDefinition Width="130"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-    <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+    <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
     <TextBlock Text="RADIO" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" Grid.ColumnSpan="2" Margin="0,0,0,4"/>
     <TextBlock Grid.Row="1" Text="Porta CAT" Style="{StaticResource Lbl}"/>
     <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
@@ -31,7 +31,21 @@
      <TextBox x:Name="PollBox" Width="60" Margin="2" VerticalAlignment="Center"/>
      <TextBlock Text="ms  (50–2000; 150 consigliato)" Style="{StaticResource Lbl}" Margin="4,0"/>
     </StackPanel>
-    <CheckBox Grid.Row="5" Grid.Column="1" x:Name="AutoConnectBox" Content="Connetti all'avvio"/>
+    <StackPanel Grid.Row="5" Grid.Column="1" Orientation="Horizontal">
+     <CheckBox x:Name="AutoConnectBox" Content="Connetti all'avvio"/>
+     <CheckBox x:Name="AutoReconnectBox" Content="Riconnetti da solo se la porta sparisce" Margin="16,2,2,2"
+               ToolTip="Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna"/>
+    </StackPanel>
+    <TextBlock Grid.Row="6" Text="Log su file" Style="{StaticResource Lbl}"/>
+    <StackPanel Grid.Row="6" Grid.Column="1" Orientation="Horizontal">
+     <ComboBox x:Name="FileLogCombo" Width="230" Margin="2"
+               ToolTip="File giornalieri in %AppData%FT991A-CTRLogs, conservati 14 giorni">
+      <ComboBoxItem Content="spento"/>
+      <ComboBoxItem Content="eventi ed errori (consigliato)"/>
+      <ComboBoxItem Content="tutto il traffico (prove con la radio)"/>
+     </ComboBox>
+     <Button Content="Apri cartella" Click="OpenLogs_Click"/>
+    </StackPanel>
    </Grid>
   </Border>
 
