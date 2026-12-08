@@ -1,0 +1,185 @@
+using System.Globalization;
+using System.Text.RegularExpressions;
+
+namespace FT991A.Sim;
+
+/// <summary>
+/// Modello software di un FT-991A lato CAT, modellato su simft991.c di Hamlib e sul manuale CAT Yaesu.
+/// Riceve un comando completo (es. "FA;" o "FA014074000;") e restituisce la risposta, oppure null
+/// se il comando è un'impostazione (la radio vera non risponde alle impostazioni).
+/// Comando sconosciuto o parametro non valido → "?;".
+/// È un modello: i formati seguono il manuale CAT, ma non sostituisce la prova con la radio.
+/// </summary>
+public sealed partial class Ft991Simulator
+{
+    private readonly object _lock = new();
+
+    public long FreqA { get; set; } = 14_074_000;
+    public long FreqB { get; set; } = 7_074_000;
+    public char ModeA { get; set; } = '2';      // USB
+    public char ModeB { get; set; } = '2';
+    public int Tx { get; set; }                 // 0 RX, 1 TX da CAT, 2 TX da PTT
+    public int SMeter { get; set; } = 130;      // 0-255 (≈ S9)
+    public int PoMeter { get; set; } = 100;     // RM5
+    public int SwrMeter { get; set; } = 20;     // RM6
+    public int AlcMeter { get; set; } = 40;     // RM4
+    public int AfGain { get; set; } = 80;       // AG0, 0-255
+    public int RfGain { get; set; } = 255;      // RG0, 0-255
+    public int Squelch { get; set; }            // SQ0, 0-100
+    public int Power { get; set; } = 50;        // PC, 5-100
+    public int MicGain { get; set; } = 50;      // MG, 0-100
+    public int Nb { get; set; }                 // NB0
+    public int Nr { get; set; }                 // NR0
+    public int Att { get; set; }                // RA0
+    public int Preamp { get; set; } = 1;        // PA0: 0 IPO, 1 AMP1, 2 AMP2
+    public int AutoInfo { get; set; } = 1;      // AI
+    public int KeySpeed { get; set; } = 20;     // KS
+    public int Width { get; set; } = 10;        // SH0
+    public int Narrow { get; set; }             // NA0
+    public int PowerOn { get; set; } = 1;       // PS
+    public int LastBand { get; private set; } = -1;
+
+    /// <summary>Menu EX001–153: valore memorizzato come stringa di cifre, larghezza fissa per voce.</summary>
+    public Dictionary<int, string> Menu { get; } = CreateDefaultMenu();
+
+    /// <summary>Comandi ricevuti, nell'ordine (utile nei test).</summary>
+    public List<string> Received { get; } = new();
+
+    public const string RadioId = "0670";
+
+    public string? Process(string command)
+    {
+        lock (_lock)
+        {
+            Received.Add(command);
+            if (command.Length < 3 || !command.EndsWith(';')) return "?;";
+            var body = command[..^1];
+            if (PowerOn == 0 && body != "PS" && body != "PS1") return null; // spenta: non risponde
+            return Handle(body);
+        }
+    }
+
+    private string? Handle(string c)
+    {
+        var name = c[..2];
+        var p = c[2..];
+        switch (name)
+        {
+            case "FA": return Freq(p, () => FreqA, v => FreqA = v, "FA");
+            case "FB": return Freq(p, () => FreqB, v => FreqB = v, "FB");
+            case "MD":
+                if (p is "0" or "1") return $"MD{p}{(p == "0" ? ModeA : ModeB)};";
+                if (p.Length == 2 && p[0] is '0' or '1' && IsMode(p[1]))
+                {
+                    if (p[0] == '0') ModeA = p[1]; else ModeB = p[1];
+                    return null;
+                }
+                return "?;";
+            case "TX":
+                if (p.Length == 0) return $"TX{Tx};";
+                if (p is "0" or "1") { Tx = p[0] - '0'; return null; }
+                return "?;";
+            case "SM":
+                return p == "0" ? $"SM0{Clamp255(SMeter):D3};" : "?;";
+            case "RM":
+                if (p.Length != 1) return "?;";
+                return p[0] switch
+                {
+                    '4' => $"RM4{Clamp255(AlcMeter):D3}000;",
+                    '5' => $"RM5{Clamp255(PoMeter):D3}000;",
+                    '6' => $"RM6{Clamp255(SwrMeter):D3}000;",
+                    >= '1' and <= '8' => $"RM{p}000000;",
+                    _ => "?;",
+                };
+            case "AG": return Level(p, "AG0", 3, 0, 255, () => AfGain, v => AfGain = v);
+            case "RG": return Level(p, "RG0", 3, 0, 255, () => RfGain, v => RfGain = v);
+            case "SQ": return Level(p, "SQ0", 3, 0, 100, () => Squelch, v => Squelch = v);
+            case "PC": return Level(p, "PC", 3, 5, 100, () => Power, v => Power = v, prefixParam: false);
+            case "MG": return Level(p, "MG", 3, 0, 100, () => MicGain, v => MicGain = v, prefixParam: false);
+            case "KS": return Level(p, "KS", 3, 4, 60, () => KeySpeed, v => KeySpeed = v, prefixParam: false);
+            case "NB": return Level(p, "NB0", 1, 0, 1, () => Nb, v => Nb = v);
+            case "NR": return Level(p, "NR0", 1, 0, 1, () => Nr, v => Nr = v);
+            case "RA": return Level(p, "RA0", 1, 0, 1, () => Att, v => Att = v);
+            case "PA": return Level(p, "PA0", 1, 0, 2, () => Preamp, v => Preamp = v);
+            case "NA": return Level(p, "NA0", 1, 0, 1, () => Narrow, v => Narrow = v);
+            case "SH": return Level(p, "SH0", 2, 0, 21, () => Width, v => Width = v);
+            case "AI": return Level(p, "AI", 1, 0, 1, () => AutoInfo, v => AutoInfo = v, prefixParam: false);
+            case "PS": return Level(p, "PS", 1, 0, 1, () => PowerOn, v => PowerOn = v, prefixParam: false);
+            case "ID": return p.Length == 0 ? $"ID{RadioId};" : "?;";
+            case "IF": return p.Length == 0 ? $"IF001{FreqA:D9}+000000{ModeA}00000;" : "?;";
+            case "BS":
+                // Solo impostazione: la radio non risponde a "BS;".
+                if (p.Length == 2 && int.TryParse(p, NumberStyles.None, CultureInfo.InvariantCulture, out var band)
+                    && band is >= 0 and <= 16 && band != 2)
+                {
+                    LastBand = band;
+                    return null;
+                }
+                return "?;";
+            case "EX": return Ex(p);
+            default: return "?;";
+        }
+    }
+
+    private static string? Freq(string p, Func<long> get, Action<long> set, string prefix)
+    {
+        if (p.Length == 0) return $"{prefix}{get():D9};";
+        if (p.Length == 9 && long.TryParse(p, NumberStyles.None, CultureInfo.InvariantCulture, out var hz) && IsValidFrequency(hz))
+        {
+            set(hz);
+            return null;
+        }
+        return "?;";
+    }
+
+    /// <param name="prefix">prefisso di risposta, es. "AG0" o "PC".</param>
+    /// <param name="prefixParam">true se il prefisso contiene un parametro (es. il "0" di AG0) che deve essere presente anche nella lettura.</param>
+    private static string? Level(string p, string prefix, int width, int min, int max,
+        Func<int> get, Action<int> set, bool prefixParam = true)
+    {
+        var expectedHead = prefixParam ? prefix[2..] : "";
+        if (!p.StartsWith(expectedHead, StringComparison.Ordinal)) return "?;";
+        var value = p[expectedHead.Length..];
+        if (value.Length == 0) return $"{prefix}{get().ToString("D" + width, CultureInfo.InvariantCulture)};";
+        if (value.Length == width && int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out var v)
+            && v >= min && v <= max)
+        {
+            set(v);
+            return null;
+        }
+        return "?;";
+    }
+
+    private string? Ex(string p)
+    {
+        if (p.Length < 3 || !int.TryParse(p.AsSpan(0, 3), NumberStyles.None, CultureInfo.InvariantCulture, out var item)
+            || !Menu.TryGetValue(item, out var current))
+            return "?;";
+        var value = p[3..];
+        if (value.Length == 0) return $"EX{item:D3}{current};";
+        if (value.Length != current.Length || !DigitsOnly().IsMatch(value)) return "?;";
+        Menu[item] = value;
+        return null;
+    }
+
+    private static bool IsMode(char m) => m is >= '1' and <= '9' or >= 'A' and <= 'E';
+
+    private static int Clamp255(int v) => Math.Clamp(v, 0, 255);
+
+    public static bool IsValidFrequency(long hz) =>
+        (hz >= 30_000 && hz <= 56_000_000) || (hz >= 118_000_000 && hz <= 164_000_000) || (hz >= 420_000_000 && hz <= 470_000_000);
+
+    private static Dictionary<int, string> CreateDefaultMenu()
+    {
+        // Valori fittizi ma con larghezza plausibile; alcune voci note dal manuale/Hamlib.
+        var menu = new Dictionary<int, string>();
+        for (var i = 1; i <= 153; i++) menu[i] = "0";
+        menu[31] = "3";      // CAT RATE: 0=4800 1=9600 2=19200 3=38400 (configurazione dell'utente)
+        menu[32] = "1";      // CAT TOT
+        menu[33] = "0";      // CAT RTS
+        return menu;
+    }
+
+    [GeneratedRegex("^[0-9+-]+$")]
+    private static partial Regex DigitsOnly();
+}

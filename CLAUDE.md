@@ -18,11 +18,12 @@ Programma di controllo CAT **compatto e snello** per Yaesu FT-991A su **Windows 
 - Problema originale: «ricevo dati incompleti o nessuna risposta».
 - Causa più probabile: menu **033 CAT RTS** non coerente con l'handshake del programma (Hamlib usa handshake hardware RTS/CTS). Il programma offre entrambe le opzioni.
 
-## Stato (v0.1, commit iniziale)
-Scritto **senza compilatore locale e mai provato con la radio**. La prima verifica è la GitHub Action `build` (`.github/workflows/build.yml`, windows-latest). Se fallisce, correggi gli errori di compilazione prima di tutto il resto.
+## Stato (v0.1 + simulatore)
+Compila (GitHub Actions verde, SDK .NET 8 e 10 installati sul PC dell'utente) ma **mai provato con la radio**: l'utente al momento non può fare prove con la radio. Il motore CAT è verificato contro il FT-991A simulato (`dotnet test`, 66 test).
 
 Struttura:
-- `src/FT991A.Ctrl/Cat/CatController.cs`
+- `src/FT991A.Cat/CatController.cs` (libreria `FT991A.Cat`, net8.0, senza grafica; namespace `FT991A.Ctrl.Cat`)
+  - la porta è astratta da `ICatTransport` (`SerialPortTransport` in produzione, `SimulatedTransport` nei test); `Connect(ICatTransport)`;
   - unico proprietario della porta;
   - lettore su thread dedicato con `SerialPort.Read` e ReadTimeout 100 ms;
   - framing fino a `;`;
@@ -33,12 +34,15 @@ Struttura:
   - 3 ms dopo ogni scrittura;
   - 8N2;
   - `Fault` porta a una disconnessione pulita.
-- `Cat/RadioPoller.cs`
+- `src/FT991A.Cat/RadioPoller.cs`
   - ogni ciclo, ogni 150 ms: FA, TX, poi SM0 in ricezione oppure RM5/RM6/RM4 in trasmissione;
   - ogni 3 cicli: FB, MD0;
   - ogni 10 cicli: AG0, RG0, SQ0, PC, MG, NB0, NR0, RA0, PA0.
-- `Cat/Ft991.cs` — modi, bande, parsing, calibrazioni S-meter e PO da Hamlib.
-- `Cat/TrafficLog.cs` — memoria circolare del traffico.
+- `src/FT991A.Cat/Ft991.cs` — modi, bande, parsing, calibrazioni S-meter e PO da Hamlib.
+- `src/FT991A.Cat/TrafficLog.cs` — memoria circolare del traffico.
+- `src/FT991A.Sim/` — `Ft991Simulator` (FT-991A lato CAT, da `simft991.c` di Hamlib: FA/FB, MD, TX, SM0, RM4-6, livelli, NB/NR/RA/PA, BS, EX001–153, ID, IF, AI, PS; impostazioni senza risposta, errori `?;`) e `SimulatedTransport` con `SimFaults` (risposte a pezzi, ritardi, risposte tardive, frame non richiesti, spazzatura, radio muta, perdite, scrittura bloccata, cavo scollegato).
+- `tests/FT991A.Cat.Tests/` — xUnit: CatController, RadioPoller, parsing, simulatore. I test usano `PostWriteDelayMs = 0` e timeout brevi.
+  Il simulatore non sostituisce la radio: menu 033/RTS reale, codici `BS` reali e DT GAIN restano da verificare sulla radio.
 - `MainWindow`
   - interfaccia compatta;
   - impostazioni raggruppate con un `DispatcherTimer` da 120 ms;
@@ -71,7 +75,7 @@ L'utente vuole controllare DT GAIN, oggi regolabile solo dalla radio.
 - Non inviare mai comandi di **scrittura** sconosciuti alla radio senza conferma dell'utente.
 
 ## Prossimi passi
-1. Compilazione verde su GitHub Actions.
+1. ~~Compilazione verde su GitHub Actions~~ (fatto) e test sul simulatore (fatto).
 2. Test con la radio: test 1000 × `FA;` senza timeout; verificare i codici BS e PA0/RA0/NB0/NR0.
 3. Risultato dello studio DT GAIN, poi eventuale controllo nella finestra principale.
 4. Calibrazione di SWR e ALC.
@@ -100,6 +104,7 @@ L'utente vuole controllare DT GAIN, oggi regolabile solo dalla radio.
 
 ## Compilazione
 ```powershell
-dotnet build .\FT991A-CTRL.sln -c Release
+dotnet build .FT991A-CTRL.sln -c Release
+dotnet test  .FT991A-CTRL.sln -c Release
 ```
 Commit: aggiungi in fondo al messaggio la riga `Co-Authored-By` del modello in uso.

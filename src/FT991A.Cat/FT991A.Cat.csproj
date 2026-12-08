@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Motore CAT del FT-991A, senza dipendenze grafiche: usato dall'app WPF, dal simulatore e dai test. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>FT991A.Ctrl.Cat</RootNamespace>
+    <AssemblyName>FT991A.Cat</AssemblyName>
+    <Version>0.1.0</Version>
+    <Authors>IC8TEM</Authors>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.IO.Ports" Version="8.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="FT991A.Cat.Tests" />
+  </ItemGroup>
+</Project>

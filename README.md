@@ -29,7 +29,7 @@ CwWindow   ──┘   (unico proprietario └── thread lettore: frame fino 
                   della porta)
 ```
 
-`Cat/CatController.cs`
+`src/FT991A.Cat/CatController.cs` (libreria `FT991A.Cat`, senza grafica; la porta è astratta da `ICatTransport`)
 - un solo thread legge la porta e ricompone i frame fino al `;` (le letture parziali di Windows non contano più);
 - **una sola coda** serializza tutti i comandi: poller, interfaccia, test;
 - una risposta viene accettata **solo se ha il prefisso del comando** (`FA;` accetta solo `FA…;`, `RM5;` solo `RM5…;`);
@@ -38,7 +38,7 @@ CwWindow   ──┘   (unico proprietario └── thread lettore: frame fino 
 - byte non ASCII ricevuti → segnalati in esadecimale (tipico di baud rate sbagliato);
 - USB scollegata → disconnessione pulita, senza blocchi; alla chiusura il PTT viene rilasciato (`TX0;`).
 
-`Cat/Ft991.cs` — tabelle modo, bande, calibrazione S-meter e potenza (da Hamlib `ft991.h`).
+`src/FT991A.Cat/Ft991.cs` — tabelle modo, bande, calibrazione S-meter e potenza (da Hamlib `ft991.h`).
 
 ## Funzioni della finestra principale
 
@@ -74,10 +74,20 @@ Possibili esiti:
 
 ```powershell
 dotnet build .\FT991A-CTRL.sln -c Release
+dotnet test  .\FT991A-CTRL.sln -c Release
 dotnet publish .\src\FT991A.Ctrl\FT991A.Ctrl.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
 ```
 
-Ogni push su `main` avvia la GitHub Action `build`, che pubblica l'eseguibile come artefatto `FT991A-CTRL-win-x64`.
+Ogni push su `main` avvia la GitHub Action `build`, che esegue i test e pubblica l'eseguibile come artefatto `FT991A-CTRL-win-x64`.
+
+## Test senza radio (simulatore)
+
+`src/FT991A.Sim` contiene un FT-991A simulato lato CAT (modellato su `simft991.c` di Hamlib) e un trasporto in memoria con iniezione di guasti:
+risposte a pezzi, ritardi, risposte tardive, frame non richiesti (Auto-Information), `?;`, byte spazzatura, radio muta,
+perdite casuali, scrittura bloccata dall'handshake, cavo USB scollegato.
+
+`tests/FT991A.Cat.Tests` (xUnit) verifica il CatController, il RadioPoller e il parsing contro il simulatore, incluso il test 1000 × `FA;`.
+Il simulatore **non sostituisce** la prova con la radio: non può verificare il menu 033 / RTS reale, i codici `BS` reali né DT GAIN.
 
 ## Prossimi passi
 

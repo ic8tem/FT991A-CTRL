@@ -19,6 +19,9 @@ jobs:
       - name: Build
         run: dotnet build FT991A-CTRL.sln -c Release
 
+      - name: Test (FT-991A simulato)
+        run: dotnet test FT991A-CTRL.sln -c Release --no-build --logger "console;verbosity=normal"
+
       - name: Publish win-x64 single file
         run: dotnet publish src/FT991A.Ctrl/FT991A.Ctrl.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
 

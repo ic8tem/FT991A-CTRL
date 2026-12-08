@@ -12,6 +12,6 @@
     <Authors>IC8TEM</Authors>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="System.IO.Ports" Version="8.0.0" />
+    <ProjectReference Include="..\FT991A.Cat\FT991A.Cat.csproj" />
   </ItemGroup>
 </Project>

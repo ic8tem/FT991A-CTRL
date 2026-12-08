@@ -20,7 +20,8 @@ public static class Ft991
     public static long? ParseLong(string? frame, string prefix)
     {
         if (!Valid(frame, prefix)) return null;
-        var body = frame!.AsSpan(prefix.Length, frame.Length - prefix.Length - 1);
+        var f = frame!;
+        var body = f.AsSpan(prefix.Length, f.Length - prefix.Length - 1);
         return long.TryParse(body, NumberStyles.None, CultureInfo.InvariantCulture, out var v) ? v : null;
     }
 

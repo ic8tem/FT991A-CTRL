@@ -1,5 +1,4 @@
 using System.IO;
-using System.IO.Ports;
 using System.Text;
 using System.Threading.Channels;
 
@@ -34,14 +33,14 @@ public sealed class CatController : IAsyncDisposable
     public TimeSpan DefaultTimeout { get; set; } = TimeSpan.FromMilliseconds(600);
 
     private readonly object _gate = new();
-    private SerialPort? _port;
+    private ICatTransport? _port;
     private CancellationTokenSource? _cts;
     private Channel<Request>? _requests;
     private Task? _readerTask;
     private Task? _workerTask;
 
     public bool IsConnected { get { lock (_gate) return _port is not null; } }
-    public string? PortName { get { lock (_gate) return _port?.PortName; } }
+    public string? PortName { get { lock (_gate) return _port?.Name; } }
 
     public event Action<bool>? ConnectionChanged;
     public event Action<CatTraffic>? Traffic;
@@ -49,25 +48,30 @@ public sealed class CatController : IAsyncDisposable
     /// <param name="rtsCts">true = handshake hardware RTS/CTS (menu 033 CAT RTS = ENABLE, default Hamlib);
     /// false = nessun handshake, RTS basso (menu 033 = DISABLE).</param>
     public void Connect(string portName, int baudRate, bool rtsCts)
+        => Connect(new SerialPortTransport(portName, baudRate, rtsCts));
+
+    /// <summary>Connessione su un trasporto qualsiasi (porta seriale o simulatore). Il controller ne diventa proprietario.</summary>
+    public void Connect(ICatTransport transport)
     {
         lock (_gate)
         {
-            if (_port is not null) throw new InvalidOperationException("CAT già connesso.");
-
-            // FT-991A: 8 bit, nessuna parità, 2 stop bit (come Hamlib).
-            var port = new SerialPort(portName, baudRate, Parity.None, 8, StopBits.Two)
+            if (_port is not null)
             {
-                Handshake = rtsCts ? Handshake.RequestToSend : Handshake.None,
-                ReadTimeout = 100,
-                WriteTimeout = 1000,
-                Encoding = Encoding.ASCII,
-                DtrEnable = false,
-            };
-            if (!rtsCts) port.RtsEnable = false; // con handshake hardware RTS è gestito dal driver
+                transport.Dispose();
+                throw new InvalidOperationException("CAT già connesso.");
+            }
 
-            port.Open();
-            port.DiscardInBuffer();
-            port.DiscardOutBuffer();
+            var port = transport;
+            try
+            {
+                port.Open();
+                port.DiscardBuffers();
+            }
+            catch
+            {
+                port.Dispose();
+                throw;
+            }
 
             var cts = new CancellationTokenSource();
             var requests = Channel.CreateUnbounded<Request>(new UnboundedChannelOptions { SingleReader = true });
@@ -81,14 +85,13 @@ public sealed class CatController : IAsyncDisposable
             _workerTask = Task.Run(() => WorkerLoop(port, requests.Reader, frames.Reader, cts.Token));
         }
 
-        Emit(CatTrafficKind.Info, $"Porta {portName} aperta · {baudRate} baud · 8N2 · " +
-                                  (rtsCts ? "handshake RTS/CTS" : "nessun handshake, RTS basso"));
+        Emit(CatTrafficKind.Info, $"Porta aperta: {transport.Description}");
         ConnectionChanged?.Invoke(true);
     }
 
     public async Task DisconnectAsync()
     {
-        SerialPort? port;
+        ICatTransport? port;
         CancellationTokenSource? cts;
         Channel<Request>? requests;
         Task? reader, worker;
@@ -151,7 +154,7 @@ public sealed class CatController : IAsyncDisposable
 
     // ---------------------------------------------------------------- lettura
 
-    private void ReadLoop(SerialPort port, ChannelWriter<string> frames, CancellationToken ct)
+    private void ReadLoop(ICatTransport port, ChannelWriter<string> frames, CancellationToken ct)
     {
         var buffer = new byte[512];
         var frame = new StringBuilder(64);
@@ -201,7 +204,7 @@ public sealed class CatController : IAsyncDisposable
 
     // ---------------------------------------------------------------- coda comandi
 
-    private async Task WorkerLoop(SerialPort port, ChannelReader<Request> requests, ChannelReader<string> frames, CancellationToken ct)
+    private async Task WorkerLoop(ICatTransport port, ChannelReader<Request> requests, ChannelReader<string> frames, CancellationToken ct)
     {
         Request? current = null;
         try
