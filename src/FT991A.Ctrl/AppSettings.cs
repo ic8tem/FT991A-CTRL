@@ -25,6 +25,8 @@ public sealed class AppSettings
 
     // Log su file in %AppData%\FT991A-CTRL\logs
     public FileLogLevel FileLog { get; set; } = FileLogLevel.Events;
+    // Log verboso dei soli errori (errori-aaaammgg.log): contesto, eccezione con stack, ultimi frame CAT
+    public bool ErrorLog { get; set; } = true;
 
     // Server rigctld (WSJT-X, JTDX, MSHV: «Hamlib NET rigctl», 127.0.0.1:4532)
     public bool RigctlEnabled { get; set; } = true;

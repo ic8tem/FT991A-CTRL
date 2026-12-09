@@ -51,7 +51,8 @@ Nella barra del titolo: versione, potenza impostata, velocità CW, SPLIT e ora U
 - riga DC: tensione di alimentazione e, in trasmissione, corrente assorbita (tabelle Hamlib, da verificare)
 - una sola copia aperta alla volta: la seconda avvisa «È già aperta una sessione di FT991A-CTRL: mi chiudo.»
 - riconnessione automatica ogni 3 s se il cavo si stacca o la radio si spegne (pulsante Stop per annullare)
-- log su file in `%AppData%FT991A-CTRLogs` (eventi ed errori, oppure tutto il traffico per le prove con la radio): mandalo per la diagnosi
+- log su file in `%AppData%\FT991A-CTRL\logs` (eventi ed errori, oppure tutto il traffico per le prove con la radio): mandalo per la diagnosi
+- log **verboso dei soli errori** `errori-aaaammgg.log` nella stessa cartella (Impostazioni › «Errori dettagliati», attivo di default, 30 giorni): per ogni errore CAT, di connessione, rigctld, ponti, audio CW, DeepCW o imprevisto scrive contesto (porta, collegamento, VFO, modo, statistiche del poller), eccezione con lo stack e gli ultimi 40 frame CAT; lo stesso errore ripetuto entro 60 s viene solo contato
 - Colonna fissa: PTT, MOX, TUNER on/off, TUNE (`AC002;`)
 - Scheda **RX**: bande 160 m–70 cm (tutte via `BS`, codici del manuale CAT), modi, AF, RF, SQL, AGC, NB, DNR, ATT, NAR, preamplificatore
 - Scheda **FILTRI**: larghezza (`SH0`), shift (`IS0`), livello NB (`NL0`) e DNR (`RL0`), notch manuale (`BP00/BP01`), DNF (`BC0`), contour (`CO00/CO01`), APF (`CO02`)

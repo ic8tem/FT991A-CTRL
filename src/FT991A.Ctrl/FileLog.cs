@@ -12,6 +12,12 @@ public static class FileLog
     /// <summary>Scrittore del traffico CAT, creato dalla finestra principale secondo le impostazioni.</summary>
     public static TrafficFileWriter? Shared { get; set; }
 
+    /// <summary>Log verboso dei soli errori (errori-aaaammgg.log), indipendente dal livello del log CAT.</summary>
+    public static ErrorFileWriter? Errors { get; set; }
+
+    /// <summary>Segnala un errore al log degli errori (se attivo). source: CAT, Programma, Audio CW, DeepCW, Crash…</summary>
+    public static void Error(string source, string message, Exception? ex = null) => Errors?.Report(source, message, ex);
+
     /// <summary>Salva un errore imprevisto in crash-aaaammgg-hhmmss.txt e restituisce il percorso.</summary>
     public static string Crash(Exception? ex)
     {
@@ -24,6 +30,8 @@ public static class FileLog
         }
         catch (IOException) { }
         catch (UnauthorizedAccessException) { }
+        try { Errors?.Report("Crash", "Errore imprevisto: " + ex?.Message + "  (anche in " + Path.GetFileName(path) + ")", ex); }
+        catch (Exception) { /* il log degli errori non deve aggravare un crash */ }
         return path;
     }
 }

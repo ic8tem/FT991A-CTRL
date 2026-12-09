@@ -158,6 +158,8 @@ public sealed class AudioInput : IDisposable
     public event Action<float[], int>? Samples;
     /// <summary>L'audio si è fermato o non è mai partito: il chiamante chiude e riapre.</summary>
     public event Action<string>? Stopped;
+    /// <summary>Eccezione nel decoder (chi riceve <see cref="Samples"/>): l'audio continua, l'errore va solo segnalato.</summary>
+    public event Action<Exception>? ProcessingError;
     /// <summary>Picco dell'ultimo blocco in dBFS.</summary>
     public double PeakDb { get; private set; } = -120;
     public long Dropped => Interlocked.Read(ref _dropped);
@@ -252,7 +254,11 @@ public sealed class AudioInput : IDisposable
             foreach (var v in block) { float a = Math.Abs(v); if (a > peak) peak = a; }
             PeakDb = 20 * Math.Log10(Math.Max(1e-6, peak));
             try { Samples?.Invoke(block, block.Length); }
-            catch { /* un errore del decoder non deve fermare l'audio */ }
+            catch (Exception ex)
+            {
+                // un errore del decoder non deve fermare l'audio: lo si segnala e si va avanti
+                try { ProcessingError?.Invoke(ex); } catch { }
+            }
         }
     }
 

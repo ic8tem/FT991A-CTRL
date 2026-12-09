@@ -75,10 +75,17 @@ public partial class CwWindow : Window
         DeepCwModel? model = null;
         string? modelError = null;
         try { model = await SharedModel.Value; }
-        catch (Exception ex) { modelError = ex.Message; }
+        catch (Exception ex)
+        {
+            modelError = ex.Message;
+            FileLog.Error("DeepCW", "Modello DeepCW / ONNX Runtime non caricato: " + ex.Message, ex);
+        }
+        if (model is null && modelError is null)
+            FileLog.Error("DeepCW", "Modello DeepCW non trovato (né in «models» accanto all'exe né incorporato)");
         if (!IsLoaded) return;
 
         _engine = new CwEngine(model, _pitchHz);
+        _engine.Error += (msg, ex) => FileLog.Error("Audio CW", msg, ex);
         var rx = _engine.Receiver;
         rx.AutoTrack = _settings.CwAutoTrack;
         rx.UseDeep = _settings.CwMode == CwDecoderMode.DeepCw;

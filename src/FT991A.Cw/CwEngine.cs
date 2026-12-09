@@ -25,6 +25,14 @@ public sealed class CwEngine : IDisposable
     public string Status { get; private set; } = "Audio non collegato";
     public bool Running => _input != null;
     public event Action<string>? StatusChanged;
+    /// <summary>Errore dell'audio o del decoder, con l'eccezione se c'è (per il log degli errori). Da un thread qualunque.</summary>
+    public event Action<string, Exception?>? Error;
+
+    private void RaiseError(string message, Exception? ex)
+    {
+        var h = Error;
+        if (h != null) ThreadPool.QueueUserWorkItem(_ => { try { h(message, ex); } catch { } });
+    }
 
     public CwEngine(DeepCwModel? model, double pitchHz = 600)
     {
@@ -82,11 +90,14 @@ public sealed class CwEngine : IDisposable
                     status = $"«{_device}» ({AudioDevices.Label(_api)}) non trovata: riprovo ogni 3 s";
                     _retry.Change(3000, Timeout.Infinite);
                     SetStatusLocked(status);
+                    RaiseError($"Scheda «{_device}» non trovata con {AudioDevices.Label(_api)}; presenti: " +
+                               string.Join(", ", AudioDevices.List(_api).Select(d => $"«{d.Name}»")), null);
                     return;
                 }
                 opened = AudioInput.Open(dev);
                 opened.Samples += OnSamples;
                 opened.Stopped += OnStopped;
+                opened.ProcessingError += ex => RaiseError("Errore nel decoder CW: " + ex.Message, ex);
                 opened.Start();
                 _input = opened;
                 status = $"{AudioDevices.Label(dev.Api)} · {dev.Name} · {opened.SampleRate} Hz";
@@ -97,6 +108,7 @@ public sealed class CwEngine : IDisposable
                 _input = null;
                 status = ex.Message + " (riprovo ogni 3 s)";
                 _retry.Change(3000, Timeout.Infinite);
+                RaiseError($"Apertura di «{_device}» ({AudioDevices.Label(_api)}): {ex.Message}", ex);
             }
             SetStatusLocked(status);
         }
@@ -125,6 +137,7 @@ public sealed class CwEngine : IDisposable
                 if (_wanted && !_disposed)
                 {
                     SetStatusLocked(reason + ": riprovo ogni 3 s");
+                    RaiseError($"Audio fermato: {reason}", null);
                     _retry.Change(3000, Timeout.Infinite);
                 }
             }

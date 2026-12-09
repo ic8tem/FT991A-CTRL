@@ -42,6 +42,7 @@ public partial class App : Application
     protected override void OnExit(ExitEventArgs e)
     {
         FileLog.Shared?.Dispose();
+        FileLog.Errors?.Dispose();
         if (_instance is not null) { _instance.ReleaseMutex(); _instance.Dispose(); }
         base.OnExit(e);
     }

@@ -44,6 +44,8 @@
       <ComboBoxItem Content="eventi ed errori (consigliato)"/>
       <ComboBoxItem Content="tutto il traffico (prove con la radio)"/>
      </ComboBox>
+     <CheckBox x:Name="ErrorLogBox" Content="Errori dettagliati" Margin="8,2,2,2" VerticalAlignment="Center"
+               ToolTip="File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore&#10;contesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.&#10;Lo stesso errore ripetuto entro 60 s viene solo contato."/>
      <Button Content="Apri cartella" Click="OpenLogs_Click"/>
     </StackPanel>
    </Grid>

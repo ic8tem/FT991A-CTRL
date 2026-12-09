@@ -90,6 +90,23 @@ public partial class MainWindow : Window
         }
         catch (Exception ex) { ShowStatus("Log su file non disponibile: " + ex.Message, true); }
 
+        // Log verboso dei soli errori: contesto, eccezione con stack e ultimi frame CAT per ogni errore.
+        try
+        {
+            FileLog.Errors = new ErrorFileWriter(FileLog.Directory)
+            {
+                Enabled = _settings.ErrorLog,
+                Header = () => $"FT991A-CTRL {AppVersion.Text} · {Environment.OSVersion.VersionString} · .NET {Environment.Version} · " +
+                               $"{(Environment.Is64BitProcess ? "64" : "32")} bit\n" +
+                               $"Impostazioni: porta {_settings.Port ?? "-"} · {_settings.Baud} baud · {(_settings.RtsCts ? "RTS/CTS" : "RTS off")} · " +
+                               $"poll {_settings.PollMs} ms · log CAT {_settings.FileLog} · audio CW {_settings.AudioApi} «{_settings.AudioDevice ?? "-"}»",
+                Context = ErrorContext,
+                RecentTraffic = () => _traffic.Snapshot().TakeLast(40).Select(TrafficLog.Format),
+            };
+            _traffic.Added += t => { if (t.Kind == CatTrafficKind.Error) FileLog.Error("CAT", t.Text); };
+        }
+        catch (Exception ex) { ShowStatus("Log degli errori non disponibile: " + ex.Message, true); }
+
         UpdatePortInfo();
         UpdateTitle();
         Loaded += async (_, _) =>
@@ -148,18 +165,30 @@ public partial class MainWindow : Window
         if (_settings.RigctlEnabled)
         {
             var server = new RigctlServer(_rig);
-            server.Log += m => _traffic.Add(new CatTraffic(DateTime.Now, CatTrafficKind.Info, m));
+            server.Log += m =>
+            {
+                _traffic.Add(new CatTraffic(DateTime.Now, CatTrafficKind.Info, m));
+                if (m.Contains("→ errore", StringComparison.Ordinal) || m.Contains("non gestito", StringComparison.Ordinal))
+                    FileLog.Error("rigctld", m);
+            };
             server.ClientsChanged += _ => Dispatcher.BeginInvoke(UpdateServicesText);
             try { server.Start(_settings.RigctlPort, _settings.RigctlRemote); _rigctl = server; }
-            catch (Exception ex) { ShowStatus($"rigctld non avviato sulla porta {_settings.RigctlPort}: {ex.Message} (porta già usata?)", true); }
+            catch (Exception ex) { ShowStatus($"rigctld non avviato sulla porta {_settings.RigctlPort}: {ex.Message} (porta già usata?)", true, ex); }
         }
 
         foreach (var b in _settings.Bridges.Where(b => b.Enabled && !string.IsNullOrWhiteSpace(b.Port)))
         {
             var bridge = new CatBridge(_cat, new BridgeSerialPort(b.Port!, _settings.Baud), b.PttLine);
-            bridge.Log += m => _traffic.Add(new CatTraffic(DateTime.Now, CatTrafficKind.Info, m));
+            bridge.Log += m =>
+            {
+                _traffic.Add(new CatTraffic(DateTime.Now, CatTrafficKind.Info, m));
+                // lettura interrotta, scrittura fallita, comando inoltrato con errore
+                if (m.Contains("interrotta", StringComparison.Ordinal) || m.Contains("fallita", StringComparison.Ordinal) ||
+                    m.Contains(" → ", StringComparison.Ordinal))
+                    FileLog.Error("Ponte", m);
+            };
             try { bridge.Start(); _bridges.Add(bridge); }
-            catch (Exception ex) { ShowStatus($"Ponte {b.Port} non avviato: {ex.Message} (coppia com0com esistente? porta libera?)", true); }
+            catch (Exception ex) { ShowStatus($"Ponte {b.Port} non avviato: {ex.Message} (coppia com0com esistente? porta libera?)", true, ex); }
         }
         UpdateServicesText();
     }
@@ -208,8 +237,12 @@ public partial class MainWindow : Window
         try { _cat.Connect(port, _settings.Baud, _settings.RtsCts); }
         catch (Exception ex)
         {
-            if (!automatic) ShowStatus($"Impossibile aprire {port}: {ex.Message}  (porta occupata da un altro programma?)", true);
-            else FileLog.Shared?.Note($"Riconnessione: {port} non si apre ({ex.Message})");
+            if (!automatic) ShowStatus($"Impossibile aprire {port}: {ex.Message}  (porta occupata da un altro programma?)", true, ex);
+            else
+            {
+                FileLog.Shared?.Note($"Riconnessione: {port} non si apre ({ex.Message})");
+                FileLog.Error("Riconnessione", $"{port} non si apre: {ex.Message}", ex);
+            }
             return false;
         }
 
@@ -227,7 +260,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            ShowStatus("Errore iniziale CAT: " + ex.Message, true);
+            ShowStatus("Errore iniziale CAT: " + ex.Message, true, ex);
         }
         finally
         {
@@ -408,10 +441,37 @@ public partial class MainWindow : Window
         }
     }
 
-    private void ShowStatus(string text, bool error = false)
+    /// <summary>Stato del programma e della radio per il log degli errori. Chiamato da qualunque thread: non tocca i controlli.</summary>
+    private string ErrorContext()
+    {
+        var parts = new List<string>
+        {
+            $"porta {_settings.Port ?? "-"} {_settings.Baud} {(_settings.RtsCts ? "RTS/CTS" : "RTS off")}",
+            _cat.IsConnected ? "CAT collegato" : "CAT scollegato",
+        };
+        if (_wantConnected && !_cat.IsConnected) parts.Add($"riconnessione (tentativo {_reconnectAttempts})");
+        if (_state is { } s)
+        {
+            if (s.VfoA is long a) parts.Add($"VFO A {a / 1000.0:0.000} kHz");
+            if (s.VfoB is long b) parts.Add($"VFO B {b / 1000.0:0.000} kHz");
+            parts.Add("modo " + Ft991.ModeName(s.Mode));
+            parts.Add(s.Tx ? "TX" : "RX");
+            if (s.Split == true) parts.Add("SPLIT");
+            parts.Add($"ciclo {s.CycleMs:0} ms · timeout {s.Timeouts} · errori {s.Errors}");
+        }
+        parts.Add($"rigctld {(_rigctl is null ? "spento" : "attivo")} · ponti {_bridges.Count}");
+        parts.Add(_cw is null ? "finestra CW chiusa" : "finestra CW aperta");
+        return string.Join(" · ", parts);
+    }
+
+    private void ShowStatus(string text, bool error = false, Exception? ex = null)
     {
         StatusText.Text = error ? "Errore: " + text : text;
-        if (error) FileLog.Shared?.Note("Errore: " + text);
+        if (error)
+        {
+            FileLog.Shared?.Note("Errore: " + text);
+            FileLog.Error("Programma", text, ex);
+        }
         StatusText.Foreground = error ? (Brush)FindResource("WarnBrush") : (Brush)FindResource("DimBrush");
     }
 
@@ -421,7 +481,7 @@ public partial class MainWindow : Window
     {
         if (!_cat.IsConnected) return;
         try { await _cat.SetAsync(command); }
-        catch (Exception ex) { ShowStatus(ex.Message, true); }
+        catch (Exception ex) { ShowStatus(ex.Message, true, ex); }
     }
 
     /// <summary>Raggruppa le impostazioni rapide (slider, rotella) e invia solo l'ultimo valore.</summary>
@@ -591,6 +651,7 @@ public partial class MainWindow : Window
         var w = new SettingsWindow(_settings, _cat.IsConnected) { Owner = owner };
         if (w.ShowDialog() != true) return;
         if (FileLog.Shared is { } log) log.Level = _settings.FileLog;
+        if (FileLog.Errors is { } errors) errors.Enabled = _settings.ErrorLog;
         if (!_settings.AutoReconnect && _reconnectTimer.IsEnabled) { StopReconnect(); ShowStatus("Riconnessione automatica disattivata."); }
         UpdatePortInfo();
         await RestartServicesAsync();
@@ -616,7 +677,7 @@ public partial class MainWindow : Window
     {
         if (!_cat.IsConnected) return false;
         try { await _cat.SetAsync(Ft991.SetFrequency('A', hz)); return true; }
-        catch (Exception ex) { ShowStatus(ex.Message, true); return false; }
+        catch (Exception ex) { ShowStatus("QSY dalla finestra CW: " + ex.Message, true, ex); return false; }
     }
 
     private void OpenMenu_Click(object sender, RoutedEventArgs e)

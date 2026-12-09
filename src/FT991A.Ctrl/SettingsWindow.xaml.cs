@@ -33,6 +33,7 @@ public partial class SettingsWindow : Window
         AutoConnectBox.IsChecked = settings.AutoConnect;
         AutoReconnectBox.IsChecked = settings.AutoReconnect;
         FileLogCombo.SelectedIndex = (int)settings.FileLog;
+        ErrorLogBox.IsChecked = settings.ErrorLog;
         RefreshPorts();
 
         // con la radio collegata porta, velocità e handshake non si cambiano
@@ -101,6 +102,7 @@ public partial class SettingsWindow : Window
         _settings.AutoConnect = AutoConnectBox.IsChecked == true;
         _settings.AutoReconnect = AutoReconnectBox.IsChecked == true;
         _settings.FileLog = (FileLogLevel)Math.Max(0, FileLogCombo.SelectedIndex);
+        _settings.ErrorLog = ErrorLogBox.IsChecked == true;
         _settings.RigctlEnabled = RigctlBox.IsChecked == true;
         _settings.RigctlPort = rport;
         _settings.RigctlRemote = RigctlRemoteBox.IsChecked == true;
@@ -151,6 +153,7 @@ public partial class SettingsWindow : Window
         catch (Exception ex)
         {
             AudioLevelText.Text = "PortAudio non disponibile: " + ex.Message;
+            FileLog.Error("Audio CW", $"Elenco schede {AudioDevices.Label(SelectedApi)}: PortAudio non disponibile: {ex.Message}", ex);
         }
     }
 
@@ -188,6 +191,7 @@ public partial class SettingsWindow : Window
         {
             _test?.Dispose(); _test = null;
             AudioLevelText.Text = ex.Message;
+            FileLog.Error("Audio CW", $"Prova 5 s su «{dev.Name}» ({AudioDevices.Label(dev.Api)}): {ex.Message}", ex);
             return;
         }
         _testPeak = -120;
