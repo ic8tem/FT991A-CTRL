@@ -111,8 +111,10 @@ Possibili esiti:
 ```powershell
 dotnet build .\FT991A-CTRL.sln -c Release
 dotnet test  .\FT991A-CTRL.sln -c Release
-dotnet publish .\src\FT991A.Ctrl\FT991A.Ctrl.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
+dotnet publish .\src\FT991A.Ctrl\FT991A.Ctrl.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o publish
 ```
+
+L'eseguibile è un unico file compresso (`EnableCompressionInSingleFile` nel progetto): circa 74 MB invece di 167; si decomprime in memoria all'avvio.
 
 Ogni push su `main` avvia la GitHub Action `build`, che esegue i test e pubblica l'eseguibile come artefatto `FT991A-CTRL-win-x64`.
 Un tag `v0.x.y` (es. `git tag v0.2.0 && git push origin v0.2.0`) crea anche una **Release** con lo zip dell'exe, che non scade.

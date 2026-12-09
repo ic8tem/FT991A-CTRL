@@ -12,6 +12,8 @@
     <Authors>IC8TEM</Authors>
     <Copyright>Copyright (C) 2026 IC8TEM · GPL-3.0-or-later</Copyright>
     <ApplicationIcon>app.ico</ApplicationIcon>
+    <!-- exe single-file compresso (167 → 74 MB): vale solo con PublishSingleFile e self-contained -->
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\FT991A.Cat\FT991A.Cat.csproj" />
