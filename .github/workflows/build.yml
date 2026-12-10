@@ -3,7 +3,7 @@ name: build
 on:
   push:
     branches: [main]
-    tags: ['v*']          # un tag v0.x.y pubblica una Release con l'exe allegato
+    tags: ['v*']          # un tag v0.x.y pubblica una Release con installer e zip
   pull_request:
   workflow_dispatch:
 
@@ -51,6 +51,27 @@ jobs:
           name: FT991A-CTRL-win-x64
           path: publish/FT991A-CTRL.exe
 
+      # Installer Inno Setup: versione dal tag, altrimenti dal progetto.
+      - name: Installer
+        shell: pwsh
+        run: |
+          $v = '${{ steps.ver.outputs.version }}'
+          if (-not $v) { $v = ([xml](Get-Content src/FT991A.Ctrl/FT991A.Ctrl.csproj)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1 }
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress | Out-Null
+            $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          }
+          & $iscc /Q "/DAppVersion=$v" /DSourceDir=..\publish /DOutputDir=..\dist installer\FT991A-CTRL.iss
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $f = Get-ChildItem dist\*-setup.exe | Select-Object -First 1
+          "{0}: {1:N1} MB" -f $f.Name, ($f.Length / 1MB)
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: FT991A-CTRL-setup
+          path: dist/*-setup.exe
+
       - name: Zip per la Release
         if: github.ref_type == 'tag'
         shell: pwsh
@@ -60,5 +81,7 @@ jobs:
         if: github.ref_type == 'tag'
         uses: softprops/action-gh-release@v2
         with:
-          files: FT991A-CTRL-${{ github.ref_name }}-win-x64.zip
+          files: |
+            FT991A-CTRL-${{ github.ref_name }}-win-x64.zip
+            dist/*-setup.exe
           generate_release_notes: true

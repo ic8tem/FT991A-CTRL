@@ -116,8 +116,10 @@ dotnet publish .\src\FT991A.Ctrl\FT991A.Ctrl.csproj -c Release -r win-x64 --self
 
 L'eseguibile è un unico file compresso (`EnableCompressionInSingleFile` nel progetto): circa 74 MB invece di 167; si decomprime in memoria all'avvio.
 
-Ogni push su `main` avvia la GitHub Action `build`, che esegue i test e pubblica l'eseguibile come artefatto `FT991A-CTRL-win-x64`.
-Un tag `v0.x.y` (es. `git tag v0.2.0 && git push origin v0.2.0`) crea anche una **Release** con lo zip dell'exe, che non scade.
+Ogni push su `main` avvia la GitHub Action `build`, che esegue i test e pubblica come artefatti l'eseguibile (`FT991A-CTRL-win-x64`) e l'installer (`FT991A-CTRL-setup`).
+Un tag `v0.x.y` (es. `git tag v0.2.0 && git push origin v0.2.0`) crea anche una **Release**, che non scade, con l'installer `FT991A-CTRL-v0.x.y-setup.exe` e lo zip dell'exe.
+
+L'installer (Inno Setup, script `installer/FT991A-CTRL.iss`) installa di default per il solo utente, senza diritti di amministratore (un dialogo permette di installare per tutti), crea il collegamento nel menu Start e, a scelta, sul desktop, chiede di chiudere il programma se è aperto e si installa sopra la versione precedente. Impostazioni e log in `%AppData%\FT991A-CTRL` restano anche dopo la disinstallazione.
 
 ## Test senza radio (simulatore)
 
