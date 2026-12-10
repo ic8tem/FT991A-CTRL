@@ -20,11 +20,14 @@ namespace FT991A.Ctrl;
 /// </summary>
 public sealed class CwWaterfall : FrameworkElement
 {
-    public const double MinHz = 200, MaxHz = 1400;
+    public const double MinHz = 200, NarrowHz = 1400, WideHz = 3000;
     private const int Cap = 1000;               // colonne tenute (circa 21 s)
     private const double LabelH = 22;
-    private readonly int _b0 = (int)(MinHz / Spectrum.BinHz), _b1 = (int)(MaxHz / Spectrum.BinHz);
+    // si tiene sempre 200–3000 Hz; si mostra fino a ViewMaxHz
+    private readonly int _b0 = (int)(MinHz / Spectrum.BinHz), _b1 = (int)(WideHz / Spectrum.BinHz);
     private int Bins => _b1 - _b0;
+    private int ViewBins => Math.Clamp((int)(ViewMaxHz / Spectrum.BinHz) - _b0, 8, Bins);
+    private int _bmpRows;
     private readonly float[] _db;
     private readonly double[] _times = new double[Cap];
     private int _head, _count;
@@ -44,6 +47,8 @@ public sealed class CwWaterfall : FrameworkElement
     public double Intensity { get; set; } = 50;
     public double White { get; set; } = 40;
     public double Seconds { get; set; } = 10;
+    /// <summary>Frequenza audio più alta mostrata: 1400 Hz in CW, 3000 Hz negli altri modi (FT8 arriva a 3 kHz).</summary>
+    public double ViewMaxHz { get; set; } = NarrowHz;
     /// <summary>Rotella: nuovi secondi, intensità o bianco (da salvare nelle impostazioni).</summary>
     public event Action? ViewChanged;
     /// <summary>Clic sinistro su una traccia: frequenza audio (Hz).</summary>
@@ -99,12 +104,14 @@ public sealed class CwWaterfall : FrameworkElement
     {
         var seg = new float[Bins];
         Array.Copy(row, _b0, seg, 0, Math.Min(Bins, row.Length - _b0));
-        var copy = (float[])seg.Clone();
+        // nero e bianco si misurano solo sulla parte mostrata
+        int vb = ViewBins;
+        var copy = seg[..vb];
         Array.Sort(copy);
         _floor = _count == 0 ? copy[copy.Length / 2] : _floor + (copy[copy.Length / 2] - _floor) * 0.02;
         int col = _head * Bins;
         float mx = 0;
-        for (int k = 0; k < Bins; k++) { float v = (float)(seg[k] - _floor); _db[col + k] = v; if (v > mx) mx = v; }
+        for (int k = 0; k < Bins; k++) { float v = (float)(seg[k] - _floor); _db[col + k] = v; if (k < vb && v > mx) mx = v; }
         _top = mx > _top ? mx : _top + (mx - _top) * 0.002;   // scala automatica: sale subito, scende in ~10 s
         _times[_head] = seconds;
         _head = (_head + 1) % Cap;
@@ -140,7 +147,7 @@ public sealed class CwWaterfall : FrameworkElement
         InvalidateVisual();
     }
 
-    private static double Y(double hz, double h) => (MaxHz - hz) / (MaxHz - MinHz) * h;
+    private double Y(double hz, double h) => (ViewMaxHz - hz) / (ViewMaxHz - MinHz) * h;
 
     protected override void OnRender(DrawingContext ctx)
     {
@@ -158,11 +165,13 @@ public sealed class CwWaterfall : FrameworkElement
         double now = _times[(_head - 1 + Cap) % Cap];
         double dt = _count > 1 ? Math.Max(0.005, (now - _times[(_head - _count + Cap) % Cap]) / (_count - 1)) : 0.0214;
         int cols = (int)Math.Max(1, Math.Min(_count, Math.Ceiling(Seconds / dt)));
-        if (_bmp == null || _bmpCols != cols)
+        int vb = ViewBins;
+        if (_bmp == null || _bmpCols != cols || _bmpRows != vb)
         {
-            _bmp = new WriteableBitmap(cols, Bins, 96, 96, PixelFormats.Bgra32, null);
+            _bmp = new WriteableBitmap(cols, vb, 96, 96, PixelFormats.Bgra32, null);
             _bmpCols = cols;
-            _pixels = new int[cols * Bins];
+            _bmpRows = vb;
+            _pixels = new int[cols * vb];
         }
         // scala automatica: il nero poco sopra il rumore, il bianco al picco (al più 80 dB sopra); l'intensità sposta il nero
         float range = (float)Math.Clamp(_top - 4, 20, 80);
@@ -175,9 +184,9 @@ public sealed class CwWaterfall : FrameworkElement
             for (int i = 0; i < 256; i++) lut[i] = _palette[Gamma[i] * cap / 255];
             _lutCap = cap;
         }
-        for (int y = 0; y < Bins; y++)
+        for (int y = 0; y < vb; y++)
         {
-            int k = Bins - 1 - y, o = y * cols;
+            int k = vb - 1 - y, o = y * cols;
             for (int x = 0; x < cols; x++)
             {
                 int c = (_head - cols + x + Cap) % Cap;
@@ -185,18 +194,18 @@ public sealed class CwWaterfall : FrameworkElement
                 _pixels[o + x] = lut[v <= 0 ? 0 : v >= 255 ? 255 : (int)v];
             }
         }
-        _bmp.WritePixels(new Int32Rect(0, 0, cols, Bins), _pixels, cols * 4, 0);
+        _bmp.WritePixels(new Int32Rect(0, 0, cols, vb), _pixels, cols * 4, 0);
         double span = cols * dt;
         double wImg = Math.Min(w, w * span / Seconds);   // all'avvio la cascata riempie la finestra da destra
         ctx.DrawImage(_bmp, new Rect(w - wImg, 0, wImg, h));
 
         // fascia del decoder (±18 Hz, quanto guarda DeepCW) e pitch della radio ai bordi
-        double yd = Y(DecodeHz, h), band = Math.Max(3, 36 / (MaxHz - MinHz) * h);
+        double yd = Y(DecodeHz, h), band = Math.Max(3, 36 / (ViewMaxHz - MinHz) * h);
         ctx.DrawRectangle(Band, null, new Rect(0, yd - band / 2, w, band));
         double yp = Y(PitchHz, h);
         ctx.DrawLine(PitchPen, new Point(0, yp), new Point(8, yp));
         ctx.DrawLine(PitchPen, new Point(w - 8, yp), new Point(w, yp));
-        foreach (int f in new[] { 400, 600, 800, 1000, 1200 })
+        foreach (int f in ViewMaxHz > 2000 ? new[] { 500, 1000, 1500, 2000, 2500 } : new[] { 400, 600, 800, 1000, 1200 })
         {
             var ft = Text(f.ToString(CultureInfo.InvariantCulture), 9, Muted, Mono, dpi);
             ctx.DrawText(ft, new Point(2, Y(f, h) - ft.Height / 2));
@@ -244,7 +253,7 @@ public sealed class CwWaterfall : FrameworkElement
         double h = ActualHeight - LabelH;
         double y = e.GetPosition(this).Y;
         if (y > h || h <= 0) return;
-        FrequencyClicked?.Invoke(Math.Round(MaxHz - y / h * (MaxHz - MinHz)));
+        FrequencyClicked?.Invoke(Math.Round(ViewMaxHz - y / h * (ViewMaxHz - MinHz)));
         e.Handled = true;
     }
 }

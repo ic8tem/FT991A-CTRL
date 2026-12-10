@@ -86,6 +86,13 @@ public partial class CwWindow : Window
 
         _engine = new CwEngine(model, _pitchHz);
         _engine.Error += (msg, ex) => FileLog.Error("Audio CW", msg, ex);
+        _engine.LevelChanged += st =>
+        {
+            var dev = _engine?.Input?.Device;
+            if (st != AudioLevelState.Ok)
+                FileLog.Error("Audio CW", $"{LevelMonitor.Describe(st)} · «{dev?.Name}» ({(dev is null ? "-" : AudioDevices.Label(dev.Api))})");
+            _actions.Enqueue(() => ShowLevel(st));
+        };
         var rx = _engine.Receiver;
         rx.AutoTrack = _settings.CwAutoTrack;
         rx.UseDeep = _settings.CwMode == CwDecoderMode.DeepCw;
@@ -115,7 +122,7 @@ public partial class CwWindow : Window
             ModeCombo.ToolTip = "DeepCW non disponibile: " + (modelError ?? "modello non trovato");
         }
         _engine.StatusChanged += _ => _actions.Enqueue(() => AudioText.Text = _engine?.Status ?? "");
-        _engine.Start(_settings.AudioApi, _settings.AudioDevice);
+        _engine.Start(_settings.AudioApi, _settings.AudioDevice, _settings.Port);
         AudioText.Text = _engine.Status;
         _ui.Start();
     }
@@ -130,6 +137,7 @@ public partial class CwWindow : Window
     {
         _radio = s;
         _connected = connected;
+        UpdateView();
         if (s?.KeyPitch is int kp)
         {
             int hz = Ft991.CwPitchHz(kp);
@@ -147,7 +155,10 @@ public partial class CwWindow : Window
         if (_engine is null) return;
         var cur = _engine.Input?.Device;
         if (cur is null || cur.Api != _settings.AudioApi || !string.Equals(cur.Name, _settings.AudioDevice, StringComparison.OrdinalIgnoreCase))
-            _engine.Start(_settings.AudioApi, _settings.AudioDevice);
+        {
+            _engine.Start(_settings.AudioApi, _settings.AudioDevice, _settings.Port);
+            ShowLevel(AudioLevelState.Ok);
+        }
     }
 
     private void Tick()
@@ -177,6 +188,20 @@ public partial class CwWindow : Window
         if (PendingRun.Text != (UsingDeep ? _pending : ""))
             PendingRun.Text = UsingDeep ? _pending : "";
         if (rows) Waterfall.InvalidateVisual();
+    }
+
+    private void ShowLevel(AudioLevelState st)
+    {
+        LevelWarn.Text = LevelMonitor.Describe(st);
+        LevelWarn.Visibility = st == AudioLevelState.Ok ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    /// <summary>Gamma della cascata: 200–1400 Hz in CW, 200–3000 Hz negli altri modi (DATA, SSB: FT8 sta fino a 3 kHz).</summary>
+    private void UpdateView()
+    {
+        if (_radio?.Mode is not char m) return;   // modo sconosciuto (radio scollegata): resta com'è
+        double max = Ft991.IsCwMode(m) ? CwWaterfall.NarrowHz : CwWaterfall.WideHz;
+        if (Waterfall.ViewMaxHz != max) { Waterfall.ViewMaxHz = max; Waterfall.InvalidateVisual(); }
     }
 
     private void AppendFinal(string s)

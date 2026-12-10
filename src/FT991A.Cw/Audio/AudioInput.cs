@@ -4,6 +4,7 @@
 
 using System.Collections.Concurrent;
 using System.Runtime.InteropServices;
+using System.Text.RegularExpressions;
 using PortAudioSharp;
 
 namespace FT991A.Ctrl.Cw;
@@ -89,21 +90,51 @@ public static class AudioDevices
 
     /// <summary>
     /// Il dispositivo salvato nelle impostazioni: stesso driver e stesso nome; se il nome non c'è più
-    /// identico (MME lo taglia a 31 caratteri), il primo che lo contiene o che ne è contenuto.
+    /// identico (MME lo taglia a 31 caratteri, Windows cambia il numero «5-» quando si ricollega il cavo USB),
+    /// quello con lo stesso nome a meno di taglio e numero. <paramref name="prefer"/> (la scheda abbinata
+    /// alla porta CAT) decide tra più schede con lo stesso nome; si chiama solo se serve.
     /// </summary>
-    public static AudioDevice? Find(AudioApi api, string? name)
+    public static AudioDevice? Find(AudioApi api, string? name, Func<AudioDevice, bool>? prefer = null) =>
+        Find(List(api), name, prefer);
+
+    public static AudioDevice? Find(IReadOnlyList<AudioDevice> all, string? name, Func<AudioDevice, bool>? prefer = null)
     {
         if (string.IsNullOrWhiteSpace(name)) return null;
-        var all = List(api);
+        name = name.Trim();
+        var b = BaseName(name);
+        var sameBase = all.Where(d => Similar(BaseName(d.Name), b)).ToList();
+        if (sameBase.Count > 1 && prefer != null)
+        {
+            // più schede uguali a meno del numero (due radio, o numeri scambiati da Windows): quella della radio
+            var radio = sameBase.Where(prefer).ToList();
+            if (radio.Count == 1) return radio[0];
+        }
         return all.FirstOrDefault(d => string.Equals(d.Name, name, StringComparison.OrdinalIgnoreCase))
-            ?? all.FirstOrDefault(d => d.Name.Contains(name, StringComparison.OrdinalIgnoreCase)
-                                    || name.Contains(d.Name, StringComparison.OrdinalIgnoreCase));
+            ?? all.FirstOrDefault(d => Similar(d.Name, name))
+            ?? sameBase.FirstOrDefault();
     }
 
-    /// <summary>La scheda audio USB della radio («USB Audio CODEC»), se c'è.</summary>
-    public static AudioDevice? SuggestRadio(IEnumerable<AudioDevice> devices) =>
-        devices.FirstOrDefault(d => d.Name.Contains("USB Audio CODEC", StringComparison.OrdinalIgnoreCase))
-        ?? devices.FirstOrDefault(d => d.Name.Contains("CODEC", StringComparison.OrdinalIgnoreCase));
+    /// <summary>Il nome senza il numero che Windows mette davanti alle schede uguali: «Microfono (5- USB Audio CODEC)» → «Microfono (USB Audio CODEC)».</summary>
+    public static string BaseName(string name) => Regex.Replace(name.Trim(), @"(^|\()\d+- ", "$1");
+
+    // uguali, oppure uno contiene l'altro (MME taglia i nomi a 31 caratteri)
+    private static bool Similar(string a, string b) =>
+        string.Equals(a, b, StringComparison.OrdinalIgnoreCase)
+        || a.Contains(b, StringComparison.OrdinalIgnoreCase) || b.Contains(a, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// La scheda audio USB della radio: quella abbinata alla porta CAT se <paramref name="prefer"/> la
+    /// riconosce, altrimenti la prima «USB Audio CODEC».
+    /// </summary>
+    public static AudioDevice? SuggestRadio(IEnumerable<AudioDevice> devices, Func<AudioDevice, bool>? prefer = null)
+    {
+        var codecs = devices.Where(d => d.Name.Contains("CODEC", StringComparison.OrdinalIgnoreCase))
+                            .OrderBy(d => d.Name.Contains("USB Audio CODEC", StringComparison.OrdinalIgnoreCase) ? 0 : 1)
+                            .ToList();
+        if (codecs.Count > 1 && prefer != null && codecs.Where(prefer).ToList() is { Count: 1 } radio) return radio[0];
+        if (codecs.Count == 0 && prefer != null && devices.Where(prefer).ToList() is { Count: 1 } other) return other[0];
+        return codecs.FirstOrDefault();
+    }
 
     // Pa_GetHostApiInfo non è esposto da PortAudioSharp
     [StructLayout(LayoutKind.Sequential)]

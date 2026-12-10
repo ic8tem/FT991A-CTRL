@@ -55,6 +55,9 @@
    <ProgressBar x:Name="LevelBar" Width="80" Height="8" Minimum="-60" Maximum="0" Value="-60" Margin="0,0,6,0"
                 VerticalAlignment="Center" ToolTip="Livello dell'audio in ingresso (dBFS)"/>
    <TextBlock x:Name="RadioText" DockPanel.Dock="Right" Style="{StaticResource Lbl}" Margin="12,0,0,0"/>
+   <TextBlock x:Name="LevelWarn" DockPanel.Dock="Right" Margin="12,0,0,0" Foreground="{StaticResource WarnBrush}" FontWeight="SemiBold"
+              VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="420" Visibility="Collapsed"
+              ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
    <TextBlock x:Name="AudioText" Style="{StaticResource Lbl}" TextTrimming="CharacterEllipsis"/>
   </DockPanel>
  </Grid>

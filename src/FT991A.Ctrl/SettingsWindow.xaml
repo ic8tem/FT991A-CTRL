@@ -14,7 +14,7 @@
     <TextBlock Text="RADIO" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" Grid.ColumnSpan="2" Margin="0,0,0,4"/>
     <TextBlock Grid.Row="1" Text="Porta CAT" Style="{StaticResource Lbl}"/>
     <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
-     <ComboBox x:Name="PortCombo" Width="110" Margin="2" ToolTip="Enhanced COM Port del CP210x (non la Standard)"/>
+     <ComboBox x:Name="PortCombo" Width="110" Margin="2" SelectionChanged="Port_Changed" ToolTip="Enhanced COM Port del CP210x (non la Standard)"/>
      <Button Content="↻" Click="RefreshPorts_Click" ToolTip="Aggiorna elenco porte"/>
     </StackPanel>
     <TextBlock Grid.Row="2" Text="Velocità" Style="{StaticResource Lbl}"/>
@@ -55,7 +55,7 @@
   <Border Background="{StaticResource PanelBrush}" CornerRadius="6" Padding="10,6" Margin="0,0,0,8">
    <Grid>
     <Grid.ColumnDefinitions><ColumnDefinition Width="130"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-    <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+    <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
     <TextBlock Text="AUDIO PER IL DECODER CW" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" Grid.ColumnSpan="2" Margin="0,0,0,4"/>
     <TextBlock Grid.Row="1" Text="Driver" Style="{StaticResource Lbl}"/>
     <ComboBox Grid.Row="1" Grid.Column="1" x:Name="AudioApiCombo" Width="300" Margin="2" HorizontalAlignment="Left"
@@ -66,19 +66,22 @@
     </ComboBox>
     <TextBlock Grid.Row="2" Text="Ingresso RX" Style="{StaticResource Lbl}"/>
     <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal">
-     <ComboBox x:Name="AudioDeviceCombo" Width="300" Margin="2" IsEditable="False"
+     <ComboBox x:Name="AudioDeviceCombo" Width="300" Margin="2" IsEditable="False" SelectionChanged="AudioDevice_Changed"
                ToolTip="La scheda audio della radio si chiama «USB Audio CODEC»"/>
      <Button Content="↻" Click="RefreshAudio_Click" ToolTip="Rileggi le schede audio"/>
+     <Button x:Name="RadioAudioButton" Content="Scheda della radio" Margin="4,0,0,0" Click="RadioAudio_Click"
+             ToolTip="Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)"/>
     </StackPanel>
-    <TextBlock Grid.Row="3" Text="Prova" Style="{StaticResource Lbl}"/>
-    <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal">
+    <TextBlock Grid.Row="3" Grid.Column="1" x:Name="AudioPairText" Style="{StaticResource Lbl}" Margin="2,0,0,2" TextWrapping="Wrap"/>
+    <TextBlock Grid.Row="4" Text="Prova" Style="{StaticResource Lbl}"/>
+    <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal">
      <Button x:Name="AudioTestButton" Content="Prova 5 s" Click="AudioTest_Click"
              ToolTip="Apre la scheda per 5 secondi e mostra il livello"/>
      <ProgressBar x:Name="AudioLevelBar" Width="160" Height="12" Margin="6,0" Minimum="-60" Maximum="0" Value="-60"
                   VerticalAlignment="Center"/>
      <TextBlock x:Name="AudioLevelText" Style="{StaticResource Lbl}" Margin="4,0"/>
     </StackPanel>
-    <TextBlock Grid.Row="4" Grid.ColumnSpan="2" TextWrapping="Wrap" Style="{StaticResource Lbl}" Margin="0,4,0,0"
+    <TextBlock Grid.Row="5" Grid.ColumnSpan="2" TextWrapping="Wrap" Style="{StaticResource Lbl}" Margin="0,4,0,0"
                Text="Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé."/>
    </Grid>
   </Border>

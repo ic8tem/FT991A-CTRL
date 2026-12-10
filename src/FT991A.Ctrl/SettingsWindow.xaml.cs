@@ -2,6 +2,7 @@ using System.Globalization;
 using System.IO.Ports;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using FT991A.Ctrl.Cat;
 using FT991A.Ctrl.Cw;
 using System.Windows.Threading;
@@ -144,17 +145,71 @@ public partial class SettingsWindow : Window
         {
             var list = AudioDevices.List(SelectedApi);
             AudioDeviceCombo.ItemsSource = list;
-            var pick = (wanted is null ? null : list.FirstOrDefault(d => string.Equals(d.Name, wanted, StringComparison.OrdinalIgnoreCase))
-                        ?? list.FirstOrDefault(d => d.Name.Contains(wanted, StringComparison.OrdinalIgnoreCase) || wanted.Contains(d.Name, StringComparison.OrdinalIgnoreCase)))
-                       ?? AudioDevices.SuggestRadio(list);
+            var port = RadioPortChoice;
+            _paired = RadioAudio.PairedWith(list, port);
+            Func<AudioDevice, bool>? prefer = _paired.Count == 1 ? d => d == _paired[0] : null;
+            var pick = AudioDevices.Find(list, wanted, prefer) ?? AudioDevices.SuggestRadio(list, prefer);
             AudioDeviceCombo.SelectedItem = pick;
             AudioLevelText.Text = list.Count == 0 ? $"nessuna scheda di registrazione con {AudioDevices.Label(SelectedApi)}" : "";
+            ShowPairing();
         }
         catch (Exception ex)
         {
             AudioLevelText.Text = "PortAudio non disponibile: " + ex.Message;
             FileLog.Error("Audio CW", $"Elenco schede {AudioDevices.Label(SelectedApi)}: PortAudio non disponibile: {ex.Message}", ex);
         }
+    }
+
+    private IReadOnlyList<AudioDevice> _paired = Array.Empty<AudioDevice>();
+
+    private string? RadioPortChoice => PortCombo.SelectedItem as string ?? _settings.Port;
+
+    /// <summary>Dice quale scheda è sullo stesso cavo USB della porta CAT e avvisa se quella scelta è un'altra.</summary>
+    private void ShowPairing()
+    {
+        var port = RadioPortChoice;
+        var chosen = AudioDeviceCombo.SelectedItem as AudioDevice;
+        RadioAudioButton.IsEnabled = _paired.Count == 1 && chosen != _paired[0];
+        AudioPairText.Foreground = (Brush)FindResource("DimBrush");
+        if (port is null) { AudioPairText.Text = "Scegli la porta della radio per riconoscere la sua scheda audio"; return; }
+        if (_paired.Count == 0)
+        {
+            AudioPairText.Text = $"Nessuna scheda di registrazione riconosciuta sullo stesso cavo USB di {port}";
+            return;
+        }
+        if (_paired.Count > 1)
+        {
+            AudioPairText.Text = $"Più schede sullo stesso cavo USB di {port}: " + string.Join(", ", _paired.Select(d => $"«{d.Name}»"));
+            return;
+        }
+        if (chosen == _paired[0]) AudioPairText.Text = $"✓ È la scheda della radio su {port}";
+        else
+        {
+            AudioPairText.Text = $"⚠ La scheda della radio su {port} è «{_paired[0].Name}», non quella scelta";
+            AudioPairText.Foreground = (Brush)FindResource("WarnBrush");
+        }
+    }
+
+    private void RadioAudio_Click(object sender, RoutedEventArgs e)
+    {
+        if (_paired.Count != 1) return;
+        StopAudioTest();
+        AudioDeviceCombo.SelectedItem = _paired[0];
+        ShowPairing();
+    }
+
+    private void AudioDevice_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (!IsInitialized || AudioDeviceCombo.ItemsSource is null) return;
+        ShowPairing();
+    }
+
+    // altra porta della radio: si rifà l'abbinamento senza cambiare la scheda scelta
+    private void Port_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (!IsInitialized || AudioDeviceCombo.ItemsSource is not IEnumerable<AudioDevice> list) return;
+        _paired = RadioAudio.PairedWith(list, RadioPortChoice);
+        ShowPairing();
     }
 
     private void AudioApi_Changed(object sender, SelectionChangedEventArgs e)

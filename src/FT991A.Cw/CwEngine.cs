@@ -16,7 +16,10 @@ public sealed class CwEngine : IDisposable
     private AudioInput? _input;
     private AudioApi _api;
     private string? _device;
+    private string? _radioPort;
     private bool _wanted, _disposed;
+    private readonly LevelMonitor _level = new();
+    private AudioLevelState _levelState;
 
     public CwReceiver Receiver { get; }
     public bool HasDeep => Receiver.Deep != null;
@@ -27,6 +30,9 @@ public sealed class CwEngine : IDisposable
     public event Action<string>? StatusChanged;
     /// <summary>Errore dell'audio o del decoder, con l'eccezione se c'è (per il log degli errori). Da un thread qualunque.</summary>
     public event Action<string, Exception?>? Error;
+    /// <summary>Il livello dell'audio è cambiato (basso, muto, saturo, di nuovo buono). Da un thread qualunque.</summary>
+    public event Action<AudioLevelState>? LevelChanged;
+    public AudioLevelState Level => _levelState;
 
     private void RaiseError(string message, Exception? ex)
     {
@@ -40,8 +46,11 @@ public sealed class CwEngine : IDisposable
         _retry = new Timer(_ => TryOpen(), null, Timeout.Infinite, Timeout.Infinite);
     }
 
-    /// <summary>Apre (o riapre) il dispositivo scelto; se non c'è ancora, continua a cercarlo.</summary>
-    public void Start(AudioApi api, string? device)
+    /// <summary>
+    /// Apre (o riapre) il dispositivo scelto; se non c'è ancora, continua a cercarlo. Con
+    /// <paramref name="radioPort"/> (la porta CAT), tra più schede con lo stesso nome sceglie quella della radio.
+    /// </summary>
+    public void Start(AudioApi api, string? device, string? radioPort = null)
     {
         AudioInput? old;
         lock (_sync)
@@ -50,7 +59,10 @@ public sealed class CwEngine : IDisposable
             old = DetachInput();
             _api = api;
             _device = device;
+            _radioPort = radioPort;
             _wanted = true;
+            _level.Reset();
+            _levelState = AudioLevelState.Ok;
         }
         old?.Dispose();
         TryOpen();
@@ -84,7 +96,7 @@ public sealed class CwEngine : IDisposable
             try
             {
                 AudioDevices.Refresh();
-                var dev = AudioDevices.Find(_api, _device);
+                var dev = AudioDevices.Find(_api, _device, RadioAudio.Filter(_radioPort));
                 if (dev is null)
                 {
                     status = $"«{_device}» ({AudioDevices.Label(_api)}) non trovata: riprovo ogni 3 s";
@@ -122,6 +134,15 @@ public sealed class CwEngine : IDisposable
         {
             if (!ReferenceEquals(_input, input)) return;
             Receiver.Process(block, count, input.SampleRate);
+            float peak = 0;
+            for (int i = 0; i < count; i++) { float a = Math.Abs(block[i]); if (a > peak) peak = a; }
+            var st = _level.Update(20 * Math.Log10(Math.Max(1e-7, peak)), Receiver.Seconds);
+            if (st != _levelState)
+            {
+                _levelState = st;
+                var h = LevelChanged;
+                if (h != null) ThreadPool.QueueUserWorkItem(_ => { try { h(st); } catch { } });
+            }
         }
     }
 

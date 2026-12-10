@@ -30,6 +30,7 @@ public partial class MainWindow : Window
     private long? _shownVfoA;
     private long? _shownVfoB;
     private bool _updating;
+    private bool _noReply;     // il poller dice che la radio non risponde
     private bool _closeReady;
     private bool _closing;
 
@@ -431,8 +432,21 @@ public partial class MainWindow : Window
 
             UpdateTitle();
 
+            if (s.NoReply != _noReply)
+            {
+                _noReply = s.NoReply;
+                if (_noReply)
+                    FileLog.Error("CAT", $"La radio non risponde a FA; su {_settings.Port}: radio spenta, cavo, menu 031/033 o velocità? Riprovo ogni 2 s");
+                else
+                    FileLog.Shared?.Note("La radio risponde di nuovo");
+            }
             var problems = s.Timeouts + s.Errors;
-            if (problems > 0 && !StatusText.Text.StartsWith("Errore", StringComparison.Ordinal))
+            if (s.NoReply)
+            {
+                StatusText.Text = $"La radio non risponde su {_settings.Port} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s";
+                StatusText.Foreground = (Brush)FindResource("WarnBrush");
+            }
+            else if (problems > 0 && !StatusText.Text.StartsWith("Errore", StringComparison.Ordinal))
                 ShowStatus($"Ciclo {s.CycleMs:0} ms · timeout {s.Timeouts} · errori {s.Errors}  (dettagli in LOG / TEST)");
         }
         finally
@@ -456,6 +470,7 @@ public partial class MainWindow : Window
             if (s.VfoB is long b) parts.Add($"VFO B {b / 1000.0:0.000} kHz");
             parts.Add("modo " + Ft991.ModeName(s.Mode));
             parts.Add(s.Tx ? "TX" : "RX");
+            if (s.NoReply) parts.Add("radio muta");
             if (s.Split == true) parts.Add("SPLIT");
             parts.Add($"ciclo {s.CycleMs:0} ms · timeout {s.Timeouts} · errori {s.Errors}");
         }

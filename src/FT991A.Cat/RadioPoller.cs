@@ -58,6 +58,8 @@ public sealed class RadioState
     public int? KeyPitch;   // KP: 00-75 (300-1050 Hz)
     public int? Tuner;      // AC: 0 off, 1 on, 2 sintonia in corso
 
+    /// <summary>La porta è aperta ma la radio non risponde (spenta, cavo CAT staccato dalla radio): si interroga solo FA ogni tanto.</summary>
+    public bool NoReply;
     public int Timeouts;
     public int Errors;
     public double CycleMs;
@@ -71,6 +73,10 @@ public sealed class RadioPoller
     private readonly CatController _cat;
     public event Action<RadioState>? StateUpdated;
     public TimeSpan Interval { get; set; } = TimeSpan.FromMilliseconds(150);
+    /// <summary>Dopo quanti <c>FA;</c> di fila senza risposta la radio è «muta».</summary>
+    public int NoReplyAfter { get; set; } = 3;
+    /// <summary>Con la radio muta, ogni quanto si riprova con un solo <c>FA;</c>.</summary>
+    public TimeSpan NoReplyRetry { get; set; } = TimeSpan.FromSeconds(2);
 
     public RadioPoller(CatController cat) => _cat = cat;
 
@@ -78,13 +84,42 @@ public sealed class RadioPoller
     {
         var s = new RadioState();
         var cycle = 0;
+        var silent = 0;     // FA; consecutivi senza risposta
         var sw = new Stopwatch();
         while (!ct.IsCancellationRequested && _cat.IsConnected)
         {
             sw.Restart();
             try
             {
-                s.VfoA = Ft991.ParseLong(await Q("FA;", s, ct), "FA") ?? s.VfoA;
+                if (s.NoReply)
+                {
+                    // radio muta: niente raffiche di timeout, un solo FA; ogni NoReplyRetry finché non risponde
+                    try { await Task.Delay(NoReplyRetry, ct).ConfigureAwait(false); }
+                    catch (OperationCanceledException) { break; }
+                    var fa = Ft991.ParseLong(await Q("FA;", s, ct), "FA");
+                    if (fa is null) { s.CycleMs = sw.Elapsed.TotalMilliseconds; StateUpdated?.Invoke(s.Clone()); continue; }
+                    s.VfoA = fa;
+                    s.NoReply = false;
+                    silent = 0;
+                    cycle = 0;      // si rilegge tutto
+                }
+                else
+                {
+                    int before = s.Timeouts;
+                    var fa = Ft991.ParseLong(await Q("FA;", s, ct), "FA");
+                    if (fa is null && s.Timeouts > before) silent++; else silent = 0;
+                    s.VfoA = fa ?? s.VfoA;
+                    if (silent >= NoReplyAfter)
+                    {
+                        s.NoReply = true;
+                        s.Tx = false;
+                        s.CycleMs = sw.Elapsed.TotalMilliseconds;
+                        StateUpdated?.Invoke(s.Clone());
+                        continue;
+                    }
+                    // FA; senza risposta: il resto del ciclo andrebbe in timeout uno per uno, si salta
+                    if (silent > 0) goto Publish;
+                }
                 var tx = Ft991.ParseInt(await Q("TX;", s, ct), "TX", 1);
                 if (tx is int t) s.Tx = t != 0;
 
@@ -170,6 +205,7 @@ public sealed class RadioPoller
             catch (InvalidOperationException) { break; }   // CAT non connesso
             catch (OperationCanceledException) { break; }
 
+            Publish:
             s.CycleMs = sw.Elapsed.TotalMilliseconds;
             StateUpdated?.Invoke(s.Clone());
             cycle++;

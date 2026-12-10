@@ -9,14 +9,14 @@ namespace FT991A.Ctrl.Cw
 {
     /// <summary>
     /// Spettro per la cascata a 8 kHz: finestra di Hann di 512 campioni (64 ms) completata con zeri fino a
-    /// 1024 punti, una riga ogni 171 campioni (21 ms), da 0 a 2000 Hz in 256 righe da 7,8 Hz.
+    /// 1024 punti, una riga ogni 171 campioni (21 ms), da 0 a 3200 Hz in 409 righe da 7,8 Hz.
     /// </summary>
     public sealed class Spectrum
     {
         public const int SampleRate = 8000;
         public const int N = 1024, W = 512, Hop = 171;
-        public const double MaxHz = 2000;
-        public static readonly int Bins = (int)(MaxHz * N / SampleRate);   // 256
+        public const double MaxHz = 3200;   // la cascata mostra fino a 3000 Hz (FT8 e SSB fuori dal CW)
+        public static readonly int Bins = (int)(MaxHz * N / SampleRate);   // 409
         public static double BinHz => (double)SampleRate / N;
         private readonly double[] _buf = new double[W];
         private int _fill;

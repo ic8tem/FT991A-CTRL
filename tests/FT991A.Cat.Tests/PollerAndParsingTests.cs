@@ -80,7 +80,48 @@ public class RadioPollerTests
 
         Assert.Null(s.VfoA);
         Assert.Null(s.Mode);
-        Assert.True(s.Timeouts >= 14);
+        Assert.Equal(1, s.Timeouts);    // FA; senza risposta: il resto del ciclo si salta
+        Assert.False(s.NoReply);
+    }
+
+    [Fact]
+    public async Task Radio_muta_passa_al_controllo_leggero_e_riprende_quando_risponde()
+    {
+        await using var h = new CatHarness(p => p.Faults.Mute = true);
+        h.Cat.DefaultTimeout = TimeSpan.FromMilliseconds(30);
+        h.Radio.FreqA = 14_030_000;
+
+        var poller = new RadioPoller(h.Cat)
+        {
+            Interval = TimeSpan.FromMilliseconds(10),
+            NoReplyRetry = TimeSpan.FromMilliseconds(50),
+        };
+        var states = new System.Collections.Concurrent.ConcurrentQueue<RadioState>();
+        var mute = new TaskCompletionSource<RadioState>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var back = new TaskCompletionSource<RadioState>(TaskCreationOptions.RunContinuationsAsynchronously);
+        poller.StateUpdated += s =>
+        {
+            states.Enqueue(s);
+            if (s.NoReply) mute.TrySetResult(s);
+            else if (mute.Task.IsCompleted && s.Mode != null) back.TrySetResult(s);
+        };
+        using var cts = new CancellationTokenSource();
+        var run = poller.RunAsync(cts.Token);
+
+        var m = await mute.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.Equal(3, m.Timeouts);    // tre FA; e basta, niente raffiche
+        await Task.Delay(200);
+        int during = states.Last().Timeouts;
+        Assert.InRange(during, 4, 3 + 200 / 50 + 2);   // un solo FA; ogni NoReplyRetry
+
+        h.Faults.Mute = false;
+        var b = await back.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        cts.Cancel();
+        await run;
+
+        Assert.False(b.NoReply);
+        Assert.Equal(14_030_000, b.VfoA);
+        Assert.NotNull(b.Mode);         // dopo la ripresa si rilegge tutto
     }
 
     [Fact]
