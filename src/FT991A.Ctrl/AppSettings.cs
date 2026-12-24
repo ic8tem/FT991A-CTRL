@@ -51,13 +51,23 @@ public sealed class AppSettings
     public double? CwWidth { get; set; }
     public double? CwHeight { get; set; }
 
+    // Strumento a lancetta (facoltativo) ed efficienza del finale
+    public bool Needle { get; set; }
+    public NeedleTx NeedleTx { get; set; } = NeedleTx.Po;
+    public bool EfficiencyAlarm { get; set; } = true;
+    public double EfficiencyMinWatts { get; set; } = 20;   // l'avviso vale da questa potenza in su
+    public double RxAmps { get; set; }                     // corrente in ricezione a mano; 0 = misurata dalla radio
+
     // Finestra principale
     public double? Left { get; set; }
     public double? Top { get; set; }
     public int Tab { get; set; }
 
-    private static string FilePath => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "FT991A-CTRL", "settings.json");
+    private static string Folder => Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "FT991A-CTRL");
+    private static string FilePath => Path.Combine(Folder, "settings.json");
+    /// <summary>Storico dell'efficienza del finale, una riga per trasmissione.</summary>
+    public static string EfficiencyPath => Path.Combine(Folder, "efficienza-finale.csv");
 
     public static AppSettings Load()
     {
@@ -75,6 +85,9 @@ public sealed class AppSettings
         if (!Enum.IsDefined(s.FileLog)) s.FileLog = FileLogLevel.Events;
         if (!Enum.IsDefined(s.AudioApi)) s.AudioApi = AudioApi.Wasapi;
         if (!Enum.IsDefined(s.CwMode)) s.CwMode = CwDecoderMode.DeepCw;
+        if (!Enum.IsDefined(s.NeedleTx)) s.NeedleTx = NeedleTx.Po;
+        s.EfficiencyMinWatts = Math.Clamp(s.EfficiencyMinWatts, 5, 100);
+        s.RxAmps = Math.Clamp(s.RxAmps, 0, 5);
         s.CwSeconds = Math.Clamp(s.CwSeconds, 3, 20);
         s.CwIntensity = Math.Clamp(s.CwIntensity, 0, 100);
         s.CwWhite = Math.Clamp(s.CwWhite, 0, 100);

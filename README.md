@@ -49,12 +49,15 @@ Nella barra del titolo: versione, potenza impostata, velocità CW, SPLIT e ora U
 - **SPLIT**: ascolto su A, trasmissione su B (`FT3;` / `FT2;`, lettura `FT;`); UP 1 / UP 5 = B = A + 1/5 kHz e split; A→B, B→A, A⇄B
 - S-meter in unità S (calibrazione Hamlib, provvisoria), PO in watt, ROS come rapporto (tabella Hamlib), ALC grezzo 0-255, avviso SWR ALTO
 - riga DC: tensione di alimentazione e, in trasmissione, corrente assorbita (tabelle Hamlib, da verificare)
+- **Efficienza RF** del finale: potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Verde oltre il 55%, giallo 45–55%, rosso sotto il 45%; avviso solo sotto il 20% (da 20 W in su, regolabile). Storico di ogni trasmissione in Impostazioni › Strumenti ed efficienza, nel file `%AppData%\FT991A-CTRL\efficienza-finale.csv`. Oltre 10 A la corrente è stimata: da verificare con un amperometro
+- **strumento a lancetta** facoltativo (Impostazioni › Strumenti ed efficienza): S in ricezione; PO, ROS o ALC in trasmissione (clic per cambiare)
+- pulsanti **GitHub** e **Ko-fi**
 - una sola copia aperta alla volta: la seconda avvisa «È già aperta una sessione di FT991A-CTRL: mi chiudo.»
 - riconnessione automatica ogni 3 s se il cavo si stacca o la radio si spegne (pulsante Stop per annullare)
 - log su file in `%AppData%\FT991A-CTRL\logs` (eventi ed errori, oppure tutto il traffico per le prove con la radio): mandalo per la diagnosi
 - log **verboso dei soli errori** `errori-aaaammgg.log` nella stessa cartella (Impostazioni › «Errori dettagliati», attivo di default, 30 giorni): per ogni errore CAT, di connessione, rigctld, ponti, audio CW, DeepCW o imprevisto scrive contesto (porta, collegamento, VFO, modo, statistiche del poller), eccezione con lo stack e gli ultimi 40 frame CAT; lo stesso errore ripetuto entro 60 s viene solo contato
 - Colonna fissa: PTT, MOX, TUNER on/off, TUNE (`AC002;`)
-- Scheda **RX**: bande 160 m–70 cm (tutte via `BS`, codici del manuale CAT), modi, AF, RF, SQL, AGC, NB, DNR, ATT, NAR, preamplificatore
+- Scheda **RX**: bande 160 m–70 cm (tutte via `BS`, codici del manuale CAT), modi, AF, RF, SQL, AGC con slider del **tempo di intervento** (FAST, MID, SLOW: 20–4000 ms, menu 001–003), NB, DNR, ATT, NAR, preamplificatore
 - Scheda **FILTRI**: larghezza (`SH0`), shift (`IS0`), livello NB (`NL0`) e DNR (`RL0`), notch manuale (`BP00/BP01`), DNF (`BC0`), contour (`CO00/CO01`), APF (`CO02`)
 - Scheda **TX**: potenza, MIC, processore e livello (`PR0`, `PL`), M-EQ (`PR1`), monitor (`ML0/ML1`), VOX, guadagno e ritardo (`VX/VG/VD`), messaggi vocali 1–5 (`PB01–05`)
 - Scheda **CW · CLAR · MEM**: velocità keyer (`KS`), keyer (`KR`), break-in (`BI`), zero-in (`ZI`), clarifier RX/TX con ±10 Hz e CLR (`RT/XT/RU/RD/RC`), V/M, QMB salva/richiama (`QI/QR`)

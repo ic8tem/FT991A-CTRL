@@ -1,0 +1,17 @@
+<Window x:Class="FT991A.Ctrl.EfficiencyAlert"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Icon="app.ico" Title="FT-991A CTRL — Efficienza del finale bassa" Width="430" SizeToContent="Height" ResizeMode="NoResize"
+ Background="{StaticResource WindowBrush}" Foreground="{StaticResource TextBrush}"
+ FontFamily="Segoe UI" FontSize="12" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ShowActivated="False">
+ <!-- Non modale: durante la trasmissione il PTT deve restare a portata di mano. -->
+ <StackPanel Margin="14">
+  <TextBlock x:Name="Head" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource WarnBrush}" TextWrapping="Wrap"/>
+  <TextBlock x:Name="Body" TextWrapping="Wrap" Margin="0,8,0,8"/>
+  <CheckBox x:Name="MuteBox" Content="Non avvisare più fino alla prossima apertura del programma"/>
+  <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+   <Button Content="Storico…" MinWidth="80" Click="History_Click"/>
+   <Button Content="Chiudi" MinWidth="80" IsCancel="True" Click="Close_Click"/>
+  </StackPanel>
+ </StackPanel>
+</Window>

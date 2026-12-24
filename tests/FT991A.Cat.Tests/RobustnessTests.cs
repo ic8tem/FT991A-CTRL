@@ -126,7 +126,7 @@ public class SupplyMeterTests
     }
 
     [Fact]
-    public async Task In_ricezione_legge_solo_la_tensione()
+    public async Task In_ricezione_legge_tensione_e_corrente_dei_circuiti()
     {
         await using var h = new CatHarness();
         h.Radio.Tx = 0;
@@ -140,7 +140,8 @@ public class SupplyMeterTests
         cts.Cancel();
         await run;
 
-        Assert.Null(state.IdRaw);
-        Assert.DoesNotContain("RM7;", h.Radio.Received);
+        Assert.Null(state.IdRaw);                       // IdRaw resta la corrente in trasmissione
+        Assert.Equal(h.Radio.IdRxMeter, state.IdRxRaw);
+        Assert.Equal(1, state.DcSample);
     }
 }

@@ -167,6 +167,42 @@ public static class Ft991
     /// <summary>RM8 grezzo → volt (tabella Hamlib a due punti, da verificare).</summary>
     public static double SupplyVolts(int raw) => raw * VddCal[1].Value / VddCal[1].Raw;
 
+    // ------------------------------------------------------------------ AGC
+
+    public const int AgcDelayMin = 20, AgcDelayMax = 4000, AgcDelayStep = 20;
+
+    /// <summary>GT0 → menu del tempo di intervento: 1 FAST (EX001), 2 MID (EX002), 3 SLOW (EX003), 0 con AGC spento. Vale anche per AUTO (4-6).</summary>
+    public static int AgcSlot(int? gt0) => gt0 switch { 1 or 4 => 1, 2 or 5 => 2, 3 or 6 => 3, _ => 0 };
+
+    /// <summary>Comando del tempo di intervento dell'AGC, es. (1, 300) → "EX0010300;": 20–4000 ms a passi di 20.</summary>
+    public static string SetAgcDelay(int slot, int ms)
+    {
+        if (slot is < 1 or > 3) throw new ArgumentOutOfRangeException(nameof(slot));
+        ms = Math.Clamp((int)Math.Round(ms / (double)AgcDelayStep) * AgcDelayStep, AgcDelayMin, AgcDelayMax);
+        return $"EX{slot:D3}{ms:D4};";
+    }
+
+    // ------------------------------------------------------------------ scale dello strumento a lancetta
+
+    /// <summary>Watt → posizione grezza RM5 (0-255), l'inverso di PowerWatts.</summary>
+    public static double RawFromWatts(double w) => Inverse(PowerCal, w);
+    /// <summary>ROS → posizione grezza RM6.</summary>
+    public static double RawFromSwr(double ratio) => Inverse(SwrCal, ratio);
+    /// <summary>dB rispetto a S9 → posizione grezza SM0.</summary>
+    public static double RawFromSDb(double db) => Inverse(StrCal, db);
+
+    private static double Inverse((int Raw, double Value)[] table, double value)
+    {
+        if (value <= table[0].Value) return table[0].Raw;
+        for (var i = 1; i < table.Length; i++)
+        {
+            var (r0, v0) = table[i - 1];
+            var (r1, v1) = table[i];
+            if (value <= v1) return r0 + (r1 - r0) * (value - v0) / (v1 - v0);
+        }
+        return table[^1].Raw;
+    }
+
     /// <summary>Pitch CW: `KPnn;` con nn 00-75 = 300-1050 Hz a passi di 10 Hz (manuale CAT 1711-D).</summary>
     public static int CwPitchHz(int raw) => 300 + 10 * Math.Clamp(raw, 0, 75);
 

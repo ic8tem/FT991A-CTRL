@@ -39,6 +39,15 @@ public partial class MainWindow : Window
     private bool _wantConnected;
     private int _reconnectAttempts;
 
+    // Efficienza del finale: misura, storico su file e avviso sotto il 20%
+    private readonly EfficiencyMeter _efficiency = new();
+    private readonly EfficiencyLog _efficiencyLog = new(AppSettings.EfficiencyPath);
+    private EfficiencyAlert? _efficiencyAlert;
+    private bool _efficiencyMuted;
+
+    private RadioPoller? _poller;
+    private int _agcSlot;      // AGC a cui si riferisce lo slider del tempo: 1 FAST, 2 MID, 3 SLOW, 0 nessuno
+
     private CwWindow? _cw;
     private LogWindow? _log;
     private MenuWindow? _menu;
@@ -107,6 +116,15 @@ public partial class MainWindow : Window
             _traffic.Added += t => { if (t.Kind == CatTrafficKind.Error) FileLog.Error("CAT", t.Text); };
         }
         catch (Exception ex) { ShowStatus("Log degli errori non disponibile: " + ex.Message, true); }
+
+        _efficiency.Completed += r =>
+        {
+            try { _efficiencyLog.Append(r); }
+            catch (Exception ex) { ShowStatus("Storico dell'efficienza non scritto: " + ex.Message, true, ex); }
+        };
+        _efficiency.Low += ShowEfficiencyAlert;
+        Needle.TxScaleChanged += v => { _settings.NeedleTx = v; Needle.Update(_state); };
+        ApplyInstrumentSettings();
 
         UpdatePortInfo();
         UpdateTitle();
@@ -323,6 +341,7 @@ public partial class MainWindow : Window
         var cts = new CancellationTokenSource();
         _pollCts = cts;
         var poller = new RadioPoller(_cat) { Interval = TimeSpan.FromMilliseconds(_settings.PollMs) };
+        _poller = poller;
         poller.StateUpdated += s => Dispatcher.InvokeAsync(() => { if (!cts.IsCancellationRequested) Apply(s); });
         _ = Task.Run(() => poller.RunAsync(cts.Token));
     }
@@ -352,6 +371,10 @@ public partial class MainWindow : Window
             _cw?.UpdateRadio(null, false);
             TxBadge.Visibility = TxBBadge.Visibility = SwrAlarm.Visibility = Visibility.Collapsed;
             DcText.Text = "—";
+            _efficiency.Reset();
+            ShowEfficiency(false);
+            Needle.Update(null);
+            SetAgcSlot(0, null);
             PttButton.ClearValue(BackgroundProperty);
             UpdateTitle();
             if (!StatusText.Text.StartsWith("Errore", StringComparison.Ordinal)) ShowStatus("CAT disconnesso.");
@@ -417,6 +440,9 @@ public partial class MainWindow : Window
             AlcBar.Value = s.AlcRaw ?? 0;
             AlcText.Text = s.Tx && s.AlcRaw is int alc ? alc.ToString(CultureInfo.InvariantCulture) : "—";
             DcText.Text = Ft991.DcLabel(s.VddRaw, s.Tx ? s.IdRaw : null);
+            _efficiency.Update(s, DateTime.UtcNow);
+            ShowEfficiency(s.Tx);
+            if (_settings.Needle) Needle.Update(s);
             // Allarme indicativo: RM6 grezzo ≥ 100 ≈ ROS 2,2:1 con la tabella Hamlib (da verificare).
             SwrAlarm.Visibility = s.Tx && s.SwrRaw >= 100 ? Visibility.Visible : Visibility.Collapsed;
 
@@ -428,6 +454,8 @@ public partial class MainWindow : Window
             }
             if (!Recently("PA0") && s.Preamp is int pa && pa is >= 0 and <= 2) PreampCombo.SelectedIndex = pa;
             if (!Recently("GT0") && s.Agc is int agc) AgcCombo.SelectedIndex = Math.Clamp(agc, 0, 4);
+            // il tempo si mostra appena la radio risponde per l'AGC scelto, mai quello dell'AGC precedente
+            if (!Recently("AGCT") && (s.AgcDelaySlot == AgcCombo.SelectedIndex || !Recently("GT0"))) SetAgcSlot(s.AgcDelaySlot, s.AgcDelay);
             if (s.ClarOffset is int clar) ClarText.Text = clar.ToString("+0;-0;0", CultureInfo.InvariantCulture);
 
             UpdateTitle();
@@ -562,8 +590,88 @@ public partial class MainWindow : Window
     {
         if (_updating || !IsLoaded || AgcCombo.SelectedIndex < 0) return;
         _userTouched["GT0"] = DateTime.UtcNow;
+        SetAgcSlot(0, null);        // il tempo del nuovo AGC si legge dalla radio
         Send($"GT0{AgcCombo.SelectedIndex};");
+        _poller?.RequestAgc();
     }
+
+    // ------------------------------------------------------------------ tempo di intervento dell'AGC (EX001-003)
+
+    /// <summary>Mostra il tempo dell'AGC in uso; senza un valore letto dalla radio lo slider resta spento.</summary>
+    private void SetAgcSlot(int slot, int? ms)
+    {
+        var known = slot is >= 1 and <= 3 && ms is not null;
+        _agcSlot = known ? slot : 0;
+        AgcTimeSlider.IsEnabled = known;
+        AgcTimeLabel.Text = known ? slot switch { 1 => "FAST", 2 => "MID", _ => "SLOW" } : "t";
+        AgcTimeSlider.ToolTip = known
+            ? $"Tempo di intervento dell'AGC {AgcTimeLabel.Text} (menu {slot:D3}): da 20 a 4000 ms. Resta memorizzato nella radio."
+            : "Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)";
+        var was = _updating;
+        _updating = true;
+        if (known) AgcTimeSlider.Value = Math.Clamp(ms!.Value, Ft991.AgcDelayMin, Ft991.AgcDelayMax);
+        _updating = was;
+        AgcTimeText.Text = known ? $"{ms} ms" : AgcCombo.SelectedIndex == 0 ? "OFF" : "—";
+    }
+
+    private void AgcTime_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+    {
+        if (_updating || !IsLoaded || !_cat.IsConnected || _agcSlot == 0) return;
+        var ms = (int)Math.Round(e.NewValue);
+        AgcTimeText.Text = $"{ms} ms";
+        QueueSet("AGCT", Ft991.SetAgcDelay(_agcSlot, ms));
+    }
+
+    // ------------------------------------------------------------------ strumento a lancetta ed efficienza del finale
+
+    private void ApplyInstrumentSettings()
+    {
+        _efficiency.ManualRxAmps = _settings.RxAmps;
+        _efficiency.AlarmMinWatts = _settings.EfficiencyMinWatts;
+        Needle.TxScale = _settings.NeedleTx;
+        Needle.Visibility = _settings.Needle ? Visibility.Visible : Visibility.Collapsed;
+        Width = _settings.Needle ? 1170 : 940;
+        if (_settings.Needle) Needle.Update(_state);
+    }
+
+    /// <summary>In trasmissione la misura in corso, in ricezione quella dell'ultima trasmissione (attenuata).</summary>
+    private void ShowEfficiency(bool tx)
+    {
+        if (_efficiency.Percent is double p)
+        {
+            EffText.Text = $"{p:0}%";
+            EffText.Foreground = EfficiencyColor.For(p);
+            EffText.Opacity = tx ? 1 : 0.7;
+        }
+        else
+        {
+            EffText.Text = "—";
+            EffText.Foreground = (Brush)FindResource("DimBrush");
+            EffText.Opacity = 1;
+        }
+        var lines = "Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\n" +
+                    "Verde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.";
+        if (_efficiency.RxWatts is double rx) lines += $"\nRicezione: {rx:0.0} W";
+        if (_efficiency.FinalWatts is double f) lines += $" · finale: {f:0} W";
+        EffText.ToolTip = lines;
+    }
+
+    private void ShowEfficiencyAlert(double percent, double watts)
+    {
+        FileLog.Shared?.Note($"Efficienza del finale {percent:0}% con {watts:0} W");
+        if (!_settings.EfficiencyAlarm || _efficiencyMuted || _efficiencyAlert is not null || _closing) return;
+        var w = new EfficiencyAlert(percent, watts) { Owner = this };
+        _efficiencyAlert = w;
+        w.Closed += async (_, _) =>
+        {
+            _efficiencyAlert = null;
+            _efficiencyMuted |= w.Mute;
+            if (w.HistoryRequested) await OpenSettingsAsync(this, history: true);
+        };
+        w.Show();
+    }
+
+    private async void Efficiency_Click(object sender, MouseButtonEventArgs e) => await OpenSettingsAsync(this, history: true);
 
     private void Band_Click(object sender, RoutedEventArgs e)
     {
@@ -668,13 +776,14 @@ public partial class MainWindow : Window
 
     private async void OpenSettings_Click(object sender, RoutedEventArgs e) => await OpenSettingsAsync(this);
 
-    private async Task OpenSettingsAsync(Window owner)
+    private async Task OpenSettingsAsync(Window owner, bool history = false)
     {
-        var w = new SettingsWindow(_settings, _cat.IsConnected) { Owner = owner };
+        var w = new SettingsWindow(_settings, _cat.IsConnected, _efficiencyLog, history) { Owner = owner };
         if (w.ShowDialog() != true) return;
         if (FileLog.Shared is { } log) log.Level = _settings.FileLog;
         if (FileLog.Errors is { } errors) errors.Enabled = _settings.ErrorLog;
         if (!_settings.AutoReconnect && _reconnectTimer.IsEnabled) { StopReconnect(); ShowStatus("Riconnessione automatica disattivata."); }
+        ApplyInstrumentSettings();
         UpdatePortInfo();
         await RestartServicesAsync();
         if (_cat.IsConnected) StartPolling();   // nuovo intervallo di lettura

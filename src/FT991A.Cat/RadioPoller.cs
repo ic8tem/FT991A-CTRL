@@ -14,6 +14,8 @@ public sealed class RadioState
     public int? SwrRaw;     // RM6, 0-255 (poco affidabile su VHF/UHF)
     public int? AlcRaw;     // RM4, 0-255
     public int? IdRaw;      // RM7, corrente assorbita (solo in TX)
+    public int? IdRxRaw;    // RM7 letto in ricezione (per l'efficienza del finale)
+    public long DcSample;   // cresce a ogni lettura riuscita di tensione e corrente insieme
     public int? VddRaw;     // RM8, tensione di alimentazione
     public int? AfGain;     // AG0, 0-255
     public int? RfGain;     // RG0, 0-255
@@ -27,6 +29,8 @@ public sealed class RadioState
 
     // Filtri (gruppo letto ogni 10 cicli)
     public int? Agc;        // GT0: 0 OFF, 1 FAST, 2 MID, 3 SLOW, 4-6 AUTO
+    public int? AgcDelay;   // EX001/002/003: tempo in ms dell'AGC in uso
+    public int AgcDelaySlot;// a quale AGC si riferisce AgcDelay: 1 FAST, 2 MID, 3 SLOW, 0 nessuno
     public int? Width;      // SH0: indice 00-21
     public int? Shift;      // IS0: ±1200 Hz
     public bool? Nar;       // NA0
@@ -78,7 +82,12 @@ public sealed class RadioPoller
     /// <summary>Con la radio muta, ogni quanto si riprova con un solo <c>FA;</c>.</summary>
     public TimeSpan NoReplyRetry { get; set; } = TimeSpan.FromSeconds(2);
 
+    private int _agcRequested;
+
     public RadioPoller(CatController cat) => _cat = cat;
+
+    /// <summary>Rilegge AGC e tempo di intervento al prossimo ciclo (dopo un cambio dal programma).</summary>
+    public void RequestAgc() => Interlocked.Exchange(ref _agcRequested, 1);
 
     public async Task RunAsync(CancellationToken ct)
     {
@@ -135,14 +144,15 @@ public sealed class RadioPoller
                     s.PoRaw = 0; s.AlcRaw = 0; s.IdRaw = null;
                 }
 
-                // Alimentazione: in TX ogni 3 cicli tensione e corrente, in RX la tensione ogni 10 cicli.
-                if (s.Tx && cycle % 3 == 1)
+                // Alimentazione, tensione e corrente: in TX ogni 3 cicli, in RX ogni 10.
+                if (cycle % (s.Tx ? 3 : 10) == 1)
                 {
-                    s.IdRaw = Ft991.ParseInt(await Q("RM7;", s, ct), "RM7", 3) ?? s.IdRaw;
-                    s.VddRaw = Ft991.ParseInt(await Q("RM8;", s, ct), "RM8", 3) ?? s.VddRaw;
+                    var id = Ft991.ParseInt(await Q("RM7;", s, ct), "RM7", 3);
+                    var vdd = Ft991.ParseInt(await Q("RM8;", s, ct), "RM8", 3);
+                    if (s.Tx) s.IdRaw = id ?? s.IdRaw; else s.IdRxRaw = id ?? s.IdRxRaw;
+                    s.VddRaw = vdd ?? s.VddRaw;
+                    if (id is not null && vdd is not null) s.DcSample++;
                 }
-                else if (!s.Tx && cycle % 10 == 1)
-                    s.VddRaw = Ft991.ParseInt(await Q("RM8;", s, ct), "RM8", 3) ?? s.VddRaw;
 
                 if (cycle % 3 == 0)
                 {
@@ -165,9 +175,16 @@ public sealed class RadioPoller
                     s.KeySpeed = Ft991.ParseInt(await Q("KS;", s, ct), "KS") ?? s.KeySpeed;
                 }
 
-                if (cycle % 10 == 4)
+                if (cycle % 10 == 4 || Interlocked.Exchange(ref _agcRequested, 0) != 0)
                 {
                     s.Agc = Ft991.ParseInt(await Q("GT0;", s, ct), "GT0") ?? s.Agc;
+                    var slot = Ft991.AgcSlot(s.Agc);
+                    var delay = slot == 0 ? null : Ft991.ParseInt(await Q($"EX{slot:D3};", s, ct), $"EX{slot:D3}");
+                    if (delay is not null || slot != s.AgcDelaySlot) { s.AgcDelay = delay; s.AgcDelaySlot = slot; }
+                }
+
+                if (cycle % 10 == 4)
+                {
                     s.Width = Ft991.ParseInt(await Q("SH0;", s, ct), "SH0") ?? s.Width;
                     s.Shift = Ft991.ParseSigned(await Q("IS0;", s, ct), "IS0") ?? s.Shift;
                     s.Nar = Bool(await Q("NA0;", s, ct), "NA0") ?? s.Nar;

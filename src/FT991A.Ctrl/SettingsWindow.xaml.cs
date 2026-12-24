@@ -20,11 +20,19 @@ public partial class SettingsWindow : Window
     };
 
     private readonly AppSettings _settings;
+    private readonly EfficiencyLog _log;
 
-    public SettingsWindow(AppSettings settings, bool radioConnected)
+    public SettingsWindow(AppSettings settings, bool radioConnected, EfficiencyLog log, bool history = false)
     {
         InitializeComponent();
         _settings = settings;
+        _log = log;
+        NeedleBox.IsChecked = settings.Needle;
+        EffAlarmBox.IsChecked = settings.EfficiencyAlarm;
+        EffMinBox.Text = settings.EfficiencyMinWatts.ToString("0", CultureInfo.InvariantCulture);
+        RxAmpsBox.Text = settings.RxAmps.ToString("0.##", CultureInfo.GetCultureInfo("it-IT"));
+        LoadEfficiency();
+        if (history) Pages.SelectedItem = EfficiencyPage;
 
         foreach (var baud in new[] { 4800, 9600, 19200, 38400 }) BaudCombo.Items.Add(baud);
         BaudCombo.SelectedItem = settings.Baud;
@@ -88,6 +96,11 @@ public partial class SettingsWindow : Window
         if (!int.TryParse(RigctlPortBox.Text, NumberStyles.None, CultureInfo.InvariantCulture, out var rport) || rport is < 1024 or > 65535)
         { ErrorText.Text = "Porta rigctld: da 1024 a 65535"; return; }
 
+        if (!int.TryParse(EffMinBox.Text, NumberStyles.None, CultureInfo.InvariantCulture, out var effMin) || effMin is < 5 or > 100)
+        { ErrorText.Text = "Avviso di efficienza: da 5 a 100 W"; return; }
+        if (!double.TryParse(RxAmpsBox.Text.Trim().Replace(',', '.'), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var rxAmps) || rxAmps > 5)
+        { ErrorText.Text = "Corrente in ricezione: da 0 a 5 A"; return; }
+
         var b1 = Bridge1Port.Text.Trim().ToUpperInvariant();
         var b2 = Bridge2Port.Text.Trim().ToUpperInvariant();
         var radioPort = PortCombo.SelectedItem as string ?? _settings.Port;
@@ -96,6 +109,10 @@ public partial class SettingsWindow : Window
         if (on1 && on2 && b1 == b2) { ErrorText.Text = "I due ponti devono usare porte diverse"; return; }
         if ((on1 && b1 == radioPort) || (on2 && b2 == radioPort)) { ErrorText.Text = "Un ponte non può usare la porta della radio"; return; }
 
+        _settings.Needle = NeedleBox.IsChecked == true;
+        _settings.EfficiencyAlarm = EffAlarmBox.IsChecked == true;
+        _settings.EfficiencyMinWatts = effMin;
+        _settings.RxAmps = rxAmps;
         _settings.Port = radioPort;
         _settings.Baud = BaudCombo.SelectedItem is int baud ? baud : 38400;
         _settings.RtsCts = RtsCombo.SelectedIndex == 1;
@@ -113,6 +130,54 @@ public partial class SettingsWindow : Window
         Store(_settings.Bridges[1], on2, b2, Bridge2Ptt);
         _settings.Save();
         DialogResult = true;
+    }
+
+    // ---- Efficienza del finale -------------------------------------------------------------------------
+
+    /// <summary>Riga della tabella dello storico.</summary>
+    public sealed record EfficiencyRow(EfficiencyRecord Record)
+    {
+        public string When => Record.Utc.ToString("dd/MM/yy HH:mm:ss", CultureInfo.InvariantCulture);
+        public string Band => Ft991.BandName(Record.Hz);
+        public string Mode => Ft991.ModeName(Record.Mode);
+        public string Rf => $"{Record.RfWatts:0}";
+        public string Final => $"{Record.FinalWatts:0}";
+        public string Volts => $"{Record.Volts:0.0}";
+        public string Amps => $"{Record.Amps:0.0}";
+        public string Swr => Record.Swr is double s ? $"{s:0.0}" : "—";
+        public string Eff => $"{Record.Percent:0}%";
+        public Brush Color => EfficiencyColor.For(Record.Percent);
+    }
+
+    private void LoadEfficiency()
+    {
+        try
+        {
+            var data = _log.Load();
+            EffPlot.Show(data);
+            EffGrid.ItemsSource = data.Reverse().Select(r => new EfficiencyRow(r)).ToList();
+            EffFileButton.IsEnabled = data.Count > 0;
+            if (data.Count == 0) { EffSummary.Text = "Nessuna trasmissione misurata finora."; return; }
+            var month = data.Where(r => r.Utc > DateTime.UtcNow.AddDays(-30)).ToList();
+            EffSummary.Text = $"{data.Count} trasmissioni · media {data.Average(r => r.Percent):0}%" +
+                (month.Count > 0 ? $" · ultimi 30 giorni {month.Average(r => r.Percent):0}%" : "") +
+                $" · minima {data.Min(r => r.Percent):0}%";
+        }
+        catch (Exception ex) { EffSummary.Text = "Storico non leggibile: " + ex.Message; }
+    }
+
+    private void EffFile_Click(object sender, RoutedEventArgs e)
+    {
+        try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(_log.FilePath) { UseShellExecute = true }); }
+        catch (Exception ex) { ErrorText.Text = ex.Message; }
+    }
+
+    private void EffClear_Click(object sender, RoutedEventArgs e)
+    {
+        if (MessageBox.Show(this, "Cancellare tutto lo storico dell'efficienza? Non si può recuperare.", Title,
+                MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+        try { _log.Clear(); } catch (Exception ex) { ErrorText.Text = ex.Message; }
+        LoadEfficiency();
     }
 
     private void OpenLogs_Click(object sender, RoutedEventArgs e)

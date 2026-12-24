@@ -1,11 +1,15 @@
 <Window x:Class="FT991A.Ctrl.SettingsWindow"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- Icon="app.ico" Title="FT-991A CTRL — Impostazioni" Width="560" SizeToContent="Height" ResizeMode="NoResize"
+ xmlns:local="clr-namespace:FT991A.Ctrl"
+ Icon="app.ico" Title="FT-991A CTRL — Impostazioni" Width="620" SizeToContent="Height" ResizeMode="NoResize"
  Background="{StaticResource WindowBrush}" Foreground="{StaticResource TextBrush}"
  FontFamily="Segoe UI" FontSize="12" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
  <StackPanel Margin="10">
 
+  <TabControl x:Name="Pages" MinHeight="330" Margin="0,0,0,8">
+  <TabItem Header="Radio">
+  <StackPanel>
   <!-- Radio -->
   <Border Background="{StaticResource PanelBrush}" CornerRadius="6" Padding="10,6" Margin="0,0,0,8">
    <Grid>
@@ -51,6 +55,10 @@
    </Grid>
   </Border>
 
+  </StackPanel>
+  </TabItem>
+  <TabItem Header="Audio CW">
+  <StackPanel>
   <!-- Audio -->
   <Border Background="{StaticResource PanelBrush}" CornerRadius="6" Padding="10,6" Margin="0,0,0,8">
    <Grid>
@@ -86,6 +94,10 @@
    </Grid>
   </Border>
 
+  </StackPanel>
+  </TabItem>
+  <TabItem Header="Altri programmi">
+  <StackPanel>
   <!-- rigctld -->
   <Border Background="{StaticResource PanelBrush}" CornerRadius="6" Padding="10,6" Margin="0,0,0,8">
    <StackPanel>
@@ -121,6 +133,61 @@
                Text="Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato."/>
    </StackPanel>
   </Border>
+
+  </StackPanel>
+  </TabItem>
+
+  <!-- Strumento a lancetta, efficienza del finale e storico -->
+  <TabItem x:Name="EfficiencyPage" Header="Strumenti ed efficienza">
+  <StackPanel>
+   <CheckBox x:Name="NeedleBox" Content="Strumento a lancetta nella finestra principale"
+             ToolTip="S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga."/>
+   <TextBlock Text="EFFICIENZA DEL FINALE" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" Margin="0,8,0,2"/>
+   <StackPanel Orientation="Horizontal">
+    <CheckBox x:Name="EffAlarmBox" Content="Avvisa sotto il 20%, solo da"/>
+    <TextBox x:Name="EffMinBox" Width="40" Margin="4,2" VerticalAlignment="Center" ToolTip="A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W"/>
+    <TextBlock Text="W in su" Style="{StaticResource Lbl}"/>
+    <TextBlock Text="Corrente in ricezione" Style="{StaticResource Lbl}" Margin="18,0,0,0"/>
+    <TextBox x:Name="RxAmpsBox" Width="40" Margin="4,2" VerticalAlignment="Center"
+             ToolTip="0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8"/>
+    <TextBlock Text="A  (0 = dalla radio)" Style="{StaticResource Lbl}"/>
+   </StackPanel>
+   <TextBlock TextWrapping="Wrap" Style="{StaticResource Lbl}" Margin="0,4,0,4"
+              Text="Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib)."/>
+   <local:EfficiencyPlot x:Name="EffPlot" Height="96" ToolTip="Ultime 200 trasmissioni, la più recente a destra"/>
+   <DataGrid x:Name="EffGrid" Height="170" Margin="0,4,0,0" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
+             Background="#0E141A" RowBackground="#0E141A" AlternatingRowBackground="#121A21" Foreground="#CFE3DA"
+             BorderThickness="0" GridLinesVisibility="None">
+    <DataGrid.ColumnHeaderStyle>
+     <Style TargetType="DataGridColumnHeader">
+      <Setter Property="Background" Value="#1A242D"/><Setter Property="Foreground" Value="#9FB3AA"/>
+      <Setter Property="Padding" Value="6,3"/><Setter Property="BorderThickness" Value="0"/>
+     </Style>
+    </DataGrid.ColumnHeaderStyle>
+    <DataGrid.Columns>
+     <DataGridTextColumn Header="UTC" Binding="{Binding When}" SortMemberPath="Record.Utc" Width="112"/>
+     <DataGridTextColumn Header="Banda" Binding="{Binding Band}" Width="54"/>
+     <DataGridTextColumn Header="Modo" Binding="{Binding Mode}" Width="64"/>
+     <DataGridTextColumn Header="RF W" Binding="{Binding Rf}" SortMemberPath="Record.RfWatts" Width="50"/>
+     <DataGridTextColumn Header="Finale W" Binding="{Binding Final}" SortMemberPath="Record.FinalWatts" Width="62"/>
+     <DataGridTextColumn Header="V" Binding="{Binding Volts}" SortMemberPath="Record.Volts" Width="44"/>
+     <DataGridTextColumn Header="A" Binding="{Binding Amps}" SortMemberPath="Record.Amps" Width="44"/>
+     <DataGridTextColumn Header="ROS" Binding="{Binding Swr}" SortMemberPath="Record.Swr" Width="42"/>
+     <DataGridTextColumn Header="Efficienza" Binding="{Binding Eff}" SortMemberPath="Record.Percent" Width="*">
+      <DataGridTextColumn.ElementStyle>
+       <Style TargetType="TextBlock"><Setter Property="Foreground" Value="{Binding Color}"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="Margin" Value="4,0"/></Style>
+      </DataGridTextColumn.ElementStyle>
+     </DataGridTextColumn>
+    </DataGrid.Columns>
+   </DataGrid>
+   <DockPanel Margin="0,4,0,0">
+    <Button DockPanel.Dock="Right" Content="Cancella storico…" Click="EffClear_Click"/>
+    <Button DockPanel.Dock="Right" x:Name="EffFileButton" Content="Apri il file" Click="EffFile_Click" ToolTip="File di testo con «;»: si apre con Excel"/>
+    <TextBlock x:Name="EffSummary" Style="{StaticResource Lbl}" TextWrapping="Wrap"/>
+   </DockPanel>
+  </StackPanel>
+  </TabItem>
+  </TabControl>
 
   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
    <TextBlock x:Name="ErrorText" Foreground="{StaticResource WarnBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>

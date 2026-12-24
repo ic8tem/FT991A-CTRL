@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>FT991A.Ctrl</RootNamespace>
     <AssemblyName>FT991A-CTRL</AssemblyName>
-    <Version>0.2.0</Version>
+    <Version>0.4.0</Version>
     <Product>FT991A-CTRL</Product>
     <Authors>IC8TEM</Authors>
     <Copyright>Copyright (C) 2026 IC8TEM · GPL-3.0-or-later</Copyright>

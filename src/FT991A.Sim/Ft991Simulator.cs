@@ -24,6 +24,7 @@ public sealed partial class Ft991Simulator
     public int SwrMeter { get; set; } = 20;     // RM6
     public int AlcMeter { get; set; } = 40;     // RM4
     public int IdMeter { get; set; } = 98;      // RM7 (≈ 9 A)
+    public int IdRxMeter { get; set; } = 16;    // RM7 in ricezione (≈ 1,5 A)
     public int VddMeter { get; set; } = 192;    // RM8 (≈ 13,8 V)
     public int AfGain { get; set; } = 80;       // AG0, 0-255
     public int RfGain { get; set; } = 255;      // RG0, 0-255
@@ -93,7 +94,7 @@ public sealed partial class Ft991Simulator
                     '4' => $"RM4{Clamp255(AlcMeter):D3}000;",
                     '5' => $"RM5{Clamp255(PoMeter):D3}000;",
                     '6' => $"RM6{Clamp255(SwrMeter):D3}000;",
-                    '7' => $"RM7{Clamp255(IdMeter):D3}000;",
+                    '7' => $"RM7{Clamp255(Tx != 0 ? IdMeter : IdRxMeter):D3}000;",
                     '8' => $"RM8{Clamp255(VddMeter):D3}000;",
                     >= '1' and <= '8' => $"RM{p}000000;",
                     _ => "?;",
@@ -238,6 +239,8 @@ public sealed partial class Ft991Simulator
         foreach (var item in FT991A.Ctrl.Cat.Ft991Menu.Items)
             menu[item.Number] = item.Digits == 0 ? "D00000" : new string('0', item.Digits);
         menu[1] = "0300";    // AGC FAST DELAY 300 ms
+        menu[2] = "0700";    // AGC MID DELAY
+        menu[3] = "3000";    // AGC SLOW DELAY
         menu[31] = "3";      // CAT RATE: 0=4800 1=9600 2=19200 3=38400 (configurazione dell'utente)
         menu[32] = "1";      // CAT TOT
         menu[33] = "0";      // CAT RTS
