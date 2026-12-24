@@ -18,6 +18,8 @@
    <Button DockPanel.Dock="Right" Content="MENU" Click="OpenMenu_Click" ToolTip="Legge tutti i menu EX001–153 (sola lettura)"/>
    <Button DockPanel.Dock="Right" Content="⚙ Impostazioni" Click="OpenSettings_Click"
            ToolTip="Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali"/>
+   <Button DockPanel.Dock="Right" Content="♥ Ko-fi" Click="OpenLink_Click" Tag="https://ko-fi.com/ic8tem" ToolTip="https://ko-fi.com/ic8tem"/>
+   <Button DockPanel.Dock="Right" Content="GitHub" Click="OpenLink_Click" Tag="https://github.com/ic8tem/FT991A-CTRL" ToolTip="https://github.com/ic8tem/FT991A-CTRL"/>
    <TextBlock DockPanel.Dock="Right" x:Name="CatStatus" Text="● DISCONNESSO" Foreground="{StaticResource WarnBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
   </DockPanel>
 

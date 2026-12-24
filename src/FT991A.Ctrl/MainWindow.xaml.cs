@@ -659,6 +659,13 @@ public partial class MainWindow : Window
 
     // ------------------------------------------------------------------ finestre
 
+    /// <summary>Pulsanti GitHub e Ko-fi: aprono nel browser l'indirizzo scritto nel Tag.</summary>
+    private void OpenLink_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement { Tag: string url }) return;
+        try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true }); } catch { }
+    }
+
     private async void OpenSettings_Click(object sender, RoutedEventArgs e) => await OpenSettingsAsync(this);
 
     private async Task OpenSettingsAsync(Window owner)
