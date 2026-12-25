@@ -1,0 +1,340 @@
+# FT991A-CTRL - sv - chiave italiana<TAB>traduzione
+Decoder	Avkodare
+DeepCW: rete neurale, più precisa, circa 2 s di ritardo. Classico: immediato.	DeepCW: neuralt nät, noggrannare, cirka 2 s fördröjning. Klassisk: omedelbar.
+Classico	Klassisk
+Aggancio	Följning
+Il decoder segue il segnale più vicino al pitch, entro ±100 Hz, senza toccare la radio	Avkodaren följer signalen närmast pitch, inom ±100 Hz, utan att röra radion
+Velocità, rapporto linea/punto e peso misurati dal decoder classico	Hastighet, förhållande streck/punkt och vikt, uppmätta av den klassiska avkodaren
+Audio…	Ljud…
+Driver e scheda audio (Impostazioni)	Ljuddrivrutin och ljudkort (Inställningar)
+✕ Pulisci	✕ Rensa
+Svuota testo e cascata (Ctrl+Canc)	Tömmer texten och vattenfallet (Ctrl+Del)
+Clic: QSY su quel segnale · rotella: secondi visibili · Ctrl+rotella: intensità · Maiusc+rotella: bianco	Klick: QSY till den signalen · mushjul: synliga sekunder · Ctrl+mushjul: intensitet · Skift+mushjul: vitt
+Pitch CW della radio (comando KP) e frequenza su cui lavora il decoder	Radions CW-pitch (kommando KP) och frekvensen som avkodaren arbetar på
+Livello dell'audio in ingresso (dBFS)	Nivå på inkommande ljud (dBFS)
+FT-991A CTRL — Efficienza del finale bassa	FT-991A CTRL — Låg verkningsgrad i slutsteget
+Non avvisare più fino alla prossima apertura del programma	Varna inte igen förrän programmet öppnas nästa gång
+Storico…	Historik…
+Chiudi	Stäng
+FT-991A CTRL — Log CAT e test	FT-991A CTRL — CAT-logg och tester
+Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori	Skickar 1000 FA;-läsningar i följd och räknar rätta svar, tidsgränser och fel
+Comando	Kommando
+Esempio: IF;  EX031;  MG;	Exempel: IF;  EX031;  MG;
+Leggi	Läs
+Invia e attende la risposta con lo stesso prefisso	Skickar och väntar på svaret med samma prefix
+Imposta	Ställ in
+Invia senza attendere risposta (comandi di impostazione)	Skickar utan att vänta på svar (inställningskommandon)
+Istantanea A	Ögonblicksbild A
+Legge (solo lettura) tutti i menu EX001-EX153 e i livelli principali	Läser (skrivskyddat) alla menyer EX001-EX153 och de viktigaste nivåerna
+Istantanea B e confronta	Ögonblicksbild B och jämför
+Studio DT GAIN: istantanea A → cambia DT GAIN sulla radio → istantanea B	Studie av DT GAIN: ögonblicksbild A → ändra DT GAIN på radion → ögonblicksbild B
+Scorrimento automatico	Automatisk rullning
+Nascondi traffico normale (solo errori e scarti)	Dölj normal trafik (endast fel och kasserat)
+Copia	Kopiera
+Pulisci	Rensa
+Connetti	Anslut
+Finestra CW decoder indipendente	Fristående fönster för CW-avkodaren
+Legge tutti i menu EX001–153 (sola lettura)	Läser alla menyer EX001–153 (endast läsning)
+⚙ Impostazioni	⚙ Inställningar
+Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CAT-port och hastighet, rigctld-server, spegling av CAT till virtuella COM-portar
+● DISCONNESSO	● FRÅNKOPPLAD
+Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Frekvens i kHz (t.ex. 14074 eller 144300,5) + Enter = VFO A · Skift+Enter = VFO B
+Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Mushjul: 100 Hz · Skift+mushjul: 10 Hz · Ctrl+mushjul: 1 kHz
+In split la radio trasmette sul VFO B	Vid split sänder radion på VFO B
+Rotella: sintonia del VFO B	Mushjul: avstämning av VFO B
+Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Lyssning på VFO A, sändning på VFO B (FT3; / FT2;)
+VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz och SPLIT
+VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz och SPLIT
+Copia VFO A in VFO B (AB;)	Kopierar VFO A till VFO B (AB;)
+Copia VFO B in VFO A (BA;)	Kopierar VFO B till VFO A (BA;)
+Scambia VFO A e B (SV;)	Byter plats på VFO A och B (SV;)
+Potenza in uscita in watt (RM5 convertito con la tabella Hamlib), fondo scala 100 W	Uteffekt i watt (RM5 omräknat med Hamlib-tabellen), fullt utslag 100 W
+Barra: RM6 grezzo (0-255). Testo: ROS con la tabella Hamlib (FT-991, da verificare sul 991A); poco affidabile su VHF/UHF	Stapel: rått RM6 (0-255). Text: SWR enligt Hamlib-tabellen (FT-991, ska kontrolleras på 991A); föga tillförlitligt på VHF/UHF
+Valore grezzo RM4 (0-255)	Rått värde RM4 (0-255)
+Tensione di alimentazione (RM8) e corrente assorbita in trasmissione (RM7), con le tabelle Hamlib del FT-991: da verificare con un voltmetro e un amperometro	Matningsspänning (RM8) och strömförbrukning vid sändning (RM7) enligt Hamlib-tabellerna för FT-991: ska kontrolleras med voltmeter och amperemeter
+Efficienza RF	RF-verkningsgrad
+Riduzione digitale del rumore	Digital brusreducering
+Attenuatore 12 dB	Dämpsats 12 dB
+Filtro stretto	Smalt filter
+Preamplificatore (PA0)	Förförstärkare (PA0)
+FILTRI	FILTER
+Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)	Filterbredd (SH0, index 00-21: bredden i Hz beror på läget)
+IF shift (IS0) in Hz · doppio clic = 0	IF-shift (IS0) i Hz · dubbelklick = 0
+NB LIV	NB NIVÅ
+Livello noise blanker (NL0)	Nivå för noise blanker (NL0)
+DNR LIV	DNR NIVÅ
+Livello DNR (RL0)	DNR-nivå (RL0)
+Frequenza notch manuale (BP01) × 10 Hz	Frekvens för manuell notch (BP01) × 10 Hz
+Frequenza contour (CO01) in Hz	Contour-frekvens (CO01) i Hz
+Notch manuale (BP00)	Manuell notch (BP00)
+Notch automatico (BC0)	Automatisk notch (BC0)
+Shift a 0 Hz (IS0+0000)	Shift till 0 Hz (IS0+0000)
+Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Dubbelklick på SHIFT = 0. Bredden är index i menyn SH0: värdet i Hz beror på läget (SSB, CW, DATA).
+Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Effekt (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
+MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). DT GAIN har inget dokumenterat CAT-kommando: se LOG / TEST → Ögonblicksbild
+Livello processore (PL)	Processornivå (PL)
+Livello monitor (ML1)	Monitornivå (ML1)
+Guadagno VOX (VG)	VOX-förstärkning (VG)
+Ritardo VOX (VD) in ms	VOX-fördröjning (VD) i ms
+Processore di parola (PR0)	Talprocessor (PR0)
+Equalizzatore parametrico microfono (PR1)	Parametrisk mikrofonequalizer (PR1)
+MESSAGGI VOCALI	RÖSTMEDDELANDEN
+Riproduce le memorie del voice keyer (PB01–PB05). Le memorie CW non sono ancora gestite.	Spelar upp minnena i voice keyern (PB01–PB05). CW-minnen stöds inte ännu.
+Velocità keyer (KS) in WPM	Keyerns hastighet (KS) i WPM
+Keyer elettronico (KR)	Elektronisk keyer (KR)
+Allinea il segnale CW al pitch (ZI;)	Ställer in CW-signalen på pitch (ZI;)
+Clarifier in ricezione (RT)	Clarifier vid mottagning (RT)
+Clarifier in trasmissione (XT)	Clarifier vid sändning (XT)
+−10 Hz (RD) · Shift = −100 Hz	−10 Hz (RD) · Shift = −100 Hz
++10 Hz (RU) · Shift = +100 Hz	+10 Hz (RU) · Shift = +100 Hz
+Azzera il clarifier (RC;)	Nollställer clarifiern (RC;)
+MEMORIE	MINNEN
+VFO / memoria (VM;)	VFO / minne (VM;)
+Salva nel Quick Memory Bank (QI;)	Sparar i Quick Memory Bank (QI;)
+Richiama il Quick Memory Bank (QR;)	Hämtar Quick Memory Bank (QR;)
+TX1; / TX0; — il PTT viene sempre rilasciato alla chiusura	TX1; / TX0; — PTT släpps alltid när programmet stängs
+Trasmissione manuale (MX)	Manuell sändning (MX)
+Accordatore interno acceso/spento (AC001/AC000)	Inbyggd antennavstämmare på/av (AC001/AC000)
+Avvia la sintonia dell'accordatore (AC002;)	Startar antennavstämningen (AC002;)
+SWR ALTO	HÖGT SWR
+Premi Connetti (porta e velocità in ⚙ Impostazioni).	Tryck på Anslut (port och hastighet i ⚙ Inställningar).
+FT-991A CTRL — Menu EX001–153 (sola lettura)	FT-991A CTRL — Menyer EX001–153 (endast läsning)
+Leggi tutti	Läs alla
+Legge EX001–EX153 (solo comandi di lettura EXnnn;) attraverso la coda CAT	Läser EX001–EX153 (endast läskommandon EXnnn;) via CAT-kön
+Interrompi	Avbryt
+Filtro	Filter
+Numero, nome o valore (es. 033, CAT, DATA, MIC)	Nummer, namn eller värde (t.ex. 033, CAT, DATA, MIC)
+Solo cambiate	Endast ändrade
+Mostra solo le voci diverse dalla lettura precedente	Visar bara poster som skiljer sig från föregående läsning
+Salva…	Spara…
+Salva la tabella in un file di testo (TSV)	Sparar tabellen i en textfil (TSV)
+Copia la tabella visibile negli appunti (TSV, incollabile in Excel)	Kopierar den synliga tabellen till urklipp (TSV, kan klistras in i Excel)
+Sola lettura: la finestra non scrive mai i menu. Le voci in giallo sono cambiate rispetto alla lettura precedente (studio DT GAIN: leggi, cambia DT GAIN sulla radio, rileggi).	Endast läsning: fönstret skriver aldrig till menyerna. Gula poster har ändrats sedan föregående läsning (studie av DT GAIN: läs, ändra DT GAIN på radion, läs igen).
+Doppio clic su una riga: rilegge solo quella voce	Dubbelklick på en rad: läser bara den posten igen
+N.	Nr
+Voce	Post
+Valore	Värde
+Grezzo	Rått
+Prima	Förut
+Valori ammessi	Tillåtna värden
+FT-991A CTRL — Impostazioni	FT-991A CTRL — Inställningar
+Cambia subito in tutte le finestre, con OK	Ändras genast i alla fönster, med OK
+Lingua	Språk
+Radio	Radio
+RADIO	RADIO
+Porta CAT	CAT-port
+Enhanced COM Port del CP210x (non la Standard)	Enhanced COM Port på CP210x (inte Standard)
+Aggiorna elenco porte	Uppdatera portlistan
+Velocità	Hastighet
+Deve coincidere con il menu 031 CAT RATE	Måste stämma med meny 031 CAT RATE
+Deve essere coerente con il menu 033 CAT RTS della radio	Måste stämma med meny 033 CAT RTS på radion
+RTS off  (menu 033 = DISABLE)	RTS off  (meny 033 = DISABLE)
+RTS/CTS  (menu 033 = ENABLE)	RTS/CTS  (meny 033 = ENABLE)
+Lettura stato ogni	Läs status var
+ms  (50–2000; 150 consigliato)	ms  (50–2000; 150 rekommenderas)
+Connetti all'avvio	Anslut vid start
+Riconnetti da solo se la porta sparisce	Anslut igen automatiskt om porten försvinner
+Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna	USB-kabeln urdragen eller radion av: nytt försök var 3 s tills porten är tillbaka
+Log su file	Loggfil
+File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni	Dagliga filer i %AppData%\FT991A-CTRL\logs, sparas i 14 dagar
+spento	av
+eventi ed errori (consigliato)	händelser och fel (rekommenderas)
+tutto il traffico (prove con la radio)	all trafik (tester med radion)
+Errori dettagliati	Detaljerade fel
+File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore\ncontesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.\nLo stesso errore ripetuto entro 60 s viene solo contato.	Separat fil errori-aaaammgg.log (30 dagar), aktiv oavsett vald nivå: för varje fel\nsammanhang (port, radio, frekvens, läge), undantag med stack och de senaste 40 CAT-ramarna.\nSamma fel inom 60 s räknas bara.
+Apri cartella	Öppna mapp
+Audio CW	CW-ljud
+AUDIO PER IL DECODER CW	LJUD FÖR CW-AVKODAREN
+MME  (il più compatibile)	MME  (mest kompatibel)
+WASAPI  (consigliato)	WASAPI  (rekommenderas)
+WDM-KS  (latenza minima, a volte capriccioso)	WDM-KS  (minsta fördröjning, ibland nyckfull)
+Ingresso RX	RX-ingång
+La scheda audio della radio si chiama «USB Audio CODEC»	Radions ljudkort heter ”USB Audio CODEC”
+Rileggi le schede audio	Läs in ljudkorten igen
+Scheda della radio	Radions ljudkort
+Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)	Väljer ljudkortet på samma USB-kabel som CAT-porten (sänder ingenting)
+Prova	Test
+Prova 5 s	Test 5 s
+Apre la scheda per 5 secondi e mostra il livello	Öppnar ljudkortet i 5 sekunder och visar nivån
+Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé.	USB-ljudets nivå ställs in på radion (meny 073 DATA OUT LEVEL). Med MME eller WASAPI kan samma ljudkort användas samtidigt av WSJT-X/JTDX; WDM-KS kan behålla det för sig själv.
+Altri programmi	Andra program
+SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)	RIGCTLD-SERVER  (WSJT-X · JTDX · MSHV)
+Attivo sulla porta	Aktiv på port
+accetta anche da altri PC della rete	tillåt även andra datorer i nätverket
+Di norma solo 127.0.0.1: i programmi digitali girano su questo PC	Normalt bara 127.0.0.1: de digitala programmen körs på den här datorn
+Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma.	I det digitala programmet: Radio = ”Hamlib NET rigctl”, server 127.0.0.1:4532, PTT = CAT, Split = Rig (eller Fake It). Frekvens, läge, PTT, split och nivåer går genom samma CAT-kö i det här programmet.
+RIBALTAMENTO CAT SU COM VIRTUALI  (com0com)	SPEGLING AV CAT TILL VIRTUELLA COM-PORTAR  (com0com)
+Porta (lato radio)	Port (radiosidan)
+PTT dalle linee del programma	PTT via programmets linjer
+Ponte 1	Brygga 1
+Ponte 2	Brygga 2
+Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	Skapa två par med com0com (t.ex. COM11↔COM12 och COM13↔COM14). Välj här ena änden av varje par (COM11, COM13); välj den andra änden (COM12, COM14) i det andra programmet, som om det vore FT-991A. Kommandona går genom en enda kö: den riktiga porten tillhör bara det här programmet. AI1 ignoreras.
+Strumenti ed efficienza	Instrument och verkningsgrad
+Strumento a lancetta nella finestra principale	Visarinstrument i huvudfönstret
+S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	S vid mottagning; PO, SWR eller ALC vid sändning (klicka på instrumentet för att byta). Fönstret blir bredare.
+EFFICIENZA DEL FINALE	SLUTSTEGETS VERKNINGSGRAD
+Avvisa sotto il 20%, solo da	Varna under 20 %, endast från
+A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Vid låg effekt har ett linjärt slutsteg av naturen låg verkningsgrad: från 5 till 100 W
+W in su	W
+Corrente in ricezione	Ström vid mottagning
+0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = värdet från radion (RM7). Har du mätt med amperemeter, skriv värdet här, t.ex. 1,8
+A  (0 = dalla radio)	A  (0 = från radion)
+Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Verkningsgrad = RF-effekt ÷ (V·I vid sändning − 1,05 × V·I vid mottagning). En rad per sändning. Över 10 A är strömmen uppskattad (Hamlib-tabellen).
+Ultime 200 trasmissioni, la più recente a destra	De senaste 200 sändningarna, den nyaste till höger
+Banda	Band
+Modo	Läge
+Finale W	Slutst. W
+ROS	SWR
+Efficienza	Verkningsgrad
+Cancella storico…	Radera historik…
+Apri il file	Öppna filen
+File di testo con «;»: si apre con Excel	Textfil med ”;”: öppnas i Excel
+Annulla	Avbryt
+È già aperta una sessione di FT991A-CTRL: mi chiudo.	FT991A-CTRL är redan öppet: den här kopian stängs.
+Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}	Oväntat fel: {0}\n\nDetaljer sparade i:\n{1}
+in attesa dell'audio…	väntar på ljud…
+{0:0} s  bianco {1:0}%	{0:0} s  vitt {1:0} %
+Carico il modello DeepCW…	Laddar DeepCW-modellen…
+DeepCW non disponibile: {0}	DeepCW inte tillgängligt: {0}
+modello non trovato	modellen hittades inte
+{0:0} WPM  {1:0.0}:1  peso {2}{3:0}%  S/N {4:0} dB	{0:0} WPM  {1:0.0}:1  vikt {2}{3:0} %  S/N {4:0} dB
+Pitch {0} Hz · decoder {1:0} Hz	Pitch {0} Hz · avkodare {1:0} Hz
+CAT scollegato	CAT frånkopplad
+QSY: radio non collegata	QSY: radion är inte ansluten
+QSY con un clic solo in CW o CW-R	QSY med klick endast i CW eller CW-R
+QSY {0} (segnale a {1:0} Hz)	QSY {0} (signal på {1:0} Hz)
+Efficienza RF {0:0}%	RF-verkningsgrad {0:0} %
+Il finale rende meno del {0:0}% con {1:0} W in uscita (di solito sta fra il 30 e il 67%).\n\nControlla ROS e antenna, tensione di alimentazione, banda e accordatore. Se si ripete con un carico fittizio, fai controllare il finale.	Slutstegets verkningsgrad är under {0:0} % vid {1:0} W uteffekt (den brukar ligga mellan 30 och 67 %).\n\nKontrollera SWR och antenn, matningsspänning, band och antennavstämmare. Händer det igen med konstlast, låt kontrollera slutsteget.
+CAT non connesso.	CAT inte ansluten.
+{0}/{1} · corrette {2} · malformate {3} · timeout {4} · rifiutate {5} · media {6:0.0} ms · max {7:0} ms	{0}/{1} · rätta {2} · felformade {3} · tidsgräns {4} · avvisade {5} · medel {6:0.0} ms · max {7:0} ms
+{0}  — interrotto: CAT disconnesso	{0}  — avbrutet: CAT frånkopplad
+Inviare alla radio il comando di impostazione\n\n{0}\n\n?	Skicka detta inställningskommando till radion?\n\n{0}\n\n
+Conferma	Bekräfta
+inviato	skickat
+Lettura {0}/{1}…	Läser {0}/{1}…
+Istantanea A: {0} valori. Ora cambia DT GAIN sulla radio e premi «Istantanea B».	Ögonblicksbild A: {0} värden. Ändra nu DT GAIN på radion och tryck på ”Ögonblicksbild B”.
+Interrotto: CAT disconnesso.	Avbrutet: CAT frånkopplad.
+Nessuna differenza: il valore modificato non è leggibile con EX001-153 né con i livelli interrogati.	Ingen skillnad: det ändrade värdet går inte att läsa med EX001-153 eller med de avfrågade nivåerna.
+Nessuna differenza trovata.	Ingen skillnad hittades.
+Differenze trovate: vedi il log.	Skillnader hittades: se loggen.
+Confronto istantanee A → B	Jämförelse av ögonblicksbilder A → B
+Log su file non disponibile: {0}	Loggfilen är inte tillgänglig: {0}
+Log degli errori non disponibile: {0}	Felloggen är inte tillgänglig: {0}
+Storico dell'efficienza non scritto: {0}	Verkningsgradens historik kunde inte skrivas: {0}
+Radio non trovata all'avvio	Radion hittades inte vid start
+nessuna porta: apri ⚙ Impostazioni	ingen port: öppna ⚙ Inställningar
+ponte {0}	brygga {0}
+rigctld non avviato sulla porta {0}: {1} (porta già usata?)	rigctld startade inte på port {0}: {1} (används porten redan?)
+Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)	Brygga {0} startade inte: {1} (finns com0com-paret? är porten ledig?)
+Riconnessione annullata.	Återanslutning avbruten.
+Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.	Ingen CAT-port: välj Enhanced COM Port i ⚙ Inställningar.
+Impossibile aprire {0}: {1}  (porta occupata da un altro programma?)	Kan inte öppna {0}: {1}  (används porten av ett annat program?)
+Radio collegata su {0} · risposta {1}	Radion ansluten på {0} · svar {1}
+La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, handshake coerente con il menu 033, nessun altro programma sulla porta.	Radion svarar inte på ID;  → kontrollera: Enhanced COM Port, hastighet = meny 031, handshake enligt meny 033, inget annat program på porten.
+Errore iniziale CAT: {0}	Första CAT-felet: {0}
+{0}: riprovo ogni 3 s (premi Stop per annullare).	{0}: nytt försök var 3 s (tryck på Stop för att avbryta).
+In attesa di {0} (radio spenta o cavo staccato?) · tentativo {1}	Väntar på {0} (radion av eller kabeln urdragen?) · försök {1}
+una porta	en port
+Riconnessione a {0} · tentativo {1}…	Återansluter till {0} · försök {1}…
+Disconnetti	Koppla från
+CAT disconnesso.	CAT frånkopplad.
+Collegamento perso	Anslutningen förlorad
+RM6 grezzo {0}	Rått RM6 {0}
+La radio non risponde su {0} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s	Radion svarar inte på {0} (av? hastighet eller meny 033 CAT RTS?): nytt försök var 2 s
+Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Cykel {0:0} ms · tidsgränser {1} · fel {2}  (detaljer i LOG / TEST)
+Errore: {0}	Fel: {0}
+Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Tidskonstant för AGC {0} (meny {1:D3}): 20 till 4000 ms. Sparas i radion.
+Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Tidskonstant: aktiv med AGC FAST, MID eller SLOW (saknas med AGC OFF)
+Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF-effekten delad med den effekt som bara slutsteget förbrukar:\nV·I vid sändning minus 1,05 × V·I vid mottagning.\nGrönt över 55 %, gult 45–55 %, rött under 45 %. Klick: historik.
+{0}\nRicezione: {1:0.0} W	{0}\nMottagning: {1:0.0} W
+{0} · finale: {1:0} W	{0} · slutsteg: {1:0} W
+Frequenza fuori gamma: {0} Hz	Frekvens utanför området: {0} Hz
+Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5	Ogiltig frekvens: skriv i kHz, t.ex. 7074 eller 144300.5
+Riconnessione automatica disattivata.	Automatisk återanslutning avstängd.
+QSY dalla finestra CW: {0}	QSY från CW-fönstret: {0}
+Radio non collegata.	Radion är inte ansluten.
+Lettura EX{0}… ({1}/153)	Läser EX{0}… ({1}/153)
+Letti {0}/153 · senza risposta {1} · cambiati {2} rispetto alla lettura precedente · {3:HH:mm:ss}	Lästa {0}/153 · utan svar {1} · ändrade {2} sedan föregående läsning · {3:HH:mm:ss}
+Lettura interrotta ({0} letti).	Läsningen avbruten ({0} lästa).
+Lettura interrotta: {0}	Läsningen avbruten: {0}
+{0} (prima {1})	{0} (förut {1})
+Tabella copiata negli appunti.	Tabellen kopierad till urklipp.
+Testo separato da tabulazioni	Tabbseparerad text
+Tutti i file	Alla filer
+Salvato in {0}	Sparat i {0}
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	Mottagning: S-meter · Sändning: klicka för att välja PO, SWR eller ALC
+Disconnetti la radio per cambiare porta, velocità o handshake	Koppla från radion för att ändra port, hastighet eller handshake
+Lettura stato: da 50 a 2000 ms	Statusläsning: 50 till 2000 ms
+Porta rigctld: da 1024 a 65535	rigctld-port: 1024 till 65535
+Avviso di efficienza: da 5 a 100 W	Verkningsgradsvarning: 5 till 100 W
+Corrente in ricezione: da 0 a 5 A	Ström vid mottagning: 0 till 5 A
+Scegli la porta del ponte attivo	Välj port för den aktiva bryggan
+I due ponti devono usare porte diverse	De två bryggorna måste använda olika portar
+Un ponte non può usare la porta della radio	En brygga kan inte använda radions port
+Nessuna trasmissione misurata finora.	Ingen sändning uppmätt ännu.
+{0} trasmissioni · media {1:0}%{2} · minima {3:0}%	{0} sändningar · medel {1:0} %{2} · lägst {3:0} %
+ · ultimi 30 giorni {0:0}%	 · senaste 30 dagarna {0:0} %
+Storico non leggibile: {0}	Historiken går inte att läsa: {0}
+Cancellare tutto lo storico dell'efficienza? Non si può recuperare.	Radera hela verkningsgradshistoriken? Den går inte att återställa.
+nessuna scheda di registrazione con {0}	ingen inspelningsenhet med {0}
+PortAudio non disponibile: {0}	PortAudio inte tillgängligt: {0}
+Scegli la porta della radio per riconoscere la sua scheda audio	Välj radions port för att känna igen dess ljudkort
+Nessuna scheda di registrazione riconosciuta sullo stesso cavo USB di {0}	Ingen inspelningsenhet hittad på samma USB-kabel som {0}
+Più schede sullo stesso cavo USB di {0}: {1}	Flera ljudkort på samma USB-kabel som {0}: {1}
+✓ È la scheda della radio su {0}	✓ Detta är ljudkortet till radion på {0}
+⚠ La scheda della radio su {0} è «{1}», non quella scelta	⚠ Ljudkortet till radion på {0} är ”{1}”, inte det valda
+audio in uso dalla finestra CW: elenco non riletto	ljudet används av CW-fönstret: listan uppdaterades inte
+scegli una scheda	välj ett ljudkort
+Ferma	Stoppa
+nessun audio	inget ljud
+ · SATURA: abbassa DATA OUT LEVEL	 · ÖVERSTYRT: sänk DATA OUT LEVEL
+ · molto basso	 · mycket lågt
+nessuno (solo PTT via CAT)	ingen (endast PTT via CAT)
+RTS del programma	RTS från programmet
+DTR del programma	DTR från programmet
+nessuna risposta	inget svar
+CAT già connesso.	CAT redan ansluten.
+Comando CAT vuoto.	Tomt CAT-kommando.
+Inviare un solo comando CAT per volta.	Skicka bara ett CAT-kommando i taget.
+Il comando CAT deve contenere solo caratteri ASCII stampabili.	CAT-kommandot får bara innehålla skrivbara ASCII-tecken.
+Lettura seriale interrotta: {0}	Seriell läsning avbruten: {0}
+RX byte non validi: {0}  (baud rate diverso dal menu 031?)	Ogiltiga RX-byte: {0}  (annan hastighet än meny 031?)
+?;  (comando precedente rifiutato dalla radio)	?;  (föregående kommando avvisat av radion)
+?;  (la radio ha rifiutato {0})	?;  (radion avvisade {0})
+{0}  (non richiesto, scartato)	{0}  (inte begärt, kasserat)
+{0}  (inatteso per {1}, scartato)	{0}  (oväntat för {1}, kasserat)
+Scrittura di {0} bloccata: con handshake RTS/CTS la radio non dà il consenso (menu 033?).	Skrivning av {0} blockerad: med RTS/CTS-handshake ger radion inte klartecken (meny 033?).
+Scrittura seriale fallita: {0}	Seriell skrivning misslyckades: {0}
+La radio ha rifiutato {0}	Radion avvisade {0}
+Timeout: nessuna risposta a {0} entro {1} ms	Tidsgräns: inget svar på {0} inom {1} ms
+Nessuna risposta a {0}	Inget svar på {0}
+Errore interno CAT: {0}	Internt CAT-fel: {0}
+Risposta non valida a {0}: {1}	Ogiltigt svar på {0}: {1}
+Porta aperta: {0}	Port öppnad: {0}
+{0} · nessun handshake, RTS basso	{0} · ingen handshake, RTS låg
+Porta chiusa.	Port stängd.
+Ponte CAT attivo su {0} · PTT da {1}	CAT-brygga aktiv på {0} · PTT via {1}
+Ponte CAT attivo su {0}	CAT-brygga aktiv på {0}
+Ponte CAT su {0} fermato	CAT-bryggan på {0} stoppad
+Ponte {0}: lettura interrotta ({1})	Brygga {0}: läsning avbruten ({1})
+Ponte {0}: scrittura fallita ({1})	Brygga {0}: skrivning misslyckades ({1})
+Ponte {0}: PTT {1} da {2}	Brygga {0}: PTT {1} via {2}
+Ponte {0}: {1} → {2}	Brygga {0}: {1} → {2}
+Server rigctld attivo su {0}	rigctld-server aktiv på {0}
+Server rigctld fermato	rigctld-servern stoppad
+rigctld: collegato {0}	rigctld: {0} ansluten
+rigctld: scollegato	rigctld: frånkopplad
+rigctld: comando non gestito «{0}»	rigctld: kommando som inte stöds ”{0}”
+rigctld: «{0}» → errore {1}: {2}	rigctld: ”{0}” → fel {1}: {2}
+CONFRONTO ISTANTANEE:\n{0}	JÄMFÖRELSE AV ÖGONBLICKSBILDER:\n{0}
+Audio non collegato	Ljudet inte anslutet
+Audio fermo	Ljudet stoppat
+Scegli la scheda audio nelle Impostazioni	Välj ljudkort i Inställningar
+«{0}» ({1}) non trovata: riprovo ogni 3 s	”{0}” ({1}) hittades inte: nytt försök var 3 s
+Il dispositivo «{0}» ({1}) non si apre: {2}. Prova un altro driver.	Enheten ”{0}” ({1}) går inte att öppna: {2}. Prova en annan drivrutin.
+Nessun audio da «{0}» da 2 s	Inget ljud från ”{0}” på 2 s
+{0} (riprovo ogni 3 s)	{0} (nytt försök var 3 s)
+{0}: riprovo ogni 3 s	{0}: nytt försök var 3 s
+Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Ljudet ÖVERSTYRT: sänk meny 073 DATA OUT LEVEL
+Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Ljudet tyst (bara nollor): fel ljudkort eller mikrofonen blockerad av sekretessen i Windows
+Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Ljudet mycket svagt (under −50 dBFS): höj meny 073 DATA OUT LEVEL eller kontrollera ljudkortet
