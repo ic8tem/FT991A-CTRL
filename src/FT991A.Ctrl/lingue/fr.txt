@@ -1,0 +1,340 @@
+# FT991A-CTRL - fr - chiave italiana<TAB>traduzione
+Decoder	Décodeur
+DeepCW: rete neurale, più precisa, circa 2 s di ritardo. Classico: immediato.	DeepCW : réseau de neurones, plus précis, environ 2 s de retard. Classique : immédiat.
+Classico	Classique
+Aggancio	Suivi
+Il decoder segue il segnale più vicino al pitch, entro ±100 Hz, senza toccare la radio	Le décodeur suit le signal le plus proche du pitch, à ±100 Hz, sans toucher à la radio
+Velocità, rapporto linea/punto e peso misurati dal decoder classico	Vitesse, rapport trait/point et poids mesurés par le décodeur classique
+Audio…	Audio…
+Driver e scheda audio (Impostazioni)	Pilote et carte son (Réglages)
+✕ Pulisci	✕ Effacer
+Svuota testo e cascata (Ctrl+Canc)	Efface le texte et la cascade (Ctrl+Suppr)
+Clic: QSY su quel segnale · rotella: secondi visibili · Ctrl+rotella: intensità · Maiusc+rotella: bianco	Clic : QSY sur ce signal · molette : secondes visibles · Ctrl+molette : intensité · Maj+molette : blanc
+Pitch CW della radio (comando KP) e frequenza su cui lavora il decoder	Pitch CW de la radio (commande KP) et fréquence sur laquelle travaille le décodeur
+Livello dell'audio in ingresso (dBFS)	Niveau audio en entrée (dBFS)
+FT-991A CTRL — Efficienza del finale bassa	FT-991A CTRL — Rendement de l'étage final faible
+Non avvisare più fino alla prossima apertura del programma	Ne plus avertir jusqu'à la prochaine ouverture du programme
+Storico…	Historique…
+Chiudi	Fermer
+FT-991A CTRL — Log CAT e test	FT-991A CTRL — Journal CAT et tests
+Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori	Envoie 1000 lectures FA; consécutives et compte les réponses correctes, les délais dépassés et les erreurs
+Comando	Commande
+Esempio: IF;  EX031;  MG;	Exemple : IF;  EX031;  MG;
+Leggi	Lire
+Invia e attende la risposta con lo stesso prefisso	Envoie et attend la réponse avec le même préfixe
+Imposta	Régler
+Invia senza attendere risposta (comandi di impostazione)	Envoie sans attendre de réponse (commandes de réglage)
+Istantanea A	Instantané A
+Legge (solo lettura) tutti i menu EX001-EX153 e i livelli principali	Lit (lecture seule) tous les menus EX001-EX153 et les niveaux principaux
+Istantanea B e confronta	Instantané B et comparer
+Studio DT GAIN: istantanea A → cambia DT GAIN sulla radio → istantanea B	Étude DT GAIN : instantané A → changer DT GAIN sur la radio → instantané B
+Scorrimento automatico	Défilement automatique
+Nascondi traffico normale (solo errori e scarti)	Masquer le trafic normal (erreurs et trames rejetées seulement)
+Copia	Copier
+Pulisci	Effacer
+Connetti	Connecter
+Finestra CW decoder indipendente	Fenêtre indépendante du décodeur CW
+Legge tutti i menu EX001–153 (sola lettura)	Lit tous les menus EX001–153 (lecture seule)
+⚙ Impostazioni	⚙ Réglages
+Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	Port et vitesse CAT, serveur rigctld, renvoi du CAT sur des ports COM virtuels
+● DISCONNESSO	● DÉCONNECTÉ
+Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Fréquence en kHz (ex. 14074 ou 144300,5) + Entrée = VFO A · Maj+Entrée = VFO B
+Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Molette : 100 Hz · Maj+molette : 10 Hz · Ctrl+molette : 1 kHz
+In split la radio trasmette sul VFO B	En split la radio émet sur le VFO B
+Rotella: sintonia del VFO B	Molette : accord du VFO B
+Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Écoute sur VFO A, émission sur VFO B (FT3; / FT2;)
+VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz et SPLIT
+VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz et SPLIT
+Copia VFO A in VFO B (AB;)	Copie VFO A dans VFO B (AB;)
+Copia VFO B in VFO A (BA;)	Copie VFO B dans VFO A (BA;)
+Scambia VFO A e B (SV;)	Échange VFO A et B (SV;)
+Potenza in uscita in watt (RM5 convertito con la tabella Hamlib), fondo scala 100 W	Puissance de sortie en watts (RM5 converti avec la table Hamlib), pleine échelle 100 W
+Barra: RM6 grezzo (0-255). Testo: ROS con la tabella Hamlib (FT-991, da verificare sul 991A); poco affidabile su VHF/UHF	Barre : RM6 brut (0-255). Texte : ROS selon la table Hamlib (FT-991, à vérifier sur le 991A) ; peu fiable en VHF/UHF
+Valore grezzo RM4 (0-255)	Valeur brute RM4 (0-255)
+Tensione di alimentazione (RM8) e corrente assorbita in trasmissione (RM7), con le tabelle Hamlib del FT-991: da verificare con un voltmetro e un amperometro	Tension d'alimentation (RM8) et courant absorbé en émission (RM7), d'après les tables Hamlib du FT-991 : à vérifier avec un voltmètre et un ampèremètre
+Efficienza RF	Rendement RF
+Riduzione digitale del rumore	Réduction numérique du bruit
+Attenuatore 12 dB	Atténuateur 12 dB
+Filtro stretto	Filtre étroit
+Preamplificatore (PA0)	Préamplificateur (PA0)
+FILTRI	FILTRES
+Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)	Largeur du filtre (SH0, indice 00-21 : la largeur en Hz dépend du mode)
+IF shift (IS0) in Hz · doppio clic = 0	IF shift (IS0) en Hz · double clic = 0
+NB LIV	NB NIV
+Livello noise blanker (NL0)	Niveau du noise blanker (NL0)
+DNR LIV	DNR NIV
+Livello DNR (RL0)	Niveau DNR (RL0)
+Frequenza notch manuale (BP01) × 10 Hz	Fréquence du notch manuel (BP01) × 10 Hz
+Frequenza contour (CO01) in Hz	Fréquence contour (CO01) en Hz
+Notch manuale (BP00)	Notch manuel (BP00)
+Notch automatico (BC0)	Notch automatique (BC0)
+Shift a 0 Hz (IS0+0000)	Shift à 0 Hz (IS0+0000)
+Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Double clic sur SHIFT = 0. La largeur est l'indice du menu SH0 : la valeur en Hz dépend du mode (SSB, CW, DATA).
+Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Puissance (PC) : HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
+MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). DT GAIN n'a pas de commande CAT documentée : voir LOG / TEST → Instantané
+Livello processore (PL)	Niveau du processeur (PL)
+Livello monitor (ML1)	Niveau du moniteur (ML1)
+Guadagno VOX (VG)	Gain VOX (VG)
+Ritardo VOX (VD) in ms	Délai VOX (VD) en ms
+Processore di parola (PR0)	Processeur de parole (PR0)
+Equalizzatore parametrico microfono (PR1)	Égaliseur paramétrique du micro (PR1)
+MESSAGGI VOCALI	MESSAGES VOCAUX
+Riproduce le memorie del voice keyer (PB01–PB05). Le memorie CW non sono ancora gestite.	Lit les mémoires du voice keyer (PB01–PB05). Les mémoires CW ne sont pas encore gérées.
+Velocità keyer (KS) in WPM	Vitesse du keyer (KS) en WPM
+Keyer elettronico (KR)	Manipulateur électronique (KR)
+Allinea il segnale CW al pitch (ZI;)	Aligne le signal CW sur le pitch (ZI;)
+Clarifier in ricezione (RT)	Clarifier en réception (RT)
+Clarifier in trasmissione (XT)	Clarifier en émission (XT)
+−10 Hz (RD) · Shift = −100 Hz	−10 Hz (RD) · Shift = −100 Hz
++10 Hz (RU) · Shift = +100 Hz	+10 Hz (RU) · Shift = +100 Hz
+Azzera il clarifier (RC;)	Remet le clarifier à zéro (RC;)
+MEMORIE	MÉMOIRES
+VFO / memoria (VM;)	VFO / mémoire (VM;)
+Salva nel Quick Memory Bank (QI;)	Enregistre dans la Quick Memory Bank (QI;)
+Richiama il Quick Memory Bank (QR;)	Rappelle la Quick Memory Bank (QR;)
+TX1; / TX0; — il PTT viene sempre rilasciato alla chiusura	TX1; / TX0; — le PTT est toujours relâché à la fermeture
+Trasmissione manuale (MX)	Émission manuelle (MX)
+Accordatore interno acceso/spento (AC001/AC000)	Coupleur interne marche/arrêt (AC001/AC000)
+Avvia la sintonia dell'accordatore (AC002;)	Lance l'accord du coupleur (AC002;)
+SWR ALTO	ROS ÉLEVÉ
+Premi Connetti (porta e velocità in ⚙ Impostazioni).	Appuyez sur Connecter (port et vitesse dans ⚙ Réglages).
+FT-991A CTRL — Menu EX001–153 (sola lettura)	FT-991A CTRL — Menus EX001–153 (lecture seule)
+Leggi tutti	Tout lire
+Legge EX001–EX153 (solo comandi di lettura EXnnn;) attraverso la coda CAT	Lit EX001–EX153 (commandes de lecture EXnnn; seulement) par la file CAT
+Interrompi	Arrêter
+Filtro	Filtre
+Numero, nome o valore (es. 033, CAT, DATA, MIC)	Numéro, nom ou valeur (ex. 033, CAT, DATA, MIC)
+Solo cambiate	Modifiés seulement
+Mostra solo le voci diverse dalla lettura precedente	N'affiche que les éléments différents de la lecture précédente
+Salva…	Enregistrer…
+Salva la tabella in un file di testo (TSV)	Enregistre la table dans un fichier texte (TSV)
+Copia la tabella visibile negli appunti (TSV, incollabile in Excel)	Copie la table visible dans le presse-papiers (TSV, à coller dans Excel)
+Sola lettura: la finestra non scrive mai i menu. Le voci in giallo sono cambiate rispetto alla lettura precedente (studio DT GAIN: leggi, cambia DT GAIN sulla radio, rileggi).	Lecture seule : la fenêtre n'écrit jamais les menus. Les éléments en jaune ont changé depuis la lecture précédente (étude DT GAIN : lire, changer DT GAIN sur la radio, relire).
+Doppio clic su una riga: rilegge solo quella voce	Double clic sur une ligne : relit seulement cet élément
+N.	N°
+Voce	Élément
+Valore	Valeur
+Grezzo	Brut
+Prima	Avant
+Valori ammessi	Valeurs admises
+FT-991A CTRL — Impostazioni	FT-991A CTRL — Réglages
+Cambia subito in tutte le finestre, con OK	Change aussitôt dans toutes les fenêtres, avec OK
+Lingua	Langue
+Radio	Radio
+RADIO	RADIO
+Porta CAT	Port CAT
+Enhanced COM Port del CP210x (non la Standard)	Enhanced COM Port du CP210x (pas le Standard)
+Aggiorna elenco porte	Actualiser la liste des ports
+Velocità	Vitesse
+Deve coincidere con il menu 031 CAT RATE	Doit correspondre au menu 031 CAT RATE
+Deve essere coerente con il menu 033 CAT RTS della radio	Doit être cohérent avec le menu 033 CAT RTS de la radio
+RTS off  (menu 033 = DISABLE)	RTS off  (menu 033 = DISABLE)
+RTS/CTS  (menu 033 = ENABLE)	RTS/CTS  (menu 033 = ENABLE)
+Lettura stato ogni	Lire l'état toutes les
+ms  (50–2000; 150 consigliato)	ms  (50–2000 ; 150 conseillé)
+Connetti all'avvio	Connecter au démarrage
+Riconnetti da solo se la porta sparisce	Reconnecter automatiquement si le port disparaît
+Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna	Câble USB débranché ou radio éteinte : nouvel essai toutes les 3 s jusqu'au retour du port
+Log su file	Journal sur fichier
+File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni	Fichiers quotidiens dans %AppData%\FT991A-CTRL\logs, conservés 14 jours
+spento	éteint
+eventi ed errori (consigliato)	événements et erreurs (conseillé)
+tutto il traffico (prove con la radio)	tout le trafic (essais avec la radio)
+Errori dettagliati	Erreurs détaillées
+File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore\ncontesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.\nLo stesso errore ripetuto entro 60 s viene solo contato.	Fichier à part errori-aaaammgg.log (30 jours), actif quel que soit le niveau choisi : pour chaque erreur\ncontexte (port, radio, fréquence, mode), exception avec pile et 40 dernières trames CAT.\nLa même erreur répétée en moins de 60 s est seulement comptée.
+Apri cartella	Ouvrir le dossier
+Audio CW	Audio CW
+AUDIO PER IL DECODER CW	AUDIO POUR LE DÉCODEUR CW
+MME  (il più compatibile)	MME  (le plus compatible)
+WASAPI  (consigliato)	WASAPI  (conseillé)
+WDM-KS  (latenza minima, a volte capriccioso)	WDM-KS  (latence minimale, parfois capricieux)
+Ingresso RX	Entrée RX
+La scheda audio della radio si chiama «USB Audio CODEC»	La carte son de la radio s'appelle « USB Audio CODEC »
+Rileggi le schede audio	Relire les cartes son
+Scheda della radio	Carte de la radio
+Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)	Choisit la carte son reliée au même câble USB que le port CAT (n'émet rien)
+Prova	Test
+Prova 5 s	Test 5 s
+Apre la scheda per 5 secondi e mostra il livello	Ouvre la carte pendant 5 secondes et affiche le niveau
+Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé.	Le niveau de l'audio USB se règle sur la radio (menu 073 DATA OUT LEVEL). Avec MME ou WASAPI la même carte peut être utilisée en même temps par WSJT-X/JTDX ; WDM-KS peut la garder pour lui.
+Altri programmi	Autres programmes
+SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)	SERVEUR RIGCTLD  (WSJT-X · JTDX · MSHV)
+Attivo sulla porta	Actif sur le port
+accetta anche da altri PC della rete	accepter aussi d'autres PC du réseau
+Di norma solo 127.0.0.1: i programmi digitali girano su questo PC	Normalement 127.0.0.1 seulement : les programmes numériques tournent sur ce PC
+Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma.	Dans le programme numérique : Radio = « Hamlib NET rigctl », serveur 127.0.0.1:4532, PTT = CAT, Split = Rig (ou Fake It). Fréquences, mode, PTT, split et niveaux passent par la même file CAT de ce programme.
+RIBALTAMENTO CAT SU COM VIRTUALI  (com0com)	RENVOI DU CAT SUR DES PORTS COM VIRTUELS  (com0com)
+Porta (lato radio)	Port (côté radio)
+PTT dalle linee del programma	PTT par les lignes du programme
+Ponte 1	Pont 1
+Ponte 2	Pont 2
+Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	Avec com0com créez deux paires (ex. COM11↔COM12 et COM13↔COM14). Choisissez ici une extrémité de chaque paire (COM11, COM13) ; dans l'autre programme choisissez l'autre extrémité (COM12, COM14) comme si c'était le FT-991A. Les commandes passent par la file unique : le vrai port reste à ce seul programme. AI1 est ignoré.
+Strumenti ed efficienza	Instruments et rendement
+Strumento a lancetta nella finestra principale	Instrument à aiguille dans la fenêtre principale
+S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	S en réception ; PO, ROS ou ALC en émission (cliquer sur l'instrument pour changer). La fenêtre s'élargit.
+EFFICIENZA DEL FINALE	RENDEMENT DE L'ÉTAGE FINAL
+Avvisa sotto il 20%, solo da	Avertir sous 20 %, seulement à partir de
+A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	À faible puissance un étage final linéaire a par nature un mauvais rendement : de 5 à 100 W
+W in su	W
+Corrente in ricezione	Courant en réception
+0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = celui lu par la radio (RM7). Si vous l'avez mesuré avec un ampèremètre écrivez-le ici, ex. 1,8
+A  (0 = dalla radio)	A  (0 = de la radio)
+Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Rendement = puissance RF ÷ (V·I en émission − 1,05 × V·I en réception). Une ligne par émission. Au-delà de 10 A le courant est estimé (table Hamlib).
+Ultime 200 trasmissioni, la più recente a destra	200 dernières émissions, la plus récente à droite
+Banda	Bande
+Modo	Mode
+Finale W	Final W
+ROS	ROS
+Efficienza	Rendement
+Cancella storico…	Effacer l'historique…
+Apri il file	Ouvrir le fichier
+File di testo con «;»: si apre con Excel	Fichier texte avec « ; » : s'ouvre avec Excel
+Annulla	Annuler
+È già aperta una sessione di FT991A-CTRL: mi chiudo.	FT991A-CTRL est déjà ouvert : cette copie se ferme.
+Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}	Erreur imprévue : {0}\n\nDétails enregistrés dans :\n{1}
+in attesa dell'audio…	en attente de l'audio…
+{0:0} s  bianco {1:0}%	{0:0} s  blanc {1:0} %
+Carico il modello DeepCW…	Chargement du modèle DeepCW…
+DeepCW non disponibile: {0}	DeepCW non disponible : {0}
+modello non trovato	modèle introuvable
+{0:0} WPM  {1:0.0}:1  peso {2}{3:0}%  S/N {4:0} dB	{0:0} WPM  {1:0.0}:1  poids {2}{3:0} %  S/N {4:0} dB
+Pitch {0} Hz · decoder {1:0} Hz	Pitch {0} Hz · décodeur {1:0} Hz
+CAT scollegato	CAT déconnecté
+QSY: radio non collegata	QSY : radio non connectée
+QSY con un clic solo in CW o CW-R	QSY par un clic seulement en CW ou CW-R
+QSY {0} (segnale a {1:0} Hz)	QSY {0} (signal à {1:0} Hz)
+Efficienza RF {0:0}%	Rendement RF {0:0} %
+Il finale rende meno del {0:0}% con {1:0} W in uscita (di solito sta fra il 30 e il 67%).\n\nControlla ROS e antenna, tensione di alimentazione, banda e accordatore. Se si ripete con un carico fittizio, fai controllare il finale.	Le rendement de l'étage final est inférieur à {0:0} % avec {1:0} W en sortie (d'habitude il est entre 30 et 67 %).\n\nVérifiez le ROS et l'antenne, la tension d'alimentation, la bande et le coupleur. Si cela se répète sur charge fictive, faites contrôler l'étage final.
+CAT non connesso.	CAT non connecté.
+{0}/{1} · corrette {2} · malformate {3} · timeout {4} · rifiutate {5} · media {6:0.0} ms · max {7:0} ms	{0}/{1} · correctes {2} · malformées {3} · délais dépassés {4} · refusées {5} · moyenne {6:0.0} ms · max {7:0} ms
+{0}  — interrotto: CAT disconnesso	{0}  — interrompu : CAT déconnecté
+Inviare alla radio il comando di impostazione\n\n{0}\n\n?	Envoyer à la radio cette commande de réglage ?\n\n{0}\n\n
+Conferma	Confirmation
+inviato	envoyé
+Lettura {0}/{1}…	Lecture {0}/{1}…
+Istantanea A: {0} valori. Ora cambia DT GAIN sulla radio e premi «Istantanea B».	Instantané A : {0} valeurs. Changez maintenant DT GAIN sur la radio et appuyez sur « Instantané B ».
+Interrotto: CAT disconnesso.	Interrompu : CAT déconnecté.
+Nessuna differenza: il valore modificato non è leggibile con EX001-153 né con i livelli interrogati.	Aucune différence : la valeur modifiée n'est lisible ni avec EX001-153 ni avec les niveaux interrogés.
+Nessuna differenza trovata.	Aucune différence trouvée.
+Differenze trovate: vedi il log.	Différences trouvées : voir le journal.
+Confronto istantanee A → B	Comparaison des instantanés A → B
+Log su file non disponibile: {0}	Journal sur fichier non disponible : {0}
+Log degli errori non disponibile: {0}	Journal des erreurs non disponible : {0}
+Storico dell'efficienza non scritto: {0}	Historique du rendement non écrit : {0}
+Radio non trovata all'avvio	Radio introuvable au démarrage
+nessuna porta: apri ⚙ Impostazioni	aucun port : ouvrez ⚙ Réglages
+ponte {0}	pont {0}
+rigctld non avviato sulla porta {0}: {1} (porta già usata?)	rigctld non démarré sur le port {0} : {1} (port déjà utilisé ?)
+Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)	Pont {0} non démarré : {1} (la paire com0com existe-t-elle ? le port est-il libre ?)
+Riconnessione annullata.	Reconnexion annulée.
+Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.	Aucun port CAT : choisissez l'Enhanced COM Port dans ⚙ Réglages.
+Impossibile aprire {0}: {1}  (porta occupata da un altro programma?)	Impossible d'ouvrir {0} : {1}  (port occupé par un autre programme ?)
+Radio collegata su {0} · risposta {1}	Radio connectée sur {0} · réponse {1}
+La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, handshake coerente con il menu 033, nessun altro programma sulla porta.	La radio ne répond pas à ID;  → vérifiez : Enhanced COM Port, débit = menu 031, handshake cohérent avec le menu 033, aucun autre programme sur le port.
+Errore iniziale CAT: {0}	Erreur CAT initiale : {0}
+{0}: riprovo ogni 3 s (premi Stop per annullare).	{0} : nouvel essai toutes les 3 s (appuyez sur Stop pour annuler).
+In attesa di {0} (radio spenta o cavo staccato?) · tentativo {1}	En attente de {0} (radio éteinte ou câble débranché ?) · essai {1}
+una porta	un port
+Riconnessione a {0} · tentativo {1}…	Reconnexion à {0} · essai {1}…
+Disconnetti	Déconnecter
+CAT disconnesso.	CAT déconnecté.
+Collegamento perso	Liaison perdue
+RM6 grezzo {0}	RM6 brut {0}
+La radio non risponde su {0} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s	La radio ne répond pas sur {0} (éteinte ? vitesse ou menu 033 CAT RTS ?) : nouvel essai toutes les 2 s
+Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Cycle {0:0} ms · délais dépassés {1} · erreurs {2}  (détails dans LOG / TEST)
+Errore: {0}	Erreur : {0}
+Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Constante de temps de l'AGC {0} (menu {1:D3}) : de 20 à 4000 ms. Reste mémorisée dans la radio.
+Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Constante de temps : active avec AGC FAST, MID ou SLOW (il n'y en a pas avec AGC OFF)
+Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	Puissance RF divisée par la puissance absorbée par le seul étage final :\nV·I en émission moins 1,05 × V·I en réception.\nVert au-dessus de 55 %, jaune 45–55 %, rouge sous 45 %. Clic : historique.
+{0}\nRicezione: {1:0.0} W	{0}\nRéception : {1:0.0} W
+{0} · finale: {1:0} W	{0} · étage final : {1:0} W
+Frequenza fuori gamma: {0} Hz	Fréquence hors gamme : {0} Hz
+Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5	Fréquence non valable : écrivez les kHz, ex. 7074 ou 144300.5
+Riconnessione automatica disattivata.	Reconnexion automatique désactivée.
+QSY dalla finestra CW: {0}	QSY depuis la fenêtre CW : {0}
+Radio non collegata.	Radio non connectée.
+Lettura EX{0}… ({1}/153)	Lecture EX{0}… ({1}/153)
+Letti {0}/153 · senza risposta {1} · cambiati {2} rispetto alla lettura precedente · {3:HH:mm:ss}	Lus {0}/153 · sans réponse {1} · modifiés {2} par rapport à la lecture précédente · {3:HH:mm:ss}
+Lettura interrotta ({0} letti).	Lecture interrompue ({0} lus).
+Lettura interrotta: {0}	Lecture interrompue : {0}
+{0} (prima {1})	{0} (avant {1})
+Tabella copiata negli appunti.	Table copiée dans le presse-papiers.
+Testo separato da tabulazioni	Texte séparé par des tabulations
+Tutti i file	Tous les fichiers
+Salvato in {0}	Enregistré dans {0}
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	Réception : S-mètre · Émission : clic pour choisir PO, ROS ou ALC
+Disconnetti la radio per cambiare porta, velocità o handshake	Déconnectez la radio pour changer le port, la vitesse ou le handshake
+Lettura stato: da 50 a 2000 ms	Lecture de l'état : de 50 à 2000 ms
+Porta rigctld: da 1024 a 65535	Port rigctld : de 1024 à 65535
+Avviso di efficienza: da 5 a 100 W	Avertissement de rendement : de 5 à 100 W
+Corrente in ricezione: da 0 a 5 A	Courant en réception : de 0 à 5 A
+Scegli la porta del ponte attivo	Choisissez le port du pont actif
+I due ponti devono usare porte diverse	Les deux ponts doivent utiliser des ports différents
+Un ponte non può usare la porta della radio	Un pont ne peut pas utiliser le port de la radio
+Nessuna trasmissione misurata finora.	Aucune émission mesurée jusqu'ici.
+{0} trasmissioni · media {1:0}%{2} · minima {3:0}%	{0} émissions · moyenne {1:0} %{2} · minimum {3:0} %
+ · ultimi 30 giorni {0:0}%	 · 30 derniers jours {0:0} %
+Storico non leggibile: {0}	Historique illisible : {0}
+Cancellare tutto lo storico dell'efficienza? Non si può recuperare.	Effacer tout l'historique du rendement ? Il est impossible de le récupérer.
+nessuna scheda di registrazione con {0}	aucun périphérique d'enregistrement avec {0}
+PortAudio non disponibile: {0}	PortAudio non disponible : {0}
+Scegli la porta della radio per riconoscere la sua scheda audio	Choisissez le port de la radio pour reconnaître sa carte son
+Nessuna scheda di registrazione riconosciuta sullo stesso cavo USB di {0}	Aucun périphérique d'enregistrement reconnu sur le même câble USB que {0}
+Più schede sullo stesso cavo USB di {0}: {1}	Plusieurs cartes sur le même câble USB que {0} : {1}
+✓ È la scheda della radio su {0}	✓ C'est la carte son de la radio sur {0}
+⚠ La scheda della radio su {0} è «{1}», non quella scelta	⚠ La carte son de la radio sur {0} est « {1} », pas celle choisie
+audio in uso dalla finestra CW: elenco non riletto	audio utilisé par la fenêtre CW : liste non relue
+scegli una scheda	choisissez une carte
+Ferma	Arrêter
+nessun audio	aucun audio
+ · SATURA: abbassa DATA OUT LEVEL	 · SATURATION : baissez DATA OUT LEVEL
+ · molto basso	 · très faible
+nessuno (solo PTT via CAT)	aucun (PTT par CAT seulement)
+RTS del programma	RTS du programme
+DTR del programma	DTR du programme
+nessuna risposta	aucune réponse
+CAT già connesso.	CAT déjà connecté.
+Comando CAT vuoto.	Commande CAT vide.
+Inviare un solo comando CAT per volta.	N'envoyez qu'une commande CAT à la fois.
+Il comando CAT deve contenere solo caratteri ASCII stampabili.	La commande CAT ne doit contenir que des caractères ASCII imprimables.
+Lettura seriale interrotta: {0}	Lecture série interrompue : {0}
+RX byte non validi: {0}  (baud rate diverso dal menu 031?)	Octets RX non valables : {0}  (débit différent du menu 031 ?)
+?;  (comando precedente rifiutato dalla radio)	?;  (commande précédente refusée par la radio)
+?;  (la radio ha rifiutato {0})	?;  (la radio a refusé {0})
+{0}  (non richiesto, scartato)	{0}  (non demandé, rejeté)
+{0}  (inatteso per {1}, scartato)	{0}  (inattendu pour {1}, rejeté)
+Scrittura di {0} bloccata: con handshake RTS/CTS la radio non dà il consenso (menu 033?).	Écriture de {0} bloquée : avec le handshake RTS/CTS la radio ne donne pas son accord (menu 033 ?).
+Scrittura seriale fallita: {0}	Échec de l'écriture série : {0}
+La radio ha rifiutato {0}	La radio a refusé {0}
+Timeout: nessuna risposta a {0} entro {1} ms	Délai dépassé : aucune réponse à {0} en {1} ms
+Nessuna risposta a {0}	Aucune réponse à {0}
+Errore interno CAT: {0}	Erreur CAT interne : {0}
+Risposta non valida a {0}: {1}	Réponse non valable à {0} : {1}
+Porta aperta: {0}	Port ouvert : {0}
+{0} · nessun handshake, RTS basso	{0} · aucun handshake, RTS bas
+Porta chiusa.	Port fermé.
+Ponte CAT attivo su {0} · PTT da {1}	Pont CAT actif sur {0} · PTT par {1}
+Ponte CAT attivo su {0}	Pont CAT actif sur {0}
+Ponte CAT su {0} fermato	Pont CAT sur {0} arrêté
+Ponte {0}: lettura interrotta ({1})	Pont {0} : lecture interrompue ({1})
+Ponte {0}: scrittura fallita ({1})	Pont {0} : échec de l'écriture ({1})
+Ponte {0}: PTT {1} da {2}	Pont {0} : PTT {1} par {2}
+Ponte {0}: {1} → {2}	Pont {0} : {1} → {2}
+Server rigctld attivo su {0}	Serveur rigctld actif sur {0}
+Server rigctld fermato	Serveur rigctld arrêté
+rigctld: collegato {0}	rigctld : {0} connecté
+rigctld: scollegato	rigctld : déconnecté
+rigctld: comando non gestito «{0}»	rigctld : commande non gérée « {0} »
+rigctld: «{0}» → errore {1}: {2}	rigctld : « {0} » → erreur {1} : {2}
+CONFRONTO ISTANTANEE:\n{0}	COMPARAISON DES INSTANTANÉS :\n{0}
+Audio non collegato	Audio non connecté
+Audio fermo	Audio arrêté
+Scegli la scheda audio nelle Impostazioni	Choisissez la carte son dans les Réglages
+«{0}» ({1}) non trovata: riprovo ogni 3 s	« {0} » ({1}) introuvable : nouvel essai toutes les 3 s
+Il dispositivo «{0}» ({1}) non si apre: {2}. Prova un altro driver.	Le périphérique « {0} » ({1}) ne s'ouvre pas : {2}. Essayez un autre pilote.
+Nessun audio da «{0}» da 2 s	Aucun audio de « {0} » depuis 2 s
+{0} (riprovo ogni 3 s)	{0} (nouvel essai toutes les 3 s)
+{0}: riprovo ogni 3 s	{0} : nouvel essai toutes les 3 s
+Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Audio SATURÉ : baissez le menu 073 DATA OUT LEVEL
+Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Audio muet (que des zéros) : mauvaise carte ou micro bloqué par la confidentialité de Windows
+Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Audio très faible (sous −50 dBFS) : montez le menu 073 DATA OUT LEVEL ou vérifiez la carte
