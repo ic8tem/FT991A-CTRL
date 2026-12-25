@@ -1,0 +1,340 @@
+# FT991A-CTRL - et - chiave italiana<TAB>traduzione
+Decoder	Dekooder
+DeepCW: rete neurale, più precisa, circa 2 s di ritardo. Classico: immediato.	DeepCW: närvivõrk, täpsem, umbes 2 s viivitust. Klassikaline: kohene.
+Classico	Klassikaline
+Aggancio	Järgimine
+Il decoder segue il segnale più vicino al pitch, entro ±100 Hz, senza toccare la radio	Dekooder järgib pitchile lähimat signaali ±100 Hz piires, ilma raadiot puudutamata
+Velocità, rapporto linea/punto e peso misurati dal decoder classico	Klassikalise dekoodri mõõdetud kiirus, kriipsu/punkti suhe ja kaal
+Audio…	Heli…
+Driver e scheda audio (Impostazioni)	Helidraiver ja helikaart (Seaded)
+✕ Pulisci	✕ Puhasta
+Svuota testo e cascata (Ctrl+Canc)	Kustutab teksti ja kose (Ctrl+Del)
+Clic: QSY su quel segnale · rotella: secondi visibili · Ctrl+rotella: intensità · Maiusc+rotella: bianco	Klõps: QSY sellele signaalile · hiireratas: nähtavad sekundid · Ctrl+ratas: intensiivsus · Shift+ratas: valge
+Pitch CW della radio (comando KP) e frequenza su cui lavora il decoder	Raadio CW-pitch (käsk KP) ja sagedus, millel dekooder töötab
+Livello dell'audio in ingresso (dBFS)	Sisendheli tase (dBFS)
+FT-991A CTRL — Efficienza del finale bassa	FT-991A CTRL — Lõppastme madal kasutegur
+Non avvisare più fino alla prossima apertura del programma	Ära enam hoiata kuni programmi järgmise avamiseni
+Storico…	Ajalugu…
+Chiudi	Sulge
+FT-991A CTRL — Log CAT e test	FT-991A CTRL — CAT-logi ja testid
+Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori	Saadab 1000 järjestikust FA; lugemist ning loendab õigeid vastuseid, ajalõppe ja vigu
+Comando	Käsk
+Esempio: IF;  EX031;  MG;	Näide: IF;  EX031;  MG;
+Leggi	Loe
+Invia e attende la risposta con lo stesso prefisso	Saadab ja ootab sama eesliitega vastust
+Imposta	Seadista
+Invia senza attendere risposta (comandi di impostazione)	Saadab vastust ootamata (seadistuskäsud)
+Istantanea A	Hetktõmmis A
+Legge (solo lettura) tutti i menu EX001-EX153 e i livelli principali	Loeb (ainult lugemine) kõik menüüd EX001-EX153 ja peamised tasemed
+Istantanea B e confronta	Hetktõmmis B ja võrdle
+Studio DT GAIN: istantanea A → cambia DT GAIN sulla radio → istantanea B	DT GAIN uurimine: hetktõmmis A → muuda raadios DT GAIN → hetktõmmis B
+Scorrimento automatico	Automaatne kerimine
+Nascondi traffico normale (solo errori e scarti)	Peida tavaline liiklus (ainult vead ja kõrvale jäetud)
+Copia	Kopeeri
+Pulisci	Puhasta
+Connetti	Ühenda
+Finestra CW decoder indipendente	CW-dekoodri iseseisev aken
+Legge tutti i menu EX001–153 (sola lettura)	Loeb kõik menüüd EX001–153 (ainult lugemine)
+⚙ Impostazioni	⚙ Seaded
+Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CAT-port ja kiirus, rigctld-server, CAT-i edastus virtuaalsetele COM-portidele
+● DISCONNESSO	● ÜHENDAMATA
+Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Sagedus kHz-des (nt 14074 või 144300,5) + Enter = VFO A · Shift+Enter = VFO B
+Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Ratas: 100 Hz · Shift+ratas: 10 Hz · Ctrl+ratas: 1 kHz
+In split la radio trasmette sul VFO B	Spliti korral saadab raadio VFO B-l
+Rotella: sintonia del VFO B	Ratas: VFO B häälestus
+Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Kuulamine VFO A-l, saatmine VFO B-l (FT3; / FT2;)
+VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz ja SPLIT
+VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz ja SPLIT
+Copia VFO A in VFO B (AB;)	Kopeerib: VFO A → VFO B (AB;)
+Copia VFO B in VFO A (BA;)	Kopeerib: VFO B → VFO A (BA;)
+Scambia VFO A e B (SV;)	Vahetab VFO A ja B (SV;)
+Potenza in uscita in watt (RM5 convertito con la tabella Hamlib), fondo scala 100 W	Väljundvõimsus vattides (RM5 teisendatud Hamlibi tabeliga), täisskaala 100 W
+Barra: RM6 grezzo (0-255). Testo: ROS con la tabella Hamlib (FT-991, da verificare sul 991A); poco affidabile su VHF/UHF	Riba: toores RM6 (0-255). Tekst: SWR Hamlibi tabeli järgi (FT-991, 991A-l kontrollimata); VHF/UHF-il vähe usaldusväärne
+Valore grezzo RM4 (0-255)	Toores RM4 väärtus (0-255)
+Tensione di alimentazione (RM8) e corrente assorbita in trasmissione (RM7), con le tabelle Hamlib del FT-991: da verificare con un voltmetro e un amperometro	Toitepinge (RM8) ja saatmisel tarbitav vool (RM7) FT-991 Hamlibi tabelite järgi: kontrollida voltmeetri ja ampermeetriga
+Efficienza RF	RF kasutegur
+Riduzione digitale del rumore	Digitaalne mürasummutus
+Attenuatore 12 dB	Sumbuti 12 dB
+Filtro stretto	Kitsas filter
+Preamplificatore (PA0)	Eelvõimendi (PA0)
+FILTRI	FILTRID
+Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)	Filtri laius (SH0, indeks 00-21: laius Hz-des sõltub režiimist)
+IF shift (IS0) in Hz · doppio clic = 0	IF shift (IS0) Hz-des · topeltklõps = 0
+NB LIV	NB TASE
+Livello noise blanker (NL0)	Noise blankeri tase (NL0)
+DNR LIV	DNR TASE
+Livello DNR (RL0)	DNR-i tase (RL0)
+Frequenza notch manuale (BP01) × 10 Hz	Käsitsi notchi sagedus (BP01) × 10 Hz
+Frequenza contour (CO01) in Hz	Contouri sagedus (CO01) Hz-des
+Notch manuale (BP00)	Käsitsi notch (BP00)
+Notch automatico (BC0)	Automaatne notch (BC0)
+Shift a 0 Hz (IS0+0000)	Shift 0 Hz-le (IS0+0000)
+Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Topeltklõps SHIFT-il = 0. Laius on menüü SH0 indeks: väärtus Hz-des sõltub režiimist (SSB, CW, DATA).
+Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Võimsus (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
+MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). DT GAIN-il pole dokumenteeritud CAT-käsku: vt LOG / TEST → Hetktõmmis
+Livello processore (PL)	Protsessori tase (PL)
+Livello monitor (ML1)	Monitori tase (ML1)
+Guadagno VOX (VG)	VOX-i võimendus (VG)
+Ritardo VOX (VD) in ms	VOX-i viivitus (VD) ms-des
+Processore di parola (PR0)	Kõneprotsessor (PR0)
+Equalizzatore parametrico microfono (PR1)	Parameetriline mikrofoni ekvalaiser (PR1)
+MESSAGGI VOCALI	HÄÄLTEATED
+Riproduce le memorie del voice keyer (PB01–PB05). Le memorie CW non sono ancora gestite.	Esitab voice keyeri mälusid (PB01–PB05). CW-mälud pole veel toetatud.
+Velocità keyer (KS) in WPM	Keyeri kiirus (KS) WPM-ides
+Keyer elettronico (KR)	Elektrooniline võti (KR)
+Allinea il segnale CW al pitch (ZI;)	Joondab CW-signaali pitchiga (ZI;)
+Clarifier in ricezione (RT)	Clarifier vastuvõtul (RT)
+Clarifier in trasmissione (XT)	Clarifier saatmisel (XT)
+−10 Hz (RD) · Shift = −100 Hz	−10 Hz (RD) · Shift = −100 Hz
++10 Hz (RU) · Shift = +100 Hz	+10 Hz (RU) · Shift = +100 Hz
+Azzera il clarifier (RC;)	Nullib clarifieri (RC;)
+MEMORIE	MÄLUD
+VFO / memoria (VM;)	VFO / mälu (VM;)
+Salva nel Quick Memory Bank (QI;)	Salvestab Quick Memory Banki (QI;)
+Richiama il Quick Memory Bank (QR;)	Toob Quick Memory Banki (QR;)
+TX1; / TX0; — il PTT viene sempre rilasciato alla chiusura	TX1; / TX0; — sulgemisel vabastatakse PTT alati
+Trasmissione manuale (MX)	Käsitsi saatmine (MX)
+Accordatore interno acceso/spento (AC001/AC000)	Sisemine antennituuner sees/väljas (AC001/AC000)
+Avvia la sintonia dell'accordatore (AC002;)	Käivitab antenni häälestuse (AC002;)
+SWR ALTO	KÕRGE SWR
+Premi Connetti (porta e velocità in ⚙ Impostazioni).	Vajuta Ühenda (port ja kiirus: ⚙ Seaded).
+FT-991A CTRL — Menu EX001–153 (sola lettura)	FT-991A CTRL — Menüüd EX001–153 (ainult lugemine)
+Leggi tutti	Loe kõik
+Legge EX001–EX153 (solo comandi di lettura EXnnn;) attraverso la coda CAT	Loeb EX001–EX153 (ainult lugemiskäsud EXnnn;) CAT-järjekorra kaudu
+Interrompi	Katkesta
+Filtro	Filter
+Numero, nome o valore (es. 033, CAT, DATA, MIC)	Number, nimi või väärtus (nt 033, CAT, DATA, MIC)
+Solo cambiate	Ainult muutunud
+Mostra solo le voci diverse dalla lettura precedente	Näitab ainult eelmisest lugemisest erinevaid kirjeid
+Salva…	Salvesta…
+Salva la tabella in un file di testo (TSV)	Salvestab tabeli tekstifaili (TSV)
+Copia la tabella visibile negli appunti (TSV, incollabile in Excel)	Kopeerib nähtava tabeli lõikelauale (TSV, saab kleepida Excelisse)
+Sola lettura: la finestra non scrive mai i menu. Le voci in giallo sono cambiate rispetto alla lettura precedente (studio DT GAIN: leggi, cambia DT GAIN sulla radio, rileggi).	Ainult lugemine: see aken ei kirjuta kunagi menüüdesse. Kollased kirjed on eelmise lugemisega võrreldes muutunud (DT GAIN uurimine: loe, muuda raadios DT GAIN, loe uuesti).
+Doppio clic su una riga: rilegge solo quella voce	Topeltklõps real: loeb uuesti ainult selle kirje
+N.	Nr
+Voce	Kirje
+Valore	Väärtus
+Grezzo	Toores
+Prima	Enne
+Valori ammessi	Lubatud väärtused
+FT-991A CTRL — Impostazioni	FT-991A CTRL — Seaded
+Cambia subito in tutte le finestre, con OK	Muutub OK järel kohe kõigis akendes
+Lingua	Keel
+Radio	Raadio
+RADIO	RAADIO
+Porta CAT	CAT-port
+Enhanced COM Port del CP210x (non la Standard)	CP210x-i Enhanced COM Port (mitte Standard)
+Aggiorna elenco porte	Värskenda portide loendit
+Velocità	Kiirus
+Deve coincidere con il menu 031 CAT RATE	Peab ühtima menüüga 031 CAT RATE
+Deve essere coerente con il menu 033 CAT RTS della radio	Peab vastama raadio menüüle 033 CAT RTS
+RTS off  (menu 033 = DISABLE)	RTS off  (menüü 033 = DISABLE)
+RTS/CTS  (menu 033 = ENABLE)	RTS/CTS  (menüü 033 = ENABLE)
+Lettura stato ogni	Oleku lugemine iga
+ms  (50–2000; 150 consigliato)	ms  (50–2000; soovitatav 150)
+Connetti all'avvio	Ühenda käivitamisel
+Riconnetti da solo se la porta sparisce	Ühenda ise uuesti, kui port kaob
+Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna	USB-kaabel lahti või raadio väljas: proovib iga 3 s järel, kuni port naaseb
+Log su file	Logi faili
+File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni	Päevafailid kaustas %AppData%\FT991A-CTRL\logs, säilitatakse 14 päeva
+spento	väljas
+eventi ed errori (consigliato)	sündmused ja vead (soovitatav)
+tutto il traffico (prove con la radio)	kogu liiklus (katsed raadioga)
+Errori dettagliati	Üksikasjalikud vead
+File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore\ncontesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.\nLo stesso errore ripetuto entro 60 s viene solo contato.	Eraldi fail errori-aaaammgg.log (30 päeva), aktiivne iga valitud taseme korral: iga vea kohta\nkontekst (port, raadio, sagedus, režiim), erind koos pinuga ja viimased 40 CAT-kaadrit.\nSama viga 60 s jooksul ainult loendatakse.
+Apri cartella	Ava kaust
+Audio CW	CW-heli
+AUDIO PER IL DECODER CW	HELI CW-DEKOODRILE
+MME  (il più compatibile)	MME  (kõige ühilduvam)
+WASAPI  (consigliato)	WASAPI  (soovitatav)
+WDM-KS  (latenza minima, a volte capriccioso)	WDM-KS  (väikseim viivitus, vahel tujukas)
+Ingresso RX	RX-sisend
+La scheda audio della radio si chiama «USB Audio CODEC»	Raadio helikaardi nimi on „USB Audio CODEC“
+Rileggi le schede audio	Loe helikaardid uuesti
+Scheda della radio	Raadio helikaart
+Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)	Valib CAT-pordiga samal USB-kaablil oleva helikaardi (ei saada midagi)
+Prova	Test
+Prova 5 s	Test 5 s
+Apre la scheda per 5 secondi e mostra il livello	Avab kaardi 5 sekundiks ja näitab taset
+Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé.	USB-heli tase seatakse raadios (menüü 073 DATA OUT LEVEL). MME või WASAPI korral saab sama kaarti samal ajal kasutada WSJT-X/JTDX; WDM-KS võib selle endale jätta.
+Altri programmi	Teised programmid
+SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)	RIGCTLD-SERVER  (WSJT-X · JTDX · MSHV)
+Attivo sulla porta	Aktiivne pordil
+accetta anche da altri PC della rete	luba ka teisi võrgu arvuteid
+Di norma solo 127.0.0.1: i programmi digitali girano su questo PC	Tavaliselt ainult 127.0.0.1: digiprogrammid töötavad selles arvutis
+Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma.	Digiprogrammis: Radio = „Hamlib NET rigctl“, server 127.0.0.1:4532, PTT = CAT, Split = Rig (või Fake It). Sagedus, režiim, PTT, split ja tasemed käivad läbi selle programmi sama CAT-järjekorra.
+RIBALTAMENTO CAT SU COM VIRTUALI  (com0com)	CAT-I EDASTUS VIRTUAALSETELE COM-PORTIDELE  (com0com)
+Porta (lato radio)	Port (raadio pool)
+PTT dalle linee del programma	PTT programmi liinidelt
+Ponte 1	Sild 1
+Ponte 2	Sild 2
+Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	Loo programmiga com0com kaks paari (nt COM11↔COM12 ja COM13↔COM14). Vali siin iga paari üks ots (COM11, COM13); teises programmis vali teine ots (COM12, COM14), nagu oleks see FT-991A. Käsud käivad läbi ühe järjekorra: tegelik port jääb ainult sellele programmile. AI1 jäetakse arvestamata.
+Strumenti ed efficienza	Mõõdikud ja kasutegur
+Strumento a lancetta nella finestra principale	Osutmõõdik peaaknas
+S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	Vastuvõtul S; saatmisel PO, SWR või ALC (vahetamiseks klõpsa mõõdikul). Aken läheb laiemaks.
+EFFICIENZA DEL FINALE	LÕPPASTME KASUTEGUR
+Avvisa sotto il 20%, solo da	Hoiata alla 20%, ainult alates
+A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Väikesel võimsusel on lineaarse lõppastme kasutegur loomu poolest madal: 5 kuni 100 W
+W in su	W
+Corrente in ricezione	Vool vastuvõtul
+0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = raadiost loetud väärtus (RM7). Kui mõõtsid selle ampermeetriga, kirjuta see siia, nt 1,8
+A  (0 = dalla radio)	A  (0 = raadiost)
+Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Kasutegur = RF-võimsus ÷ (V·I saatmisel − 1,05 × V·I vastuvõtul). Üks rida saatmise kohta. Üle 10 A on vool hinnanguline (Hamlibi tabel).
+Ultime 200 trasmissioni, la più recente a destra	Viimased 200 saatmist, uusim paremal
+Banda	Riba
+Modo	Režiim
+Finale W	Lõppa. W
+ROS	SWR
+Efficienza	Kasutegur
+Cancella storico…	Kustuta ajalugu…
+Apri il file	Ava fail
+File di testo con «;»: si apre con Excel	Tekstifail eraldajaga „;“: avaneb Excelis
+Annulla	Tühista
+È già aperta una sessione di FT991A-CTRL: mi chiudo.	FT991A-CTRL on juba avatud: see koopia sulgub.
+Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}	Ootamatu viga: {0}\n\nÜksikasjad salvestati:\n{1}
+in attesa dell'audio…	ootan heli…
+{0:0} s  bianco {1:0}%	{0:0} s  valge {1:0}%
+Carico il modello DeepCW…	Laadin DeepCW mudelit…
+DeepCW non disponibile: {0}	DeepCW pole saadaval: {0}
+modello non trovato	mudelit ei leitud
+{0:0} WPM  {1:0.0}:1  peso {2}{3:0}%  S/N {4:0} dB	{0:0} WPM  {1:0.0}:1  kaal {2}{3:0}%  S/N {4:0} dB
+Pitch {0} Hz · decoder {1:0} Hz	Pitch {0} Hz · dekooder {1:0} Hz
+CAT scollegato	CAT ühendamata
+QSY: radio non collegata	QSY: raadio pole ühendatud
+QSY con un clic solo in CW o CW-R	QSY klõpsuga ainult režiimis CW või CW-R
+QSY {0} (segnale a {1:0} Hz)	QSY {0} (signaal {1:0} Hz)
+Efficienza RF {0:0}%	RF kasutegur {0:0}%
+Il finale rende meno del {0:0}% con {1:0} W in uscita (di solito sta fra il 30 e il 67%).\n\nControlla ROS e antenna, tensione di alimentazione, banda e accordatore. Se si ripete con un carico fittizio, fai controllare il finale.	Lõppastme kasutegur on alla {0:0}% väljundvõimsusel {1:0} W (tavaliselt on see 30 ja 67% vahel).\n\nKontrolli SWR-i ja antenni, toitepinget, sagedusala ja antennituunerit. Kui see kordub tehiskoormusega, lase lõppaste üle kontrollida.
+CAT non connesso.	CAT pole ühendatud.
+{0}/{1} · corrette {2} · malformate {3} · timeout {4} · rifiutate {5} · media {6:0.0} ms · max {7:0} ms	{0}/{1} · õigeid {2} · vigase kujuga {3} · ajalõppe {4} · tagasi lükatud {5} · keskmine {6:0.0} ms · maks. {7:0} ms
+{0}  — interrotto: CAT disconnesso	{0}  — katkestatud: CAT ühendamata
+Inviare alla radio il comando di impostazione\n\n{0}\n\n?	Kas saata raadiole see seadistuskäsk?\n\n{0}\n\n
+Conferma	Kinnitus
+inviato	saadetud
+Lettura {0}/{1}…	Loen {0}/{1}…
+Istantanea A: {0} valori. Ora cambia DT GAIN sulla radio e premi «Istantanea B».	Hetktõmmis A: {0} väärtust. Nüüd muuda raadios DT GAIN ja vajuta „Hetktõmmis B“.
+Interrotto: CAT disconnesso.	Katkestatud: CAT ühendamata.
+Nessuna differenza: il valore modificato non è leggibile con EX001-153 né con i livelli interrogati.	Erinevust pole: muudetud väärtust ei saa lugeda EX001-153 ega päritud tasemete kaudu.
+Nessuna differenza trovata.	Erinevusi ei leitud.
+Differenze trovate: vedi il log.	Leiti erinevusi: vt logi.
+Confronto istantanee A → B	Hetktõmmiste võrdlus A → B
+Log su file non disponibile: {0}	Logifail pole saadaval: {0}
+Log degli errori non disponibile: {0}	Vealogi pole saadaval: {0}
+Storico dell'efficienza non scritto: {0}	Kasuteguri ajalugu ei kirjutatud: {0}
+Radio non trovata all'avvio	Raadiot käivitamisel ei leitud
+nessuna porta: apri ⚙ Impostazioni	porti pole: ava ⚙ Seaded
+ponte {0}	sild {0}
+rigctld non avviato sulla porta {0}: {1} (porta già usata?)	rigctld ei käivitunud pordil {0}: {1} (port juba kasutusel?)
+Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)	Sild {0} ei käivitunud: {1} (kas com0com-paar on olemas? port vaba?)
+Riconnessione annullata.	Uuesti ühendamine tühistatud.
+Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.	CAT-porti pole: vali Enhanced COM Port aknas ⚙ Seaded.
+Impossibile aprire {0}: {1}  (porta occupata da un altro programma?)	{0} ei avane: {1}  (kas porti kasutab teine programm?)
+Radio collegata su {0} · risposta {1}	Raadio ühendatud: {0} · vastus {1}
+La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, handshake coerente con il menu 033, nessun altro programma sulla porta.	Raadio ei vasta käsule ID;  → kontrolli: Enhanced COM Port, kiirus = menüü 031, handshake vastab menüüle 033, pordil pole muid programme.
+Errore iniziale CAT: {0}	CAT-i algviga: {0}
+{0}: riprovo ogni 3 s (premi Stop per annullare).	{0}: proovin uuesti iga 3 s järel (tühistamiseks vajuta Stop).
+In attesa di {0} (radio spenta o cavo staccato?) · tentativo {1}	Ootan: {0} (raadio väljas või kaabel lahti?) · katse {1}
+una porta	port
+Riconnessione a {0} · tentativo {1}…	Ühendan uuesti: {0} · katse {1}…
+Disconnetti	Katkesta ühendus
+CAT disconnesso.	CAT-i ühendus katkes.
+Collegamento perso	Ühendus kadus
+RM6 grezzo {0}	Toores RM6 {0}
+La radio non risponde su {0} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s	Raadio ei vasta pordil {0} (väljas? kiirus või menüü 033 CAT RTS?): proovin uuesti iga 2 s järel
+Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Tsükkel {0:0} ms · ajalõpud {1} · vead {2}  (üksikasjad: LOG / TEST)
+Errore: {0}	Viga: {0}
+Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	AGC {0} ajakonstant (menüü {1:D3}): 20 kuni 4000 ms. Jääb raadio mällu.
+Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Ajakonstant: aktiivne AGC FAST, MID või SLOW korral (AGC OFF korral puudub)
+Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF-võimsus jagatud ainult lõppastme tarbitava võimsusega:\nV·I saatmisel miinus 1,05 × V·I vastuvõtul.\nRoheline üle 55%, kollane 45–55%, punane alla 45%. Klõps: ajalugu.
+{0}\nRicezione: {1:0.0} W	{0}\nVastuvõtt: {1:0.0} W
+{0} · finale: {1:0} W	{0} · lõppaste: {1:0} W
+Frequenza fuori gamma: {0} Hz	Sagedus väljaspool vahemikku: {0} Hz
+Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5	Vigane sagedus: kirjuta kHz-des, nt 7074 või 144300.5
+Riconnessione automatica disattivata.	Automaatne uuesti ühendamine välja lülitatud.
+QSY dalla finestra CW: {0}	QSY CW-aknast: {0}
+Radio non collegata.	Raadio pole ühendatud.
+Lettura EX{0}… ({1}/153)	Loen EX{0}… ({1}/153)
+Letti {0}/153 · senza risposta {1} · cambiati {2} rispetto alla lettura precedente · {3:HH:mm:ss}	Loetud {0}/153 · vastuseta {1} · muutunud {2} võrreldes eelmise lugemisega · {3:HH:mm:ss}
+Lettura interrotta ({0} letti).	Lugemine katkestatud (loetud {0}).
+Lettura interrotta: {0}	Lugemine katkestatud: {0}
+{0} (prima {1})	{0} (enne {1})
+Tabella copiata negli appunti.	Tabel kopeeritud lõikelauale.
+Testo separato da tabulazioni	Tabeldusmärkidega eraldatud tekst
+Tutti i file	Kõik failid
+Salvato in {0}	Salvestatud: {0}
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	Vastuvõtt: S-meeter · Saatmine: klõpsa, et valida PO, SWR või ALC
+Disconnetti la radio per cambiare porta, velocità o handshake	Pordi, kiiruse või handshake'i muutmiseks katkesta ühendus raadioga
+Lettura stato: da 50 a 2000 ms	Oleku lugemine: 50 kuni 2000 ms
+Porta rigctld: da 1024 a 65535	rigctld-port: 1024 kuni 65535
+Avviso di efficienza: da 5 a 100 W	Kasuteguri hoiatus: 5 kuni 100 W
+Corrente in ricezione: da 0 a 5 A	Vool vastuvõtul: 0 kuni 5 A
+Scegli la porta del ponte attivo	Vali aktiivse silla port
+I due ponti devono usare porte diverse	Kaks silda peavad kasutama erinevaid porte
+Un ponte non può usare la porta della radio	Sild ei saa kasutada raadio porti
+Nessuna trasmissione misurata finora.	Seni pole ühtegi saatmist mõõdetud.
+{0} trasmissioni · media {1:0}%{2} · minima {3:0}%	{0} saatmist · keskmine {1:0}%{2} · vähim {3:0}%
+ · ultimi 30 giorni {0:0}%	 · viimased 30 päeva {0:0}%
+Storico non leggibile: {0}	Ajalugu ei saa lugeda: {0}
+Cancellare tutto lo storico dell'efficienza? Non si può recuperare.	Kustutada kogu kasuteguri ajalugu? Seda ei saa taastada.
+nessuna scheda di registrazione con {0}	salvestusseadet pole: {0}
+PortAudio non disponibile: {0}	PortAudio pole saadaval: {0}
+Scegli la porta della radio per riconoscere la sua scheda audio	Vali raadio port, et tuvastada selle helikaart
+Nessuna scheda di registrazione riconosciuta sullo stesso cavo USB di {0}	Pordiga {0} samal USB-kaablil ei tuvastatud salvestusseadet
+Più schede sullo stesso cavo USB di {0}: {1}	Pordiga {0} samal USB-kaablil on mitu kaarti: {1}
+✓ È la scheda della radio su {0}	✓ See on raadio helikaart pordil {0}
+⚠ La scheda della radio su {0} è «{1}», non quella scelta	⚠ Raadio helikaart pordil {0} on „{1}“, mitte valitud kaart
+audio in uso dalla finestra CW: elenco non riletto	heli kasutab CW-aken: loendit ei värskendatud
+scegli una scheda	vali kaart
+Ferma	Peata
+nessun audio	heli pole
+ · SATURA: abbassa DATA OUT LEVEL	 · ÜLETÜÜRITUD: vähenda DATA OUT LEVEL
+ · molto basso	 · väga vaikne
+nessuno (solo PTT via CAT)	puudub (ainult PTT CAT-i kaudu)
+RTS del programma	Programmi RTS
+DTR del programma	Programmi DTR
+nessuna risposta	vastust pole
+CAT già connesso.	CAT on juba ühendatud.
+Comando CAT vuoto.	Tühi CAT-käsk.
+Inviare un solo comando CAT per volta.	Saada korraga ainult üks CAT-käsk.
+Il comando CAT deve contenere solo caratteri ASCII stampabili.	CAT-käsk võib sisaldada ainult prinditavaid ASCII-märke.
+Lettura seriale interrotta: {0}	Jadapordi lugemine katkes: {0}
+RX byte non validi: {0}  (baud rate diverso dal menu 031?)	Vigased RX-baidid: {0}  (kiirus erineb menüüst 031?)
+?;  (comando precedente rifiutato dalla radio)	?;  (raadio lükkas eelmise käsu tagasi)
+?;  (la radio ha rifiutato {0})	?;  (raadio lükkas tagasi: {0})
+{0}  (non richiesto, scartato)	{0}  (küsimata, kõrvale jäetud)
+{0}  (inatteso per {1}, scartato)	{0}  (ootamatu käsu {1} jaoks, kõrvale jäetud)
+Scrittura di {0} bloccata: con handshake RTS/CTS la radio non dà il consenso (menu 033?).	{0} kirjutamine blokeeritud: RTS/CTS-handshake'i korral ei anna raadio luba (menüü 033?).
+Scrittura seriale fallita: {0}	Jadapordi kirjutamine ebaõnnestus: {0}
+La radio ha rifiutato {0}	Raadio lükkas tagasi: {0}
+Timeout: nessuna risposta a {0} entro {1} ms	Ajalõpp: käsule {0} ei vastatud {1} ms jooksul
+Nessuna risposta a {0}	Vastust pole: {0}
+Errore interno CAT: {0}	CAT-i sisemine viga: {0}
+Risposta non valida a {0}: {1}	Vigane vastus käsule {0}: {1}
+Porta aperta: {0}	Port avatud: {0}
+{0} · nessun handshake, RTS basso	{0} · handshake puudub, RTS madal
+Porta chiusa.	Port suletud.
+Ponte CAT attivo su {0} · PTT da {1}	CAT-sild aktiivne: {0} · PTT liinilt {1}
+Ponte CAT attivo su {0}	CAT-sild aktiivne: {0}
+Ponte CAT su {0} fermato	CAT-sild peatatud: {0}
+Ponte {0}: lettura interrotta ({1})	Sild {0}: lugemine katkes ({1})
+Ponte {0}: scrittura fallita ({1})	Sild {0}: kirjutamine ebaõnnestus ({1})
+Ponte {0}: PTT {1} da {2}	Sild {0}: PTT {1} liinilt {2}
+Ponte {0}: {1} → {2}	Sild {0}: {1} → {2}
+Server rigctld attivo su {0}	rigctld-server aktiivne: {0}
+Server rigctld fermato	rigctld-server peatatud
+rigctld: collegato {0}	rigctld: ühendatud {0}
+rigctld: scollegato	rigctld: ühendus katkes
+rigctld: comando non gestito «{0}»	rigctld: toetamata käsk „{0}“
+rigctld: «{0}» → errore {1}: {2}	rigctld: „{0}“ → viga {1}: {2}
+CONFRONTO ISTANTANEE:\n{0}	HETKTÕMMISTE VÕRDLUS:\n{0}
+Audio non collegato	Heli pole ühendatud
+Audio fermo	Heli peatatud
+Scegli la scheda audio nelle Impostazioni	Vali helikaart Seadetes
+«{0}» ({1}) non trovata: riprovo ogni 3 s	„{0}“ ({1}) ei leitud: proovin uuesti iga 3 s järel
+Il dispositivo «{0}» ({1}) non si apre: {2}. Prova un altro driver.	Seade „{0}“ ({1}) ei avane: {2}. Proovi teist draiverit.
+Nessun audio da «{0}» da 2 s	„{0}“ pole 2 s heli andnud
+{0} (riprovo ogni 3 s)	{0} (proovin uuesti iga 3 s järel)
+{0}: riprovo ogni 3 s	{0}: proovin uuesti iga 3 s järel
+Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Heli ÜLETÜÜRITUD: vähenda menüüd 073 DATA OUT LEVEL
+Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Heli tumm (ainult nullid): vale kaart või Windowsi privaatsusseaded blokeerivad mikrofoni
+Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Heli väga vaikne (alla −50 dBFS): suurenda menüüd 073 DATA OUT LEVEL või kontrolli kaarti

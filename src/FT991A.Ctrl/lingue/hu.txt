@@ -1,0 +1,340 @@
+# FT991A-CTRL - hu - chiave italiana<TAB>traduzione
+Decoder	Dekóder
+DeepCW: rete neurale, più precisa, circa 2 s di ritardo. Classico: immediato.	DeepCW: neurális hálózat, pontosabb, kb. 2 s késleltetés. Klasszikus: azonnali.
+Classico	Klasszikus
+Aggancio	Követés
+Il decoder segue il segnale più vicino al pitch, entro ±100 Hz, senza toccare la radio	A dekóder a pitchhez legközelebbi jelet követi ±100 Hz-en belül, a rádió elhangolása nélkül
+Velocità, rapporto linea/punto e peso misurati dal decoder classico	Sebesség, vonás/pont arány és súlyozás a klasszikus dekóder mérése szerint
+Audio…	Hang…
+Driver e scheda audio (Impostazioni)	Hangillesztő és hangkártya (Beállítások)
+✕ Pulisci	✕ Törlés
+Svuota testo e cascata (Ctrl+Canc)	Törli a szöveget és a vízesést (Ctrl+Del)
+Clic: QSY su quel segnale · rotella: secondi visibili · Ctrl+rotella: intensità · Maiusc+rotella: bianco	Kattintás: QSY arra a jelre · görgő: látható másodpercek · Ctrl+görgő: intenzitás · Shift+görgő: fehér
+Pitch CW della radio (comando KP) e frequenza su cui lavora il decoder	A rádió CW-pitche (KP parancs) és a frekvencia, amelyen a dekóder dolgozik
+Livello dell'audio in ingresso (dBFS)	A bejövő hang szintje (dBFS)
+FT-991A CTRL — Efficienza del finale bassa	FT-991A CTRL — Alacsony végfok-hatásfok
+Non avvisare più fino alla prossima apertura del programma	Ne figyelmeztessen a program következő indításáig
+Storico…	Előzmények…
+Chiudi	Bezárás
+FT-991A CTRL — Log CAT e test	FT-991A CTRL — CAT-napló és tesztek
+Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori	1000 egymást követő FA; olvasást küld, és megszámolja a helyes válaszokat, időtúllépéseket és hibákat
+Comando	Parancs
+Esempio: IF;  EX031;  MG;	Példa: IF;  EX031;  MG;
+Leggi	Olvasás
+Invia e attende la risposta con lo stesso prefisso	Elküldi, és megvárja az azonos előtagú választ
+Imposta	Beállítás
+Invia senza attendere risposta (comandi di impostazione)	Elküldi válaszra várás nélkül (beállító parancsok)
+Istantanea A	A pillanatkép
+Legge (solo lettura) tutti i menu EX001-EX153 e i livelli principali	Beolvassa (csak olvasás) az összes EX001-EX153 menüt és a fő szinteket
+Istantanea B e confronta	B pillanatkép és összevetés
+Studio DT GAIN: istantanea A → cambia DT GAIN sulla radio → istantanea B	DT GAIN vizsgálat: A pillanatkép → módosítsd a DT GAIN értékét a rádión → B pillanatkép
+Scorrimento automatico	Automatikus görgetés
+Nascondi traffico normale (solo errori e scarti)	Normál forgalom elrejtése (csak hibák és eldobottak)
+Copia	Másolás
+Pulisci	Törlés
+Connetti	Csatlakozás
+Finestra CW decoder indipendente	Önálló CW-dekóder ablak
+Legge tutti i menu EX001–153 (sola lettura)	Beolvassa az összes EX001–153 menüt (csak olvasás)
+⚙ Impostazioni	⚙ Beállítások
+Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CAT-port és sebesség, rigctld-kiszolgáló, CAT továbbítása virtuális COM-portokra
+● DISCONNESSO	● NINCS KAPCSOLAT
+Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Frekvencia kHz-ben (pl. 14074 vagy 144300,5) + Enter = VFO A · Shift+Enter = VFO B
+Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Görgő: 100 Hz · Shift+görgő: 10 Hz · Ctrl+görgő: 1 kHz
+In split la radio trasmette sul VFO B	Split módban a rádió a VFO B-n ad
+Rotella: sintonia del VFO B	Görgő: a VFO B hangolása
+Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Vétel a VFO A-n, adás a VFO B-n (FT3; / FT2;)
+VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz és SPLIT
+VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz és SPLIT
+Copia VFO A in VFO B (AB;)	VFO A másolása ide: VFO B (AB;)
+Copia VFO B in VFO A (BA;)	VFO B másolása ide: VFO A (BA;)
+Scambia VFO A e B (SV;)	A VFO A és B felcserélése (SV;)
+Potenza in uscita in watt (RM5 convertito con la tabella Hamlib), fondo scala 100 W	Kimenő teljesítmény wattban (RM5 a Hamlib-táblázattal átszámítva), végkitérés 100 W
+Barra: RM6 grezzo (0-255). Testo: ROS con la tabella Hamlib (FT-991, da verificare sul 991A); poco affidabile su VHF/UHF	Sáv: nyers RM6 (0-255). Szöveg: SWR a Hamlib-táblázat szerint (FT-991, a 991A-n ellenőrizendő); VHF/UHF-en kevéssé megbízható
+Valore grezzo RM4 (0-255)	Nyers RM4-érték (0-255)
+Tensione di alimentazione (RM8) e corrente assorbita in trasmissione (RM7), con le tabelle Hamlib del FT-991: da verificare con un voltmetro e un amperometro	Tápfeszültség (RM8) és adás közbeni áramfelvétel (RM7) az FT-991 Hamlib-táblázatai szerint: voltmérővel és ampermérővel ellenőrizendő
+Efficienza RF	RF-hatásfok
+Riduzione digitale del rumore	Digitális zajcsökkentés
+Attenuatore 12 dB	12 dB-es csillapító
+Filtro stretto	Keskeny szűrő
+Preamplificatore (PA0)	Előerősítő (PA0)
+FILTRI	SZŰRŐK
+Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)	Szűrőszélesség (SH0, 00-21 index: a Hz-ben mért szélesség az üzemmódtól függ)
+IF shift (IS0) in Hz · doppio clic = 0	IF shift (IS0) Hz-ben · dupla kattintás = 0
+NB LIV	NB SZINT
+Livello noise blanker (NL0)	Noise blanker szintje (NL0)
+DNR LIV	DNR SZ.
+Livello DNR (RL0)	DNR szintje (RL0)
+Frequenza notch manuale (BP01) × 10 Hz	Kézi notch frekvenciája (BP01) × 10 Hz
+Frequenza contour (CO01) in Hz	Contour frekvenciája (CO01) Hz-ben
+Notch manuale (BP00)	Kézi notch (BP00)
+Notch automatico (BC0)	Automatikus notch (BC0)
+Shift a 0 Hz (IS0+0000)	Shift 0 Hz-re (IS0+0000)
+Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Dupla kattintás a SHIFT-en = 0. A szélesség az SH0 menü indexe: a Hz-érték az üzemmódtól függ (SSB, CW, DATA).
+Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Teljesítmény (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
+MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). A DT GAIN-hez nincs dokumentált CAT-parancs: lásd LOG / TEST → Pillanatkép
+Livello processore (PL)	Processzor szintje (PL)
+Livello monitor (ML1)	Monitor szintje (ML1)
+Guadagno VOX (VG)	VOX erősítés (VG)
+Ritardo VOX (VD) in ms	VOX késleltetés (VD) ms-ban
+Processore di parola (PR0)	Beszédprocesszor (PR0)
+Equalizzatore parametrico microfono (PR1)	Parametrikus mikrofon-hangszínszabályzó (PR1)
+MESSAGGI VOCALI	HANGÜZENETEK
+Riproduce le memorie del voice keyer (PB01–PB05). Le memorie CW non sono ancora gestite.	Lejátssza a voice keyer memóriáit (PB01–PB05). A CW-memóriák még nem támogatottak.
+Velocità keyer (KS) in WPM	Keyer sebessége (KS) WPM-ben
+Keyer elettronico (KR)	Elektronikus billentyű (KR)
+Allinea il segnale CW al pitch (ZI;)	A CW-jelet a pitchhez igazítja (ZI;)
+Clarifier in ricezione (RT)	Clarifier vételnél (RT)
+Clarifier in trasmissione (XT)	Clarifier adásnál (XT)
+−10 Hz (RD) · Shift = −100 Hz	−10 Hz (RD) · Shift = −100 Hz
++10 Hz (RU) · Shift = +100 Hz	+10 Hz (RU) · Shift = +100 Hz
+Azzera il clarifier (RC;)	Nullázza a clarifiert (RC;)
+MEMORIE	MEMÓRIÁK
+VFO / memoria (VM;)	VFO / memória (VM;)
+Salva nel Quick Memory Bank (QI;)	Mentés a Quick Memory Bankbe (QI;)
+Richiama il Quick Memory Bank (QR;)	A Quick Memory Bank előhívása (QR;)
+TX1; / TX0; — il PTT viene sempre rilasciato alla chiusura	TX1; / TX0; — kilépéskor a PTT mindig elenged
+Trasmissione manuale (MX)	Kézi adás (MX)
+Accordatore interno acceso/spento (AC001/AC000)	Beépített antennahangoló be/ki (AC001/AC000)
+Avvia la sintonia dell'accordatore (AC002;)	Elindítja az antennahangolást (AC002;)
+SWR ALTO	MAGAS SWR
+Premi Connetti (porta e velocità in ⚙ Impostazioni).	Nyomd meg a Csatlakozás gombot (port és sebesség: ⚙ Beállítások).
+FT-991A CTRL — Menu EX001–153 (sola lettura)	FT-991A CTRL — EX001–153 menük (csak olvasás)
+Leggi tutti	Mind beolvasása
+Legge EX001–EX153 (solo comandi di lettura EXnnn;) attraverso la coda CAT	Beolvassa az EX001–EX153 menüket (csak EXnnn; olvasó parancsok) a CAT-soron át
+Interrompi	Megszakítás
+Filtro	Szűrő
+Numero, nome o valore (es. 033, CAT, DATA, MIC)	Szám, név vagy érték (pl. 033, CAT, DATA, MIC)
+Solo cambiate	Csak a változottak
+Mostra solo le voci diverse dalla lettura precedente	Csak az előző olvasástól eltérő tételeket mutatja
+Salva…	Mentés…
+Salva la tabella in un file di testo (TSV)	A táblázat mentése szövegfájlba (TSV)
+Copia la tabella visibile negli appunti (TSV, incollabile in Excel)	A látható táblázat másolása a vágólapra (TSV, Excelbe beilleszthető)
+Sola lettura: la finestra non scrive mai i menu. Le voci in giallo sono cambiate rispetto alla lettura precedente (studio DT GAIN: leggi, cambia DT GAIN sulla radio, rileggi).	Csak olvasás: ez az ablak soha nem írja a menüket. A sárga tételek változtak az előző olvasás óta (DT GAIN vizsgálat: olvasd be, módosítsd a DT GAIN értékét a rádión, olvasd be újra).
+Doppio clic su una riga: rilegge solo quella voce	Dupla kattintás egy soron: csak azt a tételt olvassa be újra
+N.	Sz.
+Voce	Tétel
+Valore	Érték
+Grezzo	Nyers
+Prima	Előbb
+Valori ammessi	Megengedett értékek
+FT-991A CTRL — Impostazioni	FT-991A CTRL — Beállítások
+Cambia subito in tutte le finestre, con OK	Az OK után azonnal vált minden ablakban
+Lingua	Nyelv
+Radio	Rádió
+RADIO	RÁDIÓ
+Porta CAT	CAT-port
+Enhanced COM Port del CP210x (non la Standard)	A CP210x Enhanced COM Portja (nem a Standard)
+Aggiorna elenco porte	Portlista frissítése
+Velocità	Sebesség
+Deve coincidere con il menu 031 CAT RATE	Egyeznie kell a 031 CAT RATE menüvel
+Deve essere coerente con il menu 033 CAT RTS della radio	Összhangban kell lennie a rádió 033 CAT RTS menüjével
+RTS off  (menu 033 = DISABLE)	RTS off  (033 menü = DISABLE)
+RTS/CTS  (menu 033 = ENABLE)	RTS/CTS  (033 menü = ENABLE)
+Lettura stato ogni	Állapot olvasása
+ms  (50–2000; 150 consigliato)	ms-onként  (50–2000; ajánlott 150)
+Connetti all'avvio	Csatlakozás indításkor
+Riconnetti da solo se la porta sparisce	Újracsatlakozás magától, ha a port eltűnik
+Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna	Kihúzott USB-kábel vagy kikapcsolt rádió: 3 s-onként újrapróbálja, amíg a port vissza nem tér
+Log su file	Naplófájl
+File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni	Napi fájlok itt: %AppData%\FT991A-CTRL\logs, 14 napig megőrizve
+spento	ki
+eventi ed errori (consigliato)	események és hibák (ajánlott)
+tutto il traffico (prove con la radio)	teljes forgalom (próbák a rádióval)
+Errori dettagliati	Részletes hibák
+File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore\ncontesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.\nLo stesso errore ripetuto entro 60 s viene solo contato.	Külön fájl: errori-aaaammgg.log (30 nap), bármely választott szintnél aktív: minden hibához\nkörnyezet (port, rádió, frekvencia, üzemmód), kivétel veremmel és az utolsó 40 CAT-keret.\nA 60 s-on belül ismétlődő azonos hibát csak számolja.
+Apri cartella	Mappa megnyitása
+Audio CW	CW-hang
+AUDIO PER IL DECODER CW	HANG A CW-DEKÓDERHEZ
+MME  (il più compatibile)	MME  (a legkompatibilisebb)
+WASAPI  (consigliato)	WASAPI  (ajánlott)
+WDM-KS  (latenza minima, a volte capriccioso)	WDM-KS  (legkisebb késleltetés, néha szeszélyes)
+Ingresso RX	RX-bemenet
+La scheda audio della radio si chiama «USB Audio CODEC»	A rádió hangkártyájának neve „USB Audio CODEC”
+Rileggi le schede audio	Hangkártyák újraolvasása
+Scheda della radio	A rádió kártyája
+Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)	A CAT-porttal azonos USB-kábelen lévő hangkártyát választja (semmit sem ad)
+Prova	Próba
+Prova 5 s	Próba 5 s
+Apre la scheda per 5 secondi e mostra il livello	5 másodpercre megnyitja a kártyát, és mutatja a szintet
+Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé.	Az USB-hang szintje a rádión állítható (073 DATA OUT LEVEL menü). MME vagy WASAPI esetén ugyanazt a kártyát egyszerre a WSJT-X/JTDX is használhatja; a WDM-KS lefoglalhatja magának.
+Altri programmi	Más programok
+SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)	RIGCTLD-KISZOLGÁLÓ  (WSJT-X · JTDX · MSHV)
+Attivo sulla porta	Aktív ezen a porton
+accetta anche da altri PC della rete	a hálózat más gépeit is fogadja
+Di norma solo 127.0.0.1: i programmi digitali girano su questo PC	Rendszerint csak 127.0.0.1: a digitális programok ezen a gépen futnak
+Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma.	A digitális programban: Radio = „Hamlib NET rigctl”, kiszolgáló 127.0.0.1:4532, PTT = CAT, Split = Rig (vagy Fake It). A frekvencia, az üzemmód, a PTT, a split és a szintek ugyanazon a CAT-soron mennek át ebben a programban.
+RIBALTAMENTO CAT SU COM VIRTUALI  (com0com)	CAT TOVÁBBÍTÁSA VIRTUÁLIS COM-PORTOKRA  (com0com)
+Porta (lato radio)	Port (rádió felőli)
+PTT dalle linee del programma	PTT a program vonalairól
+Ponte 1	Híd 1
+Ponte 2	Híd 2
+Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	A com0com segítségével hozz létre két párt (pl. COM11↔COM12 és COM13↔COM14). Itt válaszd minden pár egyik végét (COM11, COM13); a másik programban a másik végét (COM12, COM14), mintha az FT-991A lenne. A parancsok egyetlen soron mennek át: a valódi port csak ezé a programé marad. Az AI1 figyelmen kívül marad.
+Strumenti ed efficienza	Műszerek és hatásfok
+Strumento a lancetta nella finestra principale	Mutatós műszer a főablakban
+S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	Vételnél S; adásnál PO, SWR vagy ALC (váltás a műszerre kattintva). Az ablak kiszélesedik.
+EFFICIENZA DEL FINALE	A VÉGFOK HATÁSFOKA
+Avvisa sotto il 20%, solo da	Figyelmeztessen 20% alatt, csak
+A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Kis teljesítménynél a lineáris végfok hatásfoka természeténél fogva rossz: 5 és 100 W között
+W in su	W-tól
+Corrente in ricezione	Vételi áram
+0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = a rádióból olvasott érték (RM7). Ha ampermérővel megmérted, írd ide, pl. 1,8
+A  (0 = dalla radio)	A  (0 = a rádióból)
+Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Hatásfok = RF-teljesítmény ÷ (V·I adásnál − 1,05 × V·I vételnél). Adásonként egy sor. 10 A fölött az áram becsült (Hamlib-táblázat).
+Ultime 200 trasmissioni, la più recente a destra	Az utolsó 200 adás, a legújabb jobbra
+Banda	Sáv
+Modo	Mód
+Finale W	Végf. W
+ROS	SWR
+Efficienza	Hatásfok
+Cancella storico…	Előzmények törlése…
+Apri il file	Fájl megnyitása
+File di testo con «;»: si apre con Excel	Szövegfájl „;” elválasztóval: Excellel megnyitható
+Annulla	Mégse
+È già aperta una sessione di FT991A-CTRL: mi chiudo.	Az FT991A-CTRL már fut: ez a példány bezárul.
+Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}	Váratlan hiba: {0}\n\nRészletek mentve ide:\n{1}
+in attesa dell'audio…	várakozás a hangra…
+{0:0} s  bianco {1:0}%	{0:0} s  fehér {1:0}%
+Carico il modello DeepCW…	A DeepCW modell betöltése…
+DeepCW non disponibile: {0}	A DeepCW nem elérhető: {0}
+modello non trovato	a modell nem található
+{0:0} WPM  {1:0.0}:1  peso {2}{3:0}%  S/N {4:0} dB	{0:0} WPM  {1:0.0}:1  súly {2}{3:0}%  S/N {4:0} dB
+Pitch {0} Hz · decoder {1:0} Hz	Pitch {0} Hz · dekóder {1:0} Hz
+CAT scollegato	CAT nincs csatlakoztatva
+QSY: radio non collegata	QSY: a rádió nincs csatlakoztatva
+QSY con un clic solo in CW o CW-R	QSY kattintással csak CW vagy CW-R módban
+QSY {0} (segnale a {1:0} Hz)	QSY {0} (jel: {1:0} Hz)
+Efficienza RF {0:0}%	RF-hatásfok {0:0}%
+Il finale rende meno del {0:0}% con {1:0} W in uscita (di solito sta fra il 30 e il 67%).\n\nControlla ROS e antenna, tensione di alimentazione, banda e accordatore. Se si ripete con un carico fittizio, fai controllare il finale.	A végfok hatásfoka {0:0}% alatt van {1:0} W kimenő teljesítménynél (rendszerint 30 és 67% között van).\n\nEllenőrizd az SWR-t és az antennát, a tápfeszültséget, a sávot és az antennahangolót. Ha műterheléssel is megismétlődik, ellenőriztesd a végfokot.
+CAT non connesso.	A CAT nincs csatlakoztatva.
+{0}/{1} · corrette {2} · malformate {3} · timeout {4} · rifiutate {5} · media {6:0.0} ms · max {7:0} ms	{0}/{1} · helyes {2} · hibás alakú {3} · időtúllépés {4} · elutasított {5} · átlag {6:0.0} ms · max. {7:0} ms
+{0}  — interrotto: CAT disconnesso	{0}  — megszakítva: a CAT lekapcsolódott
+Inviare alla radio il comando di impostazione\n\n{0}\n\n?	Elküldöd a rádiónak ezt a beállító parancsot?\n\n{0}\n\n
+Conferma	Megerősítés
+inviato	elküldve
+Lettura {0}/{1}…	Olvasás {0}/{1}…
+Istantanea A: {0} valori. Ora cambia DT GAIN sulla radio e premi «Istantanea B».	A pillanatkép: {0} érték. Most módosítsd a DT GAIN értékét a rádión, és nyomd meg a „B pillanatkép” gombot.
+Interrotto: CAT disconnesso.	Megszakítva: a CAT lekapcsolódott.
+Nessuna differenza: il valore modificato non è leggibile con EX001-153 né con i livelli interrogati.	Nincs eltérés: a módosított érték sem az EX001-153 menükkel, sem a lekérdezett szintekkel nem olvasható.
+Nessuna differenza trovata.	Nincs eltérés.
+Differenze trovate: vedi il log.	Eltérések vannak: lásd a naplót.
+Confronto istantanee A → B	Pillanatképek összevetése A → B
+Log su file non disponibile: {0}	A naplófájl nem elérhető: {0}
+Log degli errori non disponibile: {0}	A hibanapló nem elérhető: {0}
+Storico dell'efficienza non scritto: {0}	A hatásfok előzményei nem íródtak ki: {0}
+Radio non trovata all'avvio	A rádió nem található induláskor
+nessuna porta: apri ⚙ Impostazioni	nincs port: nyisd meg: ⚙ Beállítások
+ponte {0}	híd {0}
+rigctld non avviato sulla porta {0}: {1} (porta già usata?)	A rigctld nem indult el a(z) {0} porton: {1} (már foglalt a port?)
+Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)	A(z) {0} híd nem indult el: {1} (létezik a com0com-pár? szabad a port?)
+Riconnessione annullata.	Az újracsatlakozás megszakítva.
+Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.	Nincs CAT-port: válaszd ki az Enhanced COM Portot itt: ⚙ Beállítások.
+Impossibile aprire {0}: {1}  (porta occupata da un altro programma?)	{0} nem nyitható meg: {1}  (más program használja a portot?)
+Radio collegata su {0} · risposta {1}	A rádió csatlakoztatva: {0} · válasz {1}
+La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, handshake coerente con il menu 033, nessun altro programma sulla porta.	A rádió nem válaszol az ID; parancsra  → ellenőrizd: Enhanced COM Port, sebesség = 031 menü, handshake a 033 menü szerint, más program ne használja a portot.
+Errore iniziale CAT: {0}	Kezdeti CAT-hiba: {0}
+{0}: riprovo ogni 3 s (premi Stop per annullare).	{0}: újrapróbálom 3 s-onként (megszakítás: Stop).
+In attesa di {0} (radio spenta o cavo staccato?) · tentativo {1}	Várakozás: {0} (kikapcsolt rádió vagy kihúzott kábel?) · {1}. kísérlet
+una porta	egy port
+Riconnessione a {0} · tentativo {1}…	Újracsatlakozás: {0} · {1}. kísérlet…
+Disconnetti	Bontás
+CAT disconnesso.	A CAT lekapcsolódott.
+Collegamento perso	A kapcsolat megszakadt
+RM6 grezzo {0}	Nyers RM6 {0}
+La radio non risponde su {0} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s	A rádió nem válaszol: {0} (kikapcsolva? sebesség vagy 033 CAT RTS menü?): újrapróbálom 2 s-onként
+Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Ciklus {0:0} ms · időtúllépés {1} · hiba {2}  (részletek: LOG / TEST)
+Errore: {0}	Hiba: {0}
+Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Az AGC {0} időállandója ({1:D3} menü): 20 és 4000 ms között. A rádió megőrzi.
+Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Időállandó: AGC FAST, MID vagy SLOW esetén aktív (AGC OFF esetén nincs)
+Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	Az RF-teljesítmény osztva a végfok által felvett teljesítménnyel:\nV·I adásnál mínusz 1,05 × V·I vételnél.\nZöld 55% fölött, sárga 45–55%, piros 45% alatt. Kattintás: előzmények.
+{0}\nRicezione: {1:0.0} W	{0}\nVétel: {1:0.0} W
+{0} · finale: {1:0} W	{0} · végfok: {1:0} W
+Frequenza fuori gamma: {0} Hz	Tartományon kívüli frekvencia: {0} Hz
+Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5	Érvénytelen frekvencia: írd be kHz-ben, pl. 7074 vagy 144300.5
+Riconnessione automatica disattivata.	Az automatikus újracsatlakozás kikapcsolva.
+QSY dalla finestra CW: {0}	QSY a CW-ablakból: {0}
+Radio non collegata.	A rádió nincs csatlakoztatva.
+Lettura EX{0}… ({1}/153)	Olvasás EX{0}… ({1}/153)
+Letti {0}/153 · senza risposta {1} · cambiati {2} rispetto alla lettura precedente · {3:HH:mm:ss}	Beolvasva {0}/153 · válasz nélkül {1} · megváltozott {2} az előző olvasáshoz képest · {3:HH:mm:ss}
+Lettura interrotta ({0} letti).	Az olvasás megszakítva ({0} beolvasva).
+Lettura interrotta: {0}	Az olvasás megszakítva: {0}
+{0} (prima {1})	{0} (előbb {1})
+Tabella copiata negli appunti.	A táblázat a vágólapra másolva.
+Testo separato da tabulazioni	Tabulátorral tagolt szöveg
+Tutti i file	Minden fájl
+Salvato in {0}	Mentve ide: {0}
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	Vétel: S-mérő · Adás: kattints a PO, SWR vagy ALC választásához
+Disconnetti la radio per cambiare porta, velocità o handshake	A port, a sebesség vagy a handshake módosításához bontsd a kapcsolatot a rádióval
+Lettura stato: da 50 a 2000 ms	Állapotolvasás: 50 és 2000 ms között
+Porta rigctld: da 1024 a 65535	rigctld-port: 1024 és 65535 között
+Avviso di efficienza: da 5 a 100 W	Hatásfok-figyelmeztetés: 5 és 100 W között
+Corrente in ricezione: da 0 a 5 A	Vételi áram: 0 és 5 A között
+Scegli la porta del ponte attivo	Válaszd ki az aktív híd portját
+I due ponti devono usare porte diverse	A két hídnak különböző portot kell használnia
+Un ponte non può usare la porta della radio	Híd nem használhatja a rádió portját
+Nessuna trasmissione misurata finora.	Eddig nincs mért adás.
+{0} trasmissioni · media {1:0}%{2} · minima {3:0}%	{0} adás · átlag {1:0}%{2} · legkisebb {3:0}%
+ · ultimi 30 giorni {0:0}%	 · utolsó 30 nap {0:0}%
+Storico non leggibile: {0}	Az előzmények nem olvashatók: {0}
+Cancellare tutto lo storico dell'efficienza? Non si può recuperare.	Törlöd a hatásfok összes előzményét? Nem állítható vissza.
+nessuna scheda di registrazione con {0}	nincs felvevőeszköz ezzel: {0}
+PortAudio non disponibile: {0}	A PortAudio nem elérhető: {0}
+Scegli la porta della radio per riconoscere la sua scheda audio	Válaszd ki a rádió portját a hangkártyája felismeréséhez
+Nessuna scheda di registrazione riconosciuta sullo stesso cavo USB di {0}	Nincs felismert felvevőeszköz ugyanazon az USB-kábelen, mint a(z) {0}
+Più schede sullo stesso cavo USB di {0}: {1}	Több kártya ugyanazon az USB-kábelen, mint a(z) {0}: {1}
+✓ È la scheda della radio su {0}	✓ Ez a rádió hangkártyája: {0}
+⚠ La scheda della radio su {0} è «{1}», non quella scelta	⚠ A rádió hangkártyája ({0}): „{1}”, nem a kiválasztott
+audio in uso dalla finestra CW: elenco non riletto	a hangot a CW-ablak használja: a lista nem frissült
+scegli una scheda	válassz kártyát
+Ferma	Leállítás
+nessun audio	nincs hang
+ · SATURA: abbassa DATA OUT LEVEL	 · TÚLVEZÉRELT: csökkentsd: DATA OUT LEVEL
+ · molto basso	 · nagyon halk
+nessuno (solo PTT via CAT)	nincs (csak PTT CAT-en át)
+RTS del programma	A program RTS-e
+DTR del programma	A program DTR-e
+nessuna risposta	nincs válasz
+CAT già connesso.	A CAT már csatlakoztatva van.
+Comando CAT vuoto.	Üres CAT-parancs.
+Inviare un solo comando CAT per volta.	Egyszerre csak egy CAT-parancsot küldj.
+Il comando CAT deve contenere solo caratteri ASCII stampabili.	A CAT-parancs csak nyomtatható ASCII-karaktereket tartalmazhat.
+Lettura seriale interrotta: {0}	A soros olvasás megszakadt: {0}
+RX byte non validi: {0}  (baud rate diverso dal menu 031?)	Érvénytelen RX-bájtok: {0}  (eltér a sebesség a 031 menütől?)
+?;  (comando precedente rifiutato dalla radio)	?;  (az előző parancsot a rádió elutasította)
+?;  (la radio ha rifiutato {0})	?;  (a rádió elutasította: {0})
+{0}  (non richiesto, scartato)	{0}  (nem kért, eldobva)
+{0}  (inatteso per {1}, scartato)	{0}  (váratlan ehhez: {1}, eldobva)
+Scrittura di {0} bloccata: con handshake RTS/CTS la radio non dà il consenso (menu 033?).	A(z) {0} írása elakadt: RTS/CTS handshake mellett a rádió nem ad engedélyt (033 menü?).
+Scrittura seriale fallita: {0}	A soros írás nem sikerült: {0}
+La radio ha rifiutato {0}	A rádió elutasította: {0}
+Timeout: nessuna risposta a {0} entro {1} ms	Időtúllépés: nincs válasz erre: {0}, {1} ms-on belül
+Nessuna risposta a {0}	Nincs válasz erre: {0}
+Errore interno CAT: {0}	Belső CAT-hiba: {0}
+Risposta non valida a {0}: {1}	Érvénytelen válasz erre: {0}: {1}
+Porta aperta: {0}	Port megnyitva: {0}
+{0} · nessun handshake, RTS basso	{0} · nincs handshake, RTS alacsony
+Porta chiusa.	Port lezárva.
+Ponte CAT attivo su {0} · PTT da {1}	CAT-híd aktív: {0} · PTT innen: {1}
+Ponte CAT attivo su {0}	CAT-híd aktív: {0}
+Ponte CAT su {0} fermato	A CAT-híd leállt: {0}
+Ponte {0}: lettura interrotta ({1})	Híd {0}: az olvasás megszakadt ({1})
+Ponte {0}: scrittura fallita ({1})	Híd {0}: az írás nem sikerült ({1})
+Ponte {0}: PTT {1} da {2}	Híd {0}: PTT {1}, forrás: {2}
+Ponte {0}: {1} → {2}	Híd {0}: {1} → {2}
+Server rigctld attivo su {0}	rigctld-kiszolgáló aktív: {0}
+Server rigctld fermato	A rigctld-kiszolgáló leállt
+rigctld: collegato {0}	rigctld: csatlakozott {0}
+rigctld: scollegato	rigctld: lekapcsolódott
+rigctld: comando non gestito «{0}»	rigctld: nem támogatott parancs: „{0}”
+rigctld: «{0}» → errore {1}: {2}	rigctld: „{0}” → hiba {1}: {2}
+CONFRONTO ISTANTANEE:\n{0}	PILLANATKÉPEK ÖSSZEVETÉSE:\n{0}
+Audio non collegato	A hang nincs csatlakoztatva
+Audio fermo	A hang leállt
+Scegli la scheda audio nelle Impostazioni	Válaszd ki a hangkártyát a Beállításokban
+«{0}» ({1}) non trovata: riprovo ogni 3 s	„{0}” ({1}) nem található: újrapróbálom 3 s-onként
+Il dispositivo «{0}» ({1}) non si apre: {2}. Prova un altro driver.	A(z) „{0}” ({1}) eszköz nem nyitható meg: {2}. Próbálj másik illesztőt.
+Nessun audio da «{0}» da 2 s	2 s óta nincs hang innen: „{0}”
+{0} (riprovo ogni 3 s)	{0} (újrapróbálom 3 s-onként)
+{0}: riprovo ogni 3 s	{0}: újrapróbálom 3 s-onként
+Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	TÚLVEZÉRELT hang: csökkentsd a 073 DATA OUT LEVEL menüt
+Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Néma hang (csak nullák): rossz kártya, vagy a Windows adatvédelme letiltotta a mikrofont
+Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Nagyon halk hang (−50 dBFS alatt): növeld a 073 DATA OUT LEVEL menüt, vagy ellenőrizd a kártyát

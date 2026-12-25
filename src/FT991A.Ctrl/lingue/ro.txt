@@ -1,0 +1,340 @@
+# FT991A-CTRL - ro - chiave italiana<TAB>traduzione
+Decoder	Decodor
+DeepCW: rete neurale, più precisa, circa 2 s di ritardo. Classico: immediato.	DeepCW: rețea neuronală, mai precisă, circa 2 s întârziere. Clasic: imediat.
+Classico	Clasic
+Aggancio	Urmărire
+Il decoder segue il segnale più vicino al pitch, entro ±100 Hz, senza toccare la radio	Decodorul urmărește semnalul cel mai apropiat de pitch, în limita a ±100 Hz, fără să modifice stația
+Velocità, rapporto linea/punto e peso misurati dal decoder classico	Viteza, raportul linie/punct și ponderea măsurate de decodorul clasic
+Audio…	Audio…
+Driver e scheda audio (Impostazioni)	Driver și placă de sunet (Setări)
+✕ Pulisci	✕ Curăță
+Svuota testo e cascata (Ctrl+Canc)	Golește textul și cascada (Ctrl+Del)
+Clic: QSY su quel segnale · rotella: secondi visibili · Ctrl+rotella: intensità · Maiusc+rotella: bianco	Clic: QSY pe acel semnal · rotiță: secunde vizibile · Ctrl+rotiță: intensitate · Shift+rotiță: alb
+Pitch CW della radio (comando KP) e frequenza su cui lavora il decoder	Pitch-ul CW al stației (comanda KP) și frecvența pe care lucrează decodorul
+Livello dell'audio in ingresso (dBFS)	Nivelul audio de intrare (dBFS)
+FT-991A CTRL — Efficienza del finale bassa	FT-991A CTRL — Randament scăzut al etajului final
+Non avvisare più fino alla prossima apertura del programma	Nu mai avertiza până la următoarea pornire a programului
+Storico…	Istoric…
+Chiudi	Închide
+FT-991A CTRL — Log CAT e test	FT-991A CTRL — Jurnal CAT și teste
+Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori	Trimite 1000 de citiri FA; consecutive și numără răspunsurile corecte, depășirile de timp și erorile
+Comando	Comandă
+Esempio: IF;  EX031;  MG;	Exemplu: IF;  EX031;  MG;
+Leggi	Citește
+Invia e attende la risposta con lo stesso prefisso	Trimite și așteaptă răspunsul cu același prefix
+Imposta	Setează
+Invia senza attendere risposta (comandi di impostazione)	Trimite fără să aștepte răspuns (comenzi de setare)
+Istantanea A	Instantaneu A
+Legge (solo lettura) tutti i menu EX001-EX153 e i livelli principali	Citește (doar citire) toate meniurile EX001-EX153 și nivelurile principale
+Istantanea B e confronta	Instantaneu B și compară
+Studio DT GAIN: istantanea A → cambia DT GAIN sulla radio → istantanea B	Studiu DT GAIN: instantaneu A → schimbă DT GAIN pe stație → instantaneu B
+Scorrimento automatico	Derulare automată
+Nascondi traffico normale (solo errori e scarti)	Ascunde traficul normal (doar erori și eliminate)
+Copia	Copiază
+Pulisci	Curăță
+Connetti	Conectează
+Finestra CW decoder indipendente	Fereastră independentă a decodorului CW
+Legge tutti i menu EX001–153 (sola lettura)	Citește toate meniurile EX001–153 (doar citire)
+⚙ Impostazioni	⚙ Setări
+Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	Portul și viteza CAT, serverul rigctld, redirecționarea CAT către porturi COM virtuale
+● DISCONNESSO	● DECONECTAT
+Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Frecvența în kHz (ex. 14074 sau 144300,5) + Enter = VFO A · Shift+Enter = VFO B
+Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Rotiță: 100 Hz · Shift+rotiță: 10 Hz · Ctrl+rotiță: 1 kHz
+In split la radio trasmette sul VFO B	În split stația emite pe VFO B
+Rotella: sintonia del VFO B	Rotiță: acordul VFO B
+Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Ascultare pe VFO A, emisie pe VFO B (FT3; / FT2;)
+VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz și SPLIT
+VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz și SPLIT
+Copia VFO A in VFO B (AB;)	Copiază VFO A în VFO B (AB;)
+Copia VFO B in VFO A (BA;)	Copiază VFO B în VFO A (BA;)
+Scambia VFO A e B (SV;)	Schimbă între ele VFO A și B (SV;)
+Potenza in uscita in watt (RM5 convertito con la tabella Hamlib), fondo scala 100 W	Puterea de ieșire în wați (RM5 convertit cu tabelul Hamlib), cap de scală 100 W
+Barra: RM6 grezzo (0-255). Testo: ROS con la tabella Hamlib (FT-991, da verificare sul 991A); poco affidabile su VHF/UHF	Bară: RM6 brut (0-255). Text: SWR după tabelul Hamlib (FT-991, de verificat pe 991A); puțin fiabil pe VHF/UHF
+Valore grezzo RM4 (0-255)	Valoare brută RM4 (0-255)
+Tensione di alimentazione (RM8) e corrente assorbita in trasmissione (RM7), con le tabelle Hamlib del FT-991: da verificare con un voltmetro e un amperometro	Tensiunea de alimentare (RM8) și curentul absorbit la emisie (RM7), după tabelele Hamlib pentru FT-991: de verificat cu un voltmetru și un ampermetru
+Efficienza RF	Randament RF
+Riduzione digitale del rumore	Reducere digitală a zgomotului
+Attenuatore 12 dB	Atenuator 12 dB
+Filtro stretto	Filtru îngust
+Preamplificatore (PA0)	Preamplificator (PA0)
+FILTRI	FILTRE
+Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)	Lățimea filtrului (SH0, indice 00-21: lățimea în Hz depinde de mod)
+IF shift (IS0) in Hz · doppio clic = 0	IF shift (IS0) în Hz · dublu clic = 0
+NB LIV	NB NIV
+Livello noise blanker (NL0)	Nivel noise blanker (NL0)
+DNR LIV	DNR NIV
+Livello DNR (RL0)	Nivel DNR (RL0)
+Frequenza notch manuale (BP01) × 10 Hz	Frecvența notch manual (BP01) × 10 Hz
+Frequenza contour (CO01) in Hz	Frecvența contour (CO01) în Hz
+Notch manuale (BP00)	Notch manual (BP00)
+Notch automatico (BC0)	Notch automat (BC0)
+Shift a 0 Hz (IS0+0000)	Shift la 0 Hz (IS0+0000)
+Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Dublu clic pe SHIFT = 0. Lățimea este indicele meniului SH0: valoarea în Hz depinde de mod (SSB, CW, DATA).
+Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Putere (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
+MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). DT GAIN nu are o comandă CAT documentată: vezi LOG / TEST → Instantaneu
+Livello processore (PL)	Nivel procesor (PL)
+Livello monitor (ML1)	Nivel monitor (ML1)
+Guadagno VOX (VG)	Câștig VOX (VG)
+Ritardo VOX (VD) in ms	Întârziere VOX (VD) în ms
+Processore di parola (PR0)	Procesor de vorbire (PR0)
+Equalizzatore parametrico microfono (PR1)	Egalizator parametric pentru microfon (PR1)
+MESSAGGI VOCALI	MESAJE VOCALE
+Riproduce le memorie del voice keyer (PB01–PB05). Le memorie CW non sono ancora gestite.	Redă memoriile voice keyer (PB01–PB05). Memoriile CW nu sunt încă disponibile.
+Velocità keyer (KS) in WPM	Viteza keyerului (KS) în WPM
+Keyer elettronico (KR)	Manipulator electronic (KR)
+Allinea il segnale CW al pitch (ZI;)	Aliniază semnalul CW la pitch (ZI;)
+Clarifier in ricezione (RT)	Clarifier la recepție (RT)
+Clarifier in trasmissione (XT)	Clarifier la emisie (XT)
+−10 Hz (RD) · Shift = −100 Hz	−10 Hz (RD) · Shift = −100 Hz
++10 Hz (RU) · Shift = +100 Hz	+10 Hz (RU) · Shift = +100 Hz
+Azzera il clarifier (RC;)	Aduce clarifierul la zero (RC;)
+MEMORIE	MEMORII
+VFO / memoria (VM;)	VFO / memorie (VM;)
+Salva nel Quick Memory Bank (QI;)	Salvează în Quick Memory Bank (QI;)
+Richiama il Quick Memory Bank (QR;)	Recheamă Quick Memory Bank (QR;)
+TX1; / TX0; — il PTT viene sempre rilasciato alla chiusura	TX1; / TX0; — PTT este întotdeauna eliberat la închidere
+Trasmissione manuale (MX)	Emisie manuală (MX)
+Accordatore interno acceso/spento (AC001/AC000)	Acordor intern pornit/oprit (AC001/AC000)
+Avvia la sintonia dell'accordatore (AC002;)	Pornește acordarea antenei (AC002;)
+SWR ALTO	SWR RIDICAT
+Premi Connetti (porta e velocità in ⚙ Impostazioni).	Apasă Conectează (portul și viteza în ⚙ Setări).
+FT-991A CTRL — Menu EX001–153 (sola lettura)	FT-991A CTRL — Meniurile EX001–153 (doar citire)
+Leggi tutti	Citește toate
+Legge EX001–EX153 (solo comandi di lettura EXnnn;) attraverso la coda CAT	Citește EX001–EX153 (doar comenzi de citire EXnnn;) prin coada CAT
+Interrompi	Întrerupe
+Filtro	Filtru
+Numero, nome o valore (es. 033, CAT, DATA, MIC)	Număr, nume sau valoare (ex. 033, CAT, DATA, MIC)
+Solo cambiate	Doar schimbate
+Mostra solo le voci diverse dalla lettura precedente	Arată doar elementele diferite față de citirea anterioară
+Salva…	Salvează…
+Salva la tabella in un file di testo (TSV)	Salvează tabelul într-un fișier text (TSV)
+Copia la tabella visibile negli appunti (TSV, incollabile in Excel)	Copiază tabelul vizibil în clipboard (TSV, se poate lipi în Excel)
+Sola lettura: la finestra non scrive mai i menu. Le voci in giallo sono cambiate rispetto alla lettura precedente (studio DT GAIN: leggi, cambia DT GAIN sulla radio, rileggi).	Doar citire: fereastra nu scrie niciodată în meniuri. Elementele galbene s-au schimbat față de citirea anterioară (studiu DT GAIN: citește, schimbă DT GAIN pe stație, citește din nou).
+Doppio clic su una riga: rilegge solo quella voce	Dublu clic pe un rând: recitește doar acel element
+N.	Nr.
+Voce	Element
+Valore	Valoare
+Grezzo	Brut
+Prima	Înainte
+Valori ammessi	Valori admise
+FT-991A CTRL — Impostazioni	FT-991A CTRL — Setări
+Cambia subito in tutte le finestre, con OK	Se schimbă imediat în toate ferestrele, cu OK
+Lingua	Limbă
+Radio	Radio
+RADIO	RADIO
+Porta CAT	Port CAT
+Enhanced COM Port del CP210x (non la Standard)	Enhanced COM Port al CP210x (nu Standard)
+Aggiorna elenco porte	Actualizează lista de porturi
+Velocità	Viteză
+Deve coincidere con il menu 031 CAT RATE	Trebuie să corespundă cu meniul 031 CAT RATE
+Deve essere coerente con il menu 033 CAT RTS della radio	Trebuie să fie în acord cu meniul 033 CAT RTS al stației
+RTS off  (menu 033 = DISABLE)	RTS off  (meniu 033 = DISABLE)
+RTS/CTS  (menu 033 = ENABLE)	RTS/CTS  (meniu 033 = ENABLE)
+Lettura stato ogni	Citire stare la
+ms  (50–2000; 150 consigliato)	ms  (50–2000; recomandat 150)
+Connetti all'avvio	Conectează la pornire
+Riconnetti da solo se la porta sparisce	Reconectează singur dacă portul dispare
+Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna	Cablu USB scos sau stație oprită: reîncearcă la 3 s până revine portul
+Log su file	Jurnal în fișier
+File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni	Fișiere zilnice în %AppData%\FT991A-CTRL\logs, păstrate 14 zile
+spento	oprit
+eventi ed errori (consigliato)	evenimente și erori (recomandat)
+tutto il traffico (prove con la radio)	tot traficul (probe cu stația)
+Errori dettagliati	Erori detaliate
+File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore\ncontesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.\nLo stesso errore ripetuto entro 60 s viene solo contato.	Fișier separat errori-aaaammgg.log (30 de zile), activ indiferent de nivelul ales: pentru fiecare eroare\ncontext (port, stație, frecvență, mod), excepție cu stivă și ultimele 40 de cadre CAT.\nAceeași eroare repetată în 60 s este doar numărată.
+Apri cartella	Deschide dosarul
+Audio CW	Audio CW
+AUDIO PER IL DECODER CW	AUDIO PENTRU DECODORUL CW
+MME  (il più compatibile)	MME  (cel mai compatibil)
+WASAPI  (consigliato)	WASAPI  (recomandat)
+WDM-KS  (latenza minima, a volte capriccioso)	WDM-KS  (latență minimă, uneori capricios)
+Ingresso RX	Intrare RX
+La scheda audio della radio si chiama «USB Audio CODEC»	Placa de sunet a stației se numește „USB Audio CODEC”
+Rileggi le schede audio	Recitește plăcile de sunet
+Scheda della radio	Placa stației
+Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)	Alege placa de sunet de pe același cablu USB ca portul CAT (nu emite nimic)
+Prova	Probă
+Prova 5 s	Probă 5 s
+Apre la scheda per 5 secondi e mostra il livello	Deschide placa timp de 5 secunde și arată nivelul
+Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé.	Nivelul audio USB se reglează pe stație (meniul 073 DATA OUT LEVEL). Cu MME sau WASAPI aceeași placă poate fi folosită simultan de WSJT-X/JTDX; WDM-KS o poate păstra doar pentru sine.
+Altri programmi	Alte programe
+SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)	SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)
+Attivo sulla porta	Activ pe portul
+accetta anche da altri PC della rete	acceptă și alte PC-uri din rețea
+Di norma solo 127.0.0.1: i programmi digitali girano su questo PC	De regulă doar 127.0.0.1: programele digitale rulează pe acest PC
+Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma.	În programul digital: Radio = „Hamlib NET rigctl”, server 127.0.0.1:4532, PTT = CAT, Split = Rig (sau Fake It). Frecvențele, modul, PTT, split și nivelurile trec prin aceeași coadă CAT a acestui program.
+RIBALTAMENTO CAT SU COM VIRTUALI  (com0com)	REDIRECȚIONAREA CAT CĂTRE PORTURI COM VIRTUALE  (com0com)
+Porta (lato radio)	Port (spre stație)
+PTT dalle linee del programma	PTT de pe liniile programului
+Ponte 1	Punte 1
+Ponte 2	Punte 2
+Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	Cu com0com creează două perechi (ex. COM11↔COM12 și COM13↔COM14). Alege aici un capăt al fiecărei perechi (COM11, COM13); în celălalt program alege celălalt capăt (COM12, COM14) ca și cum ar fi FT-991A. Comenzile trec prin coada unică: portul real rămâne doar al acestui program. AI1 este ignorat.
+Strumenti ed efficienza	Instrumente și randament
+Strumento a lancetta nella finestra principale	Instrument cu ac în fereastra principală
+S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	S la recepție; PO, SWR sau ALC la emisie (clic pe instrument pentru schimbare). Fereastra se lățește.
+EFFICIENZA DEL FINALE	RANDAMENTUL ETAJULUI FINAL
+Avvisa sotto il 20%, solo da	Avertizează sub 20%, doar de la
+A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	La putere mică un etaj final liniar are prin natura lui randament slab: de la 5 la 100 W
+W in su	W în sus
+Corrente in ricezione	Curent la recepție
+0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = cel citit de la stație (RM7). Dacă l-ai măsurat cu un ampermetru scrie-l aici, ex. 1,8
+A  (0 = dalla radio)	A  (0 = de la stație)
+Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Randament = putere RF ÷ (V·I la emisie − 1,05 × V·I la recepție). Un rând pe emisie. Peste 10 A curentul este estimat (tabelul Hamlib).
+Ultime 200 trasmissioni, la più recente a destra	Ultimele 200 de emisii, cea mai recentă la dreapta
+Banda	Bandă
+Modo	Mod
+Finale W	Final W
+ROS	SWR
+Efficienza	Randament
+Cancella storico…	Șterge istoricul…
+Apri il file	Deschide fișierul
+File di testo con «;»: si apre con Excel	Fișier text cu „;”: se deschide în Excel
+Annulla	Anulează
+È già aperta una sessione di FT991A-CTRL: mi chiudo.	FT991A-CTRL este deja deschis: această copie se închide.
+Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}	Eroare neașteptată: {0}\n\nDetalii salvate în:\n{1}
+in attesa dell'audio…	se așteaptă semnalul audio…
+{0:0} s  bianco {1:0}%	{0:0} s  alb {1:0}%
+Carico il modello DeepCW…	Se încarcă modelul DeepCW…
+DeepCW non disponibile: {0}	DeepCW indisponibil: {0}
+modello non trovato	modelul nu a fost găsit
+{0:0} WPM  {1:0.0}:1  peso {2}{3:0}%  S/N {4:0} dB	{0:0} WPM  {1:0.0}:1  pondere {2}{3:0}%  S/N {4:0} dB
+Pitch {0} Hz · decoder {1:0} Hz	Pitch {0} Hz · decodor {1:0} Hz
+CAT scollegato	CAT deconectat
+QSY: radio non collegata	QSY: stația nu este conectată
+QSY con un clic solo in CW o CW-R	QSY cu un clic doar în CW sau CW-R
+QSY {0} (segnale a {1:0} Hz)	QSY {0} (semnal la {1:0} Hz)
+Efficienza RF {0:0}%	Randament RF {0:0}%
+Il finale rende meno del {0:0}% con {1:0} W in uscita (di solito sta fra il 30 e il 67%).\n\nControlla ROS e antenna, tensione di alimentazione, banda e accordatore. Se si ripete con un carico fittizio, fai controllare il finale.	Randamentul etajului final este sub {0:0}% la {1:0} W la ieșire (de obicei este între 30 și 67%).\n\nVerifică SWR și antena, tensiunea de alimentare, banda și acordorul. Dacă se repetă cu o sarcină artificială, dă etajul final la verificat.
+CAT non connesso.	CAT neconectat.
+{0}/{1} · corrette {2} · malformate {3} · timeout {4} · rifiutate {5} · media {6:0.0} ms · max {7:0} ms	{0}/{1} · corecte {2} · malformate {3} · timp depășit {4} · respinse {5} · medie {6:0.0} ms · max. {7:0} ms
+{0}  — interrotto: CAT disconnesso	{0}  — întrerupt: CAT deconectat
+Inviare alla radio il comando di impostazione\n\n{0}\n\n?	Trimiți stației această comandă de setare?\n\n{0}\n\n
+Conferma	Confirmare
+inviato	trimis
+Lettura {0}/{1}…	Citire {0}/{1}…
+Istantanea A: {0} valori. Ora cambia DT GAIN sulla radio e premi «Istantanea B».	Instantaneu A: {0} valori. Acum schimbă DT GAIN pe stație și apasă „Instantaneu B”.
+Interrotto: CAT disconnesso.	Întrerupt: CAT deconectat.
+Nessuna differenza: il valore modificato non è leggibile con EX001-153 né con i livelli interrogati.	Nicio diferență: valoarea modificată nu poate fi citită cu EX001-153 și nici cu nivelurile interogate.
+Nessuna differenza trovata.	Nu s-a găsit nicio diferență.
+Differenze trovate: vedi il log.	S-au găsit diferențe: vezi jurnalul.
+Confronto istantanee A → B	Comparația instantaneelor A → B
+Log su file non disponibile: {0}	Jurnalul în fișier nu este disponibil: {0}
+Log degli errori non disponibile: {0}	Jurnalul de erori nu este disponibil: {0}
+Storico dell'efficienza non scritto: {0}	Istoricul randamentului nu a fost scris: {0}
+Radio non trovata all'avvio	Stația nu a fost găsită la pornire
+nessuna porta: apri ⚙ Impostazioni	niciun port: deschide ⚙ Setări
+ponte {0}	punte {0}
+rigctld non avviato sulla porta {0}: {1} (porta già usata?)	rigctld nu a pornit pe portul {0}: {1} (port deja folosit?)
+Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)	Puntea {0} nu a pornit: {1} (există perechea com0com? este portul liber?)
+Riconnessione annullata.	Reconectare anulată.
+Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.	Niciun port CAT: alege Enhanced COM Port în ⚙ Setări.
+Impossibile aprire {0}: {1}  (porta occupata da un altro programma?)	{0} nu se poate deschide: {1}  (port ocupat de alt program?)
+Radio collegata su {0} · risposta {1}	Stație conectată pe {0} · răspuns {1}
+La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, handshake coerente con il menu 033, nessun altro programma sulla porta.	Stația nu răspunde la ID;  → verifică: Enhanced COM Port, viteza = meniul 031, handshake în acord cu meniul 033, niciun alt program pe port.
+Errore iniziale CAT: {0}	Eroare CAT inițială: {0}
+{0}: riprovo ogni 3 s (premi Stop per annullare).	{0}: reîncerc la fiecare 3 s (apasă Stop pentru a anula).
+In attesa di {0} (radio spenta o cavo staccato?) · tentativo {1}	Se așteaptă {0} (stație oprită sau cablu scos?) · încercarea {1}
+una porta	un port
+Riconnessione a {0} · tentativo {1}…	Reconectare la {0} · încercarea {1}…
+Disconnetti	Deconectează
+CAT disconnesso.	CAT deconectat.
+Collegamento perso	Conexiune pierdută
+RM6 grezzo {0}	RM6 brut {0}
+La radio non risponde su {0} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s	Stația nu răspunde pe {0} (oprită? viteză sau meniul 033 CAT RTS?): reîncerc la fiecare 2 s
+Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Ciclu {0:0} ms · timp depășit {1} · erori {2}  (detalii în LOG / TEST)
+Errore: {0}	Eroare: {0}
+Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Constanta de timp a AGC {0} (meniul {1:D3}): de la 20 la 4000 ms. Rămâne memorată în stație.
+Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Constanta de timp: activă cu AGC FAST, MID sau SLOW (cu AGC OFF nu există)
+Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	Puterea RF împărțită la puterea absorbită doar de etajul final:\nV·I la emisie minus 1,05 × V·I la recepție.\nVerde peste 55%, galben 45–55%, roșu sub 45%. Clic: istoric.
+{0}\nRicezione: {1:0.0} W	{0}\nRecepție: {1:0.0} W
+{0} · finale: {1:0} W	{0} · etaj final: {1:0} W
+Frequenza fuori gamma: {0} Hz	Frecvență în afara gamei: {0} Hz
+Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5	Frecvență nevalidă: scrie în kHz, ex. 7074 sau 144300.5
+Riconnessione automatica disattivata.	Reconectarea automată a fost dezactivată.
+QSY dalla finestra CW: {0}	QSY din fereastra CW: {0}
+Radio non collegata.	Stația nu este conectată.
+Lettura EX{0}… ({1}/153)	Citire EX{0}… ({1}/153)
+Letti {0}/153 · senza risposta {1} · cambiati {2} rispetto alla lettura precedente · {3:HH:mm:ss}	Citite {0}/153 · fără răspuns {1} · schimbate {2} față de citirea anterioară · {3:HH:mm:ss}
+Lettura interrotta ({0} letti).	Citire întreruptă ({0} citite).
+Lettura interrotta: {0}	Citire întreruptă: {0}
+{0} (prima {1})	{0} (înainte {1})
+Tabella copiata negli appunti.	Tabel copiat în clipboard.
+Testo separato da tabulazioni	Text separat prin tabulatori
+Tutti i file	Toate fișierele
+Salvato in {0}	Salvat în {0}
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	Recepție: S-metru · Emisie: clic pentru a alege PO, SWR sau ALC
+Disconnetti la radio per cambiare porta, velocità o handshake	Deconectează stația pentru a schimba portul, viteza sau handshake
+Lettura stato: da 50 a 2000 ms	Citirea stării: de la 50 la 2000 ms
+Porta rigctld: da 1024 a 65535	Port rigctld: de la 1024 la 65535
+Avviso di efficienza: da 5 a 100 W	Avertizare randament: de la 5 la 100 W
+Corrente in ricezione: da 0 a 5 A	Curent la recepție: de la 0 la 5 A
+Scegli la porta del ponte attivo	Alege portul punții active
+I due ponti devono usare porte diverse	Cele două punți trebuie să folosească porturi diferite
+Un ponte non può usare la porta della radio	O punte nu poate folosi portul stației
+Nessuna trasmissione misurata finora.	Nicio emisie măsurată până acum.
+{0} trasmissioni · media {1:0}%{2} · minima {3:0}%	{0} emisii · medie {1:0}%{2} · minimă {3:0}%
+ · ultimi 30 giorni {0:0}%	 · ultimele 30 de zile {0:0}%
+Storico non leggibile: {0}	Istoricul nu poate fi citit: {0}
+Cancellare tutto lo storico dell'efficienza? Non si può recuperare.	Ștergi tot istoricul randamentului? Nu mai poate fi recuperat.
+nessuna scheda di registrazione con {0}	niciun dispozitiv de înregistrare cu {0}
+PortAudio non disponibile: {0}	PortAudio indisponibil: {0}
+Scegli la porta della radio per riconoscere la sua scheda audio	Alege portul stației pentru a-i recunoaște placa de sunet
+Nessuna scheda di registrazione riconosciuta sullo stesso cavo USB di {0}	Niciun dispozitiv de înregistrare recunoscut pe același cablu USB ca {0}
+Più schede sullo stesso cavo USB di {0}: {1}	Mai multe plăci pe același cablu USB ca {0}: {1}
+✓ È la scheda della radio su {0}	✓ Este placa de sunet a stației de pe {0}
+⚠ La scheda della radio su {0} è «{1}», non quella scelta	⚠ Placa de sunet a stației de pe {0} este „{1}”, nu cea aleasă
+audio in uso dalla finestra CW: elenco non riletto	audio folosit de fereastra CW: lista nu a fost actualizată
+scegli una scheda	alege o placă
+Ferma	Oprește
+nessun audio	niciun semnal audio
+ · SATURA: abbassa DATA OUT LEVEL	 · SATURAT: redu DATA OUT LEVEL
+ · molto basso	 · foarte slab
+nessuno (solo PTT via CAT)	niciunul (doar PTT prin CAT)
+RTS del programma	RTS al programului
+DTR del programma	DTR al programului
+nessuna risposta	niciun răspuns
+CAT già connesso.	CAT deja conectat.
+Comando CAT vuoto.	Comandă CAT goală.
+Inviare un solo comando CAT per volta.	Trimite o singură comandă CAT o dată.
+Il comando CAT deve contenere solo caratteri ASCII stampabili.	Comanda CAT trebuie să conțină doar caractere ASCII imprimabile.
+Lettura seriale interrotta: {0}	Citire serială întreruptă: {0}
+RX byte non validi: {0}  (baud rate diverso dal menu 031?)	Octeți RX nevalizi: {0}  (viteză diferită de meniul 031?)
+?;  (comando precedente rifiutato dalla radio)	?;  (comanda anterioară respinsă de stație)
+?;  (la radio ha rifiutato {0})	?;  (stația a respins {0})
+{0}  (non richiesto, scartato)	{0}  (nesolicitat, eliminat)
+{0}  (inatteso per {1}, scartato)	{0}  (neașteptat pentru {1}, eliminat)
+Scrittura di {0} bloccata: con handshake RTS/CTS la radio non dà il consenso (menu 033?).	Scrierea {0} blocată: cu handshake RTS/CTS stația nu își dă acordul (meniul 033?).
+Scrittura seriale fallita: {0}	Scrierea serială a eșuat: {0}
+La radio ha rifiutato {0}	Stația a respins {0}
+Timeout: nessuna risposta a {0} entro {1} ms	Timp depășit: niciun răspuns la {0} în {1} ms
+Nessuna risposta a {0}	Niciun răspuns la {0}
+Errore interno CAT: {0}	Eroare internă CAT: {0}
+Risposta non valida a {0}: {1}	Răspuns nevalid la {0}: {1}
+Porta aperta: {0}	Port deschis: {0}
+{0} · nessun handshake, RTS basso	{0} · fără handshake, RTS jos
+Porta chiusa.	Port închis.
+Ponte CAT attivo su {0} · PTT da {1}	Punte CAT activă pe {0} · PTT de la {1}
+Ponte CAT attivo su {0}	Punte CAT activă pe {0}
+Ponte CAT su {0} fermato	Puntea CAT de pe {0} oprită
+Ponte {0}: lettura interrotta ({1})	Punte {0}: citire întreruptă ({1})
+Ponte {0}: scrittura fallita ({1})	Punte {0}: scriere eșuată ({1})
+Ponte {0}: PTT {1} da {2}	Punte {0}: PTT {1} de la {2}
+Ponte {0}: {1} → {2}	Punte {0}: {1} → {2}
+Server rigctld attivo su {0}	Server rigctld activ pe {0}
+Server rigctld fermato	Server rigctld oprit
+rigctld: collegato {0}	rigctld: conectat {0}
+rigctld: scollegato	rigctld: deconectat
+rigctld: comando non gestito «{0}»	rigctld: comandă nesuportată „{0}”
+rigctld: «{0}» → errore {1}: {2}	rigctld: „{0}” → eroare {1}: {2}
+CONFRONTO ISTANTANEE:\n{0}	COMPARAȚIA INSTANTANEELOR:\n{0}
+Audio non collegato	Audio neconectat
+Audio fermo	Audio oprit
+Scegli la scheda audio nelle Impostazioni	Alege placa de sunet în Setări
+«{0}» ({1}) non trovata: riprovo ogni 3 s	„{0}” ({1}) nu a fost găsită: reîncerc la fiecare 3 s
+Il dispositivo «{0}» ({1}) non si apre: {2}. Prova un altro driver.	Dispozitivul „{0}” ({1}) nu se deschide: {2}. Încearcă alt driver.
+Nessun audio da «{0}» da 2 s	Niciun semnal audio de la „{0}” de 2 s
+{0} (riprovo ogni 3 s)	{0} (reîncerc la fiecare 3 s)
+{0}: riprovo ogni 3 s	{0}: reîncerc la fiecare 3 s
+Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Audio SATURAT: redu meniul 073 DATA OUT LEVEL
+Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Audio mut (doar zerouri): placă greșită sau microfon blocat de confidențialitatea Windows
+Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Audio foarte slab (sub −50 dBFS): mărește meniul 073 DATA OUT LEVEL sau verifică placa
