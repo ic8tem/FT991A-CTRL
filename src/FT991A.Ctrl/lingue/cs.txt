@@ -1,0 +1,340 @@
+# FT991A-CTRL - cs - chiave italiana<TAB>traduzione
+Decoder	Dekodér
+DeepCW: rete neurale, più precisa, circa 2 s di ritardo. Classico: immediato.	DeepCW: neuronová síť, přesnější, zpoždění asi 2 s. Klasický: okamžitě.
+Classico	Klasický
+Aggancio	Sledování
+Il decoder segue il segnale più vicino al pitch, entro ±100 Hz, senza toccare la radio	Dekodér sleduje signál nejbližší tónu (pitch), v rozmezí ±100 Hz, bez zásahu do rádia
+Velocità, rapporto linea/punto e peso misurati dal decoder classico	Rychlost, poměr čárka/tečka a váha změřené klasickým dekodérem
+Audio…	Zvuk…
+Driver e scheda audio (Impostazioni)	Ovladač a zvuková karta (Nastavení)
+✕ Pulisci	✕ Vymazat
+Svuota testo e cascata (Ctrl+Canc)	Vymaže text a vodopád (Ctrl+Del)
+Clic: QSY su quel segnale · rotella: secondi visibili · Ctrl+rotella: intensità · Maiusc+rotella: bianco	Klik: QSY na tento signál · kolečko: viditelné sekundy · Ctrl+kolečko: intenzita · Shift+kolečko: bílá
+Pitch CW della radio (comando KP) e frequenza su cui lavora il decoder	Tón CW (pitch) rádia (příkaz KP) a kmitočet, na kterém dekodér pracuje
+Livello dell'audio in ingresso (dBFS)	Úroveň vstupního zvuku (dBFS)
+FT-991A CTRL — Efficienza del finale bassa	FT-991A CTRL — Nízká účinnost koncového stupně
+Non avvisare più fino alla prossima apertura del programma	Do příštího spuštění programu už neupozorňovat
+Storico…	Historie…
+Chiudi	Zavřít
+FT-991A CTRL — Log CAT e test	FT-991A CTRL — Záznam CAT a testy
+Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori	Odešle 1000 čtení FA; za sebou a spočítá správné odpovědi, vypršení času a chyby
+Comando	Příkaz
+Esempio: IF;  EX031;  MG;	Příklad: IF;  EX031;  MG;
+Leggi	Číst
+Invia e attende la risposta con lo stesso prefisso	Odešle a čeká na odpověď se stejnou předponou
+Imposta	Nastavit
+Invia senza attendere risposta (comandi di impostazione)	Odešle bez čekání na odpověď (nastavovací příkazy)
+Istantanea A	Snímek A
+Legge (solo lettura) tutti i menu EX001-EX153 e i livelli principali	Přečte (jen čtení) všechna menu EX001-EX153 a hlavní úrovně
+Istantanea B e confronta	Snímek B a porovnat
+Studio DT GAIN: istantanea A → cambia DT GAIN sulla radio → istantanea B	Zkoumání DT GAIN: snímek A → změň DT GAIN na rádiu → snímek B
+Scorrimento automatico	Automatické posouvání
+Nascondi traffico normale (solo errori e scarti)	Skrýt běžný provoz (jen chyby a zahozené)
+Copia	Kopírovat
+Pulisci	Vymazat
+Connetti	Připojit
+Finestra CW decoder indipendente	Samostatné okno dekodéru CW
+Legge tutti i menu EX001–153 (sola lettura)	Přečte všechna menu EX001–153 (jen čtení)
+⚙ Impostazioni	⚙ Nastavení
+Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	Port a rychlost CAT, server rigctld, předávání CAT na virtuální porty COM
+● DISCONNESSO	● ODPOJENO
+Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Kmitočet v kHz (např. 14074 nebo 144300,5) + Enter = VFO A · Shift+Enter = VFO B
+Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Kolečko: 100 Hz · Shift+kolečko: 10 Hz · Ctrl+kolečko: 1 kHz
+In split la radio trasmette sul VFO B	Při splitu rádio vysílá na VFO B
+Rotella: sintonia del VFO B	Kolečko: ladění VFO B
+Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Poslech na VFO A, vysílání na VFO B (FT3; / FT2;)
+VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz a SPLIT
+VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz a SPLIT
+Copia VFO A in VFO B (AB;)	Zkopíruje VFO A do VFO B (AB;)
+Copia VFO B in VFO A (BA;)	Zkopíruje VFO B do VFO A (BA;)
+Scambia VFO A e B (SV;)	Prohodí VFO A a B (SV;)
+Potenza in uscita in watt (RM5 convertito con la tabella Hamlib), fondo scala 100 W	Výstupní výkon ve wattech (RM5 převedené tabulkou Hamlib), plná výchylka 100 W
+Barra: RM6 grezzo (0-255). Testo: ROS con la tabella Hamlib (FT-991, da verificare sul 991A); poco affidabile su VHF/UHF	Pruh: surové RM6 (0-255). Text: SWR podle tabulky Hamlib (FT-991, nutno ověřit na 991A); na VHF/UHF málo spolehlivé
+Valore grezzo RM4 (0-255)	Surová hodnota RM4 (0-255)
+Tensione di alimentazione (RM8) e corrente assorbita in trasmissione (RM7), con le tabelle Hamlib del FT-991: da verificare con un voltmetro e un amperometro	Napájecí napětí (RM8) a proud odebíraný při vysílání (RM7) podle tabulek Hamlib pro FT-991: nutno ověřit voltmetrem a ampérmetrem
+Efficienza RF	Účinnost RF
+Riduzione digitale del rumore	Digitální potlačení šumu
+Attenuatore 12 dB	Útlumový článek 12 dB
+Filtro stretto	Úzký filtr
+Preamplificatore (PA0)	Předzesilovač (PA0)
+FILTRI	FILTRY
+Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)	Šířka filtru (SH0, index 00-21: šířka v Hz závisí na druhu provozu)
+IF shift (IS0) in Hz · doppio clic = 0	IF shift (IS0) v Hz · dvojklik = 0
+NB LIV	NB ÚR
+Livello noise blanker (NL0)	Úroveň noise blankeru (NL0)
+DNR LIV	DNR ÚR
+Livello DNR (RL0)	Úroveň DNR (RL0)
+Frequenza notch manuale (BP01) × 10 Hz	Kmitočet ručního notch (BP01) × 10 Hz
+Frequenza contour (CO01) in Hz	Kmitočet contour (CO01) v Hz
+Notch manuale (BP00)	Ruční notch (BP00)
+Notch automatico (BC0)	Automatický notch (BC0)
+Shift a 0 Hz (IS0+0000)	Shift na 0 Hz (IS0+0000)
+Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Dvojklik na SHIFT = 0. Šířka je index menu SH0: hodnota v Hz závisí na druhu provozu (SSB, CW, DATA).
+Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Výkon (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
+MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). DT GAIN nemá zdokumentovaný příkaz CAT: viz LOG / TEST → Snímek
+Livello processore (PL)	Úroveň procesoru (PL)
+Livello monitor (ML1)	Úroveň monitoru (ML1)
+Guadagno VOX (VG)	Zisk VOX (VG)
+Ritardo VOX (VD) in ms	Zpoždění VOX (VD) v ms
+Processore di parola (PR0)	Řečový procesor (PR0)
+Equalizzatore parametrico microfono (PR1)	Parametrický ekvalizér mikrofonu (PR1)
+MESSAGGI VOCALI	HLASOVÉ ZPRÁVY
+Riproduce le memorie del voice keyer (PB01–PB05). Le memorie CW non sono ancora gestite.	Přehraje paměti hlasového klíčovače (PB01–PB05). Paměti CW zatím nejsou podporovány.
+Velocità keyer (KS) in WPM	Rychlost klíčovače (KS) ve WPM
+Keyer elettronico (KR)	Elektronický klíč (KR)
+Allinea il segnale CW al pitch (ZI;)	Srovná signál CW s tónem (pitch) (ZI;)
+Clarifier in ricezione (RT)	Clarifier při příjmu (RT)
+Clarifier in trasmissione (XT)	Clarifier při vysílání (XT)
+−10 Hz (RD) · Shift = −100 Hz	−10 Hz (RD) · Shift = −100 Hz
++10 Hz (RU) · Shift = +100 Hz	+10 Hz (RU) · Shift = +100 Hz
+Azzera il clarifier (RC;)	Vynuluje clarifier (RC;)
+MEMORIE	PAMĚTI
+VFO / memoria (VM;)	VFO / paměť (VM;)
+Salva nel Quick Memory Bank (QI;)	Uloží do Quick Memory Bank (QI;)
+Richiama il Quick Memory Bank (QR;)	Vyvolá Quick Memory Bank (QR;)
+TX1; / TX0; — il PTT viene sempre rilasciato alla chiusura	TX1; / TX0; — PTT se při ukončení vždy uvolní
+Trasmissione manuale (MX)	Ruční vysílání (MX)
+Accordatore interno acceso/spento (AC001/AC000)	Vestavěný anténní tuner zap./vyp. (AC001/AC000)
+Avvia la sintonia dell'accordatore (AC002;)	Spustí ladění anténního tuneru (AC002;)
+SWR ALTO	VYSOKÉ SWR
+Premi Connetti (porta e velocità in ⚙ Impostazioni).	Stiskni Připojit (port a rychlost v ⚙ Nastavení).
+FT-991A CTRL — Menu EX001–153 (sola lettura)	FT-991A CTRL — Menu EX001–153 (jen čtení)
+Leggi tutti	Číst vše
+Legge EX001–EX153 (solo comandi di lettura EXnnn;) attraverso la coda CAT	Přečte EX001–EX153 (jen čtecí příkazy EXnnn;) přes frontu CAT
+Interrompi	Přerušit
+Filtro	Filtr
+Numero, nome o valore (es. 033, CAT, DATA, MIC)	Číslo, název nebo hodnota (např. 033, CAT, DATA, MIC)
+Solo cambiate	Jen změněné
+Mostra solo le voci diverse dalla lettura precedente	Zobrazí jen položky, které se liší od předchozího čtení
+Salva…	Uložit…
+Salva la tabella in un file di testo (TSV)	Uloží tabulku do textového souboru (TSV)
+Copia la tabella visibile negli appunti (TSV, incollabile in Excel)	Zkopíruje viditelnou tabulku do schránky (TSV, lze vložit do Excelu)
+Sola lettura: la finestra non scrive mai i menu. Le voci in giallo sono cambiate rispetto alla lettura precedente (studio DT GAIN: leggi, cambia DT GAIN sulla radio, rileggi).	Jen čtení: okno nikdy nezapisuje do menu. Žluté položky se od předchozího čtení změnily (zkoumání DT GAIN: přečti, změň DT GAIN na rádiu, přečti znovu).
+Doppio clic su una riga: rilegge solo quella voce	Dvojklik na řádek: znovu přečte jen tuto položku
+N.	Č.
+Voce	Položka
+Valore	Hodnota
+Grezzo	Surově
+Prima	Předtím
+Valori ammessi	Povolené hodnoty
+FT-991A CTRL — Impostazioni	FT-991A CTRL — Nastavení
+Cambia subito in tutte le finestre, con OK	Po OK se změní hned ve všech oknech
+Lingua	Jazyk
+Radio	Rádio
+RADIO	RÁDIO
+Porta CAT	Port CAT
+Enhanced COM Port del CP210x (non la Standard)	Enhanced COM Port převodníku CP210x (ne Standard)
+Aggiorna elenco porte	Obnovit seznam portů
+Velocità	Rychlost
+Deve coincidere con il menu 031 CAT RATE	Musí odpovídat menu 031 CAT RATE
+Deve essere coerente con il menu 033 CAT RTS della radio	Musí být v souladu s menu 033 CAT RTS na rádiu
+RTS off  (menu 033 = DISABLE)	RTS off  (menu 033 = DISABLE)
+RTS/CTS  (menu 033 = ENABLE)	RTS/CTS  (menu 033 = ENABLE)
+Lettura stato ogni	Čtení stavu každých
+ms  (50–2000; 150 consigliato)	ms  (50–2000; doporučeno 150)
+Connetti all'avvio	Připojit při spuštění
+Riconnetti da solo se la porta sparisce	Znovu připojit samo, když port zmizí
+Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna	Odpojený kabel USB nebo vypnuté rádio: zkouší to každé 3 s, dokud se port nevrátí
+Log su file	Záznam do souboru
+File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni	Denní soubory v %AppData%\FT991A-CTRL\logs, uchovávané 14 dní
+spento	vyp.
+eventi ed errori (consigliato)	události a chyby (doporučeno)
+tutto il traffico (prove con la radio)	veškerý provoz (zkoušky s rádiem)
+Errori dettagliati	Podrobné chyby
+File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore\ncontesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.\nLo stesso errore ripetuto entro 60 s viene solo contato.	Samostatný soubor errori-aaaammgg.log (30 dní), aktivní při jakékoli zvolené úrovni: ke každé chybě\nkontext (port, rádio, kmitočet, druh provozu), výjimka se zásobníkem a posledních 40 rámců CAT.\nStejná chyba opakovaná do 60 s se jen počítá.
+Apri cartella	Otevřít složku
+Audio CW	Zvuk CW
+AUDIO PER IL DECODER CW	ZVUK PRO DEKODÉR CW
+MME  (il più compatibile)	MME  (nejkompatibilnější)
+WASAPI  (consigliato)	WASAPI  (doporučeno)
+WDM-KS  (latenza minima, a volte capriccioso)	WDM-KS  (nejmenší zpoždění, někdy vrtošivý)
+Ingresso RX	Vstup RX
+La scheda audio della radio si chiama «USB Audio CODEC»	Zvuková karta rádia se jmenuje „USB Audio CODEC“
+Rileggi le schede audio	Znovu načíst zvukové karty
+Scheda della radio	Karta rádia
+Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)	Vybere zvukovou kartu na stejném kabelu USB jako port CAT (nic nevysílá)
+Prova	Test
+Prova 5 s	Test 5 s
+Apre la scheda per 5 secondi e mostra il livello	Na 5 sekund otevře kartu a ukáže úroveň
+Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé.	Úroveň zvuku USB se nastavuje na rádiu (menu 073 DATA OUT LEVEL). S MME nebo WASAPI může stejnou kartu současně používat WSJT-X/JTDX; WDM-KS si ji může nechat jen pro sebe.
+Altri programmi	Další programy
+SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)	SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)
+Attivo sulla porta	Aktivní na portu
+accetta anche da altri PC della rete	přijímat i jiné počítače v síti
+Di norma solo 127.0.0.1: i programmi digitali girano su questo PC	Obvykle jen 127.0.0.1: digitální programy běží na tomto počítači
+Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma.	V digitálním programu: Radio = „Hamlib NET rigctl“, server 127.0.0.1:4532, PTT = CAT, Split = Rig (nebo Fake It). Kmitočty, druh provozu, PTT, split a úrovně procházejí stejnou frontou CAT tohoto programu.
+RIBALTAMENTO CAT SU COM VIRTUALI  (com0com)	PŘEDÁVÁNÍ CAT NA VIRTUÁLNÍ PORTY COM  (com0com)
+Porta (lato radio)	Port (strana rádia)
+PTT dalle linee del programma	PTT z linek programu
+Ponte 1	Most 1
+Ponte 2	Most 2
+Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	V com0com vytvoř dva páry (např. COM11↔COM12 a COM13↔COM14). Tady vyber jeden konec každého páru (COM11, COM13); v druhém programu vyber druhý konec (COM12, COM14), jako by to byl FT-991A. Příkazy procházejí jedinou frontou: skutečný port patří jen tomuto programu. AI1 se ignoruje.
+Strumenti ed efficienza	Měřidla a účinnost
+Strumento a lancetta nella finestra principale	Ručkové měřidlo v hlavním okně
+S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	S při příjmu; PO, SWR nebo ALC při vysílání (změna kliknutím na měřidlo). Okno se rozšíří.
+EFFICIENZA DEL FINALE	ÚČINNOST KONCOVÉHO STUPNĚ
+Avvisa sotto il 20%, solo da	Upozornit pod 20 %, jen od
+A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Při malém výkonu má lineární koncový stupeň ze své podstaty nízkou účinnost: od 5 do 100 W
+W in su	W výše
+Corrente in ricezione	Proud při příjmu
+0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = hodnota z rádia (RM7). Pokud jsi ho změřil ampérmetrem, zapiš ho sem, např. 1,8
+A  (0 = dalla radio)	A  (0 = z rádia)
+Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Účinnost = výkon RF ÷ (V·I při vysílání − 1,05 × V·I při příjmu). Jeden řádek na relaci. Nad 10 A je proud odhadnutý (tabulka Hamlib).
+Ultime 200 trasmissioni, la più recente a destra	Posledních 200 relací, nejnovější vpravo
+Banda	Pásmo
+Modo	Režim
+Finale W	Konc. W
+ROS	SWR
+Efficienza	Účinnost
+Cancella storico…	Smazat historii…
+Apri il file	Otevřít soubor
+File di testo con «;»: si apre con Excel	Textový soubor s „;“: otevře se v Excelu
+Annulla	Zrušit
+È già aperta una sessione di FT991A-CTRL: mi chiudo.	FT991A-CTRL už běží: tato kopie se ukončí.
+Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}	Neočekávaná chyba: {0}\n\nPodrobnosti uloženy v:\n{1}
+in attesa dell'audio…	čekám na zvuk…
+{0:0} s  bianco {1:0}%	{0:0} s  bílá {1:0} %
+Carico il modello DeepCW…	Načítám model DeepCW…
+DeepCW non disponibile: {0}	DeepCW není k dispozici: {0}
+modello non trovato	model nenalezen
+{0:0} WPM  {1:0.0}:1  peso {2}{3:0}%  S/N {4:0} dB	{0:0} WPM  {1:0.0}:1  váha {2}{3:0} %  S/N {4:0} dB
+Pitch {0} Hz · decoder {1:0} Hz	Pitch {0} Hz · dekodér {1:0} Hz
+CAT scollegato	CAT odpojen
+QSY: radio non collegata	QSY: rádio není připojeno
+QSY con un clic solo in CW o CW-R	QSY kliknutím jen v CW nebo CW-R
+QSY {0} (segnale a {1:0} Hz)	QSY {0} (signál na {1:0} Hz)
+Efficienza RF {0:0}%	Účinnost RF {0:0} %
+Il finale rende meno del {0:0}% con {1:0} W in uscita (di solito sta fra il 30 e il 67%).\n\nControlla ROS e antenna, tensione di alimentazione, banda e accordatore. Se si ripete con un carico fittizio, fai controllare il finale.	Účinnost koncového stupně je pod {0:0} % při {1:0} W na výstupu (obvykle bývá mezi 30 a 67 %).\n\nZkontroluj SWR a anténu, napájecí napětí, pásmo a anténní tuner. Pokud se to opakuje s umělou zátěží, nech koncový stupeň zkontrolovat.
+CAT non connesso.	CAT není připojen.
+{0}/{1} · corrette {2} · malformate {3} · timeout {4} · rifiutate {5} · media {6:0.0} ms · max {7:0} ms	{0}/{1} · správných {2} · poškozených {3} · vypršení času {4} · odmítnutých {5} · průměr {6:0.0} ms · max. {7:0} ms
+{0}  — interrotto: CAT disconnesso	{0}  — přerušeno: CAT odpojen
+Inviare alla radio il comando di impostazione\n\n{0}\n\n?	Odeslat rádiu tento nastavovací příkaz?\n\n{0}\n\n
+Conferma	Potvrzení
+inviato	odesláno
+Lettura {0}/{1}…	Čtení {0}/{1}…
+Istantanea A: {0} valori. Ora cambia DT GAIN sulla radio e premi «Istantanea B».	Snímek A: {0} hodnot. Teď změň DT GAIN na rádiu a stiskni „Snímek B“.
+Interrotto: CAT disconnesso.	Přerušeno: CAT odpojen.
+Nessuna differenza: il valore modificato non è leggibile con EX001-153 né con i livelli interrogati.	Žádný rozdíl: změněnou hodnotu nelze přečíst pomocí EX001-153 ani z dotazovaných úrovní.
+Nessuna differenza trovata.	Nenalezen žádný rozdíl.
+Differenze trovate: vedi il log.	Nalezeny rozdíly: viz záznam.
+Confronto istantanee A → B	Porovnání snímků A → B
+Log su file non disponibile: {0}	Záznam do souboru není k dispozici: {0}
+Log degli errori non disponibile: {0}	Záznam chyb není k dispozici: {0}
+Storico dell'efficienza non scritto: {0}	Historie účinnosti nebyla zapsána: {0}
+Radio non trovata all'avvio	Rádio při spuštění nenalezeno
+nessuna porta: apri ⚙ Impostazioni	žádný port: otevři ⚙ Nastavení
+ponte {0}	most {0}
+rigctld non avviato sulla porta {0}: {1} (porta già usata?)	rigctld se na portu {0} nespustil: {1} (port už je obsazen?)
+Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)	Most {0} se nespustil: {1} (existuje pár com0com? je port volný?)
+Riconnessione annullata.	Opětovné připojení zrušeno.
+Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.	Žádný port CAT: vyber Enhanced COM Port v ⚙ Nastavení.
+Impossibile aprire {0}: {1}  (porta occupata da un altro programma?)	Nelze otevřít {0}: {1}  (port obsazen jiným programem?)
+Radio collegata su {0} · risposta {1}	Rádio připojeno na {0} · odpověď {1}
+La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, handshake coerente con il menu 033, nessun altro programma sulla porta.	Rádio neodpovídá na ID;  → zkontroluj: Enhanced COM Port, rychlost = menu 031, handshake v souladu s menu 033, žádný jiný program na portu.
+Errore iniziale CAT: {0}	Počáteční chyba CAT: {0}
+{0}: riprovo ogni 3 s (premi Stop per annullare).	{0}: zkouším znovu každé 3 s (zrušíš stisknutím Stop).
+In attesa di {0} (radio spenta o cavo staccato?) · tentativo {1}	Čekám na {0} (vypnuté rádio nebo odpojený kabel?) · pokus {1}
+una porta	port
+Riconnessione a {0} · tentativo {1}…	Znovu připojuji {0} · pokus {1}…
+Disconnetti	Odpojit
+CAT disconnesso.	CAT odpojen.
+Collegamento perso	Spojení ztraceno
+RM6 grezzo {0}	Surové RM6 {0}
+La radio non risponde su {0} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s	Rádio neodpovídá na {0} (vypnuté? rychlost nebo menu 033 CAT RTS?): zkouším znovu každé 2 s
+Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Cyklus {0:0} ms · vypršení času {1} · chyby {2}  (podrobnosti v LOG / TEST)
+Errore: {0}	Chyba: {0}
+Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Časová konstanta AGC {0} (menu {1:D3}): od 20 do 4000 ms. Zůstane uložena v rádiu.
+Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Časová konstanta: aktivní s AGC FAST, MID nebo SLOW (s AGC OFF neexistuje)
+Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	Výkon RF dělený příkonem samotného koncového stupně:\nV·I při vysílání minus 1,05 × V·I při příjmu.\nZelená nad 55 %, žlutá 45–55 %, červená pod 45 %. Klik: historie.
+{0}\nRicezione: {1:0.0} W	{0}\nPříjem: {1:0.0} W
+{0} · finale: {1:0} W	{0} · koncový stupeň: {1:0} W
+Frequenza fuori gamma: {0} Hz	Kmitočet mimo rozsah: {0} Hz
+Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5	Neplatný kmitočet: napiš kHz, např. 7074 nebo 144300.5
+Riconnessione automatica disattivata.	Automatické opětovné připojení vypnuto.
+QSY dalla finestra CW: {0}	QSY z okna CW: {0}
+Radio non collegata.	Rádio není připojeno.
+Lettura EX{0}… ({1}/153)	Čtení EX{0}… ({1}/153)
+Letti {0}/153 · senza risposta {1} · cambiati {2} rispetto alla lettura precedente · {3:HH:mm:ss}	Přečteno {0}/153 · bez odpovědi {1} · změněno {2} oproti předchozímu čtení · {3:HH:mm:ss}
+Lettura interrotta ({0} letti).	Čtení přerušeno (přečteno {0}).
+Lettura interrotta: {0}	Čtení přerušeno: {0}
+{0} (prima {1})	{0} (předtím {1})
+Tabella copiata negli appunti.	Tabulka zkopírována do schránky.
+Testo separato da tabulazioni	Text oddělený tabulátory
+Tutti i file	Všechny soubory
+Salvato in {0}	Uloženo do {0}
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	Příjem: S-metr · Vysílání: kliknutím vyber PO, SWR nebo ALC
+Disconnetti la radio per cambiare porta, velocità o handshake	Pro změnu portu, rychlosti nebo handshake odpoj rádio
+Lettura stato: da 50 a 2000 ms	Čtení stavu: od 50 do 2000 ms
+Porta rigctld: da 1024 a 65535	Port rigctld: od 1024 do 65535
+Avviso di efficienza: da 5 a 100 W	Upozornění na účinnost: od 5 do 100 W
+Corrente in ricezione: da 0 a 5 A	Proud při příjmu: od 0 do 5 A
+Scegli la porta del ponte attivo	Vyber port aktivního mostu
+I due ponti devono usare porte diverse	Oba mosty musí používat různé porty
+Un ponte non può usare la porta della radio	Most nemůže používat port rádia
+Nessuna trasmissione misurata finora.	Zatím nebyla změřena žádná relace.
+{0} trasmissioni · media {1:0}%{2} · minima {3:0}%	Relace: {0} · průměr {1:0} %{2} · minimum {3:0} %
+ · ultimi 30 giorni {0:0}%	 · posledních 30 dní {0:0} %
+Storico non leggibile: {0}	Historii nelze přečíst: {0}
+Cancellare tutto lo storico dell'efficienza? Non si può recuperare.	Smazat celou historii účinnosti? Nelze ji obnovit.
+nessuna scheda di registrazione con {0}	žádné nahrávací zařízení s {0}
+PortAudio non disponibile: {0}	PortAudio není k dispozici: {0}
+Scegli la porta della radio per riconoscere la sua scheda audio	Vyber port rádia, aby se poznala jeho zvuková karta
+Nessuna scheda di registrazione riconosciuta sullo stesso cavo USB di {0}	Na stejném kabelu USB jako {0} nebylo rozpoznáno žádné nahrávací zařízení
+Più schede sullo stesso cavo USB di {0}: {1}	Více karet na stejném kabelu USB jako {0}: {1}
+✓ È la scheda della radio su {0}	✓ Toto je zvuková karta rádia na {0}
+⚠ La scheda della radio su {0} è «{1}», non quella scelta	⚠ Zvuková karta rádia na {0} je „{1}“, ne ta vybraná
+audio in uso dalla finestra CW: elenco non riletto	zvuk používá okno CW: seznam nebyl obnoven
+scegli una scheda	vyber kartu
+Ferma	Zastavit
+nessun audio	žádný zvuk
+ · SATURA: abbassa DATA OUT LEVEL	 · PŘEBUZENO: sniž DATA OUT LEVEL
+ · molto basso	 · velmi nízká
+nessuno (solo PTT via CAT)	žádné (jen PTT přes CAT)
+RTS del programma	RTS programu
+DTR del programma	DTR programu
+nessuna risposta	žádná odpověď
+CAT già connesso.	CAT už je připojen.
+Comando CAT vuoto.	Prázdný příkaz CAT.
+Inviare un solo comando CAT per volta.	Posílej vždy jen jeden příkaz CAT.
+Il comando CAT deve contenere solo caratteri ASCII stampabili.	Příkaz CAT smí obsahovat jen tisknutelné znaky ASCII.
+Lettura seriale interrotta: {0}	Sériové čtení přerušeno: {0}
+RX byte non validi: {0}  (baud rate diverso dal menu 031?)	Neplatné bajty RX: {0}  (jiná rychlost než menu 031?)
+?;  (comando precedente rifiutato dalla radio)	?;  (předchozí příkaz rádio odmítlo)
+?;  (la radio ha rifiutato {0})	?;  (rádio odmítlo {0})
+{0}  (non richiesto, scartato)	{0}  (nevyžádáno, zahozeno)
+{0}  (inatteso per {1}, scartato)	{0}  (neočekávané pro {1}, zahozeno)
+Scrittura di {0} bloccata: con handshake RTS/CTS la radio non dà il consenso (menu 033?).	Zápis {0} zablokován: s handshake RTS/CTS rádio nedává souhlas (menu 033?).
+Scrittura seriale fallita: {0}	Sériový zápis selhal: {0}
+La radio ha rifiutato {0}	Rádio odmítlo {0}
+Timeout: nessuna risposta a {0} entro {1} ms	Vypršel čas: žádná odpověď na {0} do {1} ms
+Nessuna risposta a {0}	Žádná odpověď na {0}
+Errore interno CAT: {0}	Vnitřní chyba CAT: {0}
+Risposta non valida a {0}: {1}	Neplatná odpověď na {0}: {1}
+Porta aperta: {0}	Port otevřen: {0}
+{0} · nessun handshake, RTS basso	{0} · bez handshake, RTS nízko
+Porta chiusa.	Port zavřen.
+Ponte CAT attivo su {0} · PTT da {1}	Most CAT aktivní na {0} · PTT z {1}
+Ponte CAT attivo su {0}	Most CAT aktivní na {0}
+Ponte CAT su {0} fermato	Most CAT na {0} zastaven
+Ponte {0}: lettura interrotta ({1})	Most {0}: čtení přerušeno ({1})
+Ponte {0}: scrittura fallita ({1})	Most {0}: zápis selhal ({1})
+Ponte {0}: PTT {1} da {2}	Most {0}: PTT {1} z {2}
+Ponte {0}: {1} → {2}	Most {0}: {1} → {2}
+Server rigctld attivo su {0}	Server rigctld aktivní na {0}
+Server rigctld fermato	Server rigctld zastaven
+rigctld: collegato {0}	rigctld: připojen {0}
+rigctld: scollegato	rigctld: odpojeno
+rigctld: comando non gestito «{0}»	rigctld: nepodporovaný příkaz „{0}“
+rigctld: «{0}» → errore {1}: {2}	rigctld: „{0}“ → chyba {1}: {2}
+CONFRONTO ISTANTANEE:\n{0}	POROVNÁNÍ SNÍMKŮ:\n{0}
+Audio non collegato	Zvuk není připojen
+Audio fermo	Zvuk zastaven
+Scegli la scheda audio nelle Impostazioni	Vyber zvukovou kartu v Nastavení
+«{0}» ({1}) non trovata: riprovo ogni 3 s	„{0}“ ({1}) nenalezena: zkouším znovu každé 3 s
+Il dispositivo «{0}» ({1}) non si apre: {2}. Prova un altro driver.	Zařízení „{0}“ ({1}) nelze otevřít: {2}. Zkus jiný ovladač.
+Nessun audio da «{0}» da 2 s	Už 2 s žádný zvuk z „{0}“
+{0} (riprovo ogni 3 s)	{0} (zkouším znovu každé 3 s)
+{0}: riprovo ogni 3 s	{0}: zkouším znovu každé 3 s
+Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Zvuk PŘEBUZEN: sniž menu 073 DATA OUT LEVEL
+Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Zvuk němý (samé nuly): špatná karta nebo mikrofon blokovaný nastavením soukromí Windows
+Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Zvuk velmi slabý (pod −50 dBFS): zvyš menu 073 DATA OUT LEVEL nebo zkontroluj kartu
