@@ -1,0 +1,340 @@
+# FT991A-CTRL - lt - chiave italiana<TAB>traduzione
+Decoder	Dekoderis
+DeepCW: rete neurale, più precisa, circa 2 s di ritardo. Classico: immediato.	DeepCW: neuroninis tinklas, tikslesnis, apie 2 s delsa. Klasikinis: iškart.
+Classico	Klasikinis
+Aggancio	Sekimas
+Il decoder segue il segnale più vicino al pitch, entro ±100 Hz, senza toccare la radio	Dekoderis seka signalą, artimiausią pitch tonui, ±100 Hz ribose, neliesdamas radijo stoties
+Velocità, rapporto linea/punto e peso misurati dal decoder classico	Klasikinio dekoderio išmatuotas greitis, brūkšnio ir taško santykis bei svoris
+Audio…	Garsas…
+Driver e scheda audio (Impostazioni)	Garso tvarkyklė ir plokštė (Nustatymai)
+✕ Pulisci	✕ Išvalyti
+Svuota testo e cascata (Ctrl+Canc)	Išvalo tekstą ir krioklį (Ctrl+Del)
+Clic: QSY su quel segnale · rotella: secondi visibili · Ctrl+rotella: intensità · Maiusc+rotella: bianco	Spustelėjimas: QSY į tą signalą · ratukas: matomos sekundės · Ctrl+ratukas: intensyvumas · Shift+ratukas: balta
+Pitch CW della radio (comando KP) e frequenza su cui lavora il decoder	Stoties CW pitch (komanda KP) ir dažnis, kuriuo dirba dekoderis
+Livello dell'audio in ingresso (dBFS)	Įeinančio garso lygis (dBFS)
+FT-991A CTRL — Efficienza del finale bassa	FT-991A CTRL — Mažas galinės pakopos efektyvumas
+Non avvisare più fino alla prossima apertura del programma	Daugiau neįspėti iki kito programos paleidimo
+Storico…	Istorija…
+Chiudi	Uždaryti
+FT-991A CTRL — Log CAT e test	FT-991A CTRL — CAT žurnalas ir bandymai
+Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori	Siunčia 1000 FA; skaitymų iš eilės ir skaičiuoja teisingus atsakymus, laukimo pabaigas ir klaidas
+Comando	Komanda
+Esempio: IF;  EX031;  MG;	Pavyzdys: IF;  EX031;  MG;
+Leggi	Skaityti
+Invia e attende la risposta con lo stesso prefisso	Siunčia ir laukia atsakymo su tuo pačiu prefiksu
+Imposta	Nustatyti
+Invia senza attendere risposta (comandi di impostazione)	Siunčia nelaukdama atsakymo (nustatymo komandos)
+Istantanea A	Momentinė kopija A
+Legge (solo lettura) tutti i menu EX001-EX153 e i livelli principali	Nuskaito (tik skaitymas) visus meniu EX001-EX153 ir pagrindinius lygius
+Istantanea B e confronta	Momentinė kopija B ir palyginti
+Studio DT GAIN: istantanea A → cambia DT GAIN sulla radio → istantanea B	DT GAIN tyrimas: momentinė kopija A → pakeisk DT GAIN stotyje → momentinė kopija B
+Scorrimento automatico	Automatinis slinkimas
+Nascondi traffico normale (solo errori e scarti)	Slėpti įprastą srautą (tik klaidos ir atmesti)
+Copia	Kopijuoti
+Pulisci	Išvalyti
+Connetti	Prisijungti
+Finestra CW decoder indipendente	Atskiras CW dekoderio langas
+Legge tutti i menu EX001–153 (sola lettura)	Nuskaito visus meniu EX001–153 (tik skaitymas)
+⚙ Impostazioni	⚙ Nustatymai
+Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CAT prievadas ir greitis, rigctld serveris, CAT perdavimas į virtualius COM prievadus
+● DISCONNESSO	● ATJUNGTA
+Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Dažnis kHz (pvz., 14074 arba 144300,5) + Enter = VFO A · Shift+Enter = VFO B
+Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Ratukas: 100 Hz · Shift+ratukas: 10 Hz · Ctrl+ratukas: 1 kHz
+In split la radio trasmette sul VFO B	Split režimu stotis siunčia VFO B dažniu
+Rotella: sintonia del VFO B	Ratukas: VFO B derinimas
+Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Klausymas VFO A, siuntimas VFO B (FT3; / FT2;)
+VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz ir SPLIT
+VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz ir SPLIT
+Copia VFO A in VFO B (AB;)	Kopijuoja: VFO A → VFO B (AB;)
+Copia VFO B in VFO A (BA;)	Kopijuoja: VFO B → VFO A (BA;)
+Scambia VFO A e B (SV;)	Sukeičia VFO A ir B (SV;)
+Potenza in uscita in watt (RM5 convertito con la tabella Hamlib), fondo scala 100 W	Išėjimo galia vatais (RM5, perskaičiuotas pagal Hamlib lentelę), visa skalė 100 W
+Barra: RM6 grezzo (0-255). Testo: ROS con la tabella Hamlib (FT-991, da verificare sul 991A); poco affidabile su VHF/UHF	Juosta: neapdorotas RM6 (0-255). Tekstas: SWR pagal Hamlib lentelę (FT-991, reikia patikrinti su 991A); VHF/UHF mažai patikima
+Valore grezzo RM4 (0-255)	Neapdorota RM4 reikšmė (0-255)
+Tensione di alimentazione (RM8) e corrente assorbita in trasmissione (RM7), con le tabelle Hamlib del FT-991: da verificare con un voltmetro e un amperometro	Maitinimo įtampa (RM8) ir siunčiant naudojama srovė (RM7) pagal FT-991 Hamlib lenteles: reikia patikrinti voltmetru ir ampermetru
+Efficienza RF	RF efektyvumas
+Riduzione digitale del rumore	Skaitmeninis triukšmo mažinimas
+Attenuatore 12 dB	Slopintuvas 12 dB
+Filtro stretto	Siauras filtras
+Preamplificatore (PA0)	Pirminis stiprintuvas (PA0)
+FILTRI	FILTRAI
+Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)	Filtro plotis (SH0, indeksas 00-21: plotis Hz priklauso nuo režimo)
+IF shift (IS0) in Hz · doppio clic = 0	IF shift (IS0) Hz · dukart spustelėjus = 0
+NB LIV	NB LYG
+Livello noise blanker (NL0)	Noise blanker lygis (NL0)
+DNR LIV	DNR LYG
+Livello DNR (RL0)	DNR lygis (RL0)
+Frequenza notch manuale (BP01) × 10 Hz	Rankinio notch dažnis (BP01) × 10 Hz
+Frequenza contour (CO01) in Hz	Contour dažnis (CO01) Hz
+Notch manuale (BP00)	Rankinis notch (BP00)
+Notch automatico (BC0)	Automatinis notch (BC0)
+Shift a 0 Hz (IS0+0000)	Shift į 0 Hz (IS0+0000)
+Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Dukart spustelėjus SHIFT = 0. Plotis yra meniu SH0 indeksas: reikšmė Hz priklauso nuo režimo (SSB, CW, DATA).
+Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Galia (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
+MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). DT GAIN neturi dokumentuotos CAT komandos: žr. LOG / TEST → Momentinė kopija
+Livello processore (PL)	Procesoriaus lygis (PL)
+Livello monitor (ML1)	Monitoriaus lygis (ML1)
+Guadagno VOX (VG)	VOX stiprinimas (VG)
+Ritardo VOX (VD) in ms	VOX delsa (VD) ms
+Processore di parola (PR0)	Kalbos procesorius (PR0)
+Equalizzatore parametrico microfono (PR1)	Parametrinis mikrofono ekvalaizeris (PR1)
+MESSAGGI VOCALI	BALSO PRANEŠIMAI
+Riproduce le memorie del voice keyer (PB01–PB05). Le memorie CW non sono ancora gestite.	Atkuria voice keyer atmintis (PB01–PB05). CW atmintys dar nepalaikomos.
+Velocità keyer (KS) in WPM	Keyer greitis (KS) WPM
+Keyer elettronico (KR)	Elektroninis raktas (KR)
+Allinea il segnale CW al pitch (ZI;)	Suderina CW signalą su pitch tonu (ZI;)
+Clarifier in ricezione (RT)	Clarifier priimant (RT)
+Clarifier in trasmissione (XT)	Clarifier siunčiant (XT)
+−10 Hz (RD) · Shift = −100 Hz	−10 Hz (RD) · Shift = −100 Hz
++10 Hz (RU) · Shift = +100 Hz	+10 Hz (RU) · Shift = +100 Hz
+Azzera il clarifier (RC;)	Nustato clarifier į nulį (RC;)
+MEMORIE	ATMINTYS
+VFO / memoria (VM;)	VFO / atmintis (VM;)
+Salva nel Quick Memory Bank (QI;)	Įrašo į Quick Memory Bank (QI;)
+Richiama il Quick Memory Bank (QR;)	Iškviečia Quick Memory Bank (QR;)
+TX1; / TX0; — il PTT viene sempre rilasciato alla chiusura	TX1; / TX0; — uždarant PTT visada atleidžiamas
+Trasmissione manuale (MX)	Rankinis siuntimas (MX)
+Accordatore interno acceso/spento (AC001/AC000)	Vidinis antenos derintuvas įj./išj. (AC001/AC000)
+Avvia la sintonia dell'accordatore (AC002;)	Pradeda antenos derinimą (AC002;)
+SWR ALTO	DIDELIS SWR
+Premi Connetti (porta e velocità in ⚙ Impostazioni).	Spustelėk Prisijungti (prievadas ir greitis: ⚙ Nustatymai).
+FT-991A CTRL — Menu EX001–153 (sola lettura)	FT-991A CTRL — Meniu EX001–153 (tik skaitymas)
+Leggi tutti	Skaityti visus
+Legge EX001–EX153 (solo comandi di lettura EXnnn;) attraverso la coda CAT	Nuskaito EX001–EX153 (tik skaitymo komandos EXnnn;) per CAT eilę
+Interrompi	Nutraukti
+Filtro	Filtras
+Numero, nome o valore (es. 033, CAT, DATA, MIC)	Numeris, pavadinimas arba reikšmė (pvz., 033, CAT, DATA, MIC)
+Solo cambiate	Tik pakeisti
+Mostra solo le voci diverse dalla lettura precedente	Rodo tik įrašus, kurie skiriasi nuo ankstesnio skaitymo
+Salva…	Išsaugoti…
+Salva la tabella in un file di testo (TSV)	Įrašo lentelę į tekstinį failą (TSV)
+Copia la tabella visibile negli appunti (TSV, incollabile in Excel)	Kopijuoja matomą lentelę į iškarpinę (TSV, galima įklijuoti į Excel)
+Sola lettura: la finestra non scrive mai i menu. Le voci in giallo sono cambiate rispetto alla lettura precedente (studio DT GAIN: leggi, cambia DT GAIN sulla radio, rileggi).	Tik skaitymas: šis langas niekada nerašo į meniu. Geltoni įrašai pasikeitė nuo ankstesnio skaitymo (DT GAIN tyrimas: nuskaityk, pakeisk DT GAIN stotyje, nuskaityk vėl).
+Doppio clic su una riga: rilegge solo quella voce	Dukart spustelėjus eilutę: iš naujo nuskaitomas tik tas įrašas
+N.	Nr.
+Voce	Įrašas
+Valore	Reikšmė
+Grezzo	Neapdor.
+Prima	Prieš tai
+Valori ammessi	Leidžiamos reikšmės
+FT-991A CTRL — Impostazioni	FT-991A CTRL — Nustatymai
+Cambia subito in tutte le finestre, con OK	Paspaudus OK iškart pasikeičia visuose languose
+Lingua	Kalba
+Radio	Radijas
+RADIO	RADIJAS
+Porta CAT	CAT prievadas
+Enhanced COM Port del CP210x (non la Standard)	CP210x Enhanced COM Port (ne Standard)
+Aggiorna elenco porte	Atnaujinti prievadų sąrašą
+Velocità	Greitis
+Deve coincidere con il menu 031 CAT RATE	Turi sutapti su meniu 031 CAT RATE
+Deve essere coerente con il menu 033 CAT RTS della radio	Turi atitikti stoties meniu 033 CAT RTS
+RTS off  (menu 033 = DISABLE)	RTS off  (meniu 033 = DISABLE)
+RTS/CTS  (menu 033 = ENABLE)	RTS/CTS  (meniu 033 = ENABLE)
+Lettura stato ogni	Būseną skaityti kas
+ms  (50–2000; 150 consigliato)	ms  (50–2000; rekomenduojama 150)
+Connetti all'avvio	Prisijungti paleidžiant
+Riconnetti da solo se la porta sparisce	Pačiai prisijungti iš naujo, jei prievadas dingsta
+Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna	Atjungtas USB laidas arba išjungta stotis: bando kas 3 s, kol prievadas grįžta
+Log su file	Žurnalas faile
+File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni	Dienos failai aplanke %AppData%\FT991A-CTRL\logs, saugomi 14 dienų
+spento	išjungta
+eventi ed errori (consigliato)	įvykiai ir klaidos (rekomenduojama)
+tutto il traffico (prove con la radio)	visas srautas (bandymai su stotimi)
+Errori dettagliati	Išsamios klaidos
+File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore\ncontesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.\nLo stesso errore ripetuto entro 60 s viene solo contato.	Atskiras failas errori-aaaammgg.log (30 dienų), veikia nepriklausomai nuo pasirinkto lygio: kiekvienai klaidai\nkontekstas (prievadas, stotis, dažnis, režimas), išimtis su dėklu ir paskutiniai 40 CAT kadrų.\nTa pati klaida per 60 s tik suskaičiuojama.
+Apri cartella	Atverti aplanką
+Audio CW	CW garsas
+AUDIO PER IL DECODER CW	GARSAS CW DEKODERIUI
+MME  (il più compatibile)	MME  (suderinamiausias)
+WASAPI  (consigliato)	WASAPI  (rekomenduojama)
+WDM-KS  (latenza minima, a volte capriccioso)	WDM-KS  (mažiausia delsa, kartais užsispyręs)
+Ingresso RX	RX įėjimas
+La scheda audio della radio si chiama «USB Audio CODEC»	Stoties garso plokštė vadinasi „USB Audio CODEC“
+Rileggi le schede audio	Iš naujo nuskaityti garso plokštes
+Scheda della radio	Stoties plokštė
+Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)	Pasirenka garso plokštę, prijungtą tuo pačiu USB laidu kaip CAT prievadas (nieko nesiunčia)
+Prova	Bandymas
+Prova 5 s	Bandymas 5 s
+Apre la scheda per 5 secondi e mostra il livello	Atveria plokštę 5 sekundėms ir rodo lygį
+Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé.	USB garso lygis reguliuojamas stotyje (meniu 073 DATA OUT LEVEL). Su MME arba WASAPI tą pačią plokštę kartu gali naudoti WSJT-X/JTDX; WDM-KS gali pasilikti ją tik sau.
+Altri programmi	Kitos programos
+SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)	RIGCTLD SERVERIS  (WSJT-X · JTDX · MSHV)
+Attivo sulla porta	Veikia prievade
+accetta anche da altri PC della rete	priimti ir kitus tinklo kompiuterius
+Di norma solo 127.0.0.1: i programmi digitali girano su questo PC	Paprastai tik 127.0.0.1: skaitmeninės programos veikia šiame kompiuteryje
+Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma.	Skaitmeninėje programoje: Radio = „Hamlib NET rigctl“, serveris 127.0.0.1:4532, PTT = CAT, Split = Rig (arba Fake It). Dažnis, režimas, PTT, split ir lygiai eina per tą pačią šios programos CAT eilę.
+RIBALTAMENTO CAT SU COM VIRTUALI  (com0com)	CAT PERDAVIMAS Į VIRTUALIUS COM PRIEVADUS  (com0com)
+Porta (lato radio)	Prievadas (stoties)
+PTT dalle linee del programma	PTT iš programos linijų
+Ponte 1	Tiltas 1
+Ponte 2	Tiltas 2
+Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	Su com0com sukurk dvi poras (pvz., COM11↔COM12 ir COM13↔COM14). Čia pasirink vieną kiekvienos poros galą (COM11, COM13); kitoje programoje pasirink kitą galą (COM12, COM14), tarsi tai būtų FT-991A. Komandos eina per vieną eilę: tikrasis prievadas lieka tik šiai programai. AI1 ignoruojamas.
+Strumenti ed efficienza	Matuokliai ir efektyvumas
+Strumento a lancetta nella finestra principale	Rodyklinis matuoklis pagrindiniame lange
+S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	Priimant S; siunčiant PO, SWR arba ALC (keičiama spustelėjus matuoklį). Langas paplatėja.
+EFFICIENZA DEL FINALE	GALINĖS PAKOPOS EFEKTYVUMAS
+Avvisa sotto il 20%, solo da	Įspėti žemiau 20 %, tik nuo
+A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Esant mažai galiai tiesinės galinės pakopos efektyvumas iš prigimties mažas: nuo 5 iki 100 W
+W in su	W
+Corrente in ricezione	Srovė priimant
+0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = nuskaityta iš stoties (RM7). Jei išmatavai ją ampermetru, įrašyk čia, pvz., 1,8
+A  (0 = dalla radio)	A  (0 = iš stoties)
+Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Efektyvumas = RF galia ÷ (V·I siunčiant − 1,05 × V·I priimant). Viena eilutė vienam siuntimui. Virš 10 A srovė apytikslė (Hamlib lentelė).
+Ultime 200 trasmissioni, la più recente a destra	Paskutiniai 200 siuntimų, naujausias dešinėje
+Banda	Juosta
+Modo	Režimas
+Finale W	Galin. W
+ROS	SWR
+Efficienza	Efektyvumas
+Cancella storico…	Ištrinti istoriją…
+Apri il file	Atverti failą
+File di testo con «;»: si apre con Excel	Tekstinis failas su „;“: atsiveria su Excel
+Annulla	Atšaukti
+È già aperta una sessione di FT991A-CTRL: mi chiudo.	FT991A-CTRL jau atverta: ši kopija užsidarys.
+Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}	Netikėta klaida: {0}\n\nIšsami informacija įrašyta:\n{1}
+in attesa dell'audio…	laukiama garso…
+{0:0} s  bianco {1:0}%	{0:0} s  balta {1:0} %
+Carico il modello DeepCW…	Įkeliamas DeepCW modelis…
+DeepCW non disponibile: {0}	DeepCW nepasiekiamas: {0}
+modello non trovato	modelis nerastas
+{0:0} WPM  {1:0.0}:1  peso {2}{3:0}%  S/N {4:0} dB	{0:0} WPM  {1:0.0}:1  svoris {2}{3:0} %  S/N {4:0} dB
+Pitch {0} Hz · decoder {1:0} Hz	Pitch {0} Hz · dekoderis {1:0} Hz
+CAT scollegato	CAT atjungtas
+QSY: radio non collegata	QSY: stotis neprijungta
+QSY con un clic solo in CW o CW-R	QSY spustelėjus tik CW arba CW-R režimu
+QSY {0} (segnale a {1:0} Hz)	QSY {0} (signalas ties {1:0} Hz)
+Efficienza RF {0:0}%	RF efektyvumas {0:0} %
+Il finale rende meno del {0:0}% con {1:0} W in uscita (di solito sta fra il 30 e il 67%).\n\nControlla ROS e antenna, tensione di alimentazione, banda e accordatore. Se si ripete con un carico fittizio, fai controllare il finale.	Galinės pakopos efektyvumas mažesnis nei {0:0} %, kai išėjimo galia {1:0} W (paprastai jis yra nuo 30 iki 67 %).\n\nPatikrink SWR ir anteną, maitinimo įtampą, juostą ir antenos derintuvą. Jei tai kartojasi su apkrovos ekvivalentu, atiduok galinę pakopą patikrinti.
+CAT non connesso.	CAT neprijungtas.
+{0}/{1} · corrette {2} · malformate {3} · timeout {4} · rifiutate {5} · media {6:0.0} ms · max {7:0} ms	{0}/{1} · teisingi {2} · netaisyklingi {3} · laukimo pabaiga {4} · atmesti {5} · vidurkis {6:0.0} ms · daugiausia {7:0} ms
+{0}  — interrotto: CAT disconnesso	{0}  — nutraukta: CAT atjungtas
+Inviare alla radio il comando di impostazione\n\n{0}\n\n?	Siųsti stočiai šią nustatymo komandą?\n\n{0}\n\n
+Conferma	Patvirtinimas
+inviato	išsiųsta
+Lettura {0}/{1}…	Skaitoma {0}/{1}…
+Istantanea A: {0} valori. Ora cambia DT GAIN sulla radio e premi «Istantanea B».	Momentinė kopija A: reikšmių {0}. Dabar pakeisk DT GAIN stotyje ir spustelėk „Momentinė kopija B“.
+Interrotto: CAT disconnesso.	Nutraukta: CAT atjungtas.
+Nessuna differenza: il valore modificato non è leggibile con EX001-153 né con i livelli interrogati.	Skirtumų nėra: pakeistos reikšmės negalima nuskaityti nei EX001-153, nei užklaustais lygiais.
+Nessuna differenza trovata.	Skirtumų nerasta.
+Differenze trovate: vedi il log.	Rasta skirtumų: žr. žurnalą.
+Confronto istantanee A → B	Momentinių kopijų palyginimas A → B
+Log su file non disponibile: {0}	Žurnalo failas nepasiekiamas: {0}
+Log degli errori non disponibile: {0}	Klaidų žurnalas nepasiekiamas: {0}
+Storico dell'efficienza non scritto: {0}	Efektyvumo istorija neįrašyta: {0}
+Radio non trovata all'avvio	Paleidžiant stotis nerasta
+nessuna porta: apri ⚙ Impostazioni	nėra prievado: atverk ⚙ Nustatymai
+ponte {0}	tiltas {0}
+rigctld non avviato sulla porta {0}: {1} (porta già usata?)	rigctld nepaleistas prievade {0}: {1} (prievadas jau naudojamas?)
+Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)	Tiltas {0} nepaleistas: {1} (ar yra com0com pora? ar prievadas laisvas?)
+Riconnessione annullata.	Pakartotinis prisijungimas atšauktas.
+Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.	Nėra CAT prievado: pasirink Enhanced COM Port lange ⚙ Nustatymai.
+Impossibile aprire {0}: {1}  (porta occupata da un altro programma?)	Nepavyksta atverti {0}: {1}  (prievadą naudoja kita programa?)
+Radio collegata su {0} · risposta {1}	Stotis prijungta: {0} · atsakymas {1}
+La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, handshake coerente con il menu 033, nessun altro programma sulla porta.	Stotis neatsako į ID;  → patikrink: Enhanced COM Port, greitis = meniu 031, handshake atitinka meniu 033, prievado nenaudoja kita programa.
+Errore iniziale CAT: {0}	Pradinė CAT klaida: {0}
+{0}: riprovo ogni 3 s (premi Stop per annullare).	{0}: bandoma kas 3 s (norėdamas atšaukti spustelėk Stop).
+In attesa di {0} (radio spenta o cavo staccato?) · tentativo {1}	Laukiama {0} (stotis išjungta ar laidas atjungtas?) · bandymas {1}
+una porta	prievado
+Riconnessione a {0} · tentativo {1}…	Jungiamasi iš naujo prie {0} · bandymas {1}…
+Disconnetti	Atsijungti
+CAT disconnesso.	CAT atjungtas.
+Collegamento perso	Ryšys nutrūko
+RM6 grezzo {0}	Neapdorotas RM6 {0}
+La radio non risponde su {0} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s	Stotis neatsako prievade {0} (išjungta? greitis ar meniu 033 CAT RTS?): bandoma kas 2 s
+Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Ciklas {0:0} ms · laukimo pabaigos {1} · klaidos {2}  (išsamiau: LOG / TEST)
+Errore: {0}	Klaida: {0}
+Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	AGC {0} laiko konstanta (meniu {1:D3}): nuo 20 iki 4000 ms. Lieka stoties atmintyje.
+Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Laiko konstanta: veikia su AGC FAST, MID arba SLOW (su AGC OFF jos nėra)
+Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF galia, padalyta iš vien galinės pakopos naudojamos galios:\nV·I siunčiant minus 1,05 × V·I priimant.\nŽalia virš 55 %, geltona 45–55 %, raudona žemiau 45 %. Spustelėjimas: istorija.
+{0}\nRicezione: {1:0.0} W	{0}\nPriėmimas: {1:0.0} W
+{0} · finale: {1:0} W	{0} · galinė pakopa: {1:0} W
+Frequenza fuori gamma: {0} Hz	Dažnis už ribų: {0} Hz
+Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5	Netinkamas dažnis: rašyk kHz, pvz., 7074 arba 144300.5
+Riconnessione automatica disattivata.	Automatinis pakartotinis prisijungimas išjungtas.
+QSY dalla finestra CW: {0}	QSY iš CW lango: {0}
+Radio non collegata.	Stotis neprijungta.
+Lettura EX{0}… ({1}/153)	Skaitoma EX{0}… ({1}/153)
+Letti {0}/153 · senza risposta {1} · cambiati {2} rispetto alla lettura precedente · {3:HH:mm:ss}	Nuskaityta {0}/153 · be atsakymo {1} · pakito {2}, palyginti su ankstesniu skaitymu · {3:HH:mm:ss}
+Lettura interrotta ({0} letti).	Skaitymas nutrauktas (nuskaityta {0}).
+Lettura interrotta: {0}	Skaitymas nutrauktas: {0}
+{0} (prima {1})	{0} (prieš tai {1})
+Tabella copiata negli appunti.	Lentelė nukopijuota į iškarpinę.
+Testo separato da tabulazioni	Tabuliatoriais atskirtas tekstas
+Tutti i file	Visi failai
+Salvato in {0}	Įrašyta: {0}
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	Priėmimas: S-metras · Siuntimas: spustelėk ir pasirink PO, SWR arba ALC
+Disconnetti la radio per cambiare porta, velocità o handshake	Norėdamas pakeisti prievadą, greitį ar handshake, atjunk stotį
+Lettura stato: da 50 a 2000 ms	Būsenos skaitymas: nuo 50 iki 2000 ms
+Porta rigctld: da 1024 a 65535	rigctld prievadas: nuo 1024 iki 65535
+Avviso di efficienza: da 5 a 100 W	Efektyvumo įspėjimas: nuo 5 iki 100 W
+Corrente in ricezione: da 0 a 5 A	Srovė priimant: nuo 0 iki 5 A
+Scegli la porta del ponte attivo	Pasirink aktyvaus tilto prievadą
+I due ponti devono usare porte diverse	Du tiltai turi naudoti skirtingus prievadus
+Un ponte non può usare la porta della radio	Tiltas negali naudoti stoties prievado
+Nessuna trasmissione misurata finora.	Kol kas neišmatuotas nė vienas siuntimas.
+{0} trasmissioni · media {1:0}%{2} · minima {3:0}%	Siuntimai: {0} · vidurkis {1:0} %{2} · mažiausias {3:0} %
+ · ultimi 30 giorni {0:0}%	 · paskutinės 30 dienų {0:0} %
+Storico non leggibile: {0}	Istorijos nepavyksta nuskaityti: {0}
+Cancellare tutto lo storico dell'efficienza? Non si può recuperare.	Ištrinti visą efektyvumo istoriją? Jos atkurti nebus galima.
+nessuna scheda di registrazione con {0}	nėra įrašymo įrenginio su {0}
+PortAudio non disponibile: {0}	PortAudio nepasiekiamas: {0}
+Scegli la porta della radio per riconoscere la sua scheda audio	Pasirink stoties prievadą, kad būtų atpažinta jos garso plokštė
+Nessuna scheda di registrazione riconosciuta sullo stesso cavo USB di {0}	Tame pačiame USB laide kaip {0} neatpažintas joks įrašymo įrenginys
+Più schede sullo stesso cavo USB di {0}: {1}	Kelios plokštės tame pačiame USB laide kaip {0}: {1}
+✓ È la scheda della radio su {0}	✓ Tai stoties garso plokštė prievade {0}
+⚠ La scheda della radio su {0} è «{1}», non quella scelta	⚠ Stoties garso plokštė prievade {0} yra „{1}“, o ne pasirinktoji
+audio in uso dalla finestra CW: elenco non riletto	garsą naudoja CW langas: sąrašas neatnaujintas
+scegli una scheda	pasirink plokštę
+Ferma	Sustabdyti
+nessun audio	nėra garso
+ · SATURA: abbassa DATA OUT LEVEL	 · PERKRAUTA: sumažink DATA OUT LEVEL
+ · molto basso	 · labai tylu
+nessuno (solo PTT via CAT)	nėra (tik PTT per CAT)
+RTS del programma	Programos RTS
+DTR del programma	Programos DTR
+nessuna risposta	nėra atsakymo
+CAT già connesso.	CAT jau prijungtas.
+Comando CAT vuoto.	Tuščia CAT komanda.
+Inviare un solo comando CAT per volta.	Vienu metu siųsk tik vieną CAT komandą.
+Il comando CAT deve contenere solo caratteri ASCII stampabili.	CAT komandoje gali būti tik spausdinami ASCII ženklai.
+Lettura seriale interrotta: {0}	Nuoseklusis skaitymas nutrūko: {0}
+RX byte non validi: {0}  (baud rate diverso dal menu 031?)	Netinkami RX baitai: {0}  (greitis skiriasi nuo meniu 031?)
+?;  (comando precedente rifiutato dalla radio)	?;  (ankstesnę komandą stotis atmetė)
+?;  (la radio ha rifiutato {0})	?;  (stotis atmetė {0})
+{0}  (non richiesto, scartato)	{0}  (neprašyta, atmesta)
+{0}  (inatteso per {1}, scartato)	{0}  (netikėta komandai {1}, atmesta)
+Scrittura di {0} bloccata: con handshake RTS/CTS la radio non dà il consenso (menu 033?).	{0} rašymas užblokuotas: su RTS/CTS handshake stotis neduoda leidimo (meniu 033?).
+Scrittura seriale fallita: {0}	Nuoseklusis rašymas nepavyko: {0}
+La radio ha rifiutato {0}	Stotis atmetė {0}
+Timeout: nessuna risposta a {0} entro {1} ms	Laukimo pabaiga: nėra atsakymo į {0} per {1} ms
+Nessuna risposta a {0}	Nėra atsakymo į {0}
+Errore interno CAT: {0}	Vidinė CAT klaida: {0}
+Risposta non valida a {0}: {1}	Netinkamas atsakymas į {0}: {1}
+Porta aperta: {0}	Prievadas atvertas: {0}
+{0} · nessun handshake, RTS basso	{0} · be handshake, RTS žemas
+Porta chiusa.	Prievadas užvertas.
+Ponte CAT attivo su {0} · PTT da {1}	CAT tiltas veikia prievade {0} · PTT iš {1}
+Ponte CAT attivo su {0}	CAT tiltas veikia prievade {0}
+Ponte CAT su {0} fermato	CAT tiltas prievade {0} sustabdytas
+Ponte {0}: lettura interrotta ({1})	Tiltas {0}: skaitymas nutrūko ({1})
+Ponte {0}: scrittura fallita ({1})	Tiltas {0}: rašymas nepavyko ({1})
+Ponte {0}: PTT {1} da {2}	Tiltas {0}: PTT {1} iš {2}
+Ponte {0}: {1} → {2}	Tiltas {0}: {1} → {2}
+Server rigctld attivo su {0}	rigctld serveris veikia: {0}
+Server rigctld fermato	rigctld serveris sustabdytas
+rigctld: collegato {0}	rigctld: prisijungė {0}
+rigctld: scollegato	rigctld: atsijungta
+rigctld: comando non gestito «{0}»	rigctld: nepalaikoma komanda „{0}“
+rigctld: «{0}» → errore {1}: {2}	rigctld: „{0}“ → klaida {1}: {2}
+CONFRONTO ISTANTANEE:\n{0}	MOMENTINIŲ KOPIJŲ PALYGINIMAS:\n{0}
+Audio non collegato	Garsas neprijungtas
+Audio fermo	Garsas sustabdytas
+Scegli la scheda audio nelle Impostazioni	Pasirink garso plokštę Nustatymuose
+«{0}» ({1}) non trovata: riprovo ogni 3 s	„{0}“ ({1}) nerasta: bandoma kas 3 s
+Il dispositivo «{0}» ({1}) non si apre: {2}. Prova un altro driver.	Įrenginio „{0}“ ({1}) nepavyksta atverti: {2}. Išbandyk kitą tvarkyklę.
+Nessun audio da «{0}» da 2 s	Jau 2 s nėra garso iš „{0}“
+{0} (riprovo ogni 3 s)	{0} (bandoma kas 3 s)
+{0}: riprovo ogni 3 s	{0}: bandoma kas 3 s
+Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Garsas PERKRAUTAS: sumažink meniu 073 DATA OUT LEVEL
+Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Garsas nebylus (vien nuliai): ne ta plokštė arba mikrofoną blokuoja Windows privatumo nustatymai
+Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Garsas labai tylus (žemiau −50 dBFS): padidink meniu 073 DATA OUT LEVEL arba patikrink plokštę

@@ -222,7 +222,7 @@ Log su file non disponibile: {0}	A naplófájl nem elérhető: {0}
 Log degli errori non disponibile: {0}	A hibanapló nem elérhető: {0}
 Storico dell'efficienza non scritto: {0}	A hatásfok előzményei nem íródtak ki: {0}
 Radio non trovata all'avvio	A rádió nem található induláskor
-nessuna porta: apri ⚙ Impostazioni	nincs port: nyisd meg: ⚙ Beállítások
+nessuna porta: apri ⚙ Impostazioni	nincs port: lásd ⚙ Beállítások
 ponte {0}	híd {0}
 rigctld non avviato sulla porta {0}: {1} (porta già usata?)	A rigctld nem indult el a(z) {0} porton: {1} (már foglalt a port?)
 Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)	A(z) {0} híd nem indult el: {1} (létezik a com0com-pár? szabad a port?)

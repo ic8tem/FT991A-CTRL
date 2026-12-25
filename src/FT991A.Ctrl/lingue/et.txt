@@ -185,7 +185,7 @@ Banda	Riba
 Modo	Režiim
 Finale W	Lõppa. W
 ROS	SWR
-Efficienza	Kasutegur
+Efficienza	Efektiivsus
 Cancella storico…	Kustuta ajalugu…
 Apri il file	Ava fail
 File di testo con «;»: si apre con Excel	Tekstifail eraldajaga „;“: avaneb Excelis

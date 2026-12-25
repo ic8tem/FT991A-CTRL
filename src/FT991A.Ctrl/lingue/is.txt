@@ -1,0 +1,340 @@
+# FT991A-CTRL - is - chiave italiana<TAB>traduzione
+Decoder	Afkóðari
+DeepCW: rete neurale, più precisa, circa 2 s di ritardo. Classico: immediato.	DeepCW: tauganet, nákvæmara, um 2 s töf. Klassískt: strax.
+Classico	Klassískt
+Aggancio	Elting
+Il decoder segue il segnale più vicino al pitch, entro ±100 Hz, senza toccare la radio	Afkóðarinn eltir merkið sem er næst pitch, innan ±100 Hz, án þess að snerta stöðina
+Velocità, rapporto linea/punto e peso misurati dal decoder classico	Hraði, hlutfall striks og punkts og vægi, mælt af klassíska afkóðaranum
+Audio…	Hljóð…
+Driver e scheda audio (Impostazioni)	Hljóðrekill og hljóðkort (Stillingar)
+✕ Pulisci	✕ Hreinsa
+Svuota testo e cascata (Ctrl+Canc)	Tæmir textann og fossinn (Ctrl+Del)
+Clic: QSY su quel segnale · rotella: secondi visibili · Ctrl+rotella: intensità · Maiusc+rotella: bianco	Smellur: QSY á það merki · hjól: sýnilegar sekúndur · Ctrl+hjól: styrkur · Shift+hjól: hvítt
+Pitch CW della radio (comando KP) e frequenza su cui lavora il decoder	CW-pitch stöðvarinnar (skipun KP) og tíðnin sem afkóðarinn vinnur á
+Livello dell'audio in ingresso (dBFS)	Styrkur innkomandi hljóðs (dBFS)
+FT-991A CTRL — Efficienza del finale bassa	FT-991A CTRL — Lág nýtni útgangsþreps
+Non avvisare più fino alla prossima apertura del programma	Ekki vara aftur við fyrr en forritið er opnað næst
+Storico…	Ferill…
+Chiudi	Loka
+FT-991A CTRL — Log CAT e test	FT-991A CTRL — CAT-skrá og prófanir
+Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori	Sendir 1000 FA; lestra í röð og telur rétt svör, tímamörk og villur
+Comando	Skipun
+Esempio: IF;  EX031;  MG;	Dæmi: IF;  EX031;  MG;
+Leggi	Lesa
+Invia e attende la risposta con lo stesso prefisso	Sendir og bíður eftir svari með sama forskeyti
+Imposta	Stilla
+Invia senza attendere risposta (comandi di impostazione)	Sendir án þess að bíða eftir svari (stilliskipanir)
+Istantanea A	Skyndimynd A
+Legge (solo lettura) tutti i menu EX001-EX153 e i livelli principali	Les (aðeins lestur) allar valmyndir EX001-EX153 og helstu styrkstillingar
+Istantanea B e confronta	Skyndimynd B og bera saman
+Studio DT GAIN: istantanea A → cambia DT GAIN sulla radio → istantanea B	Athugun á DT GAIN: skyndimynd A → breyttu DT GAIN á stöðinni → skyndimynd B
+Scorrimento automatico	Sjálfvirk skrunun
+Nascondi traffico normale (solo errori e scarti)	Fela venjulega umferð (aðeins villur og hent)
+Copia	Afrita
+Pulisci	Hreinsa
+Connetti	Tengjast
+Finestra CW decoder indipendente	Sjálfstæður gluggi CW-afkóðara
+Legge tutti i menu EX001–153 (sola lettura)	Les allar valmyndir EX001–153 (aðeins lestur)
+⚙ Impostazioni	⚙ Stillingar
+Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CAT-tengi og hraði, rigctld-þjónn, speglun CAT á sýndar-COM-tengi
+● DISCONNESSO	● EKKI TENGT
+Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Tíðni í kHz (t.d. 14074 eða 144300,5) + Enter = VFO A · Shift+Enter = VFO B
+Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Hjól: 100 Hz · Shift+hjól: 10 Hz · Ctrl+hjól: 1 kHz
+In split la radio trasmette sul VFO B	Í split sendir stöðin á VFO B
+Rotella: sintonia del VFO B	Hjól: stilling VFO B
+Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Hlustun á VFO A, sending á VFO B (FT3; / FT2;)
+VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz og SPLIT
+VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz og SPLIT
+Copia VFO A in VFO B (AB;)	Afritar VFO A í VFO B (AB;)
+Copia VFO B in VFO A (BA;)	Afritar VFO B í VFO A (BA;)
+Scambia VFO A e B (SV;)	Víxlar VFO A og B (SV;)
+Potenza in uscita in watt (RM5 convertito con la tabella Hamlib), fondo scala 100 W	Útgangsafl í vöttum (RM5 umreiknað með Hamlib-töflunni), fullt útslag 100 W
+Barra: RM6 grezzo (0-255). Testo: ROS con la tabella Hamlib (FT-991, da verificare sul 991A); poco affidabile su VHF/UHF	Stika: hrátt RM6 (0-255). Texti: SWR eftir Hamlib-töflunni (FT-991, óstaðfest á 991A); lítt áreiðanlegt á VHF/UHF
+Valore grezzo RM4 (0-255)	Hrátt gildi RM4 (0-255)
+Tensione di alimentazione (RM8) e corrente assorbita in trasmissione (RM7), con le tabelle Hamlib del FT-991: da verificare con un voltmetro e un amperometro	Fæðispenna (RM8) og straumnotkun í sendingu (RM7) eftir Hamlib-töflum fyrir FT-991: þarf að staðfesta með spennu- og straummæli
+Efficienza RF	RF-nýtni
+Riduzione digitale del rumore	Stafræn suðminnkun
+Attenuatore 12 dB	12 dB deyfir
+Filtro stretto	Þröng sía
+Preamplificatore (PA0)	Formagnari (PA0)
+FILTRI	SÍUR
+Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)	Síubreidd (SH0, vísir 00-21: breidd í Hz fer eftir hætti)
+IF shift (IS0) in Hz · doppio clic = 0	IF shift (IS0) í Hz · tvísmellur = 0
+NB LIV	NB STIG
+Livello noise blanker (NL0)	Stig noise blanker (NL0)
+DNR LIV	DNR STIG
+Livello DNR (RL0)	DNR-stig (RL0)
+Frequenza notch manuale (BP01) × 10 Hz	Tíðni handvirks notch (BP01) × 10 Hz
+Frequenza contour (CO01) in Hz	Contour-tíðni (CO01) í Hz
+Notch manuale (BP00)	Handvirkt notch (BP00)
+Notch automatico (BC0)	Sjálfvirkt notch (BC0)
+Shift a 0 Hz (IS0+0000)	Shift í 0 Hz (IS0+0000)
+Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Tvísmellur á SHIFT = 0. Breiddin er vísir valmyndar SH0: gildið í Hz fer eftir hætti (SSB, CW, DATA).
+Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Afl (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
+MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). DT GAIN hefur enga skjalfesta CAT-skipun: sjá LOG / TEST → Skyndimynd
+Livello processore (PL)	Stig örgjörva (PL)
+Livello monitor (ML1)	Stig hlustunar (ML1)
+Guadagno VOX (VG)	VOX-mögnun (VG)
+Ritardo VOX (VD) in ms	VOX-töf (VD) í ms
+Processore di parola (PR0)	Talörgjörvi (PR0)
+Equalizzatore parametrico microfono (PR1)	Stikaður tónjafnari hljóðnema (PR1)
+MESSAGGI VOCALI	TALSKILABOÐ
+Riproduce le memorie del voice keyer (PB01–PB05). Le memorie CW non sono ancora gestite.	Spilar minni talgeymslunnar (PB01–PB05). CW-minni eru ekki studd enn.
+Velocità keyer (KS) in WPM	Hraði keyer (KS) í WPM
+Keyer elettronico (KR)	Rafrænn lykill (KR)
+Allinea il segnale CW al pitch (ZI;)	Stillir CW-merkið á pitch (ZI;)
+Clarifier in ricezione (RT)	Clarifier í móttöku (RT)
+Clarifier in trasmissione (XT)	Clarifier í sendingu (XT)
+−10 Hz (RD) · Shift = −100 Hz	−10 Hz (RD) · Shift = −100 Hz
++10 Hz (RU) · Shift = +100 Hz	+10 Hz (RU) · Shift = +100 Hz
+Azzera il clarifier (RC;)	Núllstillir clarifier (RC;)
+MEMORIE	MINNI
+VFO / memoria (VM;)	VFO / minni (VM;)
+Salva nel Quick Memory Bank (QI;)	Vistar í Quick Memory Bank (QI;)
+Richiama il Quick Memory Bank (QR;)	Sækir Quick Memory Bank (QR;)
+TX1; / TX0; — il PTT viene sempre rilasciato alla chiusura	TX1; / TX0; — PTT er alltaf sleppt þegar forritinu er lokað
+Trasmissione manuale (MX)	Handvirk sending (MX)
+Accordatore interno acceso/spento (AC001/AC000)	Innbyggður loftnetsaðlagari af/á (AC001/AC000)
+Avvia la sintonia dell'accordatore (AC002;)	Ræsir loftnetsaðlögun (AC002;)
+SWR ALTO	HÁTT SWR
+Premi Connetti (porta e velocità in ⚙ Impostazioni).	Smelltu á Tengjast (tengi og hraði í ⚙ Stillingar).
+FT-991A CTRL — Menu EX001–153 (sola lettura)	FT-991A CTRL — Valmyndir EX001–153 (aðeins lestur)
+Leggi tutti	Lesa allt
+Legge EX001–EX153 (solo comandi di lettura EXnnn;) attraverso la coda CAT	Les EX001–EX153 (aðeins lestrarskipanir EXnnn;) um CAT-biðröðina
+Interrompi	Stöðva
+Filtro	Sía
+Numero, nome o valore (es. 033, CAT, DATA, MIC)	Númer, heiti eða gildi (t.d. 033, CAT, DATA, MIC)
+Solo cambiate	Aðeins breytt
+Mostra solo le voci diverse dalla lettura precedente	Sýnir aðeins liði sem eru frábrugðnir síðasta lestri
+Salva…	Vista…
+Salva la tabella in un file di testo (TSV)	Vistar töfluna í textaskrá (TSV)
+Copia la tabella visibile negli appunti (TSV, incollabile in Excel)	Afritar sýnilegu töfluna á klemmuspjaldið (TSV, má líma í Excel)
+Sola lettura: la finestra non scrive mai i menu. Le voci in giallo sono cambiate rispetto alla lettura precedente (studio DT GAIN: leggi, cambia DT GAIN sulla radio, rileggi).	Aðeins lestur: glugginn skrifar aldrei í valmyndirnar. Gulir liðir hafa breyst frá síðasta lestri (athugun á DT GAIN: lestu, breyttu DT GAIN á stöðinni, lestu aftur).
+Doppio clic su una riga: rilegge solo quella voce	Tvísmellur á línu: les aðeins þann lið aftur
+N.	Nr.
+Voce	Liður
+Valore	Gildi
+Grezzo	Hrátt
+Prima	Áður
+Valori ammessi	Leyfð gildi
+FT-991A CTRL — Impostazioni	FT-991A CTRL — Stillingar
+Cambia subito in tutte le finestre, con OK	Breytist strax í öllum gluggum með OK
+Lingua	Tungumál
+Radio	Stöð
+RADIO	STÖÐ
+Porta CAT	CAT-tengi
+Enhanced COM Port del CP210x (non la Standard)	Enhanced COM Port á CP210x (ekki Standard)
+Aggiorna elenco porte	Uppfæra lista yfir tengi
+Velocità	Hraði
+Deve coincidere con il menu 031 CAT RATE	Verður að passa við valmynd 031 CAT RATE
+Deve essere coerente con il menu 033 CAT RTS della radio	Verður að vera í samræmi við valmynd 033 CAT RTS á stöðinni
+RTS off  (menu 033 = DISABLE)	RTS off  (valmynd 033 = DISABLE)
+RTS/CTS  (menu 033 = ENABLE)	RTS/CTS  (valmynd 033 = ENABLE)
+Lettura stato ogni	Lesa stöðu á
+ms  (50–2000; 150 consigliato)	ms fresti  (50–2000; mælt með 150)
+Connetti all'avvio	Tengja við ræsingu
+Riconnetti da solo se la porta sparisce	Tengjast sjálfkrafa aftur ef tengið hverfur
+Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna	USB-snúra úr sambandi eða slökkt á stöð: reynir á 3 s fresti þar til tengið kemur aftur
+Log su file	Skrá í skjal
+File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni	Daglegar skrár í %AppData%\FT991A-CTRL\logs, geymdar í 14 daga
+spento	af
+eventi ed errori (consigliato)	atburðir og villur (mælt með)
+tutto il traffico (prove con la radio)	öll umferð (prófanir með stöðinni)
+Errori dettagliati	Ítarlegar villur
+File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore\ncontesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.\nLo stesso errore ripetuto entro 60 s viene solo contato.	Sérstök skrá errori-aaaammgg.log (30 dagar), virk hvaða stig sem er valið: fyrir hverja villu\nsamhengi (tengi, stöð, tíðni, háttur), frávik með stafla og síðustu 40 CAT-rammar.\nSama villa innan 60 s er aðeins talin.
+Apri cartella	Opna möppu
+Audio CW	CW-hljóð
+AUDIO PER IL DECODER CW	HLJÓÐ FYRIR CW-AFKÓÐARANN
+MME  (il più compatibile)	MME  (samhæfast)
+WASAPI  (consigliato)	WASAPI  (mælt með)
+WDM-KS  (latenza minima, a volte capriccioso)	WDM-KS  (minnst töf, stundum dyntótt)
+Ingresso RX	RX-inngangur
+La scheda audio della radio si chiama «USB Audio CODEC»	Hljóðkort stöðvarinnar heitir „USB Audio CODEC“
+Rileggi le schede audio	Lesa hljóðkortin aftur
+Scheda della radio	Hljóðkort stöðvar
+Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)	Velur hljóðkortið á sömu USB-snúru og CAT-tengið (sendir ekkert)
+Prova	Prófun
+Prova 5 s	Prófun 5 s
+Apre la scheda per 5 secondi e mostra il livello	Opnar kortið í 5 sekúndur og sýnir styrkinn
+Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé.	USB-hljóðstyrkur er stilltur á stöðinni (valmynd 073 DATA OUT LEVEL). Með MME eða WASAPI getur WSJT-X/JTDX notað sama kort samtímis; WDM-KS getur haldið því fyrir sig.
+Altri programmi	Önnur forrit
+SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)	RIGCTLD-ÞJÓNN  (WSJT-X · JTDX · MSHV)
+Attivo sulla porta	Virkur á tengi
+accetta anche da altri PC della rete	taka einnig við öðrum tölvum á netinu
+Di norma solo 127.0.0.1: i programmi digitali girano su questo PC	Venjulega aðeins 127.0.0.1: stafrænu forritin keyra á þessari tölvu
+Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma.	Í stafræna forritinu: Radio = „Hamlib NET rigctl“, þjónn 127.0.0.1:4532, PTT = CAT, Split = Rig (eða Fake It). Tíðni, háttur, PTT, split og styrkur fara um sömu CAT-biðröð þessa forrits.
+RIBALTAMENTO CAT SU COM VIRTUALI  (com0com)	SPEGLUN CAT Á SÝNDAR-COM-TENGI  (com0com)
+Porta (lato radio)	Tengi (stöðvarmegin)
+PTT dalle linee del programma	PTT af línum forritsins
+Ponte 1	Brú 1
+Ponte 2	Brú 2
+Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	Búðu til tvö pör með com0com (t.d. COM11↔COM12 og COM13↔COM14). Veldu hér annan enda hvers pars (COM11, COM13); í hinu forritinu velurðu hinn endann (COM12, COM14) eins og hann væri FT-991A. Skipanirnar fara um eina biðröð: raunverulega tengið er aðeins fyrir þetta forrit. AI1 er hunsað.
+Strumenti ed efficienza	Mælar og nýtni
+Strumento a lancetta nella finestra principale	Vísismælir í aðalglugga
+S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	S í móttöku; PO, SWR eða ALC í sendingu (smelltu á mælinn til að skipta). Glugginn breikkar.
+EFFICIENZA DEL FINALE	NÝTNI ÚTGANGSÞREPS
+Avvisa sotto il 20%, solo da	Vara við undir 20%, aðeins frá
+A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Við lítið afl hefur línulegt útgangsþrep eðlilega lága nýtni: frá 5 til 100 W
+W in su	W
+Corrente in ricezione	Straumur í móttöku
+0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = gildið frá stöðinni (RM7). Ef þú mældir það með straummæli skaltu skrifa það hér, t.d. 1,8
+A  (0 = dalla radio)	A  (0 = frá stöðinni)
+Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Nýtni = RF-afl ÷ (V·I í sendingu − 1,05 × V·I í móttöku). Ein lína á sendingu. Yfir 10 A er straumurinn áætlaður (Hamlib-tafla).
+Ultime 200 trasmissioni, la più recente a destra	Síðustu 200 sendingar, sú nýjasta til hægri
+Banda	Band
+Modo	Háttur
+Finale W	Útg. W
+ROS	SWR
+Efficienza	Nýtni
+Cancella storico…	Eyða ferli…
+Apri il file	Opna skrána
+File di testo con «;»: si apre con Excel	Textaskrá með „;“: opnast í Excel
+Annulla	Hætta við
+È già aperta una sessione di FT991A-CTRL: mi chiudo.	FT991A-CTRL er þegar opið: þessu eintaki verður lokað.
+Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}	Óvænt villa: {0}\n\nNánari upplýsingar vistaðar í:\n{1}
+in attesa dell'audio…	bíð eftir hljóði…
+{0:0} s  bianco {1:0}%	{0:0} s  hvítt {1:0}%
+Carico il modello DeepCW…	Hleð DeepCW-líkaninu…
+DeepCW non disponibile: {0}	DeepCW ekki tiltækt: {0}
+modello non trovato	líkan fannst ekki
+{0:0} WPM  {1:0.0}:1  peso {2}{3:0}%  S/N {4:0} dB	{0:0} WPM  {1:0.0}:1  vægi {2}{3:0}%  S/N {4:0} dB
+Pitch {0} Hz · decoder {1:0} Hz	Pitch {0} Hz · afkóðari {1:0} Hz
+CAT scollegato	CAT ekki tengt
+QSY: radio non collegata	QSY: stöðin er ekki tengd
+QSY con un clic solo in CW o CW-R	QSY með smelli aðeins í CW eða CW-R
+QSY {0} (segnale a {1:0} Hz)	QSY {0} (merki á {1:0} Hz)
+Efficienza RF {0:0}%	RF-nýtni {0:0}%
+Il finale rende meno del {0:0}% con {1:0} W in uscita (di solito sta fra il 30 e il 67%).\n\nControlla ROS e antenna, tensione di alimentazione, banda e accordatore. Se si ripete con un carico fittizio, fai controllare il finale.	Nýtni útgangsþrepsins er undir {0:0}% við {1:0} W út (hún er yfirleitt á milli 30 og 67%).\n\nAthugaðu SWR og loftnet, fæðispennu, band og loftnetsaðlagara. Ef þetta endurtekur sig með gerviálagi skaltu láta skoða útgangsþrepið.
+CAT non connesso.	CAT ekki tengt.
+{0}/{1} · corrette {2} · malformate {3} · timeout {4} · rifiutate {5} · media {6:0.0} ms · max {7:0} ms	{0}/{1} · rétt {2} · gölluð {3} · tímamörk {4} · hafnað {5} · meðaltal {6:0.0} ms · mest {7:0} ms
+{0}  — interrotto: CAT disconnesso	{0}  — stöðvað: CAT ekki tengt
+Inviare alla radio il comando di impostazione\n\n{0}\n\n?	Senda þessa stilliskipun til stöðvarinnar?\n\n{0}\n\n
+Conferma	Staðfesting
+inviato	sent
+Lettura {0}/{1}…	Les {0}/{1}…
+Istantanea A: {0} valori. Ora cambia DT GAIN sulla radio e premi «Istantanea B».	Skyndimynd A: {0} gildi. Breyttu nú DT GAIN á stöðinni og smelltu á „Skyndimynd B“.
+Interrotto: CAT disconnesso.	Stöðvað: CAT ekki tengt.
+Nessuna differenza: il valore modificato non è leggibile con EX001-153 né con i livelli interrogati.	Enginn munur: ekki er hægt að lesa breytta gildið með EX001-153 né með stigunum sem spurt var um.
+Nessuna differenza trovata.	Enginn munur fannst.
+Differenze trovate: vedi il log.	Munur fannst: sjá skrána.
+Confronto istantanee A → B	Samanburður skyndimynda A → B
+Log su file non disponibile: {0}	Skráning í skjal ekki tiltæk: {0}
+Log degli errori non disponibile: {0}	Villuskrá ekki tiltæk: {0}
+Storico dell'efficienza non scritto: {0}	Nýtniferill var ekki skrifaður: {0}
+Radio non trovata all'avvio	Stöðin fannst ekki við ræsingu
+nessuna porta: apri ⚙ Impostazioni	ekkert tengi: opnaðu ⚙ Stillingar
+ponte {0}	brú {0}
+rigctld non avviato sulla porta {0}: {1} (porta già usata?)	rigctld ræstist ekki á tengi {0}: {1} (er tengið þegar í notkun?)
+Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)	Brú {0} ræstist ekki: {1} (er com0com-parið til? er tengið laust?)
+Riconnessione annullata.	Hætt við endurtengingu.
+Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.	Ekkert CAT-tengi: veldu Enhanced COM Port í ⚙ Stillingar.
+Impossibile aprire {0}: {1}  (porta occupata da un altro programma?)	Ekki er hægt að opna {0}: {1}  (notar annað forrit tengið?)
+Radio collegata su {0} · risposta {1}	Stöðin tengd á {0} · svar {1}
+La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, handshake coerente con il menu 033, nessun altro programma sulla porta.	Stöðin svarar ekki ID;  → athugaðu: Enhanced COM Port, hraði = valmynd 031, handshake í samræmi við valmynd 033, ekkert annað forrit á tenginu.
+Errore iniziale CAT: {0}	Upphafsvilla í CAT: {0}
+{0}: riprovo ogni 3 s (premi Stop per annullare).	{0}: reyni á 3 s fresti (smelltu á Stop til að hætta við).
+In attesa di {0} (radio spenta o cavo staccato?) · tentativo {1}	Bíð eftir {0} (slökkt á stöð eða snúra úr sambandi?) · tilraun {1}
+una porta	tengi
+Riconnessione a {0} · tentativo {1}…	Tengist aftur við {0} · tilraun {1}…
+Disconnetti	Aftengja
+CAT disconnesso.	CAT aftengt.
+Collegamento perso	Tenging rofnaði
+RM6 grezzo {0}	Hrátt RM6 {0}
+La radio non risponde su {0} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s	Stöðin svarar ekki á {0} (slökkt? hraði eða valmynd 033 CAT RTS?): reyni á 2 s fresti
+Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Lota {0:0} ms · tímamörk {1} · villur {2}  (nánar í LOG / TEST)
+Errore: {0}	Villa: {0}
+Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Tímastuðull AGC {0} (valmynd {1:D3}): 20 til 4000 ms. Geymist í stöðinni.
+Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Tímastuðull: virkur með AGC FAST, MID eða SLOW (er ekki til með AGC OFF)
+Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF-afl deilt með aflinu sem útgangsþrepið eitt notar:\nV·I í sendingu mínus 1,05 × V·I í móttöku.\nGrænt yfir 55%, gult 45–55%, rautt undir 45%. Smellur: ferill.
+{0}\nRicezione: {1:0.0} W	{0}\nMóttaka: {1:0.0} W
+{0} · finale: {1:0} W	{0} · útgangsþrep: {1:0} W
+Frequenza fuori gamma: {0} Hz	Tíðni utan sviðs: {0} Hz
+Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5	Ógild tíðni: skrifaðu í kHz, t.d. 7074 eða 144300.5
+Riconnessione automatica disattivata.	Slökkt á sjálfvirkri endurtengingu.
+QSY dalla finestra CW: {0}	QSY úr CW-glugga: {0}
+Radio non collegata.	Stöðin er ekki tengd.
+Lettura EX{0}… ({1}/153)	Les EX{0}… ({1}/153)
+Letti {0}/153 · senza risposta {1} · cambiati {2} rispetto alla lettura precedente · {3:HH:mm:ss}	Lesið {0}/153 · án svars {1} · breytt {2} frá síðasta lestri · {3:HH:mm:ss}
+Lettura interrotta ({0} letti).	Lestur stöðvaður ({0} lesin).
+Lettura interrotta: {0}	Lestur stöðvaður: {0}
+{0} (prima {1})	{0} (áður {1})
+Tabella copiata negli appunti.	Taflan afrituð á klemmuspjaldið.
+Testo separato da tabulazioni	Texti aðskilinn með dálkmerkjum
+Tutti i file	Allar skrár
+Salvato in {0}	Vistað í {0}
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	Móttaka: S-mælir · Sending: smelltu til að velja PO, SWR eða ALC
+Disconnetti la radio per cambiare porta, velocità o handshake	Aftengdu stöðina til að breyta tengi, hraða eða handshake
+Lettura stato: da 50 a 2000 ms	Lestur stöðu: 50 til 2000 ms
+Porta rigctld: da 1024 a 65535	rigctld-tengi: 1024 til 65535
+Avviso di efficienza: da 5 a 100 W	Nýtniviðvörun: 5 til 100 W
+Corrente in ricezione: da 0 a 5 A	Straumur í móttöku: 0 til 5 A
+Scegli la porta del ponte attivo	Veldu tengi virku brúarinnar
+I due ponti devono usare porte diverse	Brýrnar tvær verða að nota ólík tengi
+Un ponte non può usare la porta della radio	Brú getur ekki notað tengi stöðvarinnar
+Nessuna trasmissione misurata finora.	Engin sending mæld enn.
+{0} trasmissioni · media {1:0}%{2} · minima {3:0}%	{0} sendingar · meðaltal {1:0}%{2} · lægst {3:0}%
+ · ultimi 30 giorni {0:0}%	 · síðustu 30 dagar {0:0}%
+Storico non leggibile: {0}	Ekki er hægt að lesa ferilinn: {0}
+Cancellare tutto lo storico dell'efficienza? Non si può recuperare.	Eyða öllum nýtniferlinum? Ekki er hægt að endurheimta hann.
+nessuna scheda di registrazione con {0}	ekkert upptökutæki með {0}
+PortAudio non disponibile: {0}	PortAudio ekki tiltækt: {0}
+Scegli la porta della radio per riconoscere la sua scheda audio	Veldu tengi stöðvarinnar til að þekkja hljóðkort hennar
+Nessuna scheda di registrazione riconosciuta sullo stesso cavo USB di {0}	Ekkert upptökutæki fannst á sömu USB-snúru og {0}
+Più schede sullo stesso cavo USB di {0}: {1}	Fleiri en eitt kort á sömu USB-snúru og {0}: {1}
+✓ È la scheda della radio su {0}	✓ Þetta er hljóðkort stöðvarinnar á {0}
+⚠ La scheda della radio su {0} è «{1}», non quella scelta	⚠ Hljóðkort stöðvarinnar á {0} er „{1}“, ekki það sem var valið
+audio in uso dalla finestra CW: elenco non riletto	CW-glugginn notar hljóðið: listinn var ekki uppfærður
+scegli una scheda	veldu kort
+Ferma	Stöðva
+nessun audio	ekkert hljóð
+ · SATURA: abbassa DATA OUT LEVEL	 · YFIRSTÝRT: lækkaðu DATA OUT LEVEL
+ · molto basso	 · mjög lágt
+nessuno (solo PTT via CAT)	ekkert (aðeins PTT um CAT)
+RTS del programma	RTS forritsins
+DTR del programma	DTR forritsins
+nessuna risposta	ekkert svar
+CAT già connesso.	CAT þegar tengt.
+Comando CAT vuoto.	Tóm CAT-skipun.
+Inviare un solo comando CAT per volta.	Sendu aðeins eina CAT-skipun í einu.
+Il comando CAT deve contenere solo caratteri ASCII stampabili.	CAT-skipunin má aðeins innihalda prentanlega ASCII-stafi.
+Lettura seriale interrotta: {0}	Raðlestur rofnaði: {0}
+RX byte non validi: {0}  (baud rate diverso dal menu 031?)	Ógild RX-bæti: {0}  (annar hraði en valmynd 031?)
+?;  (comando precedente rifiutato dalla radio)	?;  (stöðin hafnaði fyrri skipun)
+?;  (la radio ha rifiutato {0})	?;  (stöðin hafnaði {0})
+{0}  (non richiesto, scartato)	{0}  (óumbeðið, hent)
+{0}  (inatteso per {1}, scartato)	{0}  (óvænt fyrir {1}, hent)
+Scrittura di {0} bloccata: con handshake RTS/CTS la radio non dà il consenso (menu 033?).	Skrif á {0} stöðvuð: með RTS/CTS handshake gefur stöðin ekki leyfi (valmynd 033?).
+Scrittura seriale fallita: {0}	Raðskrift mistókst: {0}
+La radio ha rifiutato {0}	Stöðin hafnaði {0}
+Timeout: nessuna risposta a {0} entro {1} ms	Tímamörk: ekkert svar við {0} innan {1} ms
+Nessuna risposta a {0}	Ekkert svar við {0}
+Errore interno CAT: {0}	Innri CAT-villa: {0}
+Risposta non valida a {0}: {1}	Ógilt svar við {0}: {1}
+Porta aperta: {0}	Tengi opnað: {0}
+{0} · nessun handshake, RTS basso	{0} · ekkert handshake, RTS lágt
+Porta chiusa.	Tengi lokað.
+Ponte CAT attivo su {0} · PTT da {1}	CAT-brú virk á {0} · PTT frá {1}
+Ponte CAT attivo su {0}	CAT-brú virk á {0}
+Ponte CAT su {0} fermato	CAT-brú á {0} stöðvuð
+Ponte {0}: lettura interrotta ({1})	Brú {0}: lestur rofnaði ({1})
+Ponte {0}: scrittura fallita ({1})	Brú {0}: skrift mistókst ({1})
+Ponte {0}: PTT {1} da {2}	Brú {0}: PTT {1} frá {2}
+Ponte {0}: {1} → {2}	Brú {0}: {1} → {2}
+Server rigctld attivo su {0}	rigctld-þjónn virkur á {0}
+Server rigctld fermato	rigctld-þjónn stöðvaður
+rigctld: collegato {0}	rigctld: {0} tengt
+rigctld: scollegato	rigctld: aftengt
+rigctld: comando non gestito «{0}»	rigctld: óstudd skipun „{0}“
+rigctld: «{0}» → errore {1}: {2}	rigctld: „{0}“ → villa {1}: {2}
+CONFRONTO ISTANTANEE:\n{0}	SAMANBURÐUR SKYNDIMYNDA:\n{0}
+Audio non collegato	Hljóð ekki tengt
+Audio fermo	Hljóð stöðvað
+Scegli la scheda audio nelle Impostazioni	Veldu hljóðkort í Stillingum
+«{0}» ({1}) non trovata: riprovo ogni 3 s	„{0}“ ({1}) fannst ekki: reyni á 3 s fresti
+Il dispositivo «{0}» ({1}) non si apre: {2}. Prova un altro driver.	Ekki er hægt að opna tækið „{0}“ ({1}): {2}. Prófaðu annan rekil.
+Nessun audio da «{0}» da 2 s	Ekkert hljóð frá „{0}“ í 2 s
+{0} (riprovo ogni 3 s)	{0} (reyni á 3 s fresti)
+{0}: riprovo ogni 3 s	{0}: reyni á 3 s fresti
+Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Hljóð YFIRSTÝRT: lækkaðu valmynd 073 DATA OUT LEVEL
+Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Hljóð þögult (aðeins núll): rangt kort eða persónuverndarstillingar Windows loka á hljóðnemann
+Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Hljóð mjög lágt (undir −50 dBFS): hækkaðu valmynd 073 DATA OUT LEVEL eða athugaðu kortið

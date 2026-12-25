@@ -1,0 +1,340 @@
+# FT991A-CTRL - lv - chiave italiana<TAB>traduzione
+Decoder	Dekoders
+DeepCW: rete neurale, più precisa, circa 2 s di ritardo. Classico: immediato.	DeepCW: neironu tīkls, precīzāks, apmēram 2 s aizture. Klasisks: tūlītējs.
+Classico	Klasisks
+Aggancio	Sekošana
+Il decoder segue il segnale più vicino al pitch, entro ±100 Hz, senza toccare la radio	Dekoders seko signālam, kas ir vistuvāk pitch tonim, ±100 Hz robežās, neaiztiekot radio
+Velocità, rapporto linea/punto e peso misurati dal decoder classico	Klasiskā dekodera izmērītais ātrums, svītras/punkta attiecība un svars
+Audio…	Skaņa…
+Driver e scheda audio (Impostazioni)	Skaņas draiveris un karte (Iestatījumi)
+✕ Pulisci	✕ Notīrīt
+Svuota testo e cascata (Ctrl+Canc)	Notīra tekstu un ūdenskritumu (Ctrl+Del)
+Clic: QSY su quel segnale · rotella: secondi visibili · Ctrl+rotella: intensità · Maiusc+rotella: bianco	Klikšķis: QSY uz šo signālu · ritenītis: redzamās sekundes · Ctrl+ritenītis: intensitāte · Shift+ritenītis: baltais
+Pitch CW della radio (comando KP) e frequenza su cui lavora il decoder	Radio CW pitch (komanda KP) un frekvence, uz kuras strādā dekoders
+Livello dell'audio in ingresso (dBFS)	Ieejas skaņas līmenis (dBFS)
+FT-991A CTRL — Efficienza del finale bassa	FT-991A CTRL — Zema gala pakāpes lietderība
+Non avvisare più fino alla prossima apertura del programma	Vairs nebrīdināt līdz nākamajai programmas atvēršanai
+Storico…	Vēsture…
+Chiudi	Aizvērt
+FT-991A CTRL — Log CAT e test	FT-991A CTRL — CAT žurnāls un testi
+Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori	Nosūta 1000 secīgus FA; lasījumus un saskaita pareizās atbildes, noilgumus un kļūdas
+Comando	Komanda
+Esempio: IF;  EX031;  MG;	Piemērs: IF;  EX031;  MG;
+Leggi	Lasīt
+Invia e attende la risposta con lo stesso prefisso	Nosūta un gaida atbildi ar to pašu prefiksu
+Imposta	Iestatīt
+Invia senza attendere risposta (comandi di impostazione)	Nosūta, negaidot atbildi (iestatīšanas komandas)
+Istantanea A	Momentuzņēmums A
+Legge (solo lettura) tutti i menu EX001-EX153 e i livelli principali	Nolasa (tikai lasīšana) visas izvēlnes EX001-EX153 un galvenos līmeņus
+Istantanea B e confronta	Momentuzņēmums B un salīdzināt
+Studio DT GAIN: istantanea A → cambia DT GAIN sulla radio → istantanea B	DT GAIN izpēte: momentuzņēmums A → maini DT GAIN radio → momentuzņēmums B
+Scorrimento automatico	Automātiska ritināšana
+Nascondi traffico normale (solo errori e scarti)	Slēpt parasto datplūsmu (tikai kļūdas un atmestie)
+Copia	Kopēt
+Pulisci	Notīrīt
+Connetti	Savienot
+Finestra CW decoder indipendente	Neatkarīgs CW dekodera logs
+Legge tutti i menu EX001–153 (sola lettura)	Nolasa visas izvēlnes EX001–153 (tikai lasīšana)
+⚙ Impostazioni	⚙ Iestatījumi
+Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CAT ports un ātrums, rigctld serveris, CAT pārsūtīšana uz virtuāliem COM portiem
+● DISCONNESSO	● ATVIENOTS
+Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Frekvence kHz (piem., 14074 vai 144300,5) + Enter = VFO A · Shift+Enter = VFO B
+Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Ritenītis: 100 Hz · Shift+ritenītis: 10 Hz · Ctrl+ritenītis: 1 kHz
+In split la radio trasmette sul VFO B	Split režīmā radio raida uz VFO B
+Rotella: sintonia del VFO B	Ritenītis: VFO B skaņošana
+Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Klausīšanās uz VFO A, raidīšana uz VFO B (FT3; / FT2;)
+VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz un SPLIT
+VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz un SPLIT
+Copia VFO A in VFO B (AB;)	Kopē: VFO A → VFO B (AB;)
+Copia VFO B in VFO A (BA;)	Kopē: VFO B → VFO A (BA;)
+Scambia VFO A e B (SV;)	Apmaina VFO A un B (SV;)
+Potenza in uscita in watt (RM5 convertito con la tabella Hamlib), fondo scala 100 W	Izejas jauda vatos (RM5, pārrēķināts ar Hamlib tabulu), pilna skala 100 W
+Barra: RM6 grezzo (0-255). Testo: ROS con la tabella Hamlib (FT-991, da verificare sul 991A); poco affidabile su VHF/UHF	Josla: neapstrādāts RM6 (0-255). Teksts: SWR pēc Hamlib tabulas (FT-991, jāpārbauda uz 991A); VHF/UHF mazticams
+Valore grezzo RM4 (0-255)	Neapstrādāta RM4 vērtība (0-255)
+Tensione di alimentazione (RM8) e corrente assorbita in trasmissione (RM7), con le tabelle Hamlib del FT-991: da verificare con un voltmetro e un amperometro	Barošanas spriegums (RM8) un raidīšanas strāva (RM7) pēc FT-991 Hamlib tabulām: jāpārbauda ar voltmetru un ampērmetru
+Efficienza RF	RF lietderība
+Riduzione digitale del rumore	Digitālā trokšņu samazināšana
+Attenuatore 12 dB	Vājinātājs 12 dB
+Filtro stretto	Šaurs filtrs
+Preamplificatore (PA0)	Priekšpastiprinātājs (PA0)
+FILTRI	FILTRI
+Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)	Filtra platums (SH0, indekss 00-21: platums Hz atkarīgs no režīma)
+IF shift (IS0) in Hz · doppio clic = 0	IF shift (IS0) Hz · dubultklikšķis = 0
+NB LIV	NB LĪM
+Livello noise blanker (NL0)	Noise blanker līmenis (NL0)
+DNR LIV	DNR LĪM
+Livello DNR (RL0)	DNR līmenis (RL0)
+Frequenza notch manuale (BP01) × 10 Hz	Manuālā notch frekvence (BP01) × 10 Hz
+Frequenza contour (CO01) in Hz	Contour frekvence (CO01) Hz
+Notch manuale (BP00)	Manuālais notch (BP00)
+Notch automatico (BC0)	Automātiskais notch (BC0)
+Shift a 0 Hz (IS0+0000)	Shift uz 0 Hz (IS0+0000)
+Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Dubultklikšķis uz SHIFT = 0. Platums ir izvēlnes SH0 indekss: vērtība Hz atkarīga no režīma (SSB, CW, DATA).
+Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Jauda (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
+MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). DT GAIN nav dokumentētas CAT komandas: skat. LOG / TEST → Momentuzņēmums
+Livello processore (PL)	Procesora līmenis (PL)
+Livello monitor (ML1)	Monitora līmenis (ML1)
+Guadagno VOX (VG)	VOX pastiprinājums (VG)
+Ritardo VOX (VD) in ms	VOX aizture (VD) ms
+Processore di parola (PR0)	Runas procesors (PR0)
+Equalizzatore parametrico microfono (PR1)	Mikrofona parametriskais ekvalaizers (PR1)
+MESSAGGI VOCALI	BALSS ZIŅOJUMI
+Riproduce le memorie del voice keyer (PB01–PB05). Le memorie CW non sono ancora gestite.	Atskaņo voice keyer atmiņas (PB01–PB05). CW atmiņas vēl netiek atbalstītas.
+Velocità keyer (KS) in WPM	Keyer ātrums (KS) WPM
+Keyer elettronico (KR)	Elektroniskā atslēga (KR)
+Allinea il segnale CW al pitch (ZI;)	Noskaņo CW signālu uz pitch toni (ZI;)
+Clarifier in ricezione (RT)	Clarifier uztveršanā (RT)
+Clarifier in trasmissione (XT)	Clarifier raidīšanā (XT)
+−10 Hz (RD) · Shift = −100 Hz	−10 Hz (RD) · Shift = −100 Hz
++10 Hz (RU) · Shift = +100 Hz	+10 Hz (RU) · Shift = +100 Hz
+Azzera il clarifier (RC;)	Atiestata clarifier uz nulli (RC;)
+MEMORIE	ATMIŅAS
+VFO / memoria (VM;)	VFO / atmiņa (VM;)
+Salva nel Quick Memory Bank (QI;)	Saglabā Quick Memory Bank (QI;)
+Richiama il Quick Memory Bank (QR;)	Izsauc Quick Memory Bank (QR;)
+TX1; / TX0; — il PTT viene sempre rilasciato alla chiusura	TX1; / TX0; — aizverot PTT vienmēr tiek atlaists
+Trasmissione manuale (MX)	Manuālā raidīšana (MX)
+Accordatore interno acceso/spento (AC001/AC000)	Iekšējais antenas skaņotājs iesl./izsl. (AC001/AC000)
+Avvia la sintonia dell'accordatore (AC002;)	Sāk antenas skaņošanu (AC002;)
+SWR ALTO	AUGSTS SWR
+Premi Connetti (porta e velocità in ⚙ Impostazioni).	Nospied Savienot (ports un ātrums: ⚙ Iestatījumi).
+FT-991A CTRL — Menu EX001–153 (sola lettura)	FT-991A CTRL — Izvēlnes EX001–153 (tikai lasīšana)
+Leggi tutti	Lasīt visas
+Legge EX001–EX153 (solo comandi di lettura EXnnn;) attraverso la coda CAT	Nolasa EX001–EX153 (tikai lasīšanas komandas EXnnn;) caur CAT rindu
+Interrompi	Pārtraukt
+Filtro	Filtrs
+Numero, nome o valore (es. 033, CAT, DATA, MIC)	Numurs, nosaukums vai vērtība (piem., 033, CAT, DATA, MIC)
+Solo cambiate	Tikai mainītās
+Mostra solo le voci diverse dalla lettura precedente	Rāda tikai ierakstus, kas atšķiras no iepriekšējā lasījuma
+Salva…	Saglabāt…
+Salva la tabella in un file di testo (TSV)	Saglabā tabulu teksta failā (TSV)
+Copia la tabella visibile negli appunti (TSV, incollabile in Excel)	Kopē redzamo tabulu starpliktuvē (TSV, var ielīmēt programmā Excel)
+Sola lettura: la finestra non scrive mai i menu. Le voci in giallo sono cambiate rispetto alla lettura precedente (studio DT GAIN: leggi, cambia DT GAIN sulla radio, rileggi).	Tikai lasīšana: šis logs nekad neraksta izvēlnēs. Dzeltenie ieraksti ir mainījušies kopš iepriekšējā lasījuma (DT GAIN izpēte: nolasi, maini DT GAIN radio, nolasi vēlreiz).
+Doppio clic su una riga: rilegge solo quella voce	Dubultklikšķis uz rindas: no jauna nolasa tikai šo ierakstu
+N.	Nr.
+Voce	Ieraksts
+Valore	Vērtība
+Grezzo	Neapstr.
+Prima	Iepriekš
+Valori ammessi	Atļautās vērtības
+FT-991A CTRL — Impostazioni	FT-991A CTRL — Iestatījumi
+Cambia subito in tutte le finestre, con OK	Pēc OK mainās uzreiz visos logos
+Lingua	Valoda
+Radio	Radio
+RADIO	RADIO
+Porta CAT	CAT ports
+Enhanced COM Port del CP210x (non la Standard)	CP210x Enhanced COM Port (nevis Standard)
+Aggiorna elenco porte	Atjaunot portu sarakstu
+Velocità	Ātrums
+Deve coincidere con il menu 031 CAT RATE	Jāsakrīt ar izvēlni 031 CAT RATE
+Deve essere coerente con il menu 033 CAT RTS della radio	Jāatbilst radio izvēlnei 033 CAT RTS
+RTS off  (menu 033 = DISABLE)	RTS off  (izvēlne 033 = DISABLE)
+RTS/CTS  (menu 033 = ENABLE)	RTS/CTS  (izvēlne 033 = ENABLE)
+Lettura stato ogni	Stāvokļa lasīšana ik pēc
+ms  (50–2000; 150 consigliato)	ms  (50–2000; ieteicams 150)
+Connetti all'avvio	Savienot startējot
+Riconnetti da solo se la porta sparisce	Pašam savienoties no jauna, ja ports pazūd
+Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna	Atvienots USB kabelis vai izslēgts radio: mēģina ik pēc 3 s, līdz ports atgriežas
+Log su file	Žurnāls failā
+File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni	Dienas faili mapē %AppData%\FT991A-CTRL\logs, glabājas 14 dienas
+spento	izslēgts
+eventi ed errori (consigliato)	notikumi un kļūdas (ieteicams)
+tutto il traffico (prove con la radio)	visa datplūsma (mēģinājumi ar radio)
+Errori dettagliati	Detalizētas kļūdas
+File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore\ncontesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.\nLo stesso errore ripetuto entro 60 s viene solo contato.	Atsevišķs fails errori-aaaammgg.log (30 dienas), aktīvs neatkarīgi no izvēlētā līmeņa: katrai kļūdai\nkonteksts (ports, radio, frekvence, režīms), izņēmums ar steku un pēdējie 40 CAT kadri.\nTā pati kļūda 60 s laikā tiek tikai skaitīta.
+Apri cartella	Atvērt mapi
+Audio CW	CW skaņa
+AUDIO PER IL DECODER CW	SKAŅA CW DEKODERAM
+MME  (il più compatibile)	MME  (vissaderīgākais)
+WASAPI  (consigliato)	WASAPI  (ieteicams)
+WDM-KS  (latenza minima, a volte capriccioso)	WDM-KS  (mazākā aizture, dažreiz untumains)
+Ingresso RX	RX ieeja
+La scheda audio della radio si chiama «USB Audio CODEC»	Radio skaņas karti sauc “USB Audio CODEC”
+Rileggi le schede audio	No jauna nolasīt skaņas kartes
+Scheda della radio	Radio karte
+Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)	Izvēlas skaņas karti, kas ir uz tā paša USB kabeļa kā CAT ports (neko neraida)
+Prova	Pārbaude
+Prova 5 s	Pārbaude 5 s
+Apre la scheda per 5 secondi e mostra il livello	Atver karti uz 5 sekundēm un rāda līmeni
+Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé.	USB skaņas līmeni regulē radio (izvēlne 073 DATA OUT LEVEL). Ar MME vai WASAPI to pašu karti vienlaikus var izmantot WSJT-X/JTDX; WDM-KS var to paturēt tikai sev.
+Altri programmi	Citas programmas
+SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)	RIGCTLD SERVERIS  (WSJT-X · JTDX · MSHV)
+Attivo sulla porta	Aktīvs portā
+accetta anche da altri PC della rete	pieņemt arī citus tīkla datorus
+Di norma solo 127.0.0.1: i programmi digitali girano su questo PC	Parasti tikai 127.0.0.1: digitālās programmas darbojas šajā datorā
+Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma.	Digitālajā programmā: Radio = “Hamlib NET rigctl”, serveris 127.0.0.1:4532, PTT = CAT, Split = Rig (vai Fake It). Frekvence, režīms, PTT, split un līmeņi iet caur šīs programmas vienoto CAT rindu.
+RIBALTAMENTO CAT SU COM VIRTUALI  (com0com)	CAT PĀRSŪTĪŠANA UZ VIRTUĀLIEM COM PORTIEM  (com0com)
+Porta (lato radio)	Ports (radio pusē)
+PTT dalle linee del programma	PTT no programmas līnijām
+Ponte 1	Tilts 1
+Ponte 2	Tilts 2
+Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	Ar com0com izveido divus pārus (piem., COM11↔COM12 un COM13↔COM14). Šeit izvēlies katra pāra vienu galu (COM11, COM13); otrā programmā izvēlies otru galu (COM12, COM14), it kā tas būtu FT-991A. Komandas iet caur vienu rindu: īstais ports paliek tikai šai programmai. AI1 tiek ignorēts.
+Strumenti ed efficienza	Mērinstrumenti un lietderība
+Strumento a lancetta nella finestra principale	Rādītāja instruments galvenajā logā
+S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	S uztveršanā; PO, SWR vai ALC raidīšanā (lai mainītu, klikšķini uz instrumenta). Logs kļūst platāks.
+EFFICIENZA DEL FINALE	GALA PAKĀPES LIETDERĪBA
+Avvisa sotto il 20%, solo da	Brīdināt zem 20%, tikai no
+A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Pie mazas jaudas lineārai gala pakāpei pēc būtības ir zema lietderība: no 5 līdz 100 W
+W in su	W
+Corrente in ricezione	Strāva uztveršanā
+0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = no radio nolasītā (RM7). Ja izmērīji to ar ampērmetru, ieraksti šeit, piem., 1,8
+A  (0 = dalla radio)	A  (0 = no radio)
+Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Lietderība = RF jauda ÷ (V·I raidīšanā − 1,05 × V·I uztveršanā). Viena rinda katrai raidīšanai. Virs 10 A strāva ir aptuvena (Hamlib tabula).
+Ultime 200 trasmissioni, la più recente a destra	Pēdējās 200 raidīšanas, jaunākā pa labi
+Banda	Josla
+Modo	Režīms
+Finale W	Gala W
+ROS	SWR
+Efficienza	Efektivitāte
+Cancella storico…	Dzēst vēsturi…
+Apri il file	Atvērt failu
+File di testo con «;»: si apre con Excel	Teksta fails ar “;”: atveras programmā Excel
+Annulla	Atcelt
+È già aperta una sessione di FT991A-CTRL: mi chiudo.	FT991A-CTRL jau ir atvērts: šī kopija tiks aizvērta.
+Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}	Neparedzēta kļūda: {0}\n\nInformācija saglabāta:\n{1}
+in attesa dell'audio…	gaida skaņu…
+{0:0} s  bianco {1:0}%	{0:0} s  baltais {1:0}%
+Carico il modello DeepCW…	Ielādē DeepCW modeli…
+DeepCW non disponibile: {0}	DeepCW nav pieejams: {0}
+modello non trovato	modelis nav atrasts
+{0:0} WPM  {1:0.0}:1  peso {2}{3:0}%  S/N {4:0} dB	{0:0} WPM  {1:0.0}:1  svars {2}{3:0}%  S/N {4:0} dB
+Pitch {0} Hz · decoder {1:0} Hz	Pitch {0} Hz · dekoders {1:0} Hz
+CAT scollegato	CAT atvienots
+QSY: radio non collegata	QSY: radio nav savienots
+QSY con un clic solo in CW o CW-R	QSY ar klikšķi tikai CW vai CW-R
+QSY {0} (segnale a {1:0} Hz)	QSY {0} (signāls {1:0} Hz)
+Efficienza RF {0:0}%	RF lietderība {0:0}%
+Il finale rende meno del {0:0}% con {1:0} W in uscita (di solito sta fra il 30 e il 67%).\n\nControlla ROS e antenna, tensione di alimentazione, banda e accordatore. Se si ripete con un carico fittizio, fai controllare il finale.	Gala pakāpes lietderība ir zem {0:0}% pie {1:0} W izejas jaudas (parasti tā ir no 30 līdz 67%).\n\nPārbaudi SWR un antenu, barošanas spriegumu, joslu un antenas skaņotāju. Ja tas atkārtojas ar slodzes ekvivalentu, dod gala pakāpi pārbaudei.
+CAT non connesso.	CAT nav savienots.
+{0}/{1} · corrette {2} · malformate {3} · timeout {4} · rifiutate {5} · media {6:0.0} ms · max {7:0} ms	{0}/{1} · pareizas {2} · bojātas {3} · noilgums {4} · noraidītas {5} · vidēji {6:0.0} ms · maks. {7:0} ms
+{0}  — interrotto: CAT disconnesso	{0}  — pārtraukts: CAT atvienots
+Inviare alla radio il comando di impostazione\n\n{0}\n\n?	Vai nosūtīt radio šo iestatīšanas komandu?\n\n{0}\n\n
+Conferma	Apstiprinājums
+inviato	nosūtīts
+Lettura {0}/{1}…	Lasa {0}/{1}…
+Istantanea A: {0} valori. Ora cambia DT GAIN sulla radio e premi «Istantanea B».	Momentuzņēmums A: {0} vērtības. Tagad maini DT GAIN radio un nospied “Momentuzņēmums B”.
+Interrotto: CAT disconnesso.	Pārtraukts: CAT atvienots.
+Nessuna differenza: il valore modificato non è leggibile con EX001-153 né con i livelli interrogati.	Nav atšķirību: mainīto vērtību nevar nolasīt ne ar EX001-153, ne ar pieprasītajiem līmeņiem.
+Nessuna differenza trovata.	Atšķirības nav atrastas.
+Differenze trovate: vedi il log.	Atrastas atšķirības: skat. žurnālu.
+Confronto istantanee A → B	Momentuzņēmumu salīdzinājums A → B
+Log su file non disponibile: {0}	Žurnāla fails nav pieejams: {0}
+Log degli errori non disponibile: {0}	Kļūdu žurnāls nav pieejams: {0}
+Storico dell'efficienza non scritto: {0}	Lietderības vēsture nav ierakstīta: {0}
+Radio non trovata all'avvio	Startējot radio nav atrasts
+nessuna porta: apri ⚙ Impostazioni	nav porta: atver ⚙ Iestatījumi
+ponte {0}	tilts {0}
+rigctld non avviato sulla porta {0}: {1} (porta già usata?)	rigctld nav palaists portā {0}: {1} (ports jau aizņemts?)
+Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)	Tilts {0} nav palaists: {1} (vai com0com pāris eksistē? vai ports brīvs?)
+Riconnessione annullata.	Atkārtota savienošana atcelta.
+Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.	Nav CAT porta: izvēlies Enhanced COM Port sadaļā ⚙ Iestatījumi.
+Impossibile aprire {0}: {1}  (porta occupata da un altro programma?)	Nevar atvērt {0}: {1}  (vai portu izmanto cita programma?)
+Radio collegata su {0} · risposta {1}	Radio savienots: {0} · atbilde {1}
+La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, handshake coerente con il menu 033, nessun altro programma sulla porta.	Radio neatbild uz ID;  → pārbaudi: Enhanced COM Port, ātrums = izvēlne 031, handshake atbilst izvēlnei 033, portu neizmanto cita programma.
+Errore iniziale CAT: {0}	Sākotnējā CAT kļūda: {0}
+{0}: riprovo ogni 3 s (premi Stop per annullare).	{0}: mēģinu ik pēc 3 s (lai atceltu, nospied Stop).
+In attesa di {0} (radio spenta o cavo staccato?) · tentativo {1}	Gaida {0} (radio izslēgts vai kabelis atvienots?) · mēģinājums {1}
+una porta	ports
+Riconnessione a {0} · tentativo {1}…	Savieno no jauna: {0} · mēģinājums {1}…
+Disconnetti	Atvienot
+CAT disconnesso.	CAT atvienots.
+Collegamento perso	Savienojums zudis
+RM6 grezzo {0}	Neapstrādāts RM6 {0}
+La radio non risponde su {0} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s	Radio neatbild portā {0} (izslēgts? ātrums vai izvēlne 033 CAT RTS?): mēģinu ik pēc 2 s
+Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Cikls {0:0} ms · noilgumi {1} · kļūdas {2}  (sīkāk: LOG / TEST)
+Errore: {0}	Kļūda: {0}
+Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	AGC {0} laika konstante (izvēlne {1:D3}): no 20 līdz 4000 ms. Paliek radio atmiņā.
+Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Laika konstante: aktīva ar AGC FAST, MID vai SLOW (ar AGC OFF tās nav)
+Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF jauda, dalīta ar jaudu, ko patērē tikai gala pakāpe:\nV·I raidīšanā mīnus 1,05 × V·I uztveršanā.\nZaļš virs 55%, dzeltens 45–55%, sarkans zem 45%. Klikšķis: vēsture.
+{0}\nRicezione: {1:0.0} W	{0}\nUztveršana: {1:0.0} W
+{0} · finale: {1:0} W	{0} · gala pakāpe: {1:0} W
+Frequenza fuori gamma: {0} Hz	Frekvence ārpus diapazona: {0} Hz
+Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5	Nederīga frekvence: raksti kHz, piem., 7074 vai 144300.5
+Riconnessione automatica disattivata.	Automātiskā atkārtotā savienošana izslēgta.
+QSY dalla finestra CW: {0}	QSY no CW loga: {0}
+Radio non collegata.	Radio nav savienots.
+Lettura EX{0}… ({1}/153)	Lasa EX{0}… ({1}/153)
+Letti {0}/153 · senza risposta {1} · cambiati {2} rispetto alla lettura precedente · {3:HH:mm:ss}	Nolasīts {0}/153 · bez atbildes {1} · mainīti {2} salīdzinājumā ar iepriekšējo lasījumu · {3:HH:mm:ss}
+Lettura interrotta ({0} letti).	Lasīšana pārtraukta (nolasīts {0}).
+Lettura interrotta: {0}	Lasīšana pārtraukta: {0}
+{0} (prima {1})	{0} (iepriekš {1})
+Tabella copiata negli appunti.	Tabula nokopēta starpliktuvē.
+Testo separato da tabulazioni	Ar tabulatoriem atdalīts teksts
+Tutti i file	Visi faili
+Salvato in {0}	Saglabāts: {0}
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	Uztveršana: S-metrs · Raidīšana: klikšķini, lai izvēlētos PO, SWR vai ALC
+Disconnetti la radio per cambiare porta, velocità o handshake	Lai mainītu portu, ātrumu vai handshake, atvieno radio
+Lettura stato: da 50 a 2000 ms	Stāvokļa lasīšana: no 50 līdz 2000 ms
+Porta rigctld: da 1024 a 65535	rigctld ports: no 1024 līdz 65535
+Avviso di efficienza: da 5 a 100 W	Lietderības brīdinājums: no 5 līdz 100 W
+Corrente in ricezione: da 0 a 5 A	Strāva uztveršanā: no 0 līdz 5 A
+Scegli la porta del ponte attivo	Izvēlies aktīvā tilta portu
+I due ponti devono usare porte diverse	Abiem tiltiem jāizmanto dažādi porti
+Un ponte non può usare la porta della radio	Tilts nevar izmantot radio portu
+Nessuna trasmissione misurata finora.	Pagaidām nav izmērīta neviena raidīšana.
+{0} trasmissioni · media {1:0}%{2} · minima {3:0}%	Raidīšanas: {0} · vidēji {1:0}%{2} · mazākā {3:0}%
+ · ultimi 30 giorni {0:0}%	 · pēdējās 30 dienas {0:0}%
+Storico non leggibile: {0}	Vēsturi nevar nolasīt: {0}
+Cancellare tutto lo storico dell'efficienza? Non si può recuperare.	Vai dzēst visu lietderības vēsturi? To nevarēs atjaunot.
+nessuna scheda di registrazione con {0}	nav ierakstīšanas ierīces ar {0}
+PortAudio non disponibile: {0}	PortAudio nav pieejams: {0}
+Scegli la porta della radio per riconoscere la sua scheda audio	Izvēlies radio portu, lai atpazītu tā skaņas karti
+Nessuna scheda di registrazione riconosciuta sullo stesso cavo USB di {0}	Uz tā paša USB kabeļa kā {0} nav atpazīta neviena ierakstīšanas ierīce
+Più schede sullo stesso cavo USB di {0}: {1}	Vairākas kartes uz tā paša USB kabeļa kā {0}: {1}
+✓ È la scheda della radio su {0}	✓ Šī ir radio skaņas karte portā {0}
+⚠ La scheda della radio su {0} è «{1}», non quella scelta	⚠ Radio skaņas karte portā {0} ir “{1}”, nevis izvēlētā
+audio in uso dalla finestra CW: elenco non riletto	skaņu izmanto CW logs: saraksts nav atjaunots
+scegli una scheda	izvēlies karti
+Ferma	Apturēt
+nessun audio	nav skaņas
+ · SATURA: abbassa DATA OUT LEVEL	 · PĀRSLOGOTS: samazini DATA OUT LEVEL
+ · molto basso	 · ļoti klusi
+nessuno (solo PTT via CAT)	nav (tikai PTT caur CAT)
+RTS del programma	Programmas RTS
+DTR del programma	Programmas DTR
+nessuna risposta	nav atbildes
+CAT già connesso.	CAT jau ir savienots.
+Comando CAT vuoto.	Tukša CAT komanda.
+Inviare un solo comando CAT per volta.	Sūti tikai vienu CAT komandu vienā reizē.
+Il comando CAT deve contenere solo caratteri ASCII stampabili.	CAT komandā drīkst būt tikai drukājamas ASCII rakstzīmes.
+Lettura seriale interrotta: {0}	Seriālā lasīšana pārtraukta: {0}
+RX byte non validi: {0}  (baud rate diverso dal menu 031?)	Nederīgi RX baiti: {0}  (ātrums atšķiras no izvēlnes 031?)
+?;  (comando precedente rifiutato dalla radio)	?;  (iepriekšējo komandu radio noraidīja)
+?;  (la radio ha rifiutato {0})	?;  (radio noraidīja {0})
+{0}  (non richiesto, scartato)	{0}  (nav pieprasīts, atmests)
+{0}  (inatteso per {1}, scartato)	{0}  (negaidīts komandai {1}, atmests)
+Scrittura di {0} bloccata: con handshake RTS/CTS la radio non dà il consenso (menu 033?).	{0} rakstīšana bloķēta: ar RTS/CTS handshake radio nedod atļauju (izvēlne 033?).
+Scrittura seriale fallita: {0}	Seriālā rakstīšana neizdevās: {0}
+La radio ha rifiutato {0}	Radio noraidīja {0}
+Timeout: nessuna risposta a {0} entro {1} ms	Noilgums: nav atbildes uz {0} {1} ms laikā
+Nessuna risposta a {0}	Nav atbildes uz {0}
+Errore interno CAT: {0}	Iekšēja CAT kļūda: {0}
+Risposta non valida a {0}: {1}	Nederīga atbilde uz {0}: {1}
+Porta aperta: {0}	Ports atvērts: {0}
+{0} · nessun handshake, RTS basso	{0} · bez handshake, RTS zems
+Porta chiusa.	Ports aizvērts.
+Ponte CAT attivo su {0} · PTT da {1}	CAT tilts aktīvs portā {0} · PTT no {1}
+Ponte CAT attivo su {0}	CAT tilts aktīvs portā {0}
+Ponte CAT su {0} fermato	CAT tilts portā {0} apturēts
+Ponte {0}: lettura interrotta ({1})	Tilts {0}: lasīšana pārtraukta ({1})
+Ponte {0}: scrittura fallita ({1})	Tilts {0}: rakstīšana neizdevās ({1})
+Ponte {0}: PTT {1} da {2}	Tilts {0}: PTT {1} no {2}
+Ponte {0}: {1} → {2}	Tilts {0}: {1} → {2}
+Server rigctld attivo su {0}	rigctld serveris aktīvs: {0}
+Server rigctld fermato	rigctld serveris apturēts
+rigctld: collegato {0}	rigctld: savienots {0}
+rigctld: scollegato	rigctld: atvienots
+rigctld: comando non gestito «{0}»	rigctld: neatbalstīta komanda “{0}”
+rigctld: «{0}» → errore {1}: {2}	rigctld: “{0}” → kļūda {1}: {2}
+CONFRONTO ISTANTANEE:\n{0}	MOMENTUZŅĒMUMU SALĪDZINĀJUMS:\n{0}
+Audio non collegato	Skaņa nav savienota
+Audio fermo	Skaņa apturēta
+Scegli la scheda audio nelle Impostazioni	Izvēlies skaņas karti Iestatījumos
+«{0}» ({1}) non trovata: riprovo ogni 3 s	“{0}” ({1}) nav atrasts: mēģinu ik pēc 3 s
+Il dispositivo «{0}» ({1}) non si apre: {2}. Prova un altro driver.	Ierīci “{0}” ({1}) nevar atvērt: {2}. Mēģini citu draiveri.
+Nessun audio da «{0}» da 2 s	Jau 2 s nav skaņas no “{0}”
+{0} (riprovo ogni 3 s)	{0} (mēģinu ik pēc 3 s)
+{0}: riprovo ogni 3 s	{0}: mēģinu ik pēc 3 s
+Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Skaņa PĀRSLOGOTA: samazini izvēlni 073 DATA OUT LEVEL
+Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Skaņa klusē (tikai nulles): nepareiza karte vai mikrofonu bloķē Windows privātuma iestatījumi
+Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Skaņa ļoti klusa (zem −50 dBFS): palielini izvēlni 073 DATA OUT LEVEL vai pārbaudi karti
