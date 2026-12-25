@@ -1,0 +1,340 @@
+# FT991A-CTRL - el - chiave italiana<TAB>traduzione
+Decoder	Αποκωδικοποιητής
+DeepCW: rete neurale, più precisa, circa 2 s di ritardo. Classico: immediato.	DeepCW: νευρωνικό δίκτυο, πιο ακριβές, καθυστέρηση περίπου 2 s. Κλασικό: άμεσο.
+Classico	Κλασικό
+Aggancio	Παρακολούθηση
+Il decoder segue il segnale più vicino al pitch, entro ±100 Hz, senza toccare la radio	Ο αποκωδικοποιητής ακολουθεί το σήμα που είναι πιο κοντά στο pitch, μέσα σε ±100 Hz, χωρίς να πειράζει τον πομποδέκτη
+Velocità, rapporto linea/punto e peso misurati dal decoder classico	Ταχύτητα, λόγος παύλας/τελείας και βάρος, όπως τα μετρά ο κλασικός αποκωδικοποιητής
+Audio…	Ήχος…
+Driver e scheda audio (Impostazioni)	Πρόγραμμα οδήγησης και κάρτα ήχου (Ρυθμίσεις)
+✕ Pulisci	✕ Καθαρισμός
+Svuota testo e cascata (Ctrl+Canc)	Καθαρίζει το κείμενο και τον καταρράκτη (Ctrl+Del)
+Clic: QSY su quel segnale · rotella: secondi visibili · Ctrl+rotella: intensità · Maiusc+rotella: bianco	Κλικ: QSY σε αυτό το σήμα · ροδέλα: ορατά δευτερόλεπτα · Ctrl+ροδέλα: ένταση · Shift+ροδέλα: λευκό
+Pitch CW della radio (comando KP) e frequenza su cui lavora il decoder	Pitch CW του πομποδέκτη (εντολή KP) και συχνότητα στην οποία δουλεύει ο αποκωδικοποιητής
+Livello dell'audio in ingresso (dBFS)	Στάθμη ήχου εισόδου (dBFS)
+FT-991A CTRL — Efficienza del finale bassa	FT-991A CTRL — Χαμηλή απόδοση τελικής βαθμίδας
+Non avvisare più fino alla prossima apertura del programma	Χωρίς άλλη προειδοποίηση μέχρι το επόμενο άνοιγμα
+Storico…	Ιστορικό…
+Chiudi	Κλείσιμο
+FT-991A CTRL — Log CAT e test	FT-991A CTRL — Αρχείο καταγραφής CAT και δοκιμές
+Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori	Στέλνει 1000 συνεχόμενες αναγνώσεις FA; και μετρά σωστές απαντήσεις, λήξεις χρόνου και σφάλματα
+Comando	Εντολή
+Esempio: IF;  EX031;  MG;	Παράδειγμα: IF;  EX031;  MG;
+Leggi	Ανάγνωση
+Invia e attende la risposta con lo stesso prefisso	Στέλνει και περιμένει την απάντηση με το ίδιο πρόθεμα
+Imposta	Ορισμός
+Invia senza attendere risposta (comandi di impostazione)	Στέλνει χωρίς να περιμένει απάντηση (εντολές ρύθμισης)
+Istantanea A	Στιγμιότυπο A
+Legge (solo lettura) tutti i menu EX001-EX153 e i livelli principali	Διαβάζει (μόνο ανάγνωση) όλα τα μενού EX001-EX153 και τις κύριες στάθμες
+Istantanea B e confronta	Στιγμιότυπο B και σύγκριση
+Studio DT GAIN: istantanea A → cambia DT GAIN sulla radio → istantanea B	Μελέτη DT GAIN: στιγμιότυπο A → άλλαξε το DT GAIN στον πομποδέκτη → στιγμιότυπο B
+Scorrimento automatico	Αυτόματη κύλιση
+Nascondi traffico normale (solo errori e scarti)	Απόκρυψη κανονικής κίνησης (μόνο σφάλματα και απορρίψεις)
+Copia	Αντιγραφή
+Pulisci	Καθαρισμός
+Connetti	Σύνδεση
+Finestra CW decoder indipendente	Ανεξάρτητο παράθυρο αποκωδικοποιητή CW
+Legge tutti i menu EX001–153 (sola lettura)	Διαβάζει όλα τα μενού EX001–153 (μόνο ανάγνωση)
+⚙ Impostazioni	⚙ Ρυθμίσεις
+Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	Θύρα και ταχύτητα CAT, διακομιστής rigctld, προώθηση CAT σε εικονικές θύρες COM
+● DISCONNESSO	● ΧΩΡΙΣ ΣΥΝΔΕΣΗ
+Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Συχνότητα σε kHz (π.χ. 14074 ή 144300,5) + Enter = VFO A · Shift+Enter = VFO B
+Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Ροδέλα: 100 Hz · Shift+ροδέλα: 10 Hz · Ctrl+ροδέλα: 1 kHz
+In split la radio trasmette sul VFO B	Σε split ο πομποδέκτης εκπέμπει στο VFO B
+Rotella: sintonia del VFO B	Ροδέλα: συντονισμός του VFO B
+Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Λήψη στο VFO A, εκπομπή στο VFO B (FT3; / FT2;)
+VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz και SPLIT
+VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz και SPLIT
+Copia VFO A in VFO B (AB;)	Αντιγράφει το VFO A στο VFO B (AB;)
+Copia VFO B in VFO A (BA;)	Αντιγράφει το VFO B στο VFO A (BA;)
+Scambia VFO A e B (SV;)	Εναλλάσσει τα VFO A και B (SV;)
+Potenza in uscita in watt (RM5 convertito con la tabella Hamlib), fondo scala 100 W	Ισχύς εξόδου σε watt (RM5 με μετατροπή από τον πίνακα Hamlib), πλήρης κλίμακα 100 W
+Barra: RM6 grezzo (0-255). Testo: ROS con la tabella Hamlib (FT-991, da verificare sul 991A); poco affidabile su VHF/UHF	Μπάρα: ακατέργαστο RM6 (0-255). Κείμενο: SWR από τον πίνακα Hamlib (FT-991, θέλει επαλήθευση στο 991A)· λίγο αξιόπιστο σε VHF/UHF
+Valore grezzo RM4 (0-255)	Ακατέργαστη τιμή RM4 (0-255)
+Tensione di alimentazione (RM8) e corrente assorbita in trasmissione (RM7), con le tabelle Hamlib del FT-991: da verificare con un voltmetro e un amperometro	Τάση τροφοδοσίας (RM8) και ρεύμα στην εκπομπή (RM7), από τους πίνακες Hamlib του FT-991: θέλει επαλήθευση με βολτόμετρο και αμπερόμετρο
+Efficienza RF	Απόδοση RF
+Riduzione digitale del rumore	Ψηφιακή μείωση θορύβου
+Attenuatore 12 dB	Εξασθενητής 12 dB
+Filtro stretto	Στενό φίλτρο
+Preamplificatore (PA0)	Προενισχυτής (PA0)
+FILTRI	ΦΙΛΤΡΑ
+Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)	Εύρος φίλτρου (SH0, δείκτης 00-21: το εύρος σε Hz εξαρτάται από τον τρόπο λειτουργίας)
+IF shift (IS0) in Hz · doppio clic = 0	IF shift (IS0) σε Hz · διπλό κλικ = 0
+NB LIV	NB ΣΤΘ.
+Livello noise blanker (NL0)	Στάθμη noise blanker (NL0)
+DNR LIV	DNR ΣΤΘ.
+Livello DNR (RL0)	Στάθμη DNR (RL0)
+Frequenza notch manuale (BP01) × 10 Hz	Συχνότητα χειροκίνητου notch (BP01) × 10 Hz
+Frequenza contour (CO01) in Hz	Συχνότητα contour (CO01) σε Hz
+Notch manuale (BP00)	Χειροκίνητο notch (BP00)
+Notch automatico (BC0)	Αυτόματο notch (BC0)
+Shift a 0 Hz (IS0+0000)	Shift στα 0 Hz (IS0+0000)
+Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Διπλό κλικ στο SHIFT = 0. Το εύρος είναι ο δείκτης του μενού SH0: η τιμή σε Hz εξαρτάται από τον τρόπο (SSB, CW, DATA).
+Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Ισχύς (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
+MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). Το DT GAIN δεν έχει τεκμηριωμένη εντολή CAT: δες LOG / TEST → Στιγμιότυπο
+Livello processore (PL)	Στάθμη επεξεργαστή (PL)
+Livello monitor (ML1)	Στάθμη παρακολούθησης (ML1)
+Guadagno VOX (VG)	Απολαβή VOX (VG)
+Ritardo VOX (VD) in ms	Καθυστέρηση VOX (VD) σε ms
+Processore di parola (PR0)	Επεξεργαστής ομιλίας (PR0)
+Equalizzatore parametrico microfono (PR1)	Παραμετρικός ισοσταθμιστής μικροφώνου (PR1)
+MESSAGGI VOCALI	ΦΩΝΗΤΙΚΑ ΜΗΝΥΜΑΤΑ
+Riproduce le memorie del voice keyer (PB01–PB05). Le memorie CW non sono ancora gestite.	Αναπαράγει τις μνήμες του voice keyer (PB01–PB05). Οι μνήμες CW δεν υποστηρίζονται ακόμη.
+Velocità keyer (KS) in WPM	Ταχύτητα keyer (KS) σε WPM
+Keyer elettronico (KR)	Ηλεκτρονικό χειριστήριο (KR)
+Allinea il segnale CW al pitch (ZI;)	Ευθυγραμμίζει το σήμα CW με το pitch (ZI;)
+Clarifier in ricezione (RT)	Clarifier στη λήψη (RT)
+Clarifier in trasmissione (XT)	Clarifier στην εκπομπή (XT)
+−10 Hz (RD) · Shift = −100 Hz	−10 Hz (RD) · Shift = −100 Hz
++10 Hz (RU) · Shift = +100 Hz	+10 Hz (RU) · Shift = +100 Hz
+Azzera il clarifier (RC;)	Μηδενίζει το clarifier (RC;)
+MEMORIE	ΜΝΗΜΕΣ
+VFO / memoria (VM;)	VFO / μνήμη (VM;)
+Salva nel Quick Memory Bank (QI;)	Αποθηκεύει στο Quick Memory Bank (QI;)
+Richiama il Quick Memory Bank (QR;)	Ανακαλεί το Quick Memory Bank (QR;)
+TX1; / TX0; — il PTT viene sempre rilasciato alla chiusura	TX1; / TX0; — το PTT ελευθερώνεται πάντα στο κλείσιμο
+Trasmissione manuale (MX)	Χειροκίνητη εκπομπή (MX)
+Accordatore interno acceso/spento (AC001/AC000)	Εσωτερικό tuner κεραίας ναι/όχι (AC001/AC000)
+Avvia la sintonia dell'accordatore (AC002;)	Ξεκινά τον συντονισμό του tuner (AC002;)
+SWR ALTO	ΥΨΗΛΟ SWR
+Premi Connetti (porta e velocità in ⚙ Impostazioni).	Πάτησε Σύνδεση (θύρα και ταχύτητα στις ⚙ Ρυθμίσεις).
+FT-991A CTRL — Menu EX001–153 (sola lettura)	FT-991A CTRL — Μενού EX001–153 (μόνο ανάγνωση)
+Leggi tutti	Ανάγνωση όλων
+Legge EX001–EX153 (solo comandi di lettura EXnnn;) attraverso la coda CAT	Διαβάζει EX001–EX153 (μόνο εντολές ανάγνωσης EXnnn;) μέσω της ουράς CAT
+Interrompi	Διακοπή
+Filtro	Φίλτρο
+Numero, nome o valore (es. 033, CAT, DATA, MIC)	Αριθμός, όνομα ή τιμή (π.χ. 033, CAT, DATA, MIC)
+Solo cambiate	Μόνο αλλαγμένα
+Mostra solo le voci diverse dalla lettura precedente	Δείχνει μόνο τα στοιχεία που διαφέρουν από την προηγούμενη ανάγνωση
+Salva…	Αποθήκευση…
+Salva la tabella in un file di testo (TSV)	Αποθηκεύει τον πίνακα σε αρχείο κειμένου (TSV)
+Copia la tabella visibile negli appunti (TSV, incollabile in Excel)	Αντιγράφει τον ορατό πίνακα στο πρόχειρο (TSV, επικολλάται στο Excel)
+Sola lettura: la finestra non scrive mai i menu. Le voci in giallo sono cambiate rispetto alla lettura precedente (studio DT GAIN: leggi, cambia DT GAIN sulla radio, rileggi).	Μόνο ανάγνωση: το παράθυρο δεν γράφει ποτέ στα μενού. Τα κίτρινα στοιχεία άλλαξαν από την προηγούμενη ανάγνωση (μελέτη DT GAIN: διάβασε, άλλαξε το DT GAIN στον πομποδέκτη, ξαναδιάβασε).
+Doppio clic su una riga: rilegge solo quella voce	Διπλό κλικ σε γραμμή: ξαναδιαβάζει μόνο αυτό το στοιχείο
+N.	Αρ.
+Voce	Στοιχείο
+Valore	Τιμή
+Grezzo	Ακατέργ.
+Prima	Πριν
+Valori ammessi	Επιτρεπτές τιμές
+FT-991A CTRL — Impostazioni	FT-991A CTRL — Ρυθμίσεις
+Cambia subito in tutte le finestre, con OK	Αλλάζει αμέσως σε όλα τα παράθυρα, με OK
+Lingua	Γλώσσα
+Radio	Πομποδέκτης
+RADIO	ΠΟΜΠΟΔΕΚΤΗΣ
+Porta CAT	Θύρα CAT
+Enhanced COM Port del CP210x (non la Standard)	Enhanced COM Port του CP210x (όχι η Standard)
+Aggiorna elenco porte	Ανανέωση λίστας θυρών
+Velocità	Ταχύτητα
+Deve coincidere con il menu 031 CAT RATE	Πρέπει να συμφωνεί με το μενού 031 CAT RATE
+Deve essere coerente con il menu 033 CAT RTS della radio	Πρέπει να συμφωνεί με το μενού 033 CAT RTS του πομποδέκτη
+RTS off  (menu 033 = DISABLE)	RTS off  (μενού 033 = DISABLE)
+RTS/CTS  (menu 033 = ENABLE)	RTS/CTS  (μενού 033 = ENABLE)
+Lettura stato ogni	Ανάγνωση κατάστασης ανά
+ms  (50–2000; 150 consigliato)	ms  (50–2000· συνιστάται 150)
+Connetti all'avvio	Σύνδεση κατά την εκκίνηση
+Riconnetti da solo se la porta sparisce	Αυτόματη επανασύνδεση αν χαθεί η θύρα
+Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna	Αποσυνδεδεμένο καλώδιο USB ή κλειστός πομποδέκτης: νέα προσπάθεια κάθε 3 s μέχρι να επιστρέψει η θύρα
+Log su file	Καταγραφή σε αρχείο
+File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni	Ημερήσια αρχεία στο %AppData%\FT991A-CTRL\logs, κρατιούνται 14 ημέρες
+spento	κλειστό
+eventi ed errori (consigliato)	συμβάντα και σφάλματα (συνιστάται)
+tutto il traffico (prove con la radio)	όλη η κίνηση (δοκιμές με τον πομποδέκτη)
+Errori dettagliati	Αναλυτικά σφάλματα
+File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore\ncontesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.\nLo stesso errore ripetuto entro 60 s viene solo contato.	Ξεχωριστό αρχείο errori-aaaammgg.log (30 ημέρες), ενεργό σε όποια στάθμη κι αν επιλεγεί: για κάθε σφάλμα\nπλαίσιο (θύρα, πομποδέκτης, συχνότητα, τρόπος), εξαίρεση με στοίβα και τα τελευταία 40 πλαίσια CAT.\nΤο ίδιο σφάλμα μέσα σε 60 s απλώς μετριέται.
+Apri cartella	Άνοιγμα φακέλου
+Audio CW	Ήχος CW
+AUDIO PER IL DECODER CW	ΗΧΟΣ ΓΙΑ ΤΟΝ ΑΠΟΚΩΔΙΚΟΠΟΙΗΤΗ CW
+MME  (il più compatibile)	MME  (το πιο συμβατό)
+WASAPI  (consigliato)	WASAPI  (συνιστάται)
+WDM-KS  (latenza minima, a volte capriccioso)	WDM-KS  (ελάχιστη καθυστέρηση, κάποτε ιδιότροπο)
+Ingresso RX	Είσοδος RX
+La scheda audio della radio si chiama «USB Audio CODEC»	Η κάρτα ήχου του πομποδέκτη λέγεται «USB Audio CODEC»
+Rileggi le schede audio	Νέα ανάγνωση των καρτών ήχου
+Scheda della radio	Κάρτα πομποδέκτη
+Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)	Επιλέγει την κάρτα ήχου στο ίδιο καλώδιο USB με τη θύρα CAT (δεν εκπέμπει τίποτα)
+Prova	Δοκιμή
+Prova 5 s	Δοκιμή 5 s
+Apre la scheda per 5 secondi e mostra il livello	Ανοίγει την κάρτα για 5 δευτερόλεπτα και δείχνει τη στάθμη
+Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé.	Η στάθμη του ήχου USB ρυθμίζεται στον πομποδέκτη (μενού 073 DATA OUT LEVEL). Με MME ή WASAPI την ίδια κάρτα μπορεί να τη χρησιμοποιεί ταυτόχρονα το WSJT-X/JTDX· το WDM-KS μπορεί να την κρατήσει για τον εαυτό του.
+Altri programmi	Άλλα προγράμματα
+SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)	ΔΙΑΚΟΜΙΣΤΗΣ RIGCTLD  (WSJT-X · JTDX · MSHV)
+Attivo sulla porta	Ενεργός στη θύρα
+accetta anche da altri PC della rete	αποδοχή και άλλων υπολογιστών του δικτύου
+Di norma solo 127.0.0.1: i programmi digitali girano su questo PC	Κανονικά μόνο 127.0.0.1: τα ψηφιακά προγράμματα τρέχουν σε αυτόν τον υπολογιστή
+Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma.	Στο ψηφιακό πρόγραμμα: Radio = «Hamlib NET rigctl», διακομιστής 127.0.0.1:4532, PTT = CAT, Split = Rig (ή Fake It). Συχνότητες, τρόπος, PTT, split και στάθμες περνούν από την ίδια ουρά CAT αυτού του προγράμματος.
+RIBALTAMENTO CAT SU COM VIRTUALI  (com0com)	ΠΡΟΩΘΗΣΗ CAT ΣΕ ΕΙΚΟΝΙΚΕΣ ΘΥΡΕΣ COM  (com0com)
+Porta (lato radio)	Θύρα (πομποδέκτη)
+PTT dalle linee del programma	PTT από τις γραμμές του προγράμματος
+Ponte 1	Γέφυρα 1
+Ponte 2	Γέφυρα 2
+Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	Με το com0com φτιάξε δύο ζεύγη (π.χ. COM11↔COM12 και COM13↔COM14). Εδώ διάλεξε το ένα άκρο κάθε ζεύγους (COM11, COM13)· στο άλλο πρόγραμμα διάλεξε το άλλο άκρο (COM12, COM14) σαν να ήταν το FT-991A. Οι εντολές περνούν από τη μία ουρά: η πραγματική θύρα μένει μόνο σε αυτό το πρόγραμμα. Το AI1 αγνοείται.
+Strumenti ed efficienza	Όργανα και απόδοση
+Strumento a lancetta nella finestra principale	Όργανο με βελόνα στο κύριο παράθυρο
+S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	S στη λήψη· PO, SWR ή ALC στην εκπομπή (κλικ στο όργανο για αλλαγή). Το παράθυρο φαρδαίνει.
+EFFICIENZA DEL FINALE	ΑΠΟΔΟΣΗ ΤΕΛΙΚΗΣ ΒΑΘΜΙΔΑΣ
+Avvisa sotto il 20%, solo da	Προειδοποίηση κάτω από 20%, μόνο από
+A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Σε χαμηλή ισχύ μια γραμμική τελική βαθμίδα έχει από τη φύση της μικρή απόδοση: από 5 έως 100 W
+W in su	W και πάνω
+Corrente in ricezione	Ρεύμα στη λήψη
+0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = αυτό που διαβάζεται από τον πομποδέκτη (RM7). Αν το μέτρησες με αμπερόμετρο γράψ' το εδώ, π.χ. 1,8
+A  (0 = dalla radio)	A  (0 = από τον πομποδέκτη)
+Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Απόδοση = ισχύς RF ÷ (V·I στην εκπομπή − 1,05 × V·I στη λήψη). Μία γραμμή ανά εκπομπή. Πάνω από 10 A το ρεύμα είναι εκτίμηση (πίνακας Hamlib).
+Ultime 200 trasmissioni, la più recente a destra	Τελευταίες 200 εκπομπές, η πιο πρόσφατη δεξιά
+Banda	Ζώνη
+Modo	Τρόπος
+Finale W	Τελ. W
+ROS	SWR
+Efficienza	Απόδοση
+Cancella storico…	Διαγραφή ιστορικού…
+Apri il file	Άνοιγμα αρχείου
+File di testo con «;»: si apre con Excel	Αρχείο κειμένου με «;»: ανοίγει στο Excel
+Annulla	Άκυρο
+È già aperta una sessione di FT991A-CTRL: mi chiudo.	Το FT991A-CTRL είναι ήδη ανοιχτό: αυτό το αντίγραφο θα κλείσει.
+Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}	Απρόσμενο σφάλμα: {0}\n\nΟι λεπτομέρειες αποθηκεύτηκαν στο:\n{1}
+in attesa dell'audio…	αναμονή ήχου…
+{0:0} s  bianco {1:0}%	{0:0} s  λευκό {1:0}%
+Carico il modello DeepCW…	Φόρτωση του μοντέλου DeepCW…
+DeepCW non disponibile: {0}	Το DeepCW δεν είναι διαθέσιμο: {0}
+modello non trovato	το μοντέλο δεν βρέθηκε
+{0:0} WPM  {1:0.0}:1  peso {2}{3:0}%  S/N {4:0} dB	{0:0} WPM  {1:0.0}:1  βάρος {2}{3:0}%  S/N {4:0} dB
+Pitch {0} Hz · decoder {1:0} Hz	Pitch {0} Hz · αποκωδικοποιητής {1:0} Hz
+CAT scollegato	CAT χωρίς σύνδεση
+QSY: radio non collegata	QSY: ο πομποδέκτης δεν είναι συνδεδεμένος
+QSY con un clic solo in CW o CW-R	QSY με κλικ μόνο σε CW ή CW-R
+QSY {0} (segnale a {1:0} Hz)	QSY {0} (σήμα στα {1:0} Hz)
+Efficienza RF {0:0}%	Απόδοση RF {0:0}%
+Il finale rende meno del {0:0}% con {1:0} W in uscita (di solito sta fra il 30 e il 67%).\n\nControlla ROS e antenna, tensione di alimentazione, banda e accordatore. Se si ripete con un carico fittizio, fai controllare il finale.	Η τελική βαθμίδα αποδίδει κάτω από {0:0}% με {1:0} W στην έξοδο (συνήθως είναι μεταξύ 30 και 67%).\n\nΈλεγξε SWR και κεραία, τάση τροφοδοσίας, ζώνη και tuner. Αν επαναλαμβάνεται με τεχνητό φορτίο, δώσε την τελική βαθμίδα για έλεγχο.
+CAT non connesso.	Το CAT δεν είναι συνδεδεμένο.
+{0}/{1} · corrette {2} · malformate {3} · timeout {4} · rifiutate {5} · media {6:0.0} ms · max {7:0} ms	{0}/{1} · σωστές {2} · κακοσχηματισμένες {3} · λήξη χρόνου {4} · απορρίψεις {5} · μέσος όρος {6:0.0} ms · μέγ. {7:0} ms
+{0}  — interrotto: CAT disconnesso	{0}  — διακόπηκε: το CAT αποσυνδέθηκε
+Inviare alla radio il comando di impostazione\n\n{0}\n\n?	Να σταλεί στον πομποδέκτη αυτή η εντολή ρύθμισης;\n\n{0}\n\n
+Conferma	Επιβεβαίωση
+inviato	στάλθηκε
+Lettura {0}/{1}…	Ανάγνωση {0}/{1}…
+Istantanea A: {0} valori. Ora cambia DT GAIN sulla radio e premi «Istantanea B».	Στιγμιότυπο A: {0} τιμές. Τώρα άλλαξε το DT GAIN στον πομποδέκτη και πάτησε «Στιγμιότυπο B».
+Interrotto: CAT disconnesso.	Διακόπηκε: το CAT αποσυνδέθηκε.
+Nessuna differenza: il valore modificato non è leggibile con EX001-153 né con i livelli interrogati.	Καμία διαφορά: η αλλαγμένη τιμή δεν διαβάζεται ούτε με EX001-153 ούτε με τις στάθμες που ζητήθηκαν.
+Nessuna differenza trovata.	Δεν βρέθηκε καμία διαφορά.
+Differenze trovate: vedi il log.	Βρέθηκαν διαφορές: δες την καταγραφή.
+Confronto istantanee A → B	Σύγκριση στιγμιότυπων A → B
+Log su file non disponibile: {0}	Η καταγραφή σε αρχείο δεν είναι διαθέσιμη: {0}
+Log degli errori non disponibile: {0}	Η καταγραφή σφαλμάτων δεν είναι διαθέσιμη: {0}
+Storico dell'efficienza non scritto: {0}	Το ιστορικό απόδοσης δεν γράφτηκε: {0}
+Radio non trovata all'avvio	Ο πομποδέκτης δεν βρέθηκε στην εκκίνηση
+nessuna porta: apri ⚙ Impostazioni	χωρίς θύρα: ⚙ Ρυθμίσεις
+ponte {0}	γέφυρα {0}
+rigctld non avviato sulla porta {0}: {1} (porta già usata?)	Το rigctld δεν ξεκίνησε στη θύρα {0}: {1} (η θύρα χρησιμοποιείται ήδη;)
+Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)	Η γέφυρα {0} δεν ξεκίνησε: {1} (υπάρχει το ζεύγος com0com; είναι ελεύθερη η θύρα;)
+Riconnessione annullata.	Η επανασύνδεση ακυρώθηκε.
+Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.	Καμία θύρα CAT: διάλεξε την Enhanced COM Port στις ⚙ Ρυθμίσεις.
+Impossibile aprire {0}: {1}  (porta occupata da un altro programma?)	Δεν ανοίγει η {0}: {1}  (η θύρα χρησιμοποιείται από άλλο πρόγραμμα;)
+Radio collegata su {0} · risposta {1}	Ο πομποδέκτης συνδέθηκε στη {0} · απάντηση {1}
+La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, handshake coerente con il menu 033, nessun altro programma sulla porta.	Ο πομποδέκτης δεν απαντά στο ID;  → έλεγξε: Enhanced COM Port, ταχύτητα = μενού 031, handshake σύμφωνο με το μενού 033, κανένα άλλο πρόγραμμα στη θύρα.
+Errore iniziale CAT: {0}	Αρχικό σφάλμα CAT: {0}
+{0}: riprovo ogni 3 s (premi Stop per annullare).	{0}: νέα προσπάθεια κάθε 3 s (πάτησε Stop για ακύρωση).
+In attesa di {0} (radio spenta o cavo staccato?) · tentativo {1}	Αναμονή για {0} (κλειστός πομποδέκτης ή βγαλμένο καλώδιο;) · προσπάθεια {1}
+una porta	μια θύρα
+Riconnessione a {0} · tentativo {1}…	Επανασύνδεση στη {0} · προσπάθεια {1}…
+Disconnetti	Αποσύνδεση
+CAT disconnesso.	Το CAT αποσυνδέθηκε.
+Collegamento perso	Η σύνδεση χάθηκε
+RM6 grezzo {0}	Ακατέργαστο RM6 {0}
+La radio non risponde su {0} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s	Ο πομποδέκτης δεν απαντά στη {0} (κλειστός; ταχύτητα ή μενού 033 CAT RTS;): νέα προσπάθεια κάθε 2 s
+Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Κύκλος {0:0} ms · λήξεις χρόνου {1} · σφάλματα {2}  (λεπτομέρειες στο LOG / TEST)
+Errore: {0}	Σφάλμα: {0}
+Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Σταθερά χρόνου του AGC {0} (μενού {1:D3}): από 20 έως 4000 ms. Μένει αποθηκευμένη στον πομποδέκτη.
+Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Σταθερά χρόνου: ενεργή με AGC FAST, MID ή SLOW (με AGC OFF δεν υπάρχει)
+Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	Ισχύς RF διά της ισχύος που καταναλώνει μόνο η τελική βαθμίδα:\nV·I στην εκπομπή μείον 1,05 × V·I στη λήψη.\nΠράσινο πάνω από 55%, κίτρινο 45–55%, κόκκινο κάτω από 45%. Κλικ: ιστορικό.
+{0}\nRicezione: {1:0.0} W	{0}\nΛήψη: {1:0.0} W
+{0} · finale: {1:0} W	{0} · τελική βαθμίδα: {1:0} W
+Frequenza fuori gamma: {0} Hz	Συχνότητα εκτός ορίων: {0} Hz
+Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5	Μη έγκυρη συχνότητα: γράψε σε kHz, π.χ. 7074 ή 144300.5
+Riconnessione automatica disattivata.	Η αυτόματη επανασύνδεση απενεργοποιήθηκε.
+QSY dalla finestra CW: {0}	QSY από το παράθυρο CW: {0}
+Radio non collegata.	Ο πομποδέκτης δεν είναι συνδεδεμένος.
+Lettura EX{0}… ({1}/153)	Ανάγνωση EX{0}… ({1}/153)
+Letti {0}/153 · senza risposta {1} · cambiati {2} rispetto alla lettura precedente · {3:HH:mm:ss}	Διαβάστηκαν {0}/153 · χωρίς απάντηση {1} · άλλαξαν {2} από την προηγούμενη ανάγνωση · {3:HH:mm:ss}
+Lettura interrotta ({0} letti).	Η ανάγνωση διακόπηκε (διαβάστηκαν {0}).
+Lettura interrotta: {0}	Η ανάγνωση διακόπηκε: {0}
+{0} (prima {1})	{0} (πριν {1})
+Tabella copiata negli appunti.	Ο πίνακας αντιγράφηκε στο πρόχειρο.
+Testo separato da tabulazioni	Κείμενο διαχωρισμένο με στηλοθέτες
+Tutti i file	Όλα τα αρχεία
+Salvato in {0}	Αποθηκεύτηκε στο {0}
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	Λήψη: S-meter · Εκπομπή: κλικ για επιλογή PO, SWR ή ALC
+Disconnetti la radio per cambiare porta, velocità o handshake	Αποσύνδεσε τον πομποδέκτη για να αλλάξεις θύρα, ταχύτητα ή handshake
+Lettura stato: da 50 a 2000 ms	Ανάγνωση κατάστασης: από 50 έως 2000 ms
+Porta rigctld: da 1024 a 65535	Θύρα rigctld: από 1024 έως 65535
+Avviso di efficienza: da 5 a 100 W	Προειδοποίηση απόδοσης: από 5 έως 100 W
+Corrente in ricezione: da 0 a 5 A	Ρεύμα στη λήψη: από 0 έως 5 A
+Scegli la porta del ponte attivo	Διάλεξε τη θύρα της ενεργής γέφυρας
+I due ponti devono usare porte diverse	Οι δύο γέφυρες πρέπει να χρησιμοποιούν διαφορετικές θύρες
+Un ponte non può usare la porta della radio	Μια γέφυρα δεν μπορεί να χρησιμοποιεί τη θύρα του πομποδέκτη
+Nessuna trasmissione misurata finora.	Καμία εκπομπή δεν έχει μετρηθεί ακόμη.
+{0} trasmissioni · media {1:0}%{2} · minima {3:0}%	{0} εκπομπές · μέσος όρος {1:0}%{2} · ελάχιστη {3:0}%
+ · ultimi 30 giorni {0:0}%	 · τελευταίες 30 ημέρες {0:0}%
+Storico non leggibile: {0}	Το ιστορικό δεν διαβάζεται: {0}
+Cancellare tutto lo storico dell'efficienza? Non si può recuperare.	Να διαγραφεί όλο το ιστορικό απόδοσης; Δεν γίνεται ανάκτηση.
+nessuna scheda di registrazione con {0}	καμία συσκευή εγγραφής με {0}
+PortAudio non disponibile: {0}	Το PortAudio δεν είναι διαθέσιμο: {0}
+Scegli la porta della radio per riconoscere la sua scheda audio	Διάλεξε τη θύρα του πομποδέκτη για να αναγνωριστεί η κάρτα ήχου του
+Nessuna scheda di registrazione riconosciuta sullo stesso cavo USB di {0}	Δεν αναγνωρίστηκε συσκευή εγγραφής στο ίδιο καλώδιο USB με τη {0}
+Più schede sullo stesso cavo USB di {0}: {1}	Πολλές κάρτες στο ίδιο καλώδιο USB με τη {0}: {1}
+✓ È la scheda della radio su {0}	✓ Είναι η κάρτα ήχου του πομποδέκτη στη {0}
+⚠ La scheda della radio su {0} è «{1}», non quella scelta	⚠ Η κάρτα ήχου του πομποδέκτη στη {0} είναι η «{1}», όχι η επιλεγμένη
+audio in uso dalla finestra CW: elenco non riletto	ο ήχος χρησιμοποιείται από το παράθυρο CW: η λίστα δεν ανανεώθηκε
+scegli una scheda	διάλεξε κάρτα
+Ferma	Διακοπή
+nessun audio	κανένας ήχος
+ · SATURA: abbassa DATA OUT LEVEL	 · ΥΠΕΡΟΔΗΓΗΣΗ: χαμήλωσε το DATA OUT LEVEL
+ · molto basso	 · πολύ χαμηλή
+nessuno (solo PTT via CAT)	καμία (μόνο PTT μέσω CAT)
+RTS del programma	RTS του προγράμματος
+DTR del programma	DTR του προγράμματος
+nessuna risposta	καμία απάντηση
+CAT già connesso.	Το CAT είναι ήδη συνδεδεμένο.
+Comando CAT vuoto.	Κενή εντολή CAT.
+Inviare un solo comando CAT per volta.	Στείλε μόνο μία εντολή CAT κάθε φορά.
+Il comando CAT deve contenere solo caratteri ASCII stampabili.	Η εντολή CAT πρέπει να περιέχει μόνο εκτυπώσιμους χαρακτήρες ASCII.
+Lettura seriale interrotta: {0}	Η σειριακή ανάγνωση διακόπηκε: {0}
+RX byte non validi: {0}  (baud rate diverso dal menu 031?)	Μη έγκυρα byte RX: {0}  (ταχύτητα διαφορετική από το μενού 031;)
+?;  (comando precedente rifiutato dalla radio)	?;  (η προηγούμενη εντολή απορρίφθηκε από τον πομποδέκτη)
+?;  (la radio ha rifiutato {0})	?;  (ο πομποδέκτης απέρριψε το {0})
+{0}  (non richiesto, scartato)	{0}  (δεν ζητήθηκε, απορρίφθηκε)
+{0}  (inatteso per {1}, scartato)	{0}  (απρόσμενο για το {1}, απορρίφθηκε)
+Scrittura di {0} bloccata: con handshake RTS/CTS la radio non dà il consenso (menu 033?).	Η εγγραφή του {0} μπλοκαρίστηκε: με handshake RTS/CTS ο πομποδέκτης δεν δίνει άδεια (μενού 033;).
+Scrittura seriale fallita: {0}	Η σειριακή εγγραφή απέτυχε: {0}
+La radio ha rifiutato {0}	Ο πομποδέκτης απέρριψε το {0}
+Timeout: nessuna risposta a {0} entro {1} ms	Λήξη χρόνου: καμία απάντηση στο {0} μέσα σε {1} ms
+Nessuna risposta a {0}	Καμία απάντηση στο {0}
+Errore interno CAT: {0}	Εσωτερικό σφάλμα CAT: {0}
+Risposta non valida a {0}: {1}	Μη έγκυρη απάντηση στο {0}: {1}
+Porta aperta: {0}	Η θύρα άνοιξε: {0}
+{0} · nessun handshake, RTS basso	{0} · χωρίς handshake, RTS χαμηλό
+Porta chiusa.	Η θύρα έκλεισε.
+Ponte CAT attivo su {0} · PTT da {1}	Γέφυρα CAT ενεργή στη {0} · PTT από {1}
+Ponte CAT attivo su {0}	Γέφυρα CAT ενεργή στη {0}
+Ponte CAT su {0} fermato	Η γέφυρα CAT στη {0} σταμάτησε
+Ponte {0}: lettura interrotta ({1})	Γέφυρα {0}: η ανάγνωση διακόπηκε ({1})
+Ponte {0}: scrittura fallita ({1})	Γέφυρα {0}: η εγγραφή απέτυχε ({1})
+Ponte {0}: PTT {1} da {2}	Γέφυρα {0}: PTT {1} από {2}
+Ponte {0}: {1} → {2}	Γέφυρα {0}: {1} → {2}
+Server rigctld attivo su {0}	Διακομιστής rigctld ενεργός στη {0}
+Server rigctld fermato	Ο διακομιστής rigctld σταμάτησε
+rigctld: collegato {0}	rigctld: συνδέθηκε {0}
+rigctld: scollegato	rigctld: αποσυνδέθηκε
+rigctld: comando non gestito «{0}»	rigctld: μη υποστηριζόμενη εντολή «{0}»
+rigctld: «{0}» → errore {1}: {2}	rigctld: «{0}» → σφάλμα {1}: {2}
+CONFRONTO ISTANTANEE:\n{0}	ΣΥΓΚΡΙΣΗ ΣΤΙΓΜΙΟΤΥΠΩΝ:\n{0}
+Audio non collegato	Ο ήχος δεν είναι συνδεδεμένος
+Audio fermo	Ο ήχος σταμάτησε
+Scegli la scheda audio nelle Impostazioni	Διάλεξε την κάρτα ήχου στις Ρυθμίσεις
+«{0}» ({1}) non trovata: riprovo ogni 3 s	«{0}» ({1}) δεν βρέθηκε: νέα προσπάθεια κάθε 3 s
+Il dispositivo «{0}» ({1}) non si apre: {2}. Prova un altro driver.	Η συσκευή «{0}» ({1}) δεν ανοίγει: {2}. Δοκίμασε άλλο πρόγραμμα οδήγησης.
+Nessun audio da «{0}» da 2 s	Κανένας ήχος από «{0}» εδώ και 2 s
+{0} (riprovo ogni 3 s)	{0} (νέα προσπάθεια κάθε 3 s)
+{0}: riprovo ogni 3 s	{0}: νέα προσπάθεια κάθε 3 s
+Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Ήχος σε ΥΠΕΡΟΔΗΓΗΣΗ: χαμήλωσε το μενού 073 DATA OUT LEVEL
+Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Ήχος βουβός (μόνο μηδενικά): λάθος κάρτα ή μικρόφωνο αποκλεισμένο από το απόρρητο των Windows
+Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Ήχος πολύ χαμηλός (κάτω από −50 dBFS): ανέβασε το μενού 073 DATA OUT LEVEL ή έλεγξε την κάρτα

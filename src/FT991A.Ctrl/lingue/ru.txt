@@ -1,0 +1,340 @@
+# FT991A-CTRL - ru - chiave italiana<TAB>traduzione
+Decoder	Декодер
+DeepCW: rete neurale, più precisa, circa 2 s di ritardo. Classico: immediato.	DeepCW: нейронная сеть, точнее, задержка около 2 с. Классический: сразу.
+Classico	Классический
+Aggancio	Слежение
+Il decoder segue il segnale più vicino al pitch, entro ±100 Hz, senza toccare la radio	Декодер следует за сигналом, ближайшим к тону (pitch), в пределах ±100 Гц, не трогая трансивер
+Velocità, rapporto linea/punto e peso misurati dal decoder classico	Скорость, соотношение тире/точка и вес, измеренные классическим декодером
+Audio…	Звук…
+Driver e scheda audio (Impostazioni)	Драйвер и звуковая карта (Настройки)
+✕ Pulisci	✕ Очистить
+Svuota testo e cascata (Ctrl+Canc)	Очищает текст и водопад (Ctrl+Del)
+Clic: QSY su quel segnale · rotella: secondi visibili · Ctrl+rotella: intensità · Maiusc+rotella: bianco	Щелчок: QSY на этот сигнал · колесо: видимые секунды · Ctrl+колесо: яркость · Shift+колесо: белый
+Pitch CW della radio (comando KP) e frequenza su cui lavora il decoder	Тон CW (pitch) трансивера (команда KP) и частота, на которой работает декодер
+Livello dell'audio in ingresso (dBFS)	Уровень входного звука (dBFS)
+FT-991A CTRL — Efficienza del finale bassa	FT-991A CTRL — Низкий КПД выходного каскада
+Non avvisare più fino alla prossima apertura del programma	Больше не предупреждать до следующего запуска программы
+Storico…	История…
+Chiudi	Закрыть
+FT-991A CTRL — Log CAT e test	FT-991A CTRL — Журнал CAT и тесты
+Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori	Отправляет 1000 запросов FA; подряд и считает верные ответы, тайм-ауты и ошибки
+Comando	Команда
+Esempio: IF;  EX031;  MG;	Пример: IF;  EX031;  MG;
+Leggi	Прочитать
+Invia e attende la risposta con lo stesso prefisso	Отправляет и ждёт ответа с тем же префиксом
+Imposta	Установить
+Invia senza attendere risposta (comandi di impostazione)	Отправляет, не ожидая ответа (команды установки)
+Istantanea A	Снимок A
+Legge (solo lettura) tutti i menu EX001-EX153 e i livelli principali	Читает (только чтение) все меню EX001-EX153 и основные уровни
+Istantanea B e confronta	Снимок B и сравнить
+Studio DT GAIN: istantanea A → cambia DT GAIN sulla radio → istantanea B	Изучение DT GAIN: снимок A → измените DT GAIN на трансивере → снимок B
+Scorrimento automatico	Автопрокрутка
+Nascondi traffico normale (solo errori e scarti)	Скрыть обычный обмен (только ошибки и отброшенное)
+Copia	Копировать
+Pulisci	Очистить
+Connetti	Подключить
+Finestra CW decoder indipendente	Отдельное окно декодера CW
+Legge tutti i menu EX001–153 (sola lettura)	Читает все меню EX001–153 (только чтение)
+⚙ Impostazioni	⚙ Настройки
+Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	Порт и скорость CAT, сервер rigctld, передача CAT на виртуальные COM-порты
+● DISCONNESSO	● ОТКЛЮЧЕНО
+Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Частота в кГц (напр. 14074 или 144300,5) + Enter = VFO A · Shift+Enter = VFO B
+Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Колесо: 100 Гц · Shift+колесо: 10 Гц · Ctrl+колесо: 1 кГц
+In split la radio trasmette sul VFO B	В режиме split трансивер передаёт на VFO B
+Rotella: sintonia del VFO B	Колесо: настройка VFO B
+Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Приём на VFO A, передача на VFO B (FT3; / FT2;)
+VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 кГц и SPLIT
+VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 кГц и SPLIT
+Copia VFO A in VFO B (AB;)	Копирует VFO A в VFO B (AB;)
+Copia VFO B in VFO A (BA;)	Копирует VFO B в VFO A (BA;)
+Scambia VFO A e B (SV;)	Меняет местами VFO A и B (SV;)
+Potenza in uscita in watt (RM5 convertito con la tabella Hamlib), fondo scala 100 W	Выходная мощность в ваттах (RM5, пересчёт по таблице Hamlib), полная шкала 100 Вт
+Barra: RM6 grezzo (0-255). Testo: ROS con la tabella Hamlib (FT-991, da verificare sul 991A); poco affidabile su VHF/UHF	Полоса: необработанное RM6 (0-255). Текст: КСВ по таблице Hamlib (FT-991, требует проверки на 991A); на VHF/UHF малонадёжно
+Valore grezzo RM4 (0-255)	Необработанное значение RM4 (0-255)
+Tensione di alimentazione (RM8) e corrente assorbita in trasmissione (RM7), con le tabelle Hamlib del FT-991: da verificare con un voltmetro e un amperometro	Напряжение питания (RM8) и ток при передаче (RM7) по таблицам Hamlib для FT-991: проверить вольтметром и амперметром
+Efficienza RF	КПД по ВЧ
+Riduzione digitale del rumore	Цифровое шумоподавление
+Attenuatore 12 dB	Аттенюатор 12 дБ
+Filtro stretto	Узкий фильтр
+Preamplificatore (PA0)	Предусилитель (PA0)
+FILTRI	ФИЛЬТРЫ
+Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)	Ширина фильтра (SH0, индекс 00-21: ширина в Гц зависит от вида излучения)
+IF shift (IS0) in Hz · doppio clic = 0	IF shift (IS0) в Гц · двойной щелчок = 0
+NB LIV	NB УР.
+Livello noise blanker (NL0)	Уровень noise blanker (NL0)
+DNR LIV	DNR УР.
+Livello DNR (RL0)	Уровень DNR (RL0)
+Frequenza notch manuale (BP01) × 10 Hz	Частота ручного notch (BP01) × 10 Гц
+Frequenza contour (CO01) in Hz	Частота contour (CO01) в Гц
+Notch manuale (BP00)	Ручной notch (BP00)
+Notch automatico (BC0)	Автоматический notch (BC0)
+Shift a 0 Hz (IS0+0000)	Shift на 0 Гц (IS0+0000)
+Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Двойной щелчок по SHIFT = 0. Ширина — индекс меню SH0: значение в Гц зависит от режима (SSB, CW, DATA).
+Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Мощность (PC): HF/50 МГц 5-100 Вт, 144/430 МГц 5-50 Вт
+MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). Для DT GAIN нет документированной команды CAT: см. LOG / TEST → Снимок
+Livello processore (PL)	Уровень процессора (PL)
+Livello monitor (ML1)	Уровень самоконтроля (ML1)
+Guadagno VOX (VG)	Усиление VOX (VG)
+Ritardo VOX (VD) in ms	Задержка VOX (VD) в мс
+Processore di parola (PR0)	Речевой процессор (PR0)
+Equalizzatore parametrico microfono (PR1)	Параметрический эквалайзер микрофона (PR1)
+MESSAGGI VOCALI	ГОЛОС. СООБЩЕНИЯ
+Riproduce le memorie del voice keyer (PB01–PB05). Le memorie CW non sono ancora gestite.	Воспроизводит память voice keyer (PB01–PB05). Память CW пока не поддерживается.
+Velocità keyer (KS) in WPM	Скорость ключа (KS) в WPM
+Keyer elettronico (KR)	Электронный ключ (KR)
+Allinea il segnale CW al pitch (ZI;)	Подстраивает сигнал CW к тону (pitch) (ZI;)
+Clarifier in ricezione (RT)	Расстройка при приёме (RT)
+Clarifier in trasmissione (XT)	Расстройка при передаче (XT)
+−10 Hz (RD) · Shift = −100 Hz	−10 Гц (RD) · Shift = −100 Гц
++10 Hz (RU) · Shift = +100 Hz	+10 Гц (RU) · Shift = +100 Гц
+Azzera il clarifier (RC;)	Сбрасывает расстройку (RC;)
+MEMORIE	ПАМЯТЬ
+VFO / memoria (VM;)	VFO / память (VM;)
+Salva nel Quick Memory Bank (QI;)	Сохраняет в Quick Memory Bank (QI;)
+Richiama il Quick Memory Bank (QR;)	Вызывает Quick Memory Bank (QR;)
+TX1; / TX0; — il PTT viene sempre rilasciato alla chiusura	TX1; / TX0; — при закрытии PTT всегда отпускается
+Trasmissione manuale (MX)	Ручная передача (MX)
+Accordatore interno acceso/spento (AC001/AC000)	Встроенный тюнер вкл./выкл. (AC001/AC000)
+Avvia la sintonia dell'accordatore (AC002;)	Запускает настройку тюнера (AC002;)
+SWR ALTO	ВЫСОКИЙ КСВ
+Premi Connetti (porta e velocità in ⚙ Impostazioni).	Нажмите «Подключить» (порт и скорость — ⚙ Настройки).
+FT-991A CTRL — Menu EX001–153 (sola lettura)	FT-991A CTRL — Меню EX001–153 (только чтение)
+Leggi tutti	Прочитать все
+Legge EX001–EX153 (solo comandi di lettura EXnnn;) attraverso la coda CAT	Читает EX001–EX153 (только команды чтения EXnnn;) через очередь CAT
+Interrompi	Прервать
+Filtro	Фильтр
+Numero, nome o valore (es. 033, CAT, DATA, MIC)	Номер, имя или значение (напр. 033, CAT, DATA, MIC)
+Solo cambiate	Только изменённые
+Mostra solo le voci diverse dalla lettura precedente	Показывает только пункты, отличающиеся от предыдущего чтения
+Salva…	Сохранить…
+Salva la tabella in un file di testo (TSV)	Сохраняет таблицу в текстовый файл (TSV)
+Copia la tabella visibile negli appunti (TSV, incollabile in Excel)	Копирует видимую таблицу в буфер обмена (TSV, можно вставить в Excel)
+Sola lettura: la finestra non scrive mai i menu. Le voci in giallo sono cambiate rispetto alla lettura precedente (studio DT GAIN: leggi, cambia DT GAIN sulla radio, rileggi).	Только чтение: это окно никогда не записывает меню. Жёлтые пункты изменились по сравнению с предыдущим чтением (изучение DT GAIN: прочитайте, измените DT GAIN на трансивере, прочитайте снова).
+Doppio clic su una riga: rilegge solo quella voce	Двойной щелчок по строке: перечитывает только этот пункт
+N.	№
+Voce	Пункт
+Valore	Значение
+Grezzo	Код
+Prima	Раньше
+Valori ammessi	Допустимые значения
+FT-991A CTRL — Impostazioni	FT-991A CTRL — Настройки
+Cambia subito in tutte le finestre, con OK	Меняется сразу во всех окнах после OK
+Lingua	Язык
+Radio	Трансивер
+RADIO	ТРАНСИВЕР
+Porta CAT	Порт CAT
+Enhanced COM Port del CP210x (non la Standard)	Enhanced COM Port преобразователя CP210x (не Standard)
+Aggiorna elenco porte	Обновить список портов
+Velocità	Скорость
+Deve coincidere con il menu 031 CAT RATE	Должна совпадать с меню 031 CAT RATE
+Deve essere coerente con il menu 033 CAT RTS della radio	Должен соответствовать меню 033 CAT RTS трансивера
+RTS off  (menu 033 = DISABLE)	RTS off  (меню 033 = DISABLE)
+RTS/CTS  (menu 033 = ENABLE)	RTS/CTS  (меню 033 = ENABLE)
+Lettura stato ogni	Опрос состояния каждые
+ms  (50–2000; 150 consigliato)	мс  (50–2000; рекомендуется 150)
+Connetti all'avvio	Подключаться при запуске
+Riconnetti da solo se la porta sparisce	Переподключаться самостоятельно при пропаже порта
+Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna	Отсоединён кабель USB или выключен трансивер: повтор каждые 3 с, пока порт не вернётся
+Log su file	Журнал в файл
+File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni	Ежедневные файлы в %AppData%\FT991A-CTRL\logs, хранятся 14 дней
+spento	выкл.
+eventi ed errori (consigliato)	события и ошибки (рекомендуется)
+tutto il traffico (prove con la radio)	весь обмен (проверки с трансивером)
+Errori dettagliati	Подробные ошибки
+File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore\ncontesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.\nLo stesso errore ripetuto entro 60 s viene solo contato.	Отдельный файл errori-aaaammgg.log (30 дней), действует при любом выбранном уровне: для каждой ошибки\nконтекст (порт, трансивер, частота, режим), исключение со стеком и последние 40 кадров CAT.\nТа же ошибка в течение 60 с только подсчитывается.
+Apri cartella	Открыть папку
+Audio CW	Звук CW
+AUDIO PER IL DECODER CW	ЗВУК ДЛЯ ДЕКОДЕРА CW
+MME  (il più compatibile)	MME  (самый совместимый)
+WASAPI  (consigliato)	WASAPI  (рекомендуется)
+WDM-KS  (latenza minima, a volte capriccioso)	WDM-KS  (минимальная задержка, иногда капризен)
+Ingresso RX	Вход RX
+La scheda audio della radio si chiama «USB Audio CODEC»	Звуковая карта трансивера называется «USB Audio CODEC»
+Rileggi le schede audio	Перечитать звуковые карты
+Scheda della radio	Карта трансивера
+Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)	Выбирает звуковую карту на том же кабеле USB, что и порт CAT (ничего не передаёт)
+Prova	Проверка
+Prova 5 s	Проверка 5 с
+Apre la scheda per 5 secondi e mostra il livello	Открывает карту на 5 секунд и показывает уровень
+Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé.	Уровень звука USB регулируется на трансивере (меню 073 DATA OUT LEVEL). С MME или WASAPI ту же карту одновременно может использовать WSJT-X/JTDX; WDM-KS может занять её только для себя.
+Altri programmi	Другие программы
+SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)	СЕРВЕР RIGCTLD  (WSJT-X · JTDX · MSHV)
+Attivo sulla porta	Активен на порту
+accetta anche da altri PC della rete	принимать и другие компьютеры сети
+Di norma solo 127.0.0.1: i programmi digitali girano su questo PC	Обычно только 127.0.0.1: цифровые программы работают на этом компьютере
+Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma.	В цифровой программе: Radio = «Hamlib NET rigctl», сервер 127.0.0.1:4532, PTT = CAT, Split = Rig (или Fake It). Частоты, режим, PTT, split и уровни проходят через ту же очередь CAT этой программы.
+RIBALTAMENTO CAT SU COM VIRTUALI  (com0com)	ПЕРЕДАЧА CAT НА ВИРТУАЛЬНЫЕ COM-ПОРТЫ  (com0com)
+Porta (lato radio)	Порт (к трансиверу)
+PTT dalle linee del programma	PTT по линиям программы
+Ponte 1	Мост 1
+Ponte 2	Мост 2
+Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	В com0com создайте две пары (напр. COM11↔COM12 и COM13↔COM14). Здесь выберите один конец каждой пары (COM11, COM13); в другой программе выберите другой конец (COM12, COM14), как если бы это был FT-991A. Команды идут через единую очередь: настоящий порт остаётся только за этой программой. AI1 игнорируется.
+Strumenti ed efficienza	Приборы и КПД
+Strumento a lancetta nella finestra principale	Стрелочный прибор в главном окне
+S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	S при приёме; PO, КСВ или ALC при передаче (щёлкните по прибору для смены). Окно становится шире.
+EFFICIENZA DEL FINALE	КПД ВЫХОДНОГО КАСКАДА
+Avvisa sotto il 20%, solo da	Предупреждать ниже 20 %, только от
+A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	На малой мощности у линейного выходного каскада КПД по своей природе низкий: от 5 до 100 Вт
+W in su	Вт
+Corrente in ricezione	Ток при приёме
+0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = показание трансивера (RM7). Если вы измерили его амперметром, впишите сюда, напр. 1,8
+A  (0 = dalla radio)	А  (0 = с трансивера)
+Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	КПД = мощность ВЧ ÷ (V·I при передаче − 1,05 × V·I при приёме). Одна строка на передачу. Свыше 10 А ток оценочный (таблица Hamlib).
+Ultime 200 trasmissioni, la più recente a destra	Последние 200 передач, самая новая справа
+Banda	Диапазон
+Modo	Режим
+Finale W	Вых. Вт
+ROS	КСВ
+Efficienza	КПД
+Cancella storico…	Удалить историю…
+Apri il file	Открыть файл
+File di testo con «;»: si apre con Excel	Текстовый файл с «;»: открывается в Excel
+Annulla	Отмена
+È già aperta una sessione di FT991A-CTRL: mi chiudo.	FT991A-CTRL уже запущен: эта копия закроется.
+Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}	Непредвиденная ошибка: {0}\n\nПодробности сохранены в:\n{1}
+in attesa dell'audio…	ожидание звука…
+{0:0} s  bianco {1:0}%	{0:0} с  белый {1:0} %
+Carico il modello DeepCW…	Загрузка модели DeepCW…
+DeepCW non disponibile: {0}	DeepCW недоступен: {0}
+modello non trovato	модель не найдена
+{0:0} WPM  {1:0.0}:1  peso {2}{3:0}%  S/N {4:0} dB	{0:0} WPM  {1:0.0}:1  вес {2}{3:0} %  S/N {4:0} дБ
+Pitch {0} Hz · decoder {1:0} Hz	Pitch {0} Гц · декодер {1:0} Гц
+CAT scollegato	CAT отключён
+QSY: radio non collegata	QSY: трансивер не подключён
+QSY con un clic solo in CW o CW-R	QSY щелчком только в CW или CW-R
+QSY {0} (segnale a {1:0} Hz)	QSY {0} (сигнал на {1:0} Гц)
+Efficienza RF {0:0}%	КПД по ВЧ {0:0} %
+Il finale rende meno del {0:0}% con {1:0} W in uscita (di solito sta fra il 30 e il 67%).\n\nControlla ROS e antenna, tensione di alimentazione, banda e accordatore. Se si ripete con un carico fittizio, fai controllare il finale.	КПД выходного каскада ниже {0:0} % при {1:0} Вт на выходе (обычно он от 30 до 67 %).\n\nПроверьте КСВ и антенну, напряжение питания, диапазон и тюнер. Если это повторяется на эквиваленте нагрузки, отдайте выходной каскад на проверку.
+CAT non connesso.	CAT не подключён.
+{0}/{1} · corrette {2} · malformate {3} · timeout {4} · rifiutate {5} · media {6:0.0} ms · max {7:0} ms	{0}/{1} · верных {2} · искажённых {3} · тайм-аутов {4} · отклонённых {5} · среднее {6:0.0} мс · макс. {7:0} мс
+{0}  — interrotto: CAT disconnesso	{0}  — прервано: CAT отключён
+Inviare alla radio il comando di impostazione\n\n{0}\n\n?	Отправить трансиверу эту команду установки?\n\n{0}\n\n
+Conferma	Подтверждение
+inviato	отправлено
+Lettura {0}/{1}…	Чтение {0}/{1}…
+Istantanea A: {0} valori. Ora cambia DT GAIN sulla radio e premi «Istantanea B».	Снимок A: значений {0}. Теперь измените DT GAIN на трансивере и нажмите «Снимок B».
+Interrotto: CAT disconnesso.	Прервано: CAT отключён.
+Nessuna differenza: il valore modificato non è leggibile con EX001-153 né con i livelli interrogati.	Различий нет: изменённое значение не читается ни через EX001-153, ни через запрошенные уровни.
+Nessuna differenza trovata.	Различий не найдено.
+Differenze trovate: vedi il log.	Найдены различия: см. журнал.
+Confronto istantanee A → B	Сравнение снимков A → B
+Log su file non disponibile: {0}	Журнал в файл недоступен: {0}
+Log degli errori non disponibile: {0}	Журнал ошибок недоступен: {0}
+Storico dell'efficienza non scritto: {0}	История КПД не записана: {0}
+Radio non trovata all'avvio	Трансивер не найден при запуске
+nessuna porta: apri ⚙ Impostazioni	нет порта: откройте ⚙ Настройки
+ponte {0}	мост {0}
+rigctld non avviato sulla porta {0}: {1} (porta già usata?)	rigctld не запущен на порту {0}: {1} (порт уже занят?)
+Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)	Мост {0} не запущен: {1} (пара com0com существует? порт свободен?)
+Riconnessione annullata.	Переподключение отменено.
+Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.	Нет порта CAT: выберите Enhanced COM Port в ⚙ Настройки.
+Impossibile aprire {0}: {1}  (porta occupata da un altro programma?)	Не удаётся открыть {0}: {1}  (порт занят другой программой?)
+Radio collegata su {0} · risposta {1}	Трансивер подключён к {0} · ответ {1}
+La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, handshake coerente con il menu 033, nessun altro programma sulla porta.	Трансивер не отвечает на ID;  → проверьте: Enhanced COM Port, скорость = меню 031, handshake соответствует меню 033, порт не занят другой программой.
+Errore iniziale CAT: {0}	Начальная ошибка CAT: {0}
+{0}: riprovo ogni 3 s (premi Stop per annullare).	{0}: повтор каждые 3 с (для отмены нажмите Stop).
+In attesa di {0} (radio spenta o cavo staccato?) · tentativo {1}	Ожидание {0} (трансивер выключен или кабель отсоединён?) · попытка {1}
+una porta	порта
+Riconnessione a {0} · tentativo {1}…	Переподключение к {0} · попытка {1}…
+Disconnetti	Отключить
+CAT disconnesso.	CAT отключён.
+Collegamento perso	Связь потеряна
+RM6 grezzo {0}	Необработанное RM6 {0}
+La radio non risponde su {0} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s	Трансивер не отвечает на {0} (выключен? скорость или меню 033 CAT RTS?): повтор каждые 2 с
+Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Цикл {0:0} мс · тайм-ауты {1} · ошибки {2}  (подробности в LOG / TEST)
+Errore: {0}	Ошибка: {0}
+Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Постоянная времени АРУ {0} (меню {1:D3}): от 20 до 4000 мс. Сохраняется в трансивере.
+Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Постоянная времени: действует при AGC FAST, MID или SLOW (при AGC OFF её нет)
+Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	Мощность ВЧ, делённая на мощность, потребляемую только выходным каскадом:\nV·I при передаче минус 1,05 × V·I при приёме.\nЗелёный выше 55 %, жёлтый 45–55 %, красный ниже 45 %. Щелчок: история.
+{0}\nRicezione: {1:0.0} W	{0}\nПриём: {1:0.0} Вт
+{0} · finale: {1:0} W	{0} · выходной каскад: {1:0} Вт
+Frequenza fuori gamma: {0} Hz	Частота вне диапазона: {0} Гц
+Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5	Неверная частота: пишите в кГц, напр. 7074 или 144300.5
+Riconnessione automatica disattivata.	Автоматическое переподключение выключено.
+QSY dalla finestra CW: {0}	QSY из окна CW: {0}
+Radio non collegata.	Трансивер не подключён.
+Lettura EX{0}… ({1}/153)	Чтение EX{0}… ({1}/153)
+Letti {0}/153 · senza risposta {1} · cambiati {2} rispetto alla lettura precedente · {3:HH:mm:ss}	Прочитано {0}/153 · без ответа {1} · изменилось {2} по сравнению с предыдущим чтением · {3:HH:mm:ss}
+Lettura interrotta ({0} letti).	Чтение прервано (прочитано {0}).
+Lettura interrotta: {0}	Чтение прервано: {0}
+{0} (prima {1})	{0} (раньше {1})
+Tabella copiata negli appunti.	Таблица скопирована в буфер обмена.
+Testo separato da tabulazioni	Текст с разделением табуляцией
+Tutti i file	Все файлы
+Salvato in {0}	Сохранено в {0}
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	Приём: S-метр · Передача: щёлкните, чтобы выбрать PO, КСВ или ALC
+Disconnetti la radio per cambiare porta, velocità o handshake	Чтобы изменить порт, скорость или handshake, отключите трансивер
+Lettura stato: da 50 a 2000 ms	Опрос состояния: от 50 до 2000 мс
+Porta rigctld: da 1024 a 65535	Порт rigctld: от 1024 до 65535
+Avviso di efficienza: da 5 a 100 W	Предупреждение о КПД: от 5 до 100 Вт
+Corrente in ricezione: da 0 a 5 A	Ток при приёме: от 0 до 5 А
+Scegli la porta del ponte attivo	Выберите порт активного моста
+I due ponti devono usare porte diverse	Два моста должны использовать разные порты
+Un ponte non può usare la porta della radio	Мост не может использовать порт трансивера
+Nessuna trasmissione misurata finora.	Пока не измерено ни одной передачи.
+{0} trasmissioni · media {1:0}%{2} · minima {3:0}%	Передач: {0} · среднее {1:0} %{2} · минимум {3:0} %
+ · ultimi 30 giorni {0:0}%	 · последние 30 дней {0:0} %
+Storico non leggibile: {0}	Не удаётся прочитать историю: {0}
+Cancellare tutto lo storico dell'efficienza? Non si può recuperare.	Удалить всю историю КПД? Восстановить её нельзя.
+nessuna scheda di registrazione con {0}	нет устройства записи с {0}
+PortAudio non disponibile: {0}	PortAudio недоступен: {0}
+Scegli la porta della radio per riconoscere la sua scheda audio	Выберите порт трансивера, чтобы опознать его звуковую карту
+Nessuna scheda di registrazione riconosciuta sullo stesso cavo USB di {0}	На том же кабеле USB, что и {0}, устройств записи не опознано
+Più schede sullo stesso cavo USB di {0}: {1}	Несколько карт на том же кабеле USB, что и {0}: {1}
+✓ È la scheda della radio su {0}	✓ Это звуковая карта трансивера на {0}
+⚠ La scheda della radio su {0} è «{1}», non quella scelta	⚠ Звуковая карта трансивера на {0} — «{1}», а не выбранная
+audio in uso dalla finestra CW: elenco non riletto	звук занят окном CW: список не обновлён
+scegli una scheda	выберите карту
+Ferma	Остановить
+nessun audio	нет звука
+ · SATURA: abbassa DATA OUT LEVEL	 · ПЕРЕГРУЗКА: уменьшите DATA OUT LEVEL
+ · molto basso	 · очень тихо
+nessuno (solo PTT via CAT)	нет (только PTT через CAT)
+RTS del programma	RTS программы
+DTR del programma	DTR программы
+nessuna risposta	нет ответа
+CAT già connesso.	CAT уже подключён.
+Comando CAT vuoto.	Пустая команда CAT.
+Inviare un solo comando CAT per volta.	Отправляйте по одной команде CAT за раз.
+Il comando CAT deve contenere solo caratteri ASCII stampabili.	Команда CAT должна содержать только печатные символы ASCII.
+Lettura seriale interrotta: {0}	Последовательное чтение прервано: {0}
+RX byte non validi: {0}  (baud rate diverso dal menu 031?)	Неверные байты RX: {0}  (скорость отличается от меню 031?)
+?;  (comando precedente rifiutato dalla radio)	?;  (предыдущая команда отклонена трансивером)
+?;  (la radio ha rifiutato {0})	?;  (трансивер отклонил {0})
+{0}  (non richiesto, scartato)	{0}  (не запрошено, отброшено)
+{0}  (inatteso per {1}, scartato)	{0}  (неожиданно для {1}, отброшено)
+Scrittura di {0} bloccata: con handshake RTS/CTS la radio non dà il consenso (menu 033?).	Запись {0} заблокирована: при handshake RTS/CTS трансивер не даёт разрешения (меню 033?).
+Scrittura seriale fallita: {0}	Сбой последовательной записи: {0}
+La radio ha rifiutato {0}	Трансивер отклонил {0}
+Timeout: nessuna risposta a {0} entro {1} ms	Тайм-аут: нет ответа на {0} за {1} мс
+Nessuna risposta a {0}	Нет ответа на {0}
+Errore interno CAT: {0}	Внутренняя ошибка CAT: {0}
+Risposta non valida a {0}: {1}	Неверный ответ на {0}: {1}
+Porta aperta: {0}	Порт открыт: {0}
+{0} · nessun handshake, RTS basso	{0} · без handshake, RTS низкий
+Porta chiusa.	Порт закрыт.
+Ponte CAT attivo su {0} · PTT da {1}	Мост CAT активен на {0} · PTT от {1}
+Ponte CAT attivo su {0}	Мост CAT активен на {0}
+Ponte CAT su {0} fermato	Мост CAT на {0} остановлен
+Ponte {0}: lettura interrotta ({1})	Мост {0}: чтение прервано ({1})
+Ponte {0}: scrittura fallita ({1})	Мост {0}: сбой записи ({1})
+Ponte {0}: PTT {1} da {2}	Мост {0}: PTT {1} от {2}
+Ponte {0}: {1} → {2}	Мост {0}: {1} → {2}
+Server rigctld attivo su {0}	Сервер rigctld активен на {0}
+Server rigctld fermato	Сервер rigctld остановлен
+rigctld: collegato {0}	rigctld: подключён {0}
+rigctld: scollegato	rigctld: отключён
+rigctld: comando non gestito «{0}»	rigctld: неподдерживаемая команда «{0}»
+rigctld: «{0}» → errore {1}: {2}	rigctld: «{0}» → ошибка {1}: {2}
+CONFRONTO ISTANTANEE:\n{0}	СРАВНЕНИЕ СНИМКОВ:\n{0}
+Audio non collegato	Звук не подключён
+Audio fermo	Звук остановлен
+Scegli la scheda audio nelle Impostazioni	Выберите звуковую карту в Настройках
+«{0}» ({1}) non trovata: riprovo ogni 3 s	«{0}» ({1}) не найдена: повтор каждые 3 с
+Il dispositivo «{0}» ({1}) non si apre: {2}. Prova un altro driver.	Устройство «{0}» ({1}) не открывается: {2}. Попробуйте другой драйвер.
+Nessun audio da «{0}» da 2 s	Нет звука от «{0}» уже 2 с
+{0} (riprovo ogni 3 s)	{0} (повтор каждые 3 с)
+{0}: riprovo ogni 3 s	{0}: повтор каждые 3 с
+Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Звук ПЕРЕГРУЖЕН: уменьшите меню 073 DATA OUT LEVEL
+Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Звука нет (одни нули): не та карта или микрофон заблокирован настройками конфиденциальности Windows
+Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Звук очень тихий (ниже −50 dBFS): увеличьте меню 073 DATA OUT LEVEL или проверьте карту
