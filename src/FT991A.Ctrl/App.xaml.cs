@@ -12,12 +12,13 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
+        Lang.Load(Lang.Resolve(AppSettings.Load().Language));
         _instance = new Mutex(initiallyOwned: true, MutexName, out var first);
         if (!first)
         {
             _instance.Dispose();
             _instance = null;
-            MessageBox.Show("È già aperta una sessione di FT991A-CTRL: mi chiudo.", "FT991A-CTRL",
+            MessageBox.Show(Ui.Show(Lang.M("È già aperta una sessione di FT991A-CTRL: mi chiudo.")), "FT991A-CTRL",
                 MessageBoxButton.OK, MessageBoxImage.Information);
             Shutdown(1);
             return;
@@ -34,7 +35,7 @@ public partial class App : Application
     private void OnUnhandled(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
         var path = FileLog.Crash(e.Exception);
-        MessageBox.Show($"Errore imprevisto: {e.Exception.Message}\n\nDettagli salvati in:\n{path}", "FT991A-CTRL",
+        MessageBox.Show(Ui.Show(Lang.M("Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}", e.Exception, path)), "FT991A-CTRL",
             MessageBoxButton.OK, MessageBoxImage.Error);
         e.Handled = true;
     }

@@ -31,6 +31,7 @@ public partial class MainWindow : Window
     private long? _shownVfoB;
     private bool _updating;
     private bool _noReply;     // il poller dice che la radio non risponde
+    private bool _statusIsError;   // la riga di stato mostra un errore: non va coperta dai messaggi ordinari
     private bool _closeReady;
     private bool _closing;
 
@@ -58,6 +59,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        Ui.Attach(this, Needle.InvalidateVisual);
         _rig = new Ft991Rig(_cat);
 
         _setTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(120) };
@@ -98,7 +100,7 @@ public partial class MainWindow : Window
                                 $"{(_settings.RtsCts ? "RTS/CTS" : "RTS off")} · poll {_settings.PollMs} ms · " +
                                 $"{Environment.OSVersion.VersionString}");
         }
-        catch (Exception ex) { ShowStatus("Log su file non disponibile: " + ex.Message, true); }
+        catch (Exception ex) { ShowStatus(Lang.M("Log su file non disponibile: {0}", ex), true); }
 
         // Log verboso dei soli errori: contesto, eccezione con stack e ultimi frame CAT per ogni errore.
         try
@@ -115,12 +117,12 @@ public partial class MainWindow : Window
             };
             _traffic.Added += t => { if (t.Kind == CatTrafficKind.Error) FileLog.Error("CAT", t.Text); };
         }
-        catch (Exception ex) { ShowStatus("Log degli errori non disponibile: " + ex.Message, true); }
+        catch (Exception ex) { ShowStatus(Lang.M("Log degli errori non disponibile: {0}", ex), true); }
 
         _efficiency.Completed += r =>
         {
             try { _efficiencyLog.Append(r); }
-            catch (Exception ex) { ShowStatus("Storico dell'efficienza non scritto: " + ex.Message, true, ex); }
+            catch (Exception ex) { ShowStatus(Lang.M("Storico dell'efficienza non scritto: {0}", ex), true, ex); }
         };
         _efficiency.Low += ShowEfficiencyAlert;
         Needle.TxScaleChanged += v => { _settings.NeedleTx = v; Needle.Update(_state); };
@@ -134,7 +136,7 @@ public partial class MainWindow : Window
             if (_settings.AutoConnect && _settings.Port is not null)
             {
                 _wantConnected = true;
-                if (!await ConnectAsync(automatic: true)) StartReconnect("Radio non trovata all'avvio");
+                if (!await ConnectAsync(automatic: true)) StartReconnect(Lang.M("Radio non trovata all'avvio"));
             }
         };
     }
@@ -162,17 +164,18 @@ public partial class MainWindow : Window
     }
 
     private void UpdatePortInfo() =>
-        PortInfo.Text = _settings.Port is null
-            ? "nessuna porta: apri ⚙ Impostazioni"
-            : $"{_settings.Port} · {_settings.Baud} · {(_settings.RtsCts ? "RTS/CTS" : "RTS off")}";
+        Ui.Set(PortInfo, _settings.Port is null
+            ? Lang.M("nessuna porta: apri ⚙ Impostazioni")
+            : Lang.M("{0} · {1} · {2}", _settings.Port, _settings.Baud, _settings.RtsCts ? "RTS/CTS" : "RTS off"));
 
     private void UpdateServicesText()
     {
-        var parts = new List<string>();
+        var parts = Txt.Empty;
+        void Add(Txt t) => parts = parts == Txt.Empty ? t : Lang.M("{0}  ·  {1}", parts, t);
         if (_rigctl is { IsRunning: true } r)
-            parts.Add($"rigctld :{r.Port}{(r.ClientCount > 0 ? $" ({r.ClientCount})" : "")}");
-        foreach (var b in _bridges) parts.Add($"ponte {b.Name}");
-        ServicesText.Text = string.Join("  ·  ", parts);
+            Add(Lang.M("rigctld :{0}{1}", r.Port, r.ClientCount > 0 ? $" ({r.ClientCount})" : ""));
+        foreach (var b in _bridges) Add(Lang.M("ponte {0}", b.Name));
+        Ui.Set(ServicesText, parts);
     }
 
     // ------------------------------------------------------------------ servizi: rigctld e ponti com0com
@@ -192,7 +195,7 @@ public partial class MainWindow : Window
             };
             server.ClientsChanged += _ => Dispatcher.BeginInvoke(UpdateServicesText);
             try { server.Start(_settings.RigctlPort, _settings.RigctlRemote); _rigctl = server; }
-            catch (Exception ex) { ShowStatus($"rigctld non avviato sulla porta {_settings.RigctlPort}: {ex.Message} (porta già usata?)", true, ex); }
+            catch (Exception ex) { ShowStatus(Lang.M("rigctld non avviato sulla porta {0}: {1} (porta già usata?)", _settings.RigctlPort, ex), true, ex); }
         }
 
         foreach (var b in _settings.Bridges.Where(b => b.Enabled && !string.IsNullOrWhiteSpace(b.Port)))
@@ -207,7 +210,7 @@ public partial class MainWindow : Window
                     FileLog.Error("Ponte", m);
             };
             try { bridge.Start(); _bridges.Add(bridge); }
-            catch (Exception ex) { ShowStatus($"Ponte {b.Port} non avviato: {ex.Message} (coppia com0com esistente? porta libera?)", true, ex); }
+            catch (Exception ex) { ShowStatus(Lang.M("Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)", b.Port, ex), true, ex); }
         }
         UpdateServicesText();
     }
@@ -229,7 +232,7 @@ public partial class MainWindow : Window
             // «Stop» durante la riconnessione
             StopReconnect();
             _wantConnected = false;
-            ShowStatus("Riconnessione annullata.");
+            ShowStatus(Lang.M("Riconnessione annullata."));
             return;
         }
         if (_cat.IsConnected)
@@ -248,7 +251,7 @@ public partial class MainWindow : Window
     {
         if (_settings.Port is not string port)
         {
-            ShowStatus("Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.", true);
+            ShowStatus(Lang.M("Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni."), true);
             if (!automatic) OpenSettings_Click(this, new RoutedEventArgs());
             return false;
         }
@@ -256,7 +259,7 @@ public partial class MainWindow : Window
         try { _cat.Connect(port, _settings.Baud, _settings.RtsCts); }
         catch (Exception ex)
         {
-            if (!automatic) ShowStatus($"Impossibile aprire {port}: {ex.Message}  (porta occupata da un altro programma?)", true, ex);
+            if (!automatic) ShowStatus(Lang.M("Impossibile aprire {0}: {1}  (porta occupata da un altro programma?)", port, ex), true, ex);
             else
             {
                 FileLog.Shared?.Note($"Riconnessione: {port} non si apre ({ex.Message})");
@@ -270,16 +273,16 @@ public partial class MainWindow : Window
         {
             await _cat.SetAsync("AI0;");    // nessuna Auto-Information: lo stato viene letto dal poller
             var id = await _cat.QueryAsync("ID;", TimeSpan.FromMilliseconds(1000));
-            ShowStatus($"Radio collegata su {port} · risposta {id}");
+            ShowStatus(Lang.M("Radio collegata su {0} · risposta {1}", port, id));
         }
         catch (TimeoutException)
         {
-            ShowStatus("La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, " +
-                       "handshake coerente con il menu 033, nessun altro programma sulla porta.", true);
+            ShowStatus(Lang.M("La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, " +
+                       "handshake coerente con il menu 033, nessun altro programma sulla porta."), true);
         }
         catch (Exception ex)
         {
-            ShowStatus("Errore iniziale CAT: " + ex.Message, true, ex);
+            ShowStatus(Lang.M("Errore iniziale CAT: {0}", ex), true, ex);
         }
         finally
         {
@@ -293,20 +296,20 @@ public partial class MainWindow : Window
 
     // ------------------------------------------------------------------ riconnessione automatica
 
-    private void StartReconnect(string reason)
+    private void StartReconnect(Txt reason)
     {
         if (!_settings.AutoReconnect || !_wantConnected || _closing || _reconnectTimer.IsEnabled) return;
         _reconnectAttempts = 0;
-        FileLog.Shared?.Note($"{reason}: riconnessione automatica ogni 3 s");
-        ShowStatus($"{reason}: riprovo ogni 3 s (premi Stop per annullare).", true);
-        ConnectButton.Content = "Stop";
+        FileLog.Shared?.Note($"{reason.It}: riconnessione automatica ogni 3 s");
+        ShowStatus(Lang.M("{0}: riprovo ogni 3 s (premi Stop per annullare).", reason), true);
+        Ui.Set(ConnectButton, Lang.M("Stop"));
         _reconnectTimer.Start();
     }
 
     private void StopReconnect()
     {
         _reconnectTimer.Stop();
-        if (!_cat.IsConnected) ConnectButton.Content = "Connetti";
+        if (!_cat.IsConnected) Ui.Set(ConnectButton, Lang.M("Connetti"));
     }
 
     private async void ReconnectTimer_Tick(object? sender, EventArgs e)
@@ -319,12 +322,12 @@ public partial class MainWindow : Window
         var port = _settings.Port;
         if (port is null || !System.IO.Ports.SerialPort.GetPortNames().Contains(port, StringComparer.OrdinalIgnoreCase))
         {
-            ShowStatus($"In attesa di {port ?? "una porta"} (radio spenta o cavo staccato?) · tentativo {_reconnectAttempts}", true);
+            ShowStatus(Lang.M("In attesa di {0} (radio spenta o cavo staccato?) · tentativo {1}", port ?? (object)Lang.M("una porta"), _reconnectAttempts), true);
             _reconnectTimer.Start();
             return;
         }
 
-        ShowStatus($"Riconnessione a {port} · tentativo {_reconnectAttempts}…");
+        ShowStatus(Lang.M("Riconnessione a {0} · tentativo {1}…", port, _reconnectAttempts));
         if (await ConnectAsync(automatic: true))
         {
             FileLog.Shared?.Note($"Riconnesso a {port} dopo {_reconnectAttempts} tentativi");
@@ -360,8 +363,8 @@ public partial class MainWindow : Window
     private void OnConnectionChanged(bool connected)
     {
         RadioPanel.IsEnabled = connected;
-        ConnectButton.Content = connected ? "Disconnetti" : "Connetti";
-        CatStatus.Text = connected ? $"● CAT {_cat.PortName}" : "● DISCONNESSO";
+        Ui.Set(ConnectButton, connected ? Lang.M("Disconnetti") : Lang.M("Connetti"));
+        Ui.Set(CatStatus, connected ? Lang.M("● CAT {0}", _cat.PortName) : Lang.M("● DISCONNESSO"));
         CatStatus.Foreground = connected ? (Brush)FindResource("AccentBrush") : (Brush)FindResource("WarnBrush");
         if (!connected)
         {
@@ -377,8 +380,8 @@ public partial class MainWindow : Window
             SetAgcSlot(0, null);
             PttButton.ClearValue(BackgroundProperty);
             UpdateTitle();
-            if (!StatusText.Text.StartsWith("Errore", StringComparison.Ordinal)) ShowStatus("CAT disconnesso.");
-            StartReconnect("Collegamento perso");   // solo se non è stato l'utente a disconnettere
+            if (!_statusIsError) ShowStatus(Lang.M("CAT disconnesso."));
+            StartReconnect(Lang.M("Collegamento perso"));   // solo se non è stato l'utente a disconnettere
         }
     }
 
@@ -436,7 +439,7 @@ public partial class MainWindow : Window
             PoText.Text = s.Tx && s.PoRaw is not null ? $"{watts:0} W" : "—";
             SwrBar.Value = s.Tx ? s.SwrRaw ?? 0 : 0;
             SwrText.Text = s.Tx && s.SwrRaw is int swr ? Ft991.SwrLabel(swr) : "—";
-            SwrText.ToolTip = s.Tx && s.SwrRaw is int swrRaw ? $"RM6 grezzo {swrRaw}" : null;
+            if (s.Tx && s.SwrRaw is int swrRaw) Ui.Tip(SwrText, Lang.M("RM6 grezzo {0}", swrRaw)); else SwrText.ToolTip = null;
             AlcBar.Value = s.AlcRaw ?? 0;
             AlcText.Text = s.Tx && s.AlcRaw is int alc ? alc.ToString(CultureInfo.InvariantCulture) : "—";
             DcText.Text = Ft991.DcLabel(s.VddRaw, s.Tx ? s.IdRaw : null);
@@ -471,11 +474,12 @@ public partial class MainWindow : Window
             var problems = s.Timeouts + s.Errors;
             if (s.NoReply)
             {
-                StatusText.Text = $"La radio non risponde su {_settings.Port} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s";
+                Ui.Set(StatusText, Lang.M("La radio non risponde su {0} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s", _settings.Port));
+                _statusIsError = false;
                 StatusText.Foreground = (Brush)FindResource("WarnBrush");
             }
-            else if (problems > 0 && !StatusText.Text.StartsWith("Errore", StringComparison.Ordinal))
-                ShowStatus($"Ciclo {s.CycleMs:0} ms · timeout {s.Timeouts} · errori {s.Errors}  (dettagli in LOG / TEST)");
+            else if (problems > 0 && !_statusIsError)
+                ShowStatus(Lang.M("Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)", s.CycleMs, s.Timeouts, s.Errors));
         }
         finally
         {
@@ -507,13 +511,15 @@ public partial class MainWindow : Window
         return string.Join(" · ", parts);
     }
 
-    private void ShowStatus(string text, bool error = false, Exception? ex = null)
+    /// <summary>Riga di stato nella lingua scelta; nei log su file il testo resta in italiano.</summary>
+    private void ShowStatus(Txt text, bool error = false, Exception? ex = null)
     {
-        StatusText.Text = error ? "Errore: " + text : text;
+        _statusIsError = error;
+        Ui.Set(StatusText, error ? Lang.M("Errore: {0}", text) : text);
         if (error)
         {
-            FileLog.Shared?.Note("Errore: " + text);
-            FileLog.Error("Programma", text, ex);
+            FileLog.Shared?.Note("Errore: " + text.It);
+            FileLog.Error("Programma", text.It, ex);
         }
         StatusText.Foreground = error ? (Brush)FindResource("WarnBrush") : (Brush)FindResource("DimBrush");
     }
@@ -524,7 +530,7 @@ public partial class MainWindow : Window
     {
         if (!_cat.IsConnected) return;
         try { await _cat.SetAsync(command); }
-        catch (Exception ex) { ShowStatus(ex.Message, true, ex); }
+        catch (Exception ex) { ShowStatus(Lang.E(ex), true, ex); }
     }
 
     /// <summary>Raggruppa le impostazioni rapide (slider, rotella) e invia solo l'ultimo valore.</summary>
@@ -604,9 +610,9 @@ public partial class MainWindow : Window
         _agcSlot = known ? slot : 0;
         AgcTimeSlider.IsEnabled = known;
         AgcTimeLabel.Text = known ? slot switch { 1 => "FAST", 2 => "MID", _ => "SLOW" } : "t";
-        AgcTimeSlider.ToolTip = known
-            ? $"Tempo di intervento dell'AGC {AgcTimeLabel.Text} (menu {slot:D3}): da 20 a 4000 ms. Resta memorizzato nella radio."
-            : "Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)";
+        Ui.Tip(AgcTimeSlider, known
+            ? Lang.M("Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.", AgcTimeLabel.Text, slot)
+            : Lang.M("Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)"));
         var was = _updating;
         _updating = true;
         if (known) AgcTimeSlider.Value = Math.Clamp(ms!.Value, Ft991.AgcDelayMin, Ft991.AgcDelayMax);
@@ -649,11 +655,11 @@ public partial class MainWindow : Window
             EffText.Foreground = (Brush)FindResource("DimBrush");
             EffText.Opacity = 1;
         }
-        var lines = "Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\n" +
-                    "Verde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.";
-        if (_efficiency.RxWatts is double rx) lines += $"\nRicezione: {rx:0.0} W";
-        if (_efficiency.FinalWatts is double f) lines += $" · finale: {f:0} W";
-        EffText.ToolTip = lines;
+        var lines = Lang.M("Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\n" +
+                    "Verde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.");
+        if (_efficiency.RxWatts is double rx) lines = Lang.M("{0}\nRicezione: {1:0.0} W", lines, rx);
+        if (_efficiency.FinalWatts is double f) lines = Lang.M("{0} · finale: {1:0} W", lines, f);
+        Ui.Tip(EffText, lines);
     }
 
     private void ShowEfficiencyAlert(double percent, double watts)
@@ -724,7 +730,7 @@ public partial class MainWindow : Window
 
     private void SetVfo(char vfo, long hz, bool immediate)
     {
-        if (!Ft991.IsValidFrequency(hz)) { ShowStatus($"Frequenza fuori gamma: {hz} Hz", true); return; }
+        if (!Ft991.IsValidFrequency(hz)) { ShowStatus(Lang.M("Frequenza fuori gamma: {0} Hz", hz), true); return; }
         var key = "F" + vfo;
         if (vfo == 'A') { _shownVfoA = hz; VfoAText.Text = Ft991.FormatHz(hz); }
         else { _shownVfoB = hz; VfoBText.Text = Ft991.FormatHz(hz); }
@@ -762,7 +768,7 @@ public partial class MainWindow : Window
             SetVfo(vfo, (long)Math.Round(khz * 1000m), immediate: true);
             FreqEntry.Clear();
         }
-        else ShowStatus("Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5", true);
+        else ShowStatus(Lang.M("Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5"), true);
     }
 
     // ------------------------------------------------------------------ finestre
@@ -782,7 +788,7 @@ public partial class MainWindow : Window
         if (w.ShowDialog() != true) return;
         if (FileLog.Shared is { } log) log.Level = _settings.FileLog;
         if (FileLog.Errors is { } errors) errors.Enabled = _settings.ErrorLog;
-        if (!_settings.AutoReconnect && _reconnectTimer.IsEnabled) { StopReconnect(); ShowStatus("Riconnessione automatica disattivata."); }
+        if (!_settings.AutoReconnect && _reconnectTimer.IsEnabled) { StopReconnect(); ShowStatus(Lang.M("Riconnessione automatica disattivata.")); }
         ApplyInstrumentSettings();
         UpdatePortInfo();
         await RestartServicesAsync();
@@ -808,7 +814,7 @@ public partial class MainWindow : Window
     {
         if (!_cat.IsConnected) return false;
         try { await _cat.SetAsync(Ft991.SetFrequency('A', hz)); return true; }
-        catch (Exception ex) { ShowStatus("QSY dalla finestra CW: " + ex.Message, true, ex); return false; }
+        catch (Exception ex) { ShowStatus(Lang.M("QSY dalla finestra CW: {0}", ex), true, ex); return false; }
     }
 
     private void OpenMenu_Click(object sender, RoutedEventArgs e)

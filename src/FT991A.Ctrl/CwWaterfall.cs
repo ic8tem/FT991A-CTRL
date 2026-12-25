@@ -158,7 +158,7 @@ public sealed class CwWaterfall : FrameworkElement
         ctx.DrawRectangle(LabelBack, null, new Rect(0, h, w, LabelH));
         if (_count == 0)
         {
-            var wait = Text("in attesa dell'audio…", 12, Muted, Mono, dpi);
+            var wait = Text(Ui.Show(Lang.M("in attesa dell'audio…")), 12, Muted, Mono, dpi);
             ctx.DrawText(wait, new Point((w - wait.Width) / 2, (h - wait.Height) / 2));
             return;
         }
@@ -228,7 +228,7 @@ public sealed class CwWaterfall : FrameworkElement
         _pending.RemoveAll(p => p.t <= lastFinal);
         Letters(_pending, Grey);
 
-        var info = Text($"{Seconds:0} s  bianco {White:0}%", 9, Muted, Mono, dpi);
+        var info = Text(Ui.Show(Lang.M("{0:0} s  bianco {1:0}%", Seconds, White)), 9, Muted, Mono, dpi);
         ctx.DrawText(info, new Point(w - info.Width - 3, 2));
     }
 

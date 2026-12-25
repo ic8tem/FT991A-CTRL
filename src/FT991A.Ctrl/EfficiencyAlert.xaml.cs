@@ -12,10 +12,11 @@ public partial class EfficiencyAlert : Window
     public EfficiencyAlert(double percent, double watts)
     {
         InitializeComponent();
-        Head.Text = $"Efficienza RF {percent:0}%";
-        Body.Text = $"Il finale rende meno del {EfficiencyMeter.AlarmPercent:0}% con {watts:0} W in uscita (di solito sta fra il 30 e il 67%).\n\n" +
+        Ui.Attach(this);
+        Ui.Set(Head, Lang.M("Efficienza RF {0:0}%", percent));
+        Ui.Set(Body, Lang.M("Il finale rende meno del {0:0}% con {1:0} W in uscita (di solito sta fra il 30 e il 67%).\n\n" +
                     "Controlla ROS e antenna, tensione di alimentazione, banda e accordatore. " +
-                    "Se si ripete con un carico fittizio, fai controllare il finale.";
+                    "Se si ripete con un carico fittizio, fai controllare il finale.", EfficiencyMeter.AlarmPercent, watts));
     }
 
     private void History_Click(object sender, RoutedEventArgs e) { HistoryRequested = true; Close(); }

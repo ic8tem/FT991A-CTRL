@@ -1,0 +1,340 @@
+# FT991A-CTRL - sl - chiave italiana<TAB>traduzione
+Decoder	Dekoder
+DeepCW: rete neurale, più precisa, circa 2 s di ritardo. Classico: immediato.	DeepCW: nevronska mreža, natančnejša, približno 2 s zakasnitve. Klasični: takoj.
+Classico	Klasični
+Aggancio	Sledenje
+Il decoder segue il segnale più vicino al pitch, entro ±100 Hz, senza toccare la radio	Dekoder sledi signalu, ki je najbližji tonu (pitch), znotraj ±100 Hz, ne da bi spreminjal radio
+Velocità, rapporto linea/punto e peso misurati dal decoder classico	Hitrost, razmerje črta/pika in teža, izmerjeni s klasičnim dekoderjem
+Audio…	Zvok…
+Driver e scheda audio (Impostazioni)	Gonilnik in zvočna kartica (Nastavitve)
+✕ Pulisci	✕ Počisti
+Svuota testo e cascata (Ctrl+Canc)	Izprazni besedilo in slap (Ctrl+Del)
+Clic: QSY su quel segnale · rotella: secondi visibili · Ctrl+rotella: intensità · Maiusc+rotella: bianco	Klik: QSY na ta signal · kolesce: vidne sekunde · Ctrl+kolesce: intenzivnost · Shift+kolesce: belina
+Pitch CW della radio (comando KP) e frequenza su cui lavora il decoder	Ton CW (pitch) radia (ukaz KP) in frekvenca, na kateri dela dekoder
+Livello dell'audio in ingresso (dBFS)	Raven vhodnega zvoka (dBFS)
+FT-991A CTRL — Efficienza del finale bassa	FT-991A CTRL — Nizek izkoristek končne stopnje
+Non avvisare più fino alla prossima apertura del programma	Ne opozarjaj več do naslednjega zagona programa
+Storico…	Zgodovina…
+Chiudi	Zapri
+FT-991A CTRL — Log CAT e test	FT-991A CTRL — Dnevnik CAT in preizkusi
+Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori	Pošlje 1000 zaporednih branj FA; in prešteje pravilne odgovore, prekoračitve časa in napake
+Comando	Ukaz
+Esempio: IF;  EX031;  MG;	Primer: IF;  EX031;  MG;
+Leggi	Preberi
+Invia e attende la risposta con lo stesso prefisso	Pošlje in počaka na odgovor z isto predpono
+Imposta	Nastavi
+Invia senza attendere risposta (comandi di impostazione)	Pošlje, ne da bi čakal na odgovor (nastavitveni ukazi)
+Istantanea A	Posnetek A
+Legge (solo lettura) tutti i menu EX001-EX153 e i livelli principali	Prebere (samo branje) vse menije EX001-EX153 in glavne ravni
+Istantanea B e confronta	Posnetek B in primerjaj
+Studio DT GAIN: istantanea A → cambia DT GAIN sulla radio → istantanea B	Študija DT GAIN: posnetek A → spremeni DT GAIN na radiu → posnetek B
+Scorrimento automatico	Samodejno drsenje
+Nascondi traffico normale (solo errori e scarti)	Skrij običajni promet (samo napake in zavrženo)
+Copia	Kopiraj
+Pulisci	Počisti
+Connetti	Poveži
+Finestra CW decoder indipendente	Samostojno okno dekoderja CW
+Legge tutti i menu EX001–153 (sola lettura)	Prebere vse menije EX001–153 (samo branje)
+⚙ Impostazioni	⚙ Nastavitve
+Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	Vrata in hitrost CAT, strežnik rigctld, zrcaljenje na navidezna vrata COM
+● DISCONNESSO	● NI POVEZAVE
+Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Frekvenca v kHz (npr. 14074 ali 144300,5) + Enter = VFO A · Shift+Enter = VFO B
+Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Kolesce: 100 Hz · Shift+kolesce: 10 Hz · Ctrl+kolesce: 1 kHz
+In split la radio trasmette sul VFO B	V načinu split radio oddaja na VFO B
+Rotella: sintonia del VFO B	Kolesce: uglaševanje VFO B
+Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Poslušanje na VFO A, oddaja na VFO B (FT3; / FT2;)
+VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz in SPLIT
+VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz in SPLIT
+Copia VFO A in VFO B (AB;)	Kopira VFO A v VFO B (AB;)
+Copia VFO B in VFO A (BA;)	Kopira VFO B v VFO A (BA;)
+Scambia VFO A e B (SV;)	Zamenja VFO A in B (SV;)
+Potenza in uscita in watt (RM5 convertito con la tabella Hamlib), fondo scala 100 W	Izhodna moč v vatih (RM5, pretvorjen s tabelo Hamlib), polni odklon 100 W
+Barra: RM6 grezzo (0-255). Testo: ROS con la tabella Hamlib (FT-991, da verificare sul 991A); poco affidabile su VHF/UHF	Vrstica: surovi RM6 (0-255). Besedilo: SWR po tabeli Hamlib (FT-991, treba preveriti na 991A); na VHF/UHF malo zanesljivo
+Valore grezzo RM4 (0-255)	Surova vrednost RM4 (0-255)
+Tensione di alimentazione (RM8) e corrente assorbita in trasmissione (RM7), con le tabelle Hamlib del FT-991: da verificare con un voltmetro e un amperometro	Napajalna napetost (RM8) in tok pri oddaji (RM7) po tabelah Hamlib za FT-991: treba preveriti z voltmetrom in ampermetrom
+Efficienza RF	Izkoristek RF
+Riduzione digitale del rumore	Digitalno zmanjšanje šuma
+Attenuatore 12 dB	Slabilnik 12 dB
+Filtro stretto	Ozki filter
+Preamplificatore (PA0)	Predojačevalnik (PA0)
+FILTRI	FILTRI
+Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)	Širina filtra (SH0, indeks 00-21: širina v Hz je odvisna od načina)
+IF shift (IS0) in Hz · doppio clic = 0	IF shift (IS0) v Hz · dvojni klik = 0
+NB LIV	NB RAV
+Livello noise blanker (NL0)	Raven noise blankerja (NL0)
+DNR LIV	DNR RAV
+Livello DNR (RL0)	Raven DNR (RL0)
+Frequenza notch manuale (BP01) × 10 Hz	Frekvenca ročnega filtra notch (BP01) × 10 Hz
+Frequenza contour (CO01) in Hz	Frekvenca contour (CO01) v Hz
+Notch manuale (BP00)	Ročni notch (BP00)
+Notch automatico (BC0)	Samodejni notch (BC0)
+Shift a 0 Hz (IS0+0000)	Shift na 0 Hz (IS0+0000)
+Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Dvojni klik na SHIFT = 0. Širina je indeks menija SH0: vrednost v Hz je odvisna od načina (SSB, CW, DATA).
+Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Moč (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
+MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). DT GAIN nima dokumentiranega ukaza CAT: glej LOG / TEST → Posnetek
+Livello processore (PL)	Raven procesorja (PL)
+Livello monitor (ML1)	Raven monitorja (ML1)
+Guadagno VOX (VG)	Ojačenje VOX (VG)
+Ritardo VOX (VD) in ms	Zakasnitev VOX (VD) v ms
+Processore di parola (PR0)	Govorni procesor (PR0)
+Equalizzatore parametrico microfono (PR1)	Parametrični izenačevalnik mikrofona (PR1)
+MESSAGGI VOCALI	GOVORNA SPOROČILA
+Riproduce le memorie del voice keyer (PB01–PB05). Le memorie CW non sono ancora gestite.	Predvaja pomnilnike govornega keyerja (PB01–PB05). Pomnilniki CW še niso podprti.
+Velocità keyer (KS) in WPM	Hitrost keyerja (KS) v WPM
+Keyer elettronico (KR)	Elektronsko tipkalo (KR)
+Allinea il segnale CW al pitch (ZI;)	Poravna signal CW s tonom (pitch) (ZI;)
+Clarifier in ricezione (RT)	Clarifier pri sprejemu (RT)
+Clarifier in trasmissione (XT)	Clarifier pri oddaji (XT)
+−10 Hz (RD) · Shift = −100 Hz	−10 Hz (RD) · Shift = −100 Hz
++10 Hz (RU) · Shift = +100 Hz	+10 Hz (RU) · Shift = +100 Hz
+Azzera il clarifier (RC;)	Ponastavi clarifier na nič (RC;)
+MEMORIE	POMNILNIKI
+VFO / memoria (VM;)	VFO / pomnilnik (VM;)
+Salva nel Quick Memory Bank (QI;)	Shrani v Quick Memory Bank (QI;)
+Richiama il Quick Memory Bank (QR;)	Prikliče Quick Memory Bank (QR;)
+TX1; / TX0; — il PTT viene sempre rilasciato alla chiusura	TX1; / TX0; — PTT se ob izhodu vedno sprosti
+Trasmissione manuale (MX)	Ročna oddaja (MX)
+Accordatore interno acceso/spento (AC001/AC000)	Vklop/izklop vgrajenega antenskega uglaševalnika (AC001/AC000)
+Avvia la sintonia dell'accordatore (AC002;)	Zažene uglaševanje antene (AC002;)
+SWR ALTO	VISOK SWR
+Premi Connetti (porta e velocità in ⚙ Impostazioni).	Pritisni Poveži (vrata in hitrost v ⚙ Nastavitve).
+FT-991A CTRL — Menu EX001–153 (sola lettura)	FT-991A CTRL — Meniji EX001–153 (samo branje)
+Leggi tutti	Preberi vse
+Legge EX001–EX153 (solo comandi di lettura EXnnn;) attraverso la coda CAT	Prebere EX001–EX153 (samo bralni ukazi EXnnn;) prek čakalne vrste CAT
+Interrompi	Prekini
+Filtro	Filter
+Numero, nome o valore (es. 033, CAT, DATA, MIC)	Številka, ime ali vrednost (npr. 033, CAT, DATA, MIC)
+Solo cambiate	Samo spremenjene
+Mostra solo le voci diverse dalla lettura precedente	Prikaže samo postavke, ki se razlikujejo od prejšnjega branja
+Salva…	Shrani…
+Salva la tabella in un file di testo (TSV)	Shrani tabelo v besedilno datoteko (TSV)
+Copia la tabella visibile negli appunti (TSV, incollabile in Excel)	Kopira vidno tabelo v odložišče (TSV, prilepiš jo lahko v Excel)
+Sola lettura: la finestra non scrive mai i menu. Le voci in giallo sono cambiate rispetto alla lettura precedente (studio DT GAIN: leggi, cambia DT GAIN sulla radio, rileggi).	Samo branje: okno nikoli ne zapisuje menijev. Rumene postavke so se od prejšnjega branja spremenile (študija DT GAIN: preberi, spremeni DT GAIN na radiu, preberi znova).
+Doppio clic su una riga: rilegge solo quella voce	Dvojni klik na vrstico: znova prebere samo to postavko
+N.	Št.
+Voce	Postavka
+Valore	Vrednost
+Grezzo	Surovo
+Prima	Prej
+Valori ammessi	Dovoljene vrednosti
+FT-991A CTRL — Impostazioni	FT-991A CTRL — Nastavitve
+Cambia subito in tutte le finestre, con OK	Z OK se takoj spremeni v vseh oknih
+Lingua	Jezik
+Radio	Radio
+RADIO	RADIO
+Porta CAT	Vrata CAT
+Enhanced COM Port del CP210x (non la Standard)	Enhanced COM Port vmesnika CP210x (ne Standard)
+Aggiorna elenco porte	Osveži seznam vrat
+Velocità	Hitrost
+Deve coincidere con il menu 031 CAT RATE	Ujemati se mora z menijem 031 CAT RATE
+Deve essere coerente con il menu 033 CAT RTS della radio	Skladno mora biti z menijem 033 CAT RTS na radiu
+RTS off  (menu 033 = DISABLE)	RTS off  (meni 033 = DISABLE)
+RTS/CTS  (menu 033 = ENABLE)	RTS/CTS  (meni 033 = ENABLE)
+Lettura stato ogni	Branje stanja vsakih
+ms  (50–2000; 150 consigliato)	ms  (50–2000; priporočeno 150)
+Connetti all'avvio	Poveži ob zagonu
+Riconnetti da solo se la porta sparisce	Samodejno znova poveži, če vrata izginejo
+Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna	Kabel USB odklopljen ali radio izklopljen: poskuša vsake 3 s, dokler se vrata ne vrnejo
+Log su file	Dnevnik v datoteko
+File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni	Dnevne datoteke v %AppData%\FT991A-CTRL\logs, hranjene 14 dni
+spento	izklopljeno
+eventi ed errori (consigliato)	dogodki in napake (priporočeno)
+tutto il traffico (prove con la radio)	ves promet (preizkusi z radiem)
+Errori dettagliati	Podrobne napake
+File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore\ncontesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.\nLo stesso errore ripetuto entro 60 s viene solo contato.	Ločena datoteka errori-aaaammgg.log (30 dni), dejavna pri vsaki izbrani ravni: za vsako napako\nkontekst (vrata, radio, frekvenca, način), izjema s skladom in zadnjih 40 okvirjev CAT.\nIsta napaka, ponovljena v 60 s, se samo prešteje.
+Apri cartella	Odpri mapo
+Audio CW	Zvok CW
+AUDIO PER IL DECODER CW	ZVOK ZA DEKODER CW
+MME  (il più compatibile)	MME  (najbolj združljiv)
+WASAPI  (consigliato)	WASAPI  (priporočeno)
+WDM-KS  (latenza minima, a volte capriccioso)	WDM-KS  (najmanjša zakasnitev, včasih muhast)
+Ingresso RX	Vhod RX
+La scheda audio della radio si chiama «USB Audio CODEC»	Zvočna kartica radia se imenuje »USB Audio CODEC«
+Rileggi le schede audio	Znova preberi zvočne kartice
+Scheda della radio	Kartica radia
+Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)	Izbere zvočno kartico, priključeno na isti kabel USB kot vrata CAT (ničesar ne oddaja)
+Prova	Preizkus
+Prova 5 s	Preizkus 5 s
+Apre la scheda per 5 secondi e mostra il livello	Za 5 sekund odpre kartico in pokaže raven
+Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé.	Raven zvoka USB se nastavi na radiu (meni 073 DATA OUT LEVEL). Z MME ali WASAPI lahko isto kartico hkrati uporablja tudi WSJT-X/JTDX; WDM-KS jo lahko zadrži zase.
+Altri programmi	Drugi programi
+SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)	STREŽNIK RIGCTLD  (WSJT-X · JTDX · MSHV)
+Attivo sulla porta	Dejaven na vratih
+accetta anche da altri PC della rete	sprejmi tudi druge računalnike v omrežju
+Di norma solo 127.0.0.1: i programmi digitali girano su questo PC	Običajno samo 127.0.0.1: programi za digitalne načine tečejo na tem računalniku
+Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma.	V digitalnem programu: Radio = »Hamlib NET rigctl«, strežnik 127.0.0.1:4532, PTT = CAT, Split = Rig (ali Fake It). Frekvence, način, PTT, split in ravni gredo skozi isto čakalno vrsto CAT tega programa.
+RIBALTAMENTO CAT SU COM VIRTUALI  (com0com)	ZRCALJENJE CAT NA NAVIDEZNA VRATA COM  (com0com)
+Porta (lato radio)	Vrata (stran radia)
+PTT dalle linee del programma	PTT z linij programa
+Ponte 1	Most 1
+Ponte 2	Most 2
+Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	S com0com ustvari dva para (npr. COM11↔COM12 in COM13↔COM14). Tukaj izberi en konec vsakega para (COM11, COM13); v drugem programu izberi drugi konec (COM12, COM14), kot da bi bil FT-991A. Ukazi gredo skozi enotno čakalno vrsto: prava vrata ostanejo samo temu programu. AI1 se prezre.
+Strumenti ed efficienza	Merilniki in izkoristek
+Strumento a lancetta nella finestra principale	Merilnik s kazalcem v glavnem oknu
+S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	S pri sprejemu; PO, SWR ali ALC pri oddaji (za menjavo klikni merilnik). Okno se razširi.
+EFFICIENZA DEL FINALE	IZKORISTEK KONČNE STOPNJE
+Avvisa sotto il 20%, solo da	Opozori pod 20 %, samo od
+A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Pri majhni moči ima linearna končna stopnja po naravi slab izkoristek: od 5 do 100 W
+W in su	W navzgor
+Corrente in ricezione	Tok pri sprejemu
+0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = tok, prebran iz radia (RM7). Če si ga izmeril z ampermetrom, ga vpiši sem, npr. 1,8
+A  (0 = dalla radio)	A  (0 = iz radia)
+Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Izkoristek = moč RF ÷ (V·I pri oddaji − 1,05 × V·I pri sprejemu). Ena vrstica na oddajo. Nad 10 A je tok ocenjen (tabela Hamlib).
+Ultime 200 trasmissioni, la più recente a destra	Zadnjih 200 oddaj, najnovejša na desni
+Banda	Pas
+Modo	Način
+Finale W	Končna W
+ROS	SWR
+Efficienza	Izkoristek
+Cancella storico…	Izbriši zgodovino…
+Apri il file	Odpri datoteko
+File di testo con «;»: si apre con Excel	Besedilna datoteka z ločilom »;«: odpre se v Excelu
+Annulla	Prekliči
+È già aperta una sessione di FT991A-CTRL: mi chiudo.	FT991A-CTRL je že odprt: ta kopija se bo zaprla.
+Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}	Nepričakovana napaka: {0}\n\nPodrobnosti shranjene v:\n{1}
+in attesa dell'audio…	čakam na zvok…
+{0:0} s  bianco {1:0}%	{0:0} s  belina {1:0} %
+Carico il modello DeepCW…	Nalagam model DeepCW…
+DeepCW non disponibile: {0}	DeepCW ni na voljo: {0}
+modello non trovato	modela ni mogoče najti
+{0:0} WPM  {1:0.0}:1  peso {2}{3:0}%  S/N {4:0} dB	{0:0} WPM  {1:0.0}:1  teža {2}{3:0} %  S/N {4:0} dB
+Pitch {0} Hz · decoder {1:0} Hz	Pitch {0} Hz · dekoder {1:0} Hz
+CAT scollegato	CAT ni povezan
+QSY: radio non collegata	QSY: radio ni povezan
+QSY con un clic solo in CW o CW-R	QSY s klikom samo v CW ali CW-R
+QSY {0} (segnale a {1:0} Hz)	QSY {0} (signal na {1:0} Hz)
+Efficienza RF {0:0}%	Izkoristek RF {0:0} %
+Il finale rende meno del {0:0}% con {1:0} W in uscita (di solito sta fra il 30 e il 67%).\n\nControlla ROS e antenna, tensione di alimentazione, banda e accordatore. Se si ripete con un carico fittizio, fai controllare il finale.	Izkoristek končne stopnje je pod {0:0} % pri {1:0} W izhodne moči (običajno je med 30 in 67 %).\n\nPreveri SWR in anteno, napajalno napetost, pas in antenski uglaševalnik. Če se ponovi z umetnim bremenom, naj končno stopnjo pregleda serviser.
+CAT non connesso.	CAT ni povezan.
+{0}/{1} · corrette {2} · malformate {3} · timeout {4} · rifiutate {5} · media {6:0.0} ms · max {7:0} ms	{0}/{1} · pravilnih {2} · popačenih {3} · časovnih prekoračitev {4} · zavrnjenih {5} · povprečje {6:0.0} ms · največ {7:0} ms
+{0}  — interrotto: CAT disconnesso	{0}  — prekinjeno: CAT ni povezan
+Inviare alla radio il comando di impostazione\n\n{0}\n\n?	Pošljem radiu ta nastavitveni ukaz?\n\n{0}\n\n
+Conferma	Potrditev
+inviato	poslano
+Lettura {0}/{1}…	Branje {0}/{1}…
+Istantanea A: {0} valori. Ora cambia DT GAIN sulla radio e premi «Istantanea B».	Posnetek A: {0} vrednosti. Zdaj spremeni DT GAIN na radiu in pritisni »Posnetek B«.
+Interrotto: CAT disconnesso.	Prekinjeno: CAT ni povezan.
+Nessuna differenza: il valore modificato non è leggibile con EX001-153 né con i livelli interrogati.	Ni razlik: spremenjene vrednosti ni mogoče prebrati z EX001-153 niti s poizvedovanimi ravnmi.
+Nessuna differenza trovata.	Ni najdenih razlik.
+Differenze trovate: vedi il log.	Razlike najdene: glej dnevnik.
+Confronto istantanee A → B	Primerjava posnetkov A → B
+Log su file non disponibile: {0}	Dnevnik v datoteko ni na voljo: {0}
+Log degli errori non disponibile: {0}	Dnevnik napak ni na voljo: {0}
+Storico dell'efficienza non scritto: {0}	Zgodovina izkoristka ni zapisana: {0}
+Radio non trovata all'avvio	Radia ob zagonu ni mogoče najti
+nessuna porta: apri ⚙ Impostazioni	ni vrat: odpri ⚙ Nastavitve
+ponte {0}	most {0}
+rigctld non avviato sulla porta {0}: {1} (porta già usata?)	rigctld se ni zagnal na vratih {0}: {1} (vrata že zasedena?)
+Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)	Most {0} se ni zagnal: {1} (ali par com0com obstaja? so vrata prosta?)
+Riconnessione annullata.	Ponovno povezovanje preklicano.
+Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.	Ni vrat CAT: izberi Enhanced COM Port v ⚙ Nastavitve.
+Impossibile aprire {0}: {1}  (porta occupata da un altro programma?)	{0} ni mogoče odpreti: {1}  (vrata uporablja drug program?)
+Radio collegata su {0} · risposta {1}	Radio povezan na {0} · odgovor {1}
+La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, handshake coerente con il menu 033, nessun altro programma sulla porta.	Radio ne odgovarja na ID;  → preveri: Enhanced COM Port, hitrost = meni 031, handshake skladen z menijem 033, noben drug program na vratih.
+Errore iniziale CAT: {0}	Začetna napaka CAT: {0}
+{0}: riprovo ogni 3 s (premi Stop per annullare).	{0}: poskušam znova vsake 3 s (za preklic pritisni Stop).
+In attesa di {0} (radio spenta o cavo staccato?) · tentativo {1}	Čakam na {0} (radio izklopljen ali kabel odklopljen?) · poskus {1}
+una porta	vrata
+Riconnessione a {0} · tentativo {1}…	Ponovno povezovanje na {0} · poskus {1}…
+Disconnetti	Prekini povezavo
+CAT disconnesso.	Povezava CAT prekinjena.
+Collegamento perso	Povezava izgubljena
+RM6 grezzo {0}	Surovi RM6 {0}
+La radio non risponde su {0} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s	Radio ne odgovarja na {0} (izklopljen? hitrost ali meni 033 CAT RTS?): poskušam znova vsaki 2 s
+Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Cikel {0:0} ms · prekoračitve časa {1} · napake {2}  (podrobnosti v LOG / TEST)
+Errore: {0}	Napaka: {0}
+Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Čas zakasnitve AGC {0} (meni {1:D3}): od 20 do 4000 ms. Ostane shranjen v radiu.
+Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Čas zakasnitve: na voljo z AGC FAST, MID ali SLOW (z AGC OFF ga ni)
+Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	Moč RF, deljena z močjo, ki jo porabi samo končna stopnja:\nV·I pri oddaji minus 1,05 × V·I pri sprejemu.\nZeleno nad 55 %, rumeno 45–55 %, rdeče pod 45 %. Klik: zgodovina.
+{0}\nRicezione: {1:0.0} W	{0}\nSprejem: {1:0.0} W
+{0} · finale: {1:0} W	{0} · končna stopnja: {1:0} W
+Frequenza fuori gamma: {0} Hz	Frekvenca zunaj območja: {0} Hz
+Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5	Neveljavna frekvenca: vpiši kHz, npr. 7074 ali 144300.5
+Riconnessione automatica disattivata.	Samodejno ponovno povezovanje izklopljeno.
+QSY dalla finestra CW: {0}	QSY iz okna CW: {0}
+Radio non collegata.	Radio ni povezan.
+Lettura EX{0}… ({1}/153)	Branje EX{0}… ({1}/153)
+Letti {0}/153 · senza risposta {1} · cambiati {2} rispetto alla lettura precedente · {3:HH:mm:ss}	Prebrano {0}/153 · brez odgovora {1} · spremenjeno {2} glede na prejšnje branje · {3:HH:mm:ss}
+Lettura interrotta ({0} letti).	Branje prekinjeno (prebrano {0}).
+Lettura interrotta: {0}	Branje prekinjeno: {0}
+{0} (prima {1})	{0} (prej {1})
+Tabella copiata negli appunti.	Tabela kopirana v odložišče.
+Testo separato da tabulazioni	Besedilo, ločeno s tabulatorji
+Tutti i file	Vse datoteke
+Salvato in {0}	Shranjeno v {0}
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	Sprejem: S-meter · Oddaja: klikni za izbiro PO, SWR ali ALC
+Disconnetti la radio per cambiare porta, velocità o handshake	Za spremembo vrat, hitrosti ali handshaka prekini povezavo z radiem
+Lettura stato: da 50 a 2000 ms	Branje stanja: od 50 do 2000 ms
+Porta rigctld: da 1024 a 65535	Vrata rigctld: od 1024 do 65535
+Avviso di efficienza: da 5 a 100 W	Opozorilo o izkoristku: od 5 do 100 W
+Corrente in ricezione: da 0 a 5 A	Tok pri sprejemu: od 0 do 5 A
+Scegli la porta del ponte attivo	Izberi vrata dejavnega mostu
+I due ponti devono usare porte diverse	Mostova morata uporabljati različna vrata
+Un ponte non può usare la porta della radio	Most ne more uporabljati vrat radia
+Nessuna trasmissione misurata finora.	Doslej ni izmerjene nobene oddaje.
+{0} trasmissioni · media {1:0}%{2} · minima {3:0}%	Oddaje: {0} · povprečje {1:0} %{2} · najmanj {3:0} %
+ · ultimi 30 giorni {0:0}%	 · zadnjih 30 dni {0:0} %
+Storico non leggibile: {0}	Zgodovine ni mogoče prebrati: {0}
+Cancellare tutto lo storico dell'efficienza? Non si può recuperare.	Izbrišem vso zgodovino izkoristka? Ni je mogoče obnoviti.
+nessuna scheda di registrazione con {0}	ni snemalne naprave z {0}
+PortAudio non disponibile: {0}	PortAudio ni na voljo: {0}
+Scegli la porta della radio per riconoscere la sua scheda audio	Izberi vrata radia, da prepoznam njegovo zvočno kartico
+Nessuna scheda di registrazione riconosciuta sullo stesso cavo USB di {0}	Na istem kablu USB kot {0} ni prepoznane snemalne naprave
+Più schede sullo stesso cavo USB di {0}: {1}	Več kartic na istem kablu USB kot {0}: {1}
+✓ È la scheda della radio su {0}	✓ To je zvočna kartica radia na {0}
+⚠ La scheda della radio su {0} è «{1}», non quella scelta	⚠ Zvočna kartica radia na {0} je »{1}«, ne izbrana
+audio in uso dalla finestra CW: elenco non riletto	zvok uporablja okno CW: seznam ni osvežen
+scegli una scheda	izberi kartico
+Ferma	Ustavi
+nessun audio	ni zvoka
+ · SATURA: abbassa DATA OUT LEVEL	 · PREKRMILJENO: znižaj DATA OUT LEVEL
+ · molto basso	 · zelo nizko
+nessuno (solo PTT via CAT)	brez (samo PTT prek CAT)
+RTS del programma	RTS programa
+DTR del programma	DTR programa
+nessuna risposta	ni odgovora
+CAT già connesso.	CAT je že povezan.
+Comando CAT vuoto.	Prazen ukaz CAT.
+Inviare un solo comando CAT per volta.	Pošlji samo en ukaz CAT naenkrat.
+Il comando CAT deve contenere solo caratteri ASCII stampabili.	Ukaz CAT sme vsebovati samo natisljive znake ASCII.
+Lettura seriale interrotta: {0}	Serijsko branje prekinjeno: {0}
+RX byte non validi: {0}  (baud rate diverso dal menu 031?)	Neveljavni bajti RX: {0}  (hitrost drugačna od menija 031?)
+?;  (comando precedente rifiutato dalla radio)	?;  (radio je zavrnil prejšnji ukaz)
+?;  (la radio ha rifiutato {0})	?;  (radio je zavrnil {0})
+{0}  (non richiesto, scartato)	{0}  (ni zahtevano, zavrženo)
+{0}  (inatteso per {1}, scartato)	{0}  (nepričakovano za {1}, zavrženo)
+Scrittura di {0} bloccata: con handshake RTS/CTS la radio non dà il consenso (menu 033?).	Pisanje {0} blokirano: s handshakom RTS/CTS radio ne da dovoljenja (meni 033?).
+Scrittura seriale fallita: {0}	Serijsko pisanje ni uspelo: {0}
+La radio ha rifiutato {0}	Radio je zavrnil {0}
+Timeout: nessuna risposta a {0} entro {1} ms	Časovna prekoračitev: ni odgovora na {0} v {1} ms
+Nessuna risposta a {0}	Ni odgovora na {0}
+Errore interno CAT: {0}	Notranja napaka CAT: {0}
+Risposta non valida a {0}: {1}	Neveljaven odgovor na {0}: {1}
+Porta aperta: {0}	Vrata odprta: {0}
+{0} · nessun handshake, RTS basso	{0} · brez handshaka, RTS nizek
+Porta chiusa.	Vrata zaprta.
+Ponte CAT attivo su {0} · PTT da {1}	Most CAT dejaven na {0} · PTT z {1}
+Ponte CAT attivo su {0}	Most CAT dejaven na {0}
+Ponte CAT su {0} fermato	Most CAT na {0} ustavljen
+Ponte {0}: lettura interrotta ({1})	Most {0}: branje prekinjeno ({1})
+Ponte {0}: scrittura fallita ({1})	Most {0}: pisanje ni uspelo ({1})
+Ponte {0}: PTT {1} da {2}	Most {0}: PTT {1} z {2}
+Ponte {0}: {1} → {2}	Most {0}: {1} → {2}
+Server rigctld attivo su {0}	Strežnik rigctld dejaven na {0}
+Server rigctld fermato	Strežnik rigctld ustavljen
+rigctld: collegato {0}	rigctld: povezan {0}
+rigctld: scollegato	rigctld: povezava prekinjena
+rigctld: comando non gestito «{0}»	rigctld: nepodprt ukaz »{0}«
+rigctld: «{0}» → errore {1}: {2}	rigctld: »{0}« → napaka {1}: {2}
+CONFRONTO ISTANTANEE:\n{0}	PRIMERJAVA POSNETKOV:\n{0}
+Audio non collegato	Zvok ni povezan
+Audio fermo	Zvok ustavljen
+Scegli la scheda audio nelle Impostazioni	Izberi zvočno kartico v Nastavitvah
+«{0}» ({1}) non trovata: riprovo ogni 3 s	»{0}« ({1}) ni mogoče najti: poskušam znova vsake 3 s
+Il dispositivo «{0}» ({1}) non si apre: {2}. Prova un altro driver.	Naprave »{0}« ({1}) ni mogoče odpreti: {2}. Poskusi drug gonilnik.
+Nessun audio da «{0}» da 2 s	Ni zvoka iz »{0}« že 2 s
+{0} (riprovo ogni 3 s)	{0} (poskušam znova vsake 3 s)
+{0}: riprovo ogni 3 s	{0}: poskušam znova vsake 3 s
+Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Zvok PREKRMILJEN: znižaj meni 073 DATA OUT LEVEL
+Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Zvok je nem (same ničle): napačna kartica ali mikrofon, ki ga blokira zasebnost sistema Windows
+Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Zvok zelo tih (pod −50 dBFS): zvišaj meni 073 DATA OUT LEVEL ali preveri kartico

@@ -1,5 +1,4 @@
 using System.Collections.Concurrent;
-using System.Globalization;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -37,6 +36,16 @@ public partial class CwWindow : Window
     public CwWindow(AppSettings settings, Func<long, Task<bool>> setVfoA)
     {
         InitializeComponent();
+        Ui.Attach(this, () =>
+        {
+            // la casella chiusa mostra una copia della voce scelta: si riseleziona per aggiornarla
+            _loading = true;
+            var mode = ModeCombo.SelectedIndex;
+            ModeCombo.SelectedIndex = -1;
+            ModeCombo.SelectedIndex = mode;
+            _loading = false;
+            Waterfall.InvalidateVisual();
+        });
         _settings = settings;
         _setVfoA = setVfoA;
 
@@ -56,7 +65,7 @@ public partial class CwWindow : Window
         Waterfall.FrequencyClicked += OnWaterfallClick;
         ModeCombo.SelectedIndex = settings.CwMode == CwDecoderMode.Classic ? 1 : 0;
         TrackBox.IsChecked = settings.CwAutoTrack;
-        AudioText.Text = "Carico il modello DeepCW…";
+        Ui.Set(AudioText, Lang.M("Carico il modello DeepCW…"));
         PreviewKeyDown += (_, e) => { if (e.Key == Key.Delete && Keyboard.Modifiers == ModifierKeys.Control) Clear(); };
 
         _ui = new DispatcherTimer(DispatcherPriority.Render) { Interval = TimeSpan.FromMilliseconds(50) };
@@ -119,13 +128,16 @@ public partial class CwWindow : Window
         {
             ModeCombo.SelectedIndex = 1;
             ((ComboBoxItem)ModeCombo.Items[0]).IsEnabled = false;
-            ModeCombo.ToolTip = "DeepCW non disponibile: " + (modelError ?? "modello non trovato");
+            Ui.Tip(ModeCombo, Lang.M("DeepCW non disponibile: {0}", modelError ?? (object)Lang.M("modello non trovato")));
         }
-        _engine.StatusChanged += _ => _actions.Enqueue(() => AudioText.Text = _engine?.Status ?? "");
+        _engine.StatusChanged += _ => _actions.Enqueue(ShowAudioStatus);
         _engine.Start(_settings.AudioApi, _settings.AudioDevice, _settings.Port);
-        AudioText.Text = _engine.Status;
+        ShowAudioStatus();
         _ui.Start();
     }
+
+    /// <summary>Stato dell'audio dalla libreria (in italiano), mostrato nella lingua scelta.</summary>
+    private void ShowAudioStatus() => Ui.Set(AudioText, Lang.L(_engine?.Status ?? ""));
 
     // un solo modello per tutto il programma, anche se la finestra si chiude e si riapre
     private static readonly Lazy<Task<DeepCwModel?>> SharedModel = new(() => Task.Run(() => DeepCwModel.TryLoad()));
@@ -173,17 +185,17 @@ public partial class CwWindow : Window
             Waterfall.PitchHz = _pitchHz;
             Waterfall.DecodeHz = rx.DecodeHz;
             var d = rx.Decoder;
-            SpeedText.Text = d.SpeedLocked || d.KeyDown
-                ? $"{d.Wpm:0} WPM  {d.DashRatio.ToString("0.0", CultureInfo.CurrentCulture)}:1  peso {(d.Weight >= 0 ? "+" : "")}{(d.Weight * 100):0}%  S/N {d.SnrDb:0} dB"
-                : "— WPM";
-            PitchText.Text = Math.Abs(rx.DecodeHz - _pitchHz) >= 3
-                ? $"Pitch {_pitchHz} Hz · decoder {rx.DecodeHz:0} Hz"
-                : $"Pitch {_pitchHz} Hz";
+            Ui.Set(SpeedText, d.SpeedLocked || d.KeyDown
+                ? Lang.M("{0:0} WPM  {1:0.0}:1  peso {2}{3:0}%  S/N {4:0} dB", d.Wpm, d.DashRatio, d.Weight >= 0 ? "+" : "", d.Weight * 100, d.SnrDb)
+                : Lang.M("— WPM"));
+            Ui.Set(PitchText, Math.Abs(rx.DecodeHz - _pitchHz) >= 3
+                ? Lang.M("Pitch {0} Hz · decoder {1:0} Hz", _pitchHz, rx.DecodeHz)
+                : Lang.M("Pitch {0} Hz", _pitchHz));
             var input = _engine!.Input;
             LevelBar.Value = input is null ? -60 : Math.Clamp(input.PeakDb, -60, 0);
         }
-        RadioText.Text = !_connected || _radio is null ? "CAT scollegato"
-            : $"{Ft991.FormatHz(_radio.VfoA)}  {Ft991.ModeName(_radio.Mode)}";
+        Ui.Set(RadioText, !_connected || _radio is null ? Lang.M("CAT scollegato")
+            : Lang.M("{0}  {1}", Ft991.FormatHz(_radio.VfoA), Ft991.ModeName(_radio.Mode)));
 
         if (PendingRun.Text != (UsingDeep ? _pending : ""))
             PendingRun.Text = UsingDeep ? _pending : "";
@@ -192,7 +204,7 @@ public partial class CwWindow : Window
 
     private void ShowLevel(AudioLevelState st)
     {
-        LevelWarn.Text = LevelMonitor.Describe(st);
+        Ui.Set(LevelWarn, Lang.L(LevelMonitor.Describe(st)));
         LevelWarn.Visibility = st == AudioLevelState.Ok ? Visibility.Collapsed : Visibility.Visible;
     }
 
@@ -216,15 +228,15 @@ public partial class CwWindow : Window
     private async void OnWaterfallClick(double audioHz)
     {
         var s = _radio;
-        if (!_connected || s?.VfoA is not long vfo) { AudioText.Text = "QSY: radio non collegata"; return; }
-        if (!Ft991.IsCwMode(s.Mode)) { AudioText.Text = "QSY con un clic solo in CW o CW-R"; return; }
+        if (!_connected || s?.VfoA is not long vfo) { Ui.Set(AudioText, Lang.M("QSY: radio non collegata")); return; }
+        if (!Ft991.IsCwMode(s.Mode)) { Ui.Set(AudioText, Lang.M("QSY con un clic solo in CW o CW-R")); return; }
         long target = Ft991.CwQsy(vfo, s.Mode, audioHz, _pitchHz);
         if (!Ft991.IsValidFrequency(target)) return;
         if (await _setVfoA(target))
         {
             // il segnale ora suona al pitch: il decoder torna lì e ricomincia
             _engine?.Receiver.SetPitch(_pitchHz);
-            AudioText.Text = $"QSY {Ft991.FormatHz(target)} (segnale a {audioHz:0} Hz)";
+            Ui.Set(AudioText, Lang.M("QSY {0} (segnale a {1:0} Hz)", Ft991.FormatHz(target), audioHz));
         }
     }
 

@@ -17,6 +17,12 @@
     <ProjectReference Include="..\..\src\FT991A.Sim\FT991A.Sim.csproj" />
     <ProjectReference Include="..\..\src\FT991A.Cw\FT991A.Cw.csproj" />
   </ItemGroup>
+  <!-- Le lingue stanno nel programma WPF, che qui non si può collegare: si compilano gli stessi file -->
+  <ItemGroup>
+    <Compile Include="..\..\src\FT991A.Ctrl\Lang.cs" Link="Lang.cs" />
+    <EmbeddedResource Include="..\..\src\FT991A.Ctrl\lingue\*.txt" Exclude="..\..\src\FT991A.Ctrl\lingue\chiavi.txt"
+                      LogicalName="lingue.%(Filename).txt" WithCulture="false" />
+  </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>

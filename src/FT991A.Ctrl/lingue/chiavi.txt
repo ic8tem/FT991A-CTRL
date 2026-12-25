@@ -1,0 +1,340 @@
+# Testi italiani da tradurre: scritto da tools/controlla-lingue.py --chiavi
+Decoder
+DeepCW: rete neurale, più precisa, circa 2 s di ritardo. Classico: immediato.
+Classico
+Aggancio
+Il decoder segue il segnale più vicino al pitch, entro ±100 Hz, senza toccare la radio
+Velocità, rapporto linea/punto e peso misurati dal decoder classico
+Audio…
+Driver e scheda audio (Impostazioni)
+✕ Pulisci
+Svuota testo e cascata (Ctrl+Canc)
+Clic: QSY su quel segnale · rotella: secondi visibili · Ctrl+rotella: intensità · Maiusc+rotella: bianco
+Pitch CW della radio (comando KP) e frequenza su cui lavora il decoder
+Livello dell'audio in ingresso (dBFS)
+FT-991A CTRL — Efficienza del finale bassa
+Non avvisare più fino alla prossima apertura del programma
+Storico…
+Chiudi
+FT-991A CTRL — Log CAT e test
+Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori
+Comando
+Esempio: IF;  EX031;  MG;
+Leggi
+Invia e attende la risposta con lo stesso prefisso
+Imposta
+Invia senza attendere risposta (comandi di impostazione)
+Istantanea A
+Legge (solo lettura) tutti i menu EX001-EX153 e i livelli principali
+Istantanea B e confronta
+Studio DT GAIN: istantanea A → cambia DT GAIN sulla radio → istantanea B
+Scorrimento automatico
+Nascondi traffico normale (solo errori e scarti)
+Copia
+Pulisci
+Connetti
+Finestra CW decoder indipendente
+Legge tutti i menu EX001–153 (sola lettura)
+⚙ Impostazioni
+Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali
+● DISCONNESSO
+Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B
+Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz
+In split la radio trasmette sul VFO B
+Rotella: sintonia del VFO B
+Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)
+VFO B = VFO A + 1 kHz e SPLIT
+VFO B = VFO A + 5 kHz e SPLIT
+Copia VFO A in VFO B (AB;)
+Copia VFO B in VFO A (BA;)
+Scambia VFO A e B (SV;)
+Potenza in uscita in watt (RM5 convertito con la tabella Hamlib), fondo scala 100 W
+Barra: RM6 grezzo (0-255). Testo: ROS con la tabella Hamlib (FT-991, da verificare sul 991A); poco affidabile su VHF/UHF
+Valore grezzo RM4 (0-255)
+Tensione di alimentazione (RM8) e corrente assorbita in trasmissione (RM7), con le tabelle Hamlib del FT-991: da verificare con un voltmetro e un amperometro
+Efficienza RF
+Riduzione digitale del rumore
+Attenuatore 12 dB
+Filtro stretto
+Preamplificatore (PA0)
+FILTRI
+Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)
+IF shift (IS0) in Hz · doppio clic = 0
+NB LIV
+Livello noise blanker (NL0)
+DNR LIV
+Livello DNR (RL0)
+Frequenza notch manuale (BP01) × 10 Hz
+Frequenza contour (CO01) in Hz
+Notch manuale (BP00)
+Notch automatico (BC0)
+Shift a 0 Hz (IS0+0000)
+Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).
+Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
+MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea
+Livello processore (PL)
+Livello monitor (ML1)
+Guadagno VOX (VG)
+Ritardo VOX (VD) in ms
+Processore di parola (PR0)
+Equalizzatore parametrico microfono (PR1)
+MESSAGGI VOCALI
+Riproduce le memorie del voice keyer (PB01–PB05). Le memorie CW non sono ancora gestite.
+Velocità keyer (KS) in WPM
+Keyer elettronico (KR)
+Allinea il segnale CW al pitch (ZI;)
+Clarifier in ricezione (RT)
+Clarifier in trasmissione (XT)
+−10 Hz (RD) · Shift = −100 Hz
++10 Hz (RU) · Shift = +100 Hz
+Azzera il clarifier (RC;)
+MEMORIE
+VFO / memoria (VM;)
+Salva nel Quick Memory Bank (QI;)
+Richiama il Quick Memory Bank (QR;)
+TX1; / TX0; — il PTT viene sempre rilasciato alla chiusura
+Trasmissione manuale (MX)
+Accordatore interno acceso/spento (AC001/AC000)
+Avvia la sintonia dell'accordatore (AC002;)
+SWR ALTO
+Premi Connetti (porta e velocità in ⚙ Impostazioni).
+FT-991A CTRL — Menu EX001–153 (sola lettura)
+Leggi tutti
+Legge EX001–EX153 (solo comandi di lettura EXnnn;) attraverso la coda CAT
+Interrompi
+Filtro
+Numero, nome o valore (es. 033, CAT, DATA, MIC)
+Solo cambiate
+Mostra solo le voci diverse dalla lettura precedente
+Salva…
+Salva la tabella in un file di testo (TSV)
+Copia la tabella visibile negli appunti (TSV, incollabile in Excel)
+Sola lettura: la finestra non scrive mai i menu. Le voci in giallo sono cambiate rispetto alla lettura precedente (studio DT GAIN: leggi, cambia DT GAIN sulla radio, rileggi).
+Doppio clic su una riga: rilegge solo quella voce
+N.
+Voce
+Valore
+Grezzo
+Prima
+Valori ammessi
+FT-991A CTRL — Impostazioni
+Cambia subito in tutte le finestre, con OK
+Lingua
+Radio
+RADIO
+Porta CAT
+Enhanced COM Port del CP210x (non la Standard)
+Aggiorna elenco porte
+Velocità
+Deve coincidere con il menu 031 CAT RATE
+Deve essere coerente con il menu 033 CAT RTS della radio
+RTS off  (menu 033 = DISABLE)
+RTS/CTS  (menu 033 = ENABLE)
+Lettura stato ogni
+ms  (50–2000; 150 consigliato)
+Connetti all'avvio
+Riconnetti da solo se la porta sparisce
+Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna
+Log su file
+File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni
+spento
+eventi ed errori (consigliato)
+tutto il traffico (prove con la radio)
+Errori dettagliati
+File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore\ncontesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.\nLo stesso errore ripetuto entro 60 s viene solo contato.
+Apri cartella
+Audio CW
+AUDIO PER IL DECODER CW
+MME  (il più compatibile)
+WASAPI  (consigliato)
+WDM-KS  (latenza minima, a volte capriccioso)
+Ingresso RX
+La scheda audio della radio si chiama «USB Audio CODEC»
+Rileggi le schede audio
+Scheda della radio
+Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)
+Prova
+Prova 5 s
+Apre la scheda per 5 secondi e mostra il livello
+Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé.
+Altri programmi
+SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)
+Attivo sulla porta
+accetta anche da altri PC della rete
+Di norma solo 127.0.0.1: i programmi digitali girano su questo PC
+Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma.
+RIBALTAMENTO CAT SU COM VIRTUALI  (com0com)
+Porta (lato radio)
+PTT dalle linee del programma
+Ponte 1
+Ponte 2
+Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.
+Strumenti ed efficienza
+Strumento a lancetta nella finestra principale
+S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.
+EFFICIENZA DEL FINALE
+Avvisa sotto il 20%, solo da
+A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W
+W in su
+Corrente in ricezione
+0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8
+A  (0 = dalla radio)
+Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).
+Ultime 200 trasmissioni, la più recente a destra
+Banda
+Modo
+Finale W
+ROS
+Efficienza
+Cancella storico…
+Apri il file
+File di testo con «;»: si apre con Excel
+Annulla
+È già aperta una sessione di FT991A-CTRL: mi chiudo.
+Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}
+in attesa dell'audio…
+{0:0} s  bianco {1:0}%
+Carico il modello DeepCW…
+DeepCW non disponibile: {0}
+modello non trovato
+{0:0} WPM  {1:0.0}:1  peso {2}{3:0}%  S/N {4:0} dB
+Pitch {0} Hz · decoder {1:0} Hz
+CAT scollegato
+QSY: radio non collegata
+QSY con un clic solo in CW o CW-R
+QSY {0} (segnale a {1:0} Hz)
+Efficienza RF {0:0}%
+Il finale rende meno del {0:0}% con {1:0} W in uscita (di solito sta fra il 30 e il 67%).\n\nControlla ROS e antenna, tensione di alimentazione, banda e accordatore. Se si ripete con un carico fittizio, fai controllare il finale.
+CAT non connesso.
+{0}/{1} · corrette {2} · malformate {3} · timeout {4} · rifiutate {5} · media {6:0.0} ms · max {7:0} ms
+{0}  — interrotto: CAT disconnesso
+Inviare alla radio il comando di impostazione\n\n{0}\n\n?
+Conferma
+inviato
+Lettura {0}/{1}…
+Istantanea A: {0} valori. Ora cambia DT GAIN sulla radio e premi «Istantanea B».
+Interrotto: CAT disconnesso.
+Nessuna differenza: il valore modificato non è leggibile con EX001-153 né con i livelli interrogati.
+Nessuna differenza trovata.
+Differenze trovate: vedi il log.
+Confronto istantanee A → B
+Log su file non disponibile: {0}
+Log degli errori non disponibile: {0}
+Storico dell'efficienza non scritto: {0}
+Radio non trovata all'avvio
+nessuna porta: apri ⚙ Impostazioni
+ponte {0}
+rigctld non avviato sulla porta {0}: {1} (porta già usata?)
+Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)
+Riconnessione annullata.
+Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.
+Impossibile aprire {0}: {1}  (porta occupata da un altro programma?)
+Radio collegata su {0} · risposta {1}
+La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, handshake coerente con il menu 033, nessun altro programma sulla porta.
+Errore iniziale CAT: {0}
+{0}: riprovo ogni 3 s (premi Stop per annullare).
+In attesa di {0} (radio spenta o cavo staccato?) · tentativo {1}
+una porta
+Riconnessione a {0} · tentativo {1}…
+Disconnetti
+CAT disconnesso.
+Collegamento perso
+RM6 grezzo {0}
+La radio non risponde su {0} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s
+Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)
+Errore: {0}
+Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.
+Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)
+Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.
+{0}\nRicezione: {1:0.0} W
+{0} · finale: {1:0} W
+Frequenza fuori gamma: {0} Hz
+Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5
+Riconnessione automatica disattivata.
+QSY dalla finestra CW: {0}
+Radio non collegata.
+Lettura EX{0}… ({1}/153)
+Letti {0}/153 · senza risposta {1} · cambiati {2} rispetto alla lettura precedente · {3:HH:mm:ss}
+Lettura interrotta ({0} letti).
+Lettura interrotta: {0}
+{0} (prima {1})
+Tabella copiata negli appunti.
+Testo separato da tabulazioni
+Tutti i file
+Salvato in {0}
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC
+Disconnetti la radio per cambiare porta, velocità o handshake
+Lettura stato: da 50 a 2000 ms
+Porta rigctld: da 1024 a 65535
+Avviso di efficienza: da 5 a 100 W
+Corrente in ricezione: da 0 a 5 A
+Scegli la porta del ponte attivo
+I due ponti devono usare porte diverse
+Un ponte non può usare la porta della radio
+Nessuna trasmissione misurata finora.
+{0} trasmissioni · media {1:0}%{2} · minima {3:0}%
+ · ultimi 30 giorni {0:0}%
+Storico non leggibile: {0}
+Cancellare tutto lo storico dell'efficienza? Non si può recuperare.
+nessuna scheda di registrazione con {0}
+PortAudio non disponibile: {0}
+Scegli la porta della radio per riconoscere la sua scheda audio
+Nessuna scheda di registrazione riconosciuta sullo stesso cavo USB di {0}
+Più schede sullo stesso cavo USB di {0}: {1}
+✓ È la scheda della radio su {0}
+⚠ La scheda della radio su {0} è «{1}», non quella scelta
+audio in uso dalla finestra CW: elenco non riletto
+scegli una scheda
+Ferma
+nessun audio
+ · SATURA: abbassa DATA OUT LEVEL
+ · molto basso
+nessuno (solo PTT via CAT)
+RTS del programma
+DTR del programma
+nessuna risposta
+CAT già connesso.
+Comando CAT vuoto.
+Inviare un solo comando CAT per volta.
+Il comando CAT deve contenere solo caratteri ASCII stampabili.
+Lettura seriale interrotta: {0}
+RX byte non validi: {0}  (baud rate diverso dal menu 031?)
+?;  (comando precedente rifiutato dalla radio)
+?;  (la radio ha rifiutato {0})
+{0}  (non richiesto, scartato)
+{0}  (inatteso per {1}, scartato)
+Scrittura di {0} bloccata: con handshake RTS/CTS la radio non dà il consenso (menu 033?).
+Scrittura seriale fallita: {0}
+La radio ha rifiutato {0}
+Timeout: nessuna risposta a {0} entro {1} ms
+Nessuna risposta a {0}
+Errore interno CAT: {0}
+Risposta non valida a {0}: {1}
+Porta aperta: {0}
+{0} · nessun handshake, RTS basso
+Porta chiusa.
+Ponte CAT attivo su {0} · PTT da {1}
+Ponte CAT attivo su {0}
+Ponte CAT su {0} fermato
+Ponte {0}: lettura interrotta ({1})
+Ponte {0}: scrittura fallita ({1})
+Ponte {0}: PTT {1} da {2}
+Ponte {0}: {1} → {2}
+Server rigctld attivo su {0}
+Server rigctld fermato
+rigctld: collegato {0}
+rigctld: scollegato
+rigctld: comando non gestito «{0}»
+rigctld: «{0}» → errore {1}: {2}
+CONFRONTO ISTANTANEE:\n{0}
+Audio non collegato
+Audio fermo
+Scegli la scheda audio nelle Impostazioni
+«{0}» ({1}) non trovata: riprovo ogni 3 s
+Il dispositivo «{0}» ({1}) non si apre: {2}. Prova un altro driver.
+Nessun audio da «{0}» da 2 s
+{0} (riprovo ogni 3 s)
+{0}: riprovo ogni 3 s
+Audio SATURO: abbassa il menu 073 DATA OUT LEVEL
+Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows
+Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda

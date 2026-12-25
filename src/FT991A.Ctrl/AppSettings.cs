@@ -15,6 +15,9 @@ public sealed class BridgeSettings
 
 public sealed class AppSettings
 {
+    // Codice della lingua (Lang.Languages); null = mai scelta: vale quella di Windows
+    public string? Language { get; set; }
+
     // Radio
     public string? Port { get; set; }
     public int Baud { get; set; } = 38400;

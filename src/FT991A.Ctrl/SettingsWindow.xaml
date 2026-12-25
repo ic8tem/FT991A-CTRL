@@ -7,6 +7,14 @@
  FontFamily="Segoe UI" FontSize="12" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
  <StackPanel Margin="10">
 
+  <!-- Lingua: sopra le schede, si trova anche senza leggere la lingua in uso -->
+  <DockPanel Margin="0,0,0,6" LastChildFill="False">
+   <ComboBox x:Name="LanguageCombo" DockPanel.Dock="Right" Width="180" MaxDropDownHeight="400" ToolTip="Cambia subito in tutte le finestre, con OK"/>
+   <TextBlock DockPanel.Dock="Right" Text="Lingua" Style="{StaticResource Lbl}" Margin="0,0,6,0"/>
+   <TextBlock DockPanel.Dock="Right" Text="🌐" Margin="0,0,5,0" VerticalAlignment="Center"/>
+  </DockPanel>
+
+  <!-- WrapPanel e larghezze minime: in alcune lingue i testi sono più lunghi e vanno a capo -->
   <TabControl x:Name="Pages" MinHeight="330" Margin="0,0,0,8">
   <TabItem Header="Radio">
   <StackPanel>
@@ -16,33 +24,33 @@
     <Grid.ColumnDefinitions><ColumnDefinition Width="130"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
     <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
     <TextBlock Text="RADIO" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" Grid.ColumnSpan="2" Margin="0,0,0,4"/>
-    <TextBlock Grid.Row="1" Text="Porta CAT" Style="{StaticResource Lbl}"/>
-    <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
+    <TextBlock Grid.Row="1" Text="Porta CAT" Style="{StaticResource Lbl}" TextWrapping="Wrap" Margin="0,0,4,0"/>
+    <WrapPanel Grid.Row="1" Grid.Column="1">
      <ComboBox x:Name="PortCombo" Width="110" Margin="2" SelectionChanged="Port_Changed" ToolTip="Enhanced COM Port del CP210x (non la Standard)"/>
      <Button Content="↻" Click="RefreshPorts_Click" ToolTip="Aggiorna elenco porte"/>
-    </StackPanel>
-    <TextBlock Grid.Row="2" Text="Velocità" Style="{StaticResource Lbl}"/>
+    </WrapPanel>
+    <TextBlock Grid.Row="2" Text="Velocità" Style="{StaticResource Lbl}" TextWrapping="Wrap" Margin="0,0,4,0"/>
     <ComboBox Grid.Row="2" Grid.Column="1" x:Name="BaudCombo" Width="110" Margin="2" HorizontalAlignment="Left"
               ToolTip="Deve coincidere con il menu 031 CAT RATE"/>
-    <TextBlock Grid.Row="3" Text="Handshake" Style="{StaticResource Lbl}"/>
-    <ComboBox Grid.Row="3" Grid.Column="1" x:Name="RtsCombo" Width="230" Margin="2" HorizontalAlignment="Left"
+    <TextBlock Grid.Row="3" Text="Handshake" Style="{StaticResource Lbl}" TextWrapping="Wrap" Margin="0,0,4,0"/>
+    <ComboBox Grid.Row="3" Grid.Column="1" x:Name="RtsCombo" MinWidth="230" Margin="2" HorizontalAlignment="Left"
               ToolTip="Deve essere coerente con il menu 033 CAT RTS della radio">
      <ComboBoxItem Content="RTS off  (menu 033 = DISABLE)"/>
      <ComboBoxItem Content="RTS/CTS  (menu 033 = ENABLE)"/>
     </ComboBox>
-    <TextBlock Grid.Row="4" Text="Lettura stato ogni" Style="{StaticResource Lbl}"/>
-    <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal">
+    <TextBlock Grid.Row="4" Text="Lettura stato ogni" Style="{StaticResource Lbl}" TextWrapping="Wrap" Margin="0,0,4,0"/>
+    <WrapPanel Grid.Row="4" Grid.Column="1">
      <TextBox x:Name="PollBox" Width="60" Margin="2" VerticalAlignment="Center"/>
      <TextBlock Text="ms  (50–2000; 150 consigliato)" Style="{StaticResource Lbl}" Margin="4,0"/>
-    </StackPanel>
-    <StackPanel Grid.Row="5" Grid.Column="1" Orientation="Horizontal">
+    </WrapPanel>
+    <WrapPanel Grid.Row="5" Grid.Column="1">
      <CheckBox x:Name="AutoConnectBox" Content="Connetti all'avvio"/>
      <CheckBox x:Name="AutoReconnectBox" Content="Riconnetti da solo se la porta sparisce" Margin="16,2,2,2"
                ToolTip="Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna"/>
-    </StackPanel>
-    <TextBlock Grid.Row="6" Text="Log su file" Style="{StaticResource Lbl}"/>
-    <StackPanel Grid.Row="6" Grid.Column="1" Orientation="Horizontal">
-     <ComboBox x:Name="FileLogCombo" Width="230" Margin="2"
+    </WrapPanel>
+    <TextBlock Grid.Row="6" Text="Log su file" Style="{StaticResource Lbl}" TextWrapping="Wrap" Margin="0,0,4,0"/>
+    <WrapPanel Grid.Row="6" Grid.Column="1">
+     <ComboBox x:Name="FileLogCombo" MinWidth="230" Margin="2"
                ToolTip="File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni">
       <ComboBoxItem Content="spento"/>
       <ComboBoxItem Content="eventi ed errori (consigliato)"/>
@@ -51,7 +59,7 @@
      <CheckBox x:Name="ErrorLogBox" Content="Errori dettagliati" Margin="8,2,2,2" VerticalAlignment="Center"
                ToolTip="File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore&#10;contesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.&#10;Lo stesso errore ripetuto entro 60 s viene solo contato."/>
      <Button Content="Apri cartella" Click="OpenLogs_Click"/>
-    </StackPanel>
+    </WrapPanel>
    </Grid>
   </Border>
 
@@ -65,30 +73,30 @@
     <Grid.ColumnDefinitions><ColumnDefinition Width="130"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
     <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
     <TextBlock Text="AUDIO PER IL DECODER CW" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" Grid.ColumnSpan="2" Margin="0,0,0,4"/>
-    <TextBlock Grid.Row="1" Text="Driver" Style="{StaticResource Lbl}"/>
-    <ComboBox Grid.Row="1" Grid.Column="1" x:Name="AudioApiCombo" Width="300" Margin="2" HorizontalAlignment="Left"
+    <TextBlock Grid.Row="1" Text="Driver" Style="{StaticResource Lbl}" TextWrapping="Wrap" Margin="0,0,4,0"/>
+    <ComboBox Grid.Row="1" Grid.Column="1" x:Name="AudioApiCombo" MinWidth="300" Margin="2" HorizontalAlignment="Left"
               SelectionChanged="AudioApi_Changed">
      <ComboBoxItem Content="MME  (il più compatibile)"/>
      <ComboBoxItem Content="WASAPI  (consigliato)"/>
      <ComboBoxItem Content="WDM-KS  (latenza minima, a volte capriccioso)"/>
     </ComboBox>
-    <TextBlock Grid.Row="2" Text="Ingresso RX" Style="{StaticResource Lbl}"/>
-    <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal">
+    <TextBlock Grid.Row="2" Text="Ingresso RX" Style="{StaticResource Lbl}" TextWrapping="Wrap" Margin="0,0,4,0"/>
+    <WrapPanel Grid.Row="2" Grid.Column="1">
      <ComboBox x:Name="AudioDeviceCombo" Width="300" Margin="2" IsEditable="False" SelectionChanged="AudioDevice_Changed"
                ToolTip="La scheda audio della radio si chiama «USB Audio CODEC»"/>
      <Button Content="↻" Click="RefreshAudio_Click" ToolTip="Rileggi le schede audio"/>
      <Button x:Name="RadioAudioButton" Content="Scheda della radio" Margin="4,0,0,0" Click="RadioAudio_Click"
              ToolTip="Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)"/>
-    </StackPanel>
+    </WrapPanel>
     <TextBlock Grid.Row="3" Grid.Column="1" x:Name="AudioPairText" Style="{StaticResource Lbl}" Margin="2,0,0,2" TextWrapping="Wrap"/>
-    <TextBlock Grid.Row="4" Text="Prova" Style="{StaticResource Lbl}"/>
-    <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal">
+    <TextBlock Grid.Row="4" Text="Prova" Style="{StaticResource Lbl}" TextWrapping="Wrap" Margin="0,0,4,0"/>
+    <WrapPanel Grid.Row="4" Grid.Column="1">
      <Button x:Name="AudioTestButton" Content="Prova 5 s" Click="AudioTest_Click"
              ToolTip="Apre la scheda per 5 secondi e mostra il livello"/>
      <ProgressBar x:Name="AudioLevelBar" Width="160" Height="12" Margin="6,0" Minimum="-60" Maximum="0" Value="-60"
                   VerticalAlignment="Center"/>
      <TextBlock x:Name="AudioLevelText" Style="{StaticResource Lbl}" Margin="4,0"/>
-    </StackPanel>
+    </WrapPanel>
     <TextBlock Grid.Row="5" Grid.ColumnSpan="2" TextWrapping="Wrap" Style="{StaticResource Lbl}" Margin="0,4,0,0"
                Text="Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé."/>
    </Grid>
@@ -102,12 +110,12 @@
   <Border Background="{StaticResource PanelBrush}" CornerRadius="6" Padding="10,6" Margin="0,0,0,8">
    <StackPanel>
     <TextBlock Text="SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" Margin="0,0,0,4"/>
-    <StackPanel Orientation="Horizontal">
+    <WrapPanel>
      <CheckBox x:Name="RigctlBox" Content="Attivo sulla porta"/>
      <TextBox x:Name="RigctlPortBox" Width="60" Margin="6,2" VerticalAlignment="Center"/>
      <CheckBox x:Name="RigctlRemoteBox" Content="accetta anche da altri PC della rete" Margin="12,2,2,2"
                ToolTip="Di norma solo 127.0.0.1: i programmi digitali girano su questo PC"/>
-    </StackPanel>
+    </WrapPanel>
     <TextBlock TextWrapping="Wrap" Style="{StaticResource Lbl}" Margin="0,4,0,0"
                Text="Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma."/>
    </StackPanel>
@@ -124,10 +132,10 @@
      <TextBlock Grid.Column="2" Text="PTT dalle linee del programma" Style="{StaticResource Lbl}"/>
      <CheckBox Grid.Row="1" x:Name="Bridge1Box" Content="Ponte 1"/>
      <ComboBox Grid.Row="1" Grid.Column="1" x:Name="Bridge1Port" IsEditable="True" Margin="2"/>
-     <ComboBox Grid.Row="1" Grid.Column="2" x:Name="Bridge1Ptt" Margin="2" Width="200" HorizontalAlignment="Left"/>
+     <ComboBox Grid.Row="1" Grid.Column="2" x:Name="Bridge1Ptt" Margin="2" MinWidth="200" HorizontalAlignment="Left"/>
      <CheckBox Grid.Row="2" x:Name="Bridge2Box" Content="Ponte 2"/>
      <ComboBox Grid.Row="2" Grid.Column="1" x:Name="Bridge2Port" IsEditable="True" Margin="2"/>
-     <ComboBox Grid.Row="2" Grid.Column="2" x:Name="Bridge2Ptt" Margin="2" Width="200" HorizontalAlignment="Left"/>
+     <ComboBox Grid.Row="2" Grid.Column="2" x:Name="Bridge2Ptt" Margin="2" MinWidth="200" HorizontalAlignment="Left"/>
     </Grid>
     <TextBlock TextWrapping="Wrap" Style="{StaticResource Lbl}" Margin="0,4,0,0"
                Text="Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato."/>
@@ -143,7 +151,7 @@
    <CheckBox x:Name="NeedleBox" Content="Strumento a lancetta nella finestra principale"
              ToolTip="S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga."/>
    <TextBlock Text="EFFICIENZA DEL FINALE" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" Margin="0,8,0,2"/>
-   <StackPanel Orientation="Horizontal">
+   <WrapPanel>
     <CheckBox x:Name="EffAlarmBox" Content="Avvisa sotto il 20%, solo da"/>
     <TextBox x:Name="EffMinBox" Width="40" Margin="4,2" VerticalAlignment="Center" ToolTip="A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W"/>
     <TextBlock Text="W in su" Style="{StaticResource Lbl}"/>
@@ -151,7 +159,7 @@
     <TextBox x:Name="RxAmpsBox" Width="40" Margin="4,2" VerticalAlignment="Center"
              ToolTip="0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8"/>
     <TextBlock Text="A  (0 = dalla radio)" Style="{StaticResource Lbl}"/>
-   </StackPanel>
+   </WrapPanel>
    <TextBlock TextWrapping="Wrap" Style="{StaticResource Lbl}" Margin="0,4,0,4"
               Text="Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib)."/>
    <local:EfficiencyPlot x:Name="EffPlot" Height="96" ToolTip="Ultime 200 trasmissioni, la più recente a destra"/>
@@ -166,13 +174,13 @@
     </DataGrid.ColumnHeaderStyle>
     <DataGrid.Columns>
      <DataGridTextColumn Header="UTC" Binding="{Binding When}" SortMemberPath="Record.Utc" Width="112"/>
-     <DataGridTextColumn Header="Banda" Binding="{Binding Band}" Width="54"/>
-     <DataGridTextColumn Header="Modo" Binding="{Binding Mode}" Width="64"/>
+     <DataGridTextColumn Header="Banda" Binding="{Binding Band}" Width="Auto" MinWidth="54"/>
+     <DataGridTextColumn Header="Modo" Binding="{Binding Mode}" Width="Auto" MinWidth="64"/>
      <DataGridTextColumn Header="RF W" Binding="{Binding Rf}" SortMemberPath="Record.RfWatts" Width="50"/>
-     <DataGridTextColumn Header="Finale W" Binding="{Binding Final}" SortMemberPath="Record.FinalWatts" Width="62"/>
+     <DataGridTextColumn Header="Finale W" Binding="{Binding Final}" SortMemberPath="Record.FinalWatts" Width="Auto" MinWidth="62"/>
      <DataGridTextColumn Header="V" Binding="{Binding Volts}" SortMemberPath="Record.Volts" Width="44"/>
      <DataGridTextColumn Header="A" Binding="{Binding Amps}" SortMemberPath="Record.Amps" Width="44"/>
-     <DataGridTextColumn Header="ROS" Binding="{Binding Swr}" SortMemberPath="Record.Swr" Width="42"/>
+     <DataGridTextColumn Header="ROS" Binding="{Binding Swr}" SortMemberPath="Record.Swr" Width="Auto" MinWidth="42"/>
      <DataGridTextColumn Header="Efficienza" Binding="{Binding Eff}" SortMemberPath="Record.Percent" Width="*">
       <DataGridTextColumn.ElementStyle>
        <Style TargetType="TextBlock"><Setter Property="Foreground" Value="{Binding Color}"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="Margin" Value="4,0"/></Style>
@@ -190,7 +198,7 @@
   </TabControl>
 
   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-   <TextBlock x:Name="ErrorText" Foreground="{StaticResource WarnBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+   <TextBlock x:Name="ErrorText" TextWrapping="Wrap" MaxWidth="400" Foreground="{StaticResource WarnBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
    <Button Content="OK" MinWidth="80" IsDefault="True" Click="Ok_Click"/>
    <Button Content="Annulla" MinWidth="80" IsCancel="True"/>
   </StackPanel>

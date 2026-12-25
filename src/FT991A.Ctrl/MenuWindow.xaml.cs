@@ -26,7 +26,10 @@ public sealed class MenuRow : INotifyPropertyChanged
     public string? Previous { get => _previous; private set => Set(ref _previous, value); }
     public bool Changed { get => _changed; private set => Set(ref _changed, value); }
     public bool Failed { get => _failed; private set => Set(ref _failed, value); }
-    public string Value => _failed ? "nessuna risposta" : Item.Decode(_raw);
+    public string Value => _failed ? Ui.Show(Lang.M(NoReply)) : Item.Decode(_raw);
+    /// <summary>Valore per la tabella copiata o salvata: sempre in italiano, come le intestazioni.</summary>
+    public string ValueIt => _failed ? NoReply : Item.Decode(_raw);
+    private const string NoReply = "nessuna risposta";
 
     /// <summary>Registra una nuova lettura; null = nessuna risposta.</summary>
     public void Update(string? raw)
@@ -62,6 +65,7 @@ public partial class MenuWindow : Window
     public MenuWindow(CatController cat)
     {
         InitializeComponent();
+        Ui.Attach(this, () => _view?.Refresh());
         _cat = cat;
         _view = CollectionViewSource.GetDefaultView(_rows);
         _view.Filter = Matches;
@@ -93,7 +97,7 @@ public partial class MenuWindow : Window
 
     private async void Read_Click(object sender, RoutedEventArgs e)
     {
-        if (!_cat.IsConnected) { Status.Text = "Radio non collegata."; return; }
+        if (!_cat.IsConnected) { Ui.Set(Status, Lang.M("Radio non collegata.")); return; }
         _cts = new CancellationTokenSource();
         ReadButton.IsEnabled = false; StopButton.IsEnabled = true;
         int ok = 0, failed = 0, changed = 0;
@@ -101,16 +105,16 @@ public partial class MenuWindow : Window
         {
             foreach (var row in _rows)
             {
-                Status.Text = $"Lettura EX{row.NumberText}… ({row.Item.Number}/153)";
+                Ui.Set(Status, Lang.M("Lettura EX{0}… ({1}/153)", row.NumberText, row.Item.Number));
                 var raw = await ReadOneAsync(row.Item, _cts.Token);
                 row.Update(raw);
                 if (raw is null) failed++; else ok++;
                 if (row.Changed) changed++;
             }
-            Status.Text = $"Letti {ok}/153 · senza risposta {failed} · cambiati {changed} rispetto alla lettura precedente · {DateTime.Now:HH:mm:ss}";
+            Ui.Set(Status, Lang.M("Letti {0}/153 · senza risposta {1} · cambiati {2} rispetto alla lettura precedente · {3:HH:mm:ss}", ok, failed, changed, DateTime.Now));
         }
-        catch (OperationCanceledException) { Status.Text = $"Lettura interrotta ({ok} letti)."; }
-        catch (Exception ex) { Status.Text = $"Lettura interrotta: {ex.Message}"; }
+        catch (OperationCanceledException) { Ui.Set(Status, Lang.M("Lettura interrotta ({0} letti).", ok)); }
+        catch (Exception ex) { Ui.Set(Status, Lang.M("Lettura interrotta: {0}", ex)); }
         finally
         {
             ReadButton.IsEnabled = true; StopButton.IsEnabled = false;
@@ -125,14 +129,15 @@ public partial class MenuWindow : Window
     {
         if (Grid.SelectedItem is not MenuRow row || !_cat.IsConnected || _cts is not null) return;
         row.Update(await ReadOneAsync(row.Item, CancellationToken.None));
-        Status.Text = $"EX{row.NumberText} {row.Name}: {row.Value}" + (row.Changed ? $" (prima {row.Previous})" : "");
+        var read = $"EX{row.NumberText} {row.Name}: {row.Value}";
+        Ui.Set(Status, row.Changed ? Lang.M("{0} (prima {1})", read, row.Previous) : Lang.M("{0}", read));
     }
 
     private string Tsv()
     {
         var sb = new StringBuilder("N.\tVoce\tValore\tGrezzo\tPrima\tValori ammessi\r\n");
         foreach (MenuRow r in _view)
-            sb.Append(r.NumberText).Append('\t').Append(r.Name).Append('\t').Append(r.Value).Append('\t')
+            sb.Append(r.NumberText).Append('\t').Append(r.Name).Append('\t').Append(r.ValueIt).Append('\t')
               .Append(r.Raw).Append('\t').Append(r.Previous).Append('\t').Append(r.Values).Append("\r\n");
         return sb.ToString();
     }
@@ -140,7 +145,7 @@ public partial class MenuWindow : Window
     private void Copy_Click(object sender, RoutedEventArgs e)
     {
         Clipboard.SetText(Tsv());
-        Status.Text = "Tabella copiata negli appunti.";
+        Ui.Set(Status, Lang.M("Tabella copiata negli appunti."));
     }
 
     private void Save_Click(object sender, RoutedEventArgs e)
@@ -148,10 +153,10 @@ public partial class MenuWindow : Window
         var dlg = new Microsoft.Win32.SaveFileDialog
         {
             FileName = $"FT991A-menu-{DateTime.Now:yyyyMMdd-HHmm}.tsv",
-            Filter = "Testo separato da tabulazioni (*.tsv)|*.tsv|Tutti i file|*.*"
+            Filter = $"{Lang.T("Testo separato da tabulazioni")} (*.tsv)|*.tsv|{Lang.T("Tutti i file")}|*.*"
         };
         if (dlg.ShowDialog(this) != true) return;
         File.WriteAllText(dlg.FileName, Tsv(), Encoding.UTF8);
-        Status.Text = $"Salvato in {dlg.FileName}";
+        Ui.Set(Status, Lang.M("Salvato in {0}", dlg.FileName));
     }
 }

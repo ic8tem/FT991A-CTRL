@@ -33,7 +33,7 @@ public sealed class NeedleMeter : FrameworkElement
     public NeedleMeter()
     {
         Cursor = Cursors.Hand;
-        ToolTip = "Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC";
+        Ui.Tip(this, Lang.M("Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC"));
         _timer = new DispatcherTimer(DispatcherPriority.Render) { Interval = TimeSpan.FromMilliseconds(33) };
         _timer.Tick += (_, _) => Move();
         Unloaded += (_, _) => _timer.Stop();
@@ -113,7 +113,7 @@ public sealed class NeedleMeter : FrameworkElement
         }
 
         // scritte: grandezza a sinistra, valore a destra
-        var name = !_tx ? "S" : _txScale switch { NeedleTx.Swr => "ROS", NeedleTx.Alc => "ALC", _ => "PO" };
+        var name = !_tx ? "S" : _txScale switch { NeedleTx.Swr => Lang.T("ROS"), NeedleTx.Alc => "ALC", _ => "PO" };
         var ft = Label(name, 11, _tx ? Accent : Dim, Bold);
         dc.DrawText(ft, new Point(8, h - ft.Height - 5));
         ft = Label(_value, 13, Text, Bold);

@@ -52,11 +52,11 @@
     </Style>
    </DataGrid.RowStyle>
    <DataGrid.Columns>
-    <DataGridTextColumn Header="N." Binding="{Binding NumberText}" Width="42" FontFamily="Consolas"/>
+    <DataGridTextColumn Header="N." Binding="{Binding NumberText}" Width="Auto" MinWidth="42" FontFamily="Consolas"/>
     <DataGridTextColumn Header="Voce" Binding="{Binding Name}" Width="190"/>
     <DataGridTextColumn Header="Valore" Binding="{Binding Value}" Width="150" FontWeight="SemiBold"/>
-    <DataGridTextColumn Header="Grezzo" Binding="{Binding Raw}" Width="70" FontFamily="Consolas"/>
-    <DataGridTextColumn Header="Prima" Binding="{Binding Previous}" Width="70" FontFamily="Consolas"/>
+    <DataGridTextColumn Header="Grezzo" Binding="{Binding Raw}" Width="Auto" MinWidth="70" FontFamily="Consolas"/>
+    <DataGridTextColumn Header="Prima" Binding="{Binding Previous}" Width="Auto" MinWidth="70" FontFamily="Consolas"/>
     <DataGridTextColumn Header="Valori ammessi" Binding="{Binding Values}" Width="*"/>
    </DataGrid.Columns>
   </DataGrid>
