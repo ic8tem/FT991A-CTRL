@@ -1,0 +1,340 @@
+# FT991A-CTRL - ar - chiave italiana<TAB>traduzione
+Decoder	فاك الشفرة
+DeepCW: rete neurale, più precisa, circa 2 s di ritardo. Classico: immediato.	DeepCW: شبكة عصبية، أدق، بتأخير نحو 2 ثانية. كلاسيكي: فوري.
+Classico	كلاسيكي
+Aggancio	تتبّع
+Il decoder segue il segnale più vicino al pitch, entro ±100 Hz, senza toccare la radio	يتتبع فاك الشفرة الإشارة الأقرب إلى النغمة (pitch) ضمن ±100 Hz دون المساس بالجهاز
+Velocità, rapporto linea/punto e peso misurati dal decoder classico	السرعة ونسبة الشرطة إلى النقطة والوزن كما يقيسها فاك الشفرة الكلاسيكي
+Audio…	الصوت…
+Driver e scheda audio (Impostazioni)	برنامج تشغيل الصوت وبطاقة الصوت (الإعدادات)
+✕ Pulisci	✕ مسح
+Svuota testo e cascata (Ctrl+Canc)	يمسح النص والشلال (Ctrl+Del)
+Clic: QSY su quel segnale · rotella: secondi visibili · Ctrl+rotella: intensità · Maiusc+rotella: bianco	نقرة: QSY إلى تلك الإشارة · العجلة: الثواني الظاهرة · Ctrl+العجلة: الشدة · Shift+العجلة: الأبيض
+Pitch CW della radio (comando KP) e frequenza su cui lavora il decoder	نغمة CW في الجهاز (الأمر KP) والتردد الذي يعمل عليه فاك الشفرة
+Livello dell'audio in ingresso (dBFS)	مستوى الصوت الداخل (dBFS)
+FT-991A CTRL — Efficienza del finale bassa	FT-991A CTRL — كفاءة المرحلة النهائية منخفضة
+Non avvisare più fino alla prossima apertura del programma	لا تنبّه مجددًا حتى فتح البرنامج في المرة القادمة
+Storico…	السجل…
+Chiudi	إغلاق
+FT-991A CTRL — Log CAT e test	FT-991A CTRL — سجل CAT والاختبارات
+Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori	يرسل 1000 قراءة FA; متتالية ويعدّ الردود الصحيحة وانتهاءات المهلة والأخطاء
+Comando	الأمر
+Esempio: IF;  EX031;  MG;	مثال: IF;  EX031;  MG;
+Leggi	قراءة
+Invia e attende la risposta con lo stesso prefisso	يرسل وينتظر الرد بالبادئة نفسها
+Imposta	ضبط
+Invia senza attendere risposta (comandi di impostazione)	يرسل دون انتظار رد (أوامر الضبط)
+Istantanea A	لقطة A
+Legge (solo lettura) tutti i menu EX001-EX153 e i livelli principali	يقرأ (قراءة فقط) جميع القوائم EX001-EX153 والمستويات الرئيسية
+Istantanea B e confronta	لقطة B ومقارنة
+Studio DT GAIN: istantanea A → cambia DT GAIN sulla radio → istantanea B	دراسة DT GAIN: لقطة A ثم غيّر DT GAIN في الجهاز ثم لقطة B
+Scorrimento automatico	تمرير تلقائي
+Nascondi traffico normale (solo errori e scarti)	إخفاء الحركة العادية (الأخطاء والمستبعد فقط)
+Copia	نسخ
+Pulisci	مسح
+Connetti	اتصال
+Finestra CW decoder indipendente	نافذة مستقلة لفاك شفرة CW
+Legge tutti i menu EX001–153 (sola lettura)	يقرأ جميع القوائم EX001–153 (قراءة فقط)
+⚙ Impostazioni	⚙ الإعدادات
+Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	منفذ CAT وسرعته، وخادم rigctld، وتمرير CAT إلى منافذ COM افتراضية
+● DISCONNESSO	● غير متصل
+Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	التردد بوحدة kHz (مثل 14074 أو 144300,5) + Enter = VFO A · Shift+Enter = VFO B
+Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	العجلة: 100 Hz · Shift+العجلة: 10 Hz · Ctrl+العجلة: 1 kHz
+In split la radio trasmette sul VFO B	في وضع split يرسل الجهاز على VFO B
+Rotella: sintonia del VFO B	العجلة: توليف VFO B
+Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	الاستماع على VFO A والإرسال على VFO B (FT3; / FT2;)
+VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz مع SPLIT
+VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz مع SPLIT
+Copia VFO A in VFO B (AB;)	ينسخ VFO A إلى VFO B (AB;)
+Copia VFO B in VFO A (BA;)	ينسخ VFO B إلى VFO A (BA;)
+Scambia VFO A e B (SV;)	يبدّل بين VFO A وB (SV;)
+Potenza in uscita in watt (RM5 convertito con la tabella Hamlib), fondo scala 100 W	قدرة الخرج بالواط (RM5 محوّلة بجدول Hamlib)، أقصى التدريج 100 W
+Barra: RM6 grezzo (0-255). Testo: ROS con la tabella Hamlib (FT-991, da verificare sul 991A); poco affidabile su VHF/UHF	الشريط: قيمة RM6 الخام (0-255). النص: SWR حسب جدول Hamlib (للجهاز FT-991 ويلزم التحقق على 991A)؛ قليل الموثوقية على VHF/UHF
+Valore grezzo RM4 (0-255)	قيمة RM4 الخام (0-255)
+Tensione di alimentazione (RM8) e corrente assorbita in trasmissione (RM7), con le tabelle Hamlib del FT-991: da verificare con un voltmetro e un amperometro	جهد التغذية (RM8) والتيار المسحوب عند الإرسال (RM7) حسب جداول Hamlib للجهاز FT-991: يلزم التحقق بمقياس جهد ومقياس تيار
+Efficienza RF	كفاءة RF
+Riduzione digitale del rumore	تقليل الضجيج رقميًا
+Attenuatore 12 dB	موهن 12 dB
+Filtro stretto	مرشِّح ضيق
+Preamplificatore (PA0)	المضخم الأولي (PA0)
+FILTRI	المرشِّحات
+Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)	عرض المرشِّح (SH0، المؤشر 00-21: العرض بوحدة Hz يعتمد على النمط)
+IF shift (IS0) in Hz · doppio clic = 0	IF shift ‏(IS0) بوحدة Hz · نقر مزدوج = 0
+NB LIV	مستوى NB
+Livello noise blanker (NL0)	مستوى noise blanker ‏(NL0)
+DNR LIV	مستوى DNR
+Livello DNR (RL0)	مستوى DNR ‏(RL0)
+Frequenza notch manuale (BP01) × 10 Hz	تردد notch اليدوي (BP01) × 10 Hz
+Frequenza contour (CO01) in Hz	تردد contour ‏(CO01) بوحدة Hz
+Notch manuale (BP00)	‏notch يدوي (BP00)
+Notch automatico (BC0)	‏notch تلقائي (BC0)
+Shift a 0 Hz (IS0+0000)	إعادة shift إلى 0 Hz ‏(IS0+0000)
+Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	نقر مزدوج على SHIFT = 0. العرض هو مؤشر القائمة SH0: القيمة بوحدة Hz تعتمد على النمط (SSB وCW وDATA).
+Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	القدرة (PC): ‏HF/50 MHz ‏5-100 W، ‏144/430 MHz ‏5-50 W
+MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN ‏(MG). لا يوجد أمر CAT موثّق لـ DT GAIN: انظر LOG / TEST ثم لقطة
+Livello processore (PL)	مستوى المعالج (PL)
+Livello monitor (ML1)	مستوى المراقبة (ML1)
+Guadagno VOX (VG)	كسب VOX ‏(VG)
+Ritardo VOX (VD) in ms	تأخير VOX ‏(VD) بوحدة ms
+Processore di parola (PR0)	معالج الكلام (PR0)
+Equalizzatore parametrico microfono (PR1)	معادل الميكروفون البارامتري (PR1)
+MESSAGGI VOCALI	رسائل صوتية
+Riproduce le memorie del voice keyer (PB01–PB05). Le memorie CW non sono ancora gestite.	يشغّل ذاكرات voice keyer ‏(PB01–PB05). ذاكرات CW غير مدعومة بعد.
+Velocità keyer (KS) in WPM	سرعة keyer ‏(KS) بوحدة WPM
+Keyer elettronico (KR)	مفتاح مورس إلكتروني (KR)
+Allinea il segnale CW al pitch (ZI;)	يحاذي إشارة CW مع النغمة (ZI;)
+Clarifier in ricezione (RT)	‏Clarifier في الاستقبال (RT)
+Clarifier in trasmissione (XT)	‏Clarifier في الإرسال (XT)
+−10 Hz (RD) · Shift = −100 Hz	−10 Hz (RD) · Shift = −100 Hz
++10 Hz (RU) · Shift = +100 Hz	+10 Hz (RU) · Shift = +100 Hz
+Azzera il clarifier (RC;)	يصفّر clarifier ‏(RC;)
+MEMORIE	الذاكرات
+VFO / memoria (VM;)	VFO / الذاكرة (VM;)
+Salva nel Quick Memory Bank (QI;)	يحفظ في Quick Memory Bank ‏(QI;)
+Richiama il Quick Memory Bank (QR;)	يستدعي Quick Memory Bank ‏(QR;)
+TX1; / TX0; — il PTT viene sempre rilasciato alla chiusura	TX1; / TX0; — يُحرَّر PTT دائمًا عند الإغلاق
+Trasmissione manuale (MX)	إرسال يدوي (MX)
+Accordatore interno acceso/spento (AC001/AC000)	موالف الهوائي الداخلي تشغيل/إيقاف (AC001/AC000)
+Avvia la sintonia dell'accordatore (AC002;)	يبدأ توليف موالف الهوائي (AC002;)
+SWR ALTO	SWR مرتفع
+Premi Connetti (porta e velocità in ⚙ Impostazioni).	اضغط «اتصال» (المنفذ والسرعة في ⚙ الإعدادات).
+FT-991A CTRL — Menu EX001–153 (sola lettura)	FT-991A CTRL — القوائم EX001–153 (قراءة فقط)
+Leggi tutti	قراءة الكل
+Legge EX001–EX153 (solo comandi di lettura EXnnn;) attraverso la coda CAT	يقرأ EX001–EX153 (أوامر القراءة EXnnn; فقط) عبر طابور CAT
+Interrompi	إيقاف
+Filtro	المرشِّح
+Numero, nome o valore (es. 033, CAT, DATA, MIC)	الرقم أو الاسم أو القيمة (مثل 033 أو CAT أو DATA أو MIC)
+Solo cambiate	المتغيّر فقط
+Mostra solo le voci diverse dalla lettura precedente	يعرض فقط العناصر المختلفة عن القراءة السابقة
+Salva…	حفظ…
+Salva la tabella in un file di testo (TSV)	يحفظ الجدول في ملف نصي (TSV)
+Copia la tabella visibile negli appunti (TSV, incollabile in Excel)	ينسخ الجدول الظاهر إلى الحافظة (TSV، يمكن لصقه في Excel)
+Sola lettura: la finestra non scrive mai i menu. Le voci in giallo sono cambiate rispetto alla lettura precedente (studio DT GAIN: leggi, cambia DT GAIN sulla radio, rileggi).	قراءة فقط: لا تكتب هذه النافذة في القوائم أبدًا. العناصر الصفراء تغيّرت عن القراءة السابقة (دراسة DT GAIN: اقرأ، غيّر DT GAIN في الجهاز، ثم اقرأ مجددًا).
+Doppio clic su una riga: rilegge solo quella voce	نقر مزدوج على صف: يعيد قراءة ذلك العنصر فقط
+N.	رقم
+Voce	العنصر
+Valore	القيمة
+Grezzo	خام
+Prima	السابق
+Valori ammessi	القيم المسموحة
+FT-991A CTRL — Impostazioni	FT-991A CTRL — الإعدادات
+Cambia subito in tutte le finestre, con OK	تتغير فورًا في جميع النوافذ عند OK
+Lingua	اللغة
+Radio	الجهاز
+RADIO	الجهاز
+Porta CAT	منفذ CAT
+Enhanced COM Port del CP210x (non la Standard)	منفذ Enhanced COM Port في CP210x (وليس Standard)
+Aggiorna elenco porte	تحديث قائمة المنافذ
+Velocità	السرعة
+Deve coincidere con il menu 031 CAT RATE	يجب أن تطابق القائمة 031 CAT RATE
+Deve essere coerente con il menu 033 CAT RTS della radio	يجب أن يتوافق مع القائمة 033 CAT RTS في الجهاز
+RTS off  (menu 033 = DISABLE)	RTS off  (القائمة 033 = DISABLE)
+RTS/CTS  (menu 033 = ENABLE)	RTS/CTS  (القائمة 033 = ENABLE)
+Lettura stato ogni	قراءة الحالة كل
+ms  (50–2000; 150 consigliato)	ms  (50–2000؛ يُنصح بـ 150)
+Connetti all'avvio	الاتصال عند التشغيل
+Riconnetti da solo se la porta sparisce	إعادة الاتصال تلقائيًا إذا اختفى المنفذ
+Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna	كبل USB مفصول أو الجهاز مطفأ: يعيد المحاولة كل 3 ثوانٍ حتى يعود المنفذ
+Log su file	سجل في ملف
+File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni	ملفات يومية في %AppData%\FT991A-CTRL\logs تُحفظ 14 يومًا
+spento	معطّل
+eventi ed errori (consigliato)	الأحداث والأخطاء (يُنصح به)
+tutto il traffico (prove con la radio)	كل الحركة (تجارب مع الجهاز)
+Errori dettagliati	أخطاء مفصلة
+File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore\ncontesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.\nLo stesso errore ripetuto entro 60 s viene solo contato.	ملف مستقل errori-aaaammgg.log (30 يومًا)، فعّال مهما كان المستوى المختار: لكل خطأ\nالسياق (المنفذ والجهاز والتردد والنمط) والاستثناء مع المكدس وآخر 40 إطار CAT.\nالخطأ نفسه المتكرر خلال 60 ثانية يُعدّ فقط.
+Apri cartella	فتح المجلد
+Audio CW	صوت CW
+AUDIO PER IL DECODER CW	الصوت لفاك شفرة CW
+MME  (il più compatibile)	MME  (الأكثر توافقًا)
+WASAPI  (consigliato)	WASAPI  (يُنصح به)
+WDM-KS  (latenza minima, a volte capriccioso)	WDM-KS  (أقل تأخير، متقلب أحيانًا)
+Ingresso RX	دخل RX
+La scheda audio della radio si chiama «USB Audio CODEC»	اسم بطاقة صوت الجهاز هو «USB Audio CODEC»
+Rileggi le schede audio	إعادة قراءة بطاقات الصوت
+Scheda della radio	بطاقة الجهاز
+Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)	يختار بطاقة الصوت الموصولة بكبل USB نفسه مع منفذ CAT (لا يرسل شيئًا)
+Prova	تجربة
+Prova 5 s	تجربة 5 ثوانٍ
+Apre la scheda per 5 secondi e mostra il livello	يفتح البطاقة 5 ثوانٍ ويعرض المستوى
+Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé.	يُضبط مستوى صوت USB من الجهاز (القائمة 073 DATA OUT LEVEL). مع MME أو WASAPI يمكن أن يستخدم WSJT-X/JTDX البطاقة نفسها في الوقت ذاته؛ أما WDM-KS فقد يستأثر بها.
+Altri programmi	برامج أخرى
+SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)	خادم RIGCTLD  (WSJT-X · JTDX · MSHV)
+Attivo sulla porta	فعّال على المنفذ
+accetta anche da altri PC della rete	قبول حواسيب أخرى على الشبكة أيضًا
+Di norma solo 127.0.0.1: i programmi digitali girano su questo PC	عادةً 127.0.0.1 فقط: برامج الأنماط الرقمية تعمل على هذا الحاسوب
+Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma.	في برنامج الأنماط الرقمية: Radio = «Hamlib NET rigctl»، الخادم 127.0.0.1:4532، ‏PTT = CAT، ‏Split = Rig (أو Fake It). تمر الترددات والنمط وPTT وsplit والمستويات عبر طابور CAT نفسه في هذا البرنامج.
+RIBALTAMENTO CAT SU COM VIRTUALI  (com0com)	تمرير CAT إلى منافذ COM افتراضية  (com0com)
+Porta (lato radio)	المنفذ (جهة الجهاز)
+PTT dalle linee del programma	PTT من خطوط البرنامج
+Ponte 1	جسر 1
+Ponte 2	جسر 2
+Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	أنشئ زوجين باستخدام com0com (مثل COM11↔COM12 وCOM13↔COM14). اختر هنا طرفًا من كل زوج (COM11، ‏COM13)؛ وفي البرنامج الآخر اختر الطرف الثاني (COM12، ‏COM14) كأنه FT-991A. تمر الأوامر عبر الطابور الوحيد: ويبقى المنفذ الحقيقي لهذا البرنامج وحده. يُتجاهل AI1.
+Strumenti ed efficienza	المقاييس والكفاءة
+Strumento a lancetta nella finestra principale	مقياس بمؤشر في النافذة الرئيسية
+S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	S عند الاستقبال؛ وPO أو SWR أو ALC عند الإرسال (انقر المقياس للتغيير). تتسع النافذة.
+EFFICIENZA DEL FINALE	كفاءة المرحلة النهائية
+Avvisa sotto il 20%, solo da	نبّه تحت 20%، فقط ابتداءً من
+A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	عند القدرة المنخفضة تكون كفاءة المرحلة النهائية الخطية ضعيفة بطبيعتها: من 5 إلى 100 W
+W in su	W فأكثر
+Corrente in ricezione	تيار الاستقبال
+0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = القيمة المقروءة من الجهاز (RM7). إذا قستها بمقياس تيار فاكتبها هنا، مثل 1,8
+A  (0 = dalla radio)	A  (0 = من الجهاز)
+Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	الكفاءة = قدرة RF ÷ (V·I عند الإرسال − 1.05 × V·I عند الاستقبال). صف لكل إرسال. فوق 10 A يكون التيار تقديريًا (جدول Hamlib).
+Ultime 200 trasmissioni, la più recente a destra	آخر 200 إرسال، الأحدث إلى اليمين
+Banda	النطاق
+Modo	النمط
+Finale W	نهائي W
+ROS	SWR
+Efficienza	الكفاءة
+Cancella storico…	مسح السجل…
+Apri il file	فتح الملف
+File di testo con «;»: si apre con Excel	ملف نصي بفاصل «;»: يُفتح في Excel
+Annulla	إلغاء
+È già aperta una sessione di FT991A-CTRL: mi chiudo.	‏FT991A-CTRL مفتوح بالفعل: ستُغلق هذه النسخة.
+Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}	خطأ غير متوقع: {0}\n\nحُفظت التفاصيل في:\n{1}
+in attesa dell'audio…	في انتظار الصوت…
+{0:0} s  bianco {1:0}%	{0:0} ث  أبيض {1:0}%
+Carico il modello DeepCW…	جارٍ تحميل نموذج DeepCW…
+DeepCW non disponibile: {0}	‏DeepCW غير متاح: {0}
+modello non trovato	لم يُعثر على النموذج
+{0:0} WPM  {1:0.0}:1  peso {2}{3:0}%  S/N {4:0} dB	{0:0} WPM  {1:0.0}:1  وزن {2}{3:0}%  S/N {4:0} dB
+Pitch {0} Hz · decoder {1:0} Hz	نغمة {0} Hz · فاك الشفرة {1:0} Hz
+CAT scollegato	‏CAT غير متصل
+QSY: radio non collegata	QSY: الجهاز غير متصل
+QSY con un clic solo in CW o CW-R	‏QSY بالنقر في CW أو CW-R فقط
+QSY {0} (segnale a {1:0} Hz)	QSY {0} (الإشارة عند {1:0} Hz)
+Efficienza RF {0:0}%	كفاءة RF ‏{0:0}%
+Il finale rende meno del {0:0}% con {1:0} W in uscita (di solito sta fra il 30 e il 67%).\n\nControlla ROS e antenna, tensione di alimentazione, banda e accordatore. Se si ripete con un carico fittizio, fai controllare il finale.	كفاءة المرحلة النهائية أقل من {0:0}% مع خرج {1:0} W (تكون عادةً بين 30 و67%).\n\nافحص SWR والهوائي وجهد التغذية والنطاق وموالف الهوائي. إذا تكرر ذلك مع حمل وهمي فاعرض المرحلة النهائية على الفحص.
+CAT non connesso.	‏CAT غير متصل.
+{0}/{1} · corrette {2} · malformate {3} · timeout {4} · rifiutate {5} · media {6:0.0} ms · max {7:0} ms	{0}/{1} · صحيحة {2} · مشوّهة {3} · انتهاء المهلة {4} · مرفوضة {5} · المتوسط {6:0.0} ms · الأقصى {7:0} ms
+{0}  — interrotto: CAT disconnesso	{0}  — توقف: انقطع CAT
+Inviare alla radio il comando di impostazione\n\n{0}\n\n?	هل تريد إرسال أمر الضبط هذا إلى الجهاز؟\n\n{0}\n\n
+Conferma	تأكيد
+inviato	أُرسل
+Lettura {0}/{1}…	قراءة {0}/{1}…
+Istantanea A: {0} valori. Ora cambia DT GAIN sulla radio e premi «Istantanea B».	لقطة A: ‏{0} قيمة. غيّر الآن DT GAIN في الجهاز واضغط «لقطة B».
+Interrotto: CAT disconnesso.	توقف: انقطع CAT.
+Nessuna differenza: il valore modificato non è leggibile con EX001-153 né con i livelli interrogati.	لا فرق: لا يمكن قراءة القيمة المتغيرة عبر EX001-153 ولا عبر المستويات المستعلم عنها.
+Nessuna differenza trovata.	لم يُعثر على فروق.
+Differenze trovate: vedi il log.	عُثر على فروق: انظر السجل.
+Confronto istantanee A → B	مقارنة اللقطتين A → B
+Log su file non disponibile: {0}	السجل في ملف غير متاح: {0}
+Log degli errori non disponibile: {0}	سجل الأخطاء غير متاح: {0}
+Storico dell'efficienza non scritto: {0}	لم يُكتب سجل الكفاءة: {0}
+Radio non trovata all'avvio	لم يُعثر على الجهاز عند بدء التشغيل
+nessuna porta: apri ⚙ Impostazioni	لا منفذ: افتح ⚙ الإعدادات
+ponte {0}	جسر {0}
+rigctld non avviato sulla porta {0}: {1} (porta già usata?)	لم يبدأ rigctld على المنفذ {0}: ‏{1} (هل المنفذ مستخدم؟)
+Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)	لم يبدأ الجسر {0}: ‏{1} (هل زوج com0com موجود؟ هل المنفذ متاح؟)
+Riconnessione annullata.	أُلغيت إعادة الاتصال.
+Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.	لا يوجد منفذ CAT: اختر Enhanced COM Port في ⚙ الإعدادات.
+Impossibile aprire {0}: {1}  (porta occupata da un altro programma?)	تعذّر فتح {0}: ‏{1}  (هل يستخدم المنفذ برنامج آخر؟)
+Radio collegata su {0} · risposta {1}	الجهاز متصل على {0} · الرد {1}
+La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, handshake coerente con il menu 033, nessun altro programma sulla porta.	لا يرد الجهاز على ID;  → تحقق من: Enhanced COM Port، والسرعة = القائمة 031، وتوافق handshake مع القائمة 033، وعدم وجود برنامج آخر على المنفذ.
+Errore iniziale CAT: {0}	خطأ CAT أولي: {0}
+{0}: riprovo ogni 3 s (premi Stop per annullare).	{0}: إعادة المحاولة كل 3 ثوانٍ (اضغط Stop للإلغاء).
+In attesa di {0} (radio spenta o cavo staccato?) · tentativo {1}	في انتظار {0} (الجهاز مطفأ أو الكبل مفصول؟) · المحاولة {1}
+una porta	منفذ
+Riconnessione a {0} · tentativo {1}…	إعادة الاتصال بـ {0} · المحاولة {1}…
+Disconnetti	قطع الاتصال
+CAT disconnesso.	انقطع CAT.
+Collegamento perso	فُقد الاتصال
+RM6 grezzo {0}	قيمة RM6 الخام {0}
+La radio non risponde su {0} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s	لا يرد الجهاز على {0} (مطفأ؟ السرعة أو القائمة 033 CAT RTS؟): إعادة المحاولة كل ثانيتين
+Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	الدورة {0:0} ms · انتهاء المهلة {1} · الأخطاء {2}  (التفاصيل في LOG / TEST)
+Errore: {0}	خطأ: {0}
+Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	ثابت زمن AGC {0} (القائمة {1:D3}): من 20 إلى 4000 ms. يبقى محفوظًا في الجهاز.
+Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	ثابت الزمن: فعّال مع AGC FAST أو MID أو SLOW (لا يوجد مع AGC OFF)
+Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	قدرة RF مقسومة على القدرة التي تسحبها المرحلة النهائية وحدها:\nV·I عند الإرسال ناقص 1.05 × V·I عند الاستقبال.\nأخضر فوق 55%، أصفر 45–55%، أحمر تحت 45%. نقرة: السجل.
+{0}\nRicezione: {1:0.0} W	{0}\nالاستقبال: {1:0.0} W
+{0} · finale: {1:0} W	{0} · المرحلة النهائية: {1:0} W
+Frequenza fuori gamma: {0} Hz	تردد خارج المدى: {0} Hz
+Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5	تردد غير صالح: اكتبه بوحدة kHz، مثل 7074 أو 144300.5
+Riconnessione automatica disattivata.	أُوقفت إعادة الاتصال التلقائية.
+QSY dalla finestra CW: {0}	‏QSY من نافذة CW: ‏{0}
+Radio non collegata.	الجهاز غير متصل.
+Lettura EX{0}… ({1}/153)	قراءة EX{0}… ‏({1}/153)
+Letti {0}/153 · senza risposta {1} · cambiati {2} rispetto alla lettura precedente · {3:HH:mm:ss}	قُرئ {0}/153 · بلا رد {1} · تغيّر {2} عن القراءة السابقة · {3:HH:mm:ss}
+Lettura interrotta ({0} letti).	توقفت القراءة (قُرئ {0}).
+Lettura interrotta: {0}	توقفت القراءة: {0}
+{0} (prima {1})	{0} (السابق {1})
+Tabella copiata negli appunti.	نُسخ الجدول إلى الحافظة.
+Testo separato da tabulazioni	نص مفصول بعلامات جدولة
+Tutti i file	جميع الملفات
+Salvato in {0}	حُفظ في {0}
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	الاستقبال: مقياس S · الإرسال: انقر لاختيار PO أو SWR أو ALC
+Disconnetti la radio per cambiare porta, velocità o handshake	افصل الجهاز لتغيير المنفذ أو السرعة أو handshake
+Lettura stato: da 50 a 2000 ms	قراءة الحالة: من 50 إلى 2000 ms
+Porta rigctld: da 1024 a 65535	منفذ rigctld: من 1024 إلى 65535
+Avviso di efficienza: da 5 a 100 W	تنبيه الكفاءة: من 5 إلى 100 W
+Corrente in ricezione: da 0 a 5 A	تيار الاستقبال: من 0 إلى 5 A
+Scegli la porta del ponte attivo	اختر منفذ الجسر الفعّال
+I due ponti devono usare porte diverse	يجب أن يستخدم الجسران منفذين مختلفين
+Un ponte non può usare la porta della radio	لا يمكن لجسر أن يستخدم منفذ الجهاز
+Nessuna trasmissione misurata finora.	لم يُقَس أي إرسال حتى الآن.
+{0} trasmissioni · media {1:0}%{2} · minima {3:0}%	عدد الإرسالات {0} · المتوسط {1:0}%{2} · الأدنى {3:0}%
+ · ultimi 30 giorni {0:0}%	 · آخر 30 يومًا {0:0}%
+Storico non leggibile: {0}	تعذرت قراءة السجل: {0}
+Cancellare tutto lo storico dell'efficienza? Non si può recuperare.	هل تريد مسح سجل الكفاءة كله؟ لا يمكن استرجاعه.
+nessuna scheda di registrazione con {0}	لا يوجد جهاز تسجيل مع {0}
+PortAudio non disponibile: {0}	‏PortAudio غير متاح: {0}
+Scegli la porta della radio per riconoscere la sua scheda audio	اختر منفذ الجهاز للتعرف على بطاقة صوته
+Nessuna scheda di registrazione riconosciuta sullo stesso cavo USB di {0}	لم يُتعرف على جهاز تسجيل على كبل USB نفسه مع {0}
+Più schede sullo stesso cavo USB di {0}: {1}	عدة بطاقات على كبل USB نفسه مع {0}: ‏{1}
+✓ È la scheda della radio su {0}	✓ هذه بطاقة صوت الجهاز على {0}
+⚠ La scheda della radio su {0} è «{1}», non quella scelta	⚠ بطاقة صوت الجهاز على {0} هي «{1}» وليست المختارة
+audio in uso dalla finestra CW: elenco non riletto	الصوت مستخدم في نافذة CW: لم تُحدَّث القائمة
+scegli una scheda	اختر بطاقة
+Ferma	أوقف
+nessun audio	لا صوت
+ · SATURA: abbassa DATA OUT LEVEL	 · تشبّع: اخفض DATA OUT LEVEL
+ · molto basso	 · منخفض جدًا
+nessuno (solo PTT via CAT)	بلا (PTT عبر CAT فقط)
+RTS del programma	RTS من البرنامج
+DTR del programma	DTR من البرنامج
+nessuna risposta	لا رد
+CAT già connesso.	‏CAT متصل بالفعل.
+Comando CAT vuoto.	أمر CAT فارغ.
+Inviare un solo comando CAT per volta.	أرسل أمر CAT واحدًا في كل مرة.
+Il comando CAT deve contenere solo caratteri ASCII stampabili.	يجب أن يحتوي أمر CAT على أحرف ASCII قابلة للطباعة فقط.
+Lettura seriale interrotta: {0}	انقطعت القراءة التسلسلية: {0}
+RX byte non validi: {0}  (baud rate diverso dal menu 031?)	بايتات RX غير صالحة: {0}  (سرعة مختلفة عن القائمة 031؟)
+?;  (comando precedente rifiutato dalla radio)	?;  (رفض الجهاز الأمر السابق)
+?;  (la radio ha rifiutato {0})	?;  (رفض الجهاز {0})
+{0}  (non richiesto, scartato)	{0}  (غير مطلوب، استُبعد)
+{0}  (inatteso per {1}, scartato)	{0}  (غير متوقع لـ {1}، استُبعد)
+Scrittura di {0} bloccata: con handshake RTS/CTS la radio non dà il consenso (menu 033?).	تعطلت كتابة {0}: مع handshake RTS/CTS لا يعطي الجهاز الإذن (القائمة 033؟).
+Scrittura seriale fallita: {0}	فشلت الكتابة التسلسلية: {0}
+La radio ha rifiutato {0}	رفض الجهاز {0}
+Timeout: nessuna risposta a {0} entro {1} ms	انتهت المهلة: لا رد على {0} خلال {1} ms
+Nessuna risposta a {0}	لا رد على {0}
+Errore interno CAT: {0}	خطأ CAT داخلي: {0}
+Risposta non valida a {0}: {1}	رد غير صالح على {0}: ‏{1}
+Porta aperta: {0}	فُتح المنفذ: {0}
+{0} · nessun handshake, RTS basso	{0} · بلا handshake، ‏RTS منخفض
+Porta chiusa.	أُغلق المنفذ.
+Ponte CAT attivo su {0} · PTT da {1}	جسر CAT فعّال على {0} · PTT من {1}
+Ponte CAT attivo su {0}	جسر CAT فعّال على {0}
+Ponte CAT su {0} fermato	توقف جسر CAT على {0}
+Ponte {0}: lettura interrotta ({1})	جسر {0}: انقطعت القراءة ({1})
+Ponte {0}: scrittura fallita ({1})	جسر {0}: فشلت الكتابة ({1})
+Ponte {0}: PTT {1} da {2}	جسر {0}: PTT {1} من {2}
+Ponte {0}: {1} → {2}	جسر {0}: {1} → {2}
+Server rigctld attivo su {0}	خادم rigctld فعّال على {0}
+Server rigctld fermato	توقف خادم rigctld
+rigctld: collegato {0}	rigctld: اتصل {0}
+rigctld: scollegato	rigctld: انقطع الاتصال
+rigctld: comando non gestito «{0}»	rigctld: أمر غير مدعوم «{0}»
+rigctld: «{0}» → errore {1}: {2}	rigctld: «{0}» → خطأ {1}: ‏{2}
+CONFRONTO ISTANTANEE:\n{0}	مقارنة اللقطات:\n{0}
+Audio non collegato	الصوت غير متصل
+Audio fermo	توقف الصوت
+Scegli la scheda audio nelle Impostazioni	اختر بطاقة الصوت في الإعدادات
+«{0}» ({1}) non trovata: riprovo ogni 3 s	لم يُعثر على «{0}» ({1}): إعادة المحاولة كل 3 ثوانٍ
+Il dispositivo «{0}» ({1}) non si apre: {2}. Prova un altro driver.	تعذّر فتح الجهاز «{0}» ({1}): {2}. جرّب برنامج تشغيل آخر.
+Nessun audio da «{0}» da 2 s	لا صوت من «{0}» منذ ثانيتين
+{0} (riprovo ogni 3 s)	{0} (إعادة المحاولة كل 3 ثوانٍ)
+{0}: riprovo ogni 3 s	{0}: إعادة المحاولة كل 3 ثوانٍ
+Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	الصوت متشبّع: اخفض القائمة 073 DATA OUT LEVEL
+Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	الصوت صامت (أصفار فقط): بطاقة خاطئة أو ميكروفون محظور بإعدادات الخصوصية في Windows
+Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	الصوت منخفض جدًا (تحت −50 dBFS): ارفع القائمة 073 DATA OUT LEVEL أو افحص البطاقة

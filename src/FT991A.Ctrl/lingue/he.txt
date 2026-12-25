@@ -1,0 +1,340 @@
+# FT991A-CTRL - he - chiave italiana<TAB>traduzione
+Decoder	מפענח
+DeepCW: rete neurale, più precisa, circa 2 s di ritardo. Classico: immediato.	DeepCW: רשת עצבית, מדויקת יותר, השהיה של כ-2 שניות. קלאסי: מיידי.
+Classico	קלאסי
+Aggancio	עקיבה
+Il decoder segue il segnale più vicino al pitch, entro ±100 Hz, senza toccare la radio	המפענח עוקב אחר האות הקרוב ביותר ל-pitch, בטווח ±100 Hz, בלי לגעת במכשיר
+Velocità, rapporto linea/punto e peso misurati dal decoder classico	מהירות, יחס קו/נקודה ומשקל כפי שנמדדו במפענח הקלאסי
+Audio…	שמע…
+Driver e scheda audio (Impostazioni)	מנהל התקן וכרטיס קול (הגדרות)
+✕ Pulisci	✕ נקה
+Svuota testo e cascata (Ctrl+Canc)	מנקה את הטקסט ואת המפל (Ctrl+Del)
+Clic: QSY su quel segnale · rotella: secondi visibili · Ctrl+rotella: intensità · Maiusc+rotella: bianco	לחיצה: QSY לאות · גלגלת: שניות מוצגות · Ctrl+גלגלת: עוצמה · Shift+גלגלת: לבן
+Pitch CW della radio (comando KP) e frequenza su cui lavora il decoder	ה-pitch של CW במכשיר (פקודה KP) והתדר שעליו עובד המפענח
+Livello dell'audio in ingresso (dBFS)	רמת השמע הנכנס (dBFS)
+FT-991A CTRL — Efficienza del finale bassa	FT-991A CTRL — נצילות נמוכה של דרגת המוצא
+Non avvisare più fino alla prossima apertura del programma	לא להתריע שוב עד לפתיחה הבאה של התוכנה
+Storico…	היסטוריה…
+Chiudi	סגור
+FT-991A CTRL — Log CAT e test	FT-991A CTRL — יומן CAT ובדיקות
+Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori	שולח 1000 קריאות FA; רצופות וסופר תשובות תקינות, חריגות זמן ושגיאות
+Comando	פקודה
+Esempio: IF;  EX031;  MG;	דוגמה: IF;  EX031;  MG;
+Leggi	קרא
+Invia e attende la risposta con lo stesso prefisso	שולח וממתין לתשובה עם אותה קידומת
+Imposta	הגדר
+Invia senza attendere risposta (comandi di impostazione)	שולח בלי להמתין לתשובה (פקודות הגדרה)
+Istantanea A	תמונת מצב A
+Legge (solo lettura) tutti i menu EX001-EX153 e i livelli principali	קורא (קריאה בלבד) את כל התפריטים EX001-EX153 ואת הרמות העיקריות
+Istantanea B e confronta	תמונת מצב B והשוואה
+Studio DT GAIN: istantanea A → cambia DT GAIN sulla radio → istantanea B	בדיקת DT GAIN: תמונת מצב A ← שנה DT GAIN במכשיר ← תמונת מצב B
+Scorrimento automatico	גלילה אוטומטית
+Nascondi traffico normale (solo errori e scarti)	הסתר תעבורה רגילה (רק שגיאות ומה שנזרק)
+Copia	העתק
+Pulisci	נקה
+Connetti	התחבר
+Finestra CW decoder indipendente	חלון נפרד של מפענח CW
+Legge tutti i menu EX001–153 (sola lettura)	קורא את כל התפריטים EX001–153 (קריאה בלבד)
+⚙ Impostazioni	⚙ הגדרות
+Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	יציאה ומהירות CAT, שרת rigctld, העברת CAT ליציאות COM וירטואליות
+● DISCONNESSO	● מנותק
+Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	תדר ב-kHz (למשל 14074 או 144300,5) + Enter = VFO A · Shift+Enter = VFO B
+Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	גלגלת: 100 Hz · Shift+גלגלת: 10 Hz · Ctrl+גלגלת: 1 kHz
+In split la radio trasmette sul VFO B	במצב split המכשיר משדר ב-VFO B
+Rotella: sintonia del VFO B	גלגלת: כוונון VFO B
+Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	האזנה ב-VFO A, שידור ב-VFO B (FT3; / FT2;)
+VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz עם SPLIT
+VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz עם SPLIT
+Copia VFO A in VFO B (AB;)	מעתיק את VFO A אל VFO B (AB;)
+Copia VFO B in VFO A (BA;)	מעתיק את VFO B אל VFO A (BA;)
+Scambia VFO A e B (SV;)	מחליף בין VFO A ל-B (SV;)
+Potenza in uscita in watt (RM5 convertito con la tabella Hamlib), fondo scala 100 W	הספק מוצא בוואט (RM5 בהמרה לפי טבלת Hamlib), סקלה מלאה 100 W
+Barra: RM6 grezzo (0-255). Testo: ROS con la tabella Hamlib (FT-991, da verificare sul 991A); poco affidabile su VHF/UHF	פס: ערך גולמי RM6 (0-255). טקסט: SWR לפי טבלת Hamlib (FT-991, טעון אימות ב-991A); לא אמין במיוחד ב-VHF/UHF
+Valore grezzo RM4 (0-255)	ערך גולמי RM4 (0-255)
+Tensione di alimentazione (RM8) e corrente assorbita in trasmissione (RM7), con le tabelle Hamlib del FT-991: da verificare con un voltmetro e un amperometro	מתח הזנה (RM8) וזרם בשידור (RM7) לפי טבלאות Hamlib ל-FT-991: טעון אימות במד מתח ובמד זרם
+Efficienza RF	נצילות RF
+Riduzione digitale del rumore	הפחתת רעש דיגיטלית
+Attenuatore 12 dB	מנחת 12 dB
+Filtro stretto	מסנן צר
+Preamplificatore (PA0)	קדם-מגבר (PA0)
+FILTRI	מסננים
+Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)	רוחב המסנן (SH0, אינדקס 00-21: הרוחב ב-Hz תלוי באופן השידור)
+IF shift (IS0) in Hz · doppio clic = 0	IF shift (IS0) ב-Hz · לחיצה כפולה = 0
+NB LIV	רמת NB
+Livello noise blanker (NL0)	רמת noise blanker (NL0)
+DNR LIV	רמת DNR
+Livello DNR (RL0)	רמת DNR (RL0)
+Frequenza notch manuale (BP01) × 10 Hz	תדר notch ידני (BP01) × 10 Hz
+Frequenza contour (CO01) in Hz	תדר contour (CO01) ב-Hz
+Notch manuale (BP00)	notch ידני (BP00)
+Notch automatico (BC0)	notch אוטומטי (BC0)
+Shift a 0 Hz (IS0+0000)	shift ל-0 Hz (IS0+0000)
+Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	לחיצה כפולה על SHIFT = 0. הרוחב הוא האינדקס של תפריט SH0: הערך ב-Hz תלוי באופן השידור (SSB, CW, DATA).
+Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	הספק (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
+MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). ל-DT GAIN אין פקודת CAT מתועדת: ראה LOG / TEST, תמונת מצב
+Livello processore (PL)	רמת המעבד (PL)
+Livello monitor (ML1)	רמת הניטור (ML1)
+Guadagno VOX (VG)	הגבר VOX (VG)
+Ritardo VOX (VD) in ms	השהיית VOX (VD) ב-ms
+Processore di parola (PR0)	מעבד דיבור (PR0)
+Equalizzatore parametrico microfono (PR1)	אקולייזר פרמטרי למיקרופון (PR1)
+MESSAGGI VOCALI	הודעות קוליות
+Riproduce le memorie del voice keyer (PB01–PB05). Le memorie CW non sono ancora gestite.	משמיע את זיכרונות ה-voice keyer (PB01–PB05). זיכרונות CW עדיין אינם נתמכים.
+Velocità keyer (KS) in WPM	מהירות ה-keyer (KS) ב-WPM
+Keyer elettronico (KR)	מפתח אלקטרוני (KR)
+Allinea il segnale CW al pitch (ZI;)	מיישר את אות ה-CW ל-pitch (ZI;)
+Clarifier in ricezione (RT)	Clarifier בקליטה (RT)
+Clarifier in trasmissione (XT)	Clarifier בשידור (XT)
+−10 Hz (RD) · Shift = −100 Hz	−10 Hz (RD) · Shift = −100 Hz
++10 Hz (RU) · Shift = +100 Hz	+10 Hz (RU) · Shift = +100 Hz
+Azzera il clarifier (RC;)	מאפס את ה-clarifier (RC;)
+MEMORIE	זיכרונות
+VFO / memoria (VM;)	VFO / זיכרון (VM;)
+Salva nel Quick Memory Bank (QI;)	שומר ב-Quick Memory Bank (QI;)
+Richiama il Quick Memory Bank (QR;)	שולף את Quick Memory Bank (QR;)
+TX1; / TX0; — il PTT viene sempre rilasciato alla chiusura	TX1; / TX0; — ה-PTT תמיד משוחרר ביציאה
+Trasmissione manuale (MX)	שידור ידני (MX)
+Accordatore interno acceso/spento (AC001/AC000)	מכוונן אנטנה פנימי פועל/כבוי (AC001/AC000)
+Avvia la sintonia dell'accordatore (AC002;)	מתחיל כוונון של מכוונן האנטנה (AC002;)
+SWR ALTO	SWR גבוה
+Premi Connetti (porta e velocità in ⚙ Impostazioni).	לחץ על ״התחבר״ (יציאה ומהירות ב-⚙ הגדרות).
+FT-991A CTRL — Menu EX001–153 (sola lettura)	FT-991A CTRL — תפריטים EX001–153 (קריאה בלבד)
+Leggi tutti	קרא הכול
+Legge EX001–EX153 (solo comandi di lettura EXnnn;) attraverso la coda CAT	קורא EX001–EX153 (רק פקודות קריאה EXnnn;) דרך תור ה-CAT
+Interrompi	הפסק
+Filtro	מסנן
+Numero, nome o valore (es. 033, CAT, DATA, MIC)	מספר, שם או ערך (למשל 033, CAT, DATA, MIC)
+Solo cambiate	רק מה שהשתנה
+Mostra solo le voci diverse dalla lettura precedente	מציג רק פריטים השונים מהקריאה הקודמת
+Salva…	שמור…
+Salva la tabella in un file di testo (TSV)	שומר את הטבלה בקובץ טקסט (TSV)
+Copia la tabella visibile negli appunti (TSV, incollabile in Excel)	מעתיק את הטבלה המוצגת ללוח (TSV, ניתן להדבקה ב-Excel)
+Sola lettura: la finestra non scrive mai i menu. Le voci in giallo sono cambiate rispetto alla lettura precedente (studio DT GAIN: leggi, cambia DT GAIN sulla radio, rileggi).	קריאה בלבד: החלון לעולם אינו כותב לתפריטים. הפריטים בצהוב השתנו לעומת הקריאה הקודמת (בדיקת DT GAIN: קרא, שנה DT GAIN במכשיר, קרא שוב).
+Doppio clic su una riga: rilegge solo quella voce	לחיצה כפולה על שורה: קורא מחדש רק את הפריט הזה
+N.	מס׳
+Voce	פריט
+Valore	ערך
+Grezzo	גולמי
+Prima	קודם
+Valori ammessi	ערכים מותרים
+FT-991A CTRL — Impostazioni	FT-991A CTRL — הגדרות
+Cambia subito in tutte le finestre, con OK	משתנה מיד בכל החלונות, עם OK
+Lingua	שפה
+Radio	מכשיר
+RADIO	מכשיר
+Porta CAT	יציאת CAT
+Enhanced COM Port del CP210x (non la Standard)	Enhanced COM Port של CP210x (לא Standard)
+Aggiorna elenco porte	רענן את רשימת היציאות
+Velocità	מהירות
+Deve coincidere con il menu 031 CAT RATE	חייבת להתאים לתפריט 031 CAT RATE
+Deve essere coerente con il menu 033 CAT RTS della radio	חייב להתאים לתפריט 033 CAT RTS במכשיר
+RTS off  (menu 033 = DISABLE)	RTS off  (תפריט 033 = DISABLE)
+RTS/CTS  (menu 033 = ENABLE)	RTS/CTS  (תפריט 033 = ENABLE)
+Lettura stato ogni	קריאת מצב כל
+ms  (50–2000; 150 consigliato)	ms  (50–2000; מומלץ 150)
+Connetti all'avvio	התחבר בהפעלה
+Riconnetti da solo se la porta sparisce	התחבר מחדש לבד אם היציאה נעלמת
+Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna	כבל USB מנותק או מכשיר כבוי: מנסה שוב כל 3 שניות עד שהיציאה חוזרת
+Log su file	יומן לקובץ
+File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni	קבצים יומיים ב-%AppData%\FT991A-CTRL\logs, נשמרים 14 ימים
+spento	כבוי
+eventi ed errori (consigliato)	אירועים ושגיאות (מומלץ)
+tutto il traffico (prove con la radio)	כל התעבורה (ניסויים עם המכשיר)
+Errori dettagliati	שגיאות מפורטות
+File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore\ncontesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.\nLo stesso errore ripetuto entro 60 s viene solo contato.	קובץ נפרד errori-aaaammgg.log (30 ימים), פעיל בכל רמה שנבחרה: לכל שגיאה\nהקשר (יציאה, מכשיר, תדר, אופן), חריגה עם מחסנית ו-40 מסגרות CAT אחרונות.\nאותה שגיאה החוזרת בתוך 60 שניות רק נספרת.
+Apri cartella	פתח תיקייה
+Audio CW	שמע CW
+AUDIO PER IL DECODER CW	שמע למפענח CW
+MME  (il più compatibile)	MME  (התואם ביותר)
+WASAPI  (consigliato)	WASAPI  (מומלץ)
+WDM-KS  (latenza minima, a volte capriccioso)	WDM-KS  (השהיה מזערית, לפעמים קפריזי)
+Ingresso RX	כניסת RX
+La scheda audio della radio si chiama «USB Audio CODEC»	כרטיס הקול של המכשיר נקרא ״USB Audio CODEC״
+Rileggi le schede audio	קרא מחדש את כרטיסי הקול
+Scheda della radio	כרטיס המכשיר
+Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)	בוחר את כרטיס הקול שעל אותו כבל USB עם יציאת ה-CAT (לא משדר דבר)
+Prova	בדיקה
+Prova 5 s	בדיקה 5 שניות
+Apre la scheda per 5 secondi e mostra il livello	פותח את הכרטיס ל-5 שניות ומציג את הרמה
+Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé.	רמת השמע ב-USB נקבעת במכשיר (תפריט 073 DATA OUT LEVEL). עם MME או WASAPI גם WSJT-X/JTDX יכול להשתמש באותו כרטיס בו-זמנית; WDM-KS עלול לתפוס אותו לעצמו.
+Altri programmi	תוכנות אחרות
+SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)	שרת RIGCTLD  (WSJT-X · JTDX · MSHV)
+Attivo sulla porta	פעיל ביציאה
+accetta anche da altri PC della rete	קבל גם מחשבים אחרים ברשת
+Di norma solo 127.0.0.1: i programmi digitali girano su questo PC	בדרך כלל רק 127.0.0.1: התוכנות הדיגיטליות רצות במחשב הזה
+Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma.	בתוכנה הדיגיטלית: Radio = ״Hamlib NET rigctl״, שרת 127.0.0.1:4532, PTT = CAT, Split = Rig (או Fake It). תדרים, אופן, PTT, split ורמות עוברים דרך אותו תור CAT של התוכנה הזו.
+RIBALTAMENTO CAT SU COM VIRTUALI  (com0com)	העברת CAT ליציאות COM וירטואליות  (com0com)
+Porta (lato radio)	יציאה (צד המכשיר)
+PTT dalle linee del programma	PTT מקווי התוכנה
+Ponte 1	גשר 1
+Ponte 2	גשר 2
+Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	בעזרת com0com צור שני זוגות (למשל COM11↔COM12 ו-COM13↔COM14). כאן בחר קצה אחד של כל זוג (COM11, COM13); בתוכנה האחרת בחר את הקצה השני (COM12, COM14) כאילו היה ה-FT-991A. הפקודות עוברות דרך התור היחיד: היציאה האמיתית נשארת רק של התוכנה הזו. AI1 נזנחת.
+Strumenti ed efficienza	מדים ונצילות
+Strumento a lancetta nella finestra principale	מד מחוג בחלון הראשי
+S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	S בקליטה; PO, SWR או ALC בשידור (לחץ על המד להחלפה). החלון מתרחב.
+EFFICIENZA DEL FINALE	נצילות דרגת המוצא
+Avvisa sotto il 20%, solo da	התרע מתחת ל-20%, רק החל מ-
+A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	בהספק נמוך דרגת מוצא לינארית היא מטבעה בעלת נצילות נמוכה: מ-5 עד 100 W
+W in su	W ומעלה
+Corrente in ricezione	זרם בקליטה
+0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = הערך שנקרא מהמכשיר (RM7). אם מדדת במד זרם כתוב אותו כאן, למשל 1,8
+A  (0 = dalla radio)	A  (0 = מהמכשיר)
+Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	נצילות = הספק RF ÷ (V·I בשידור − 1.05 × V·I בקליטה). שורה לכל שידור. מעל 10 A הזרם משוער (טבלת Hamlib).
+Ultime 200 trasmissioni, la più recente a destra	200 השידורים האחרונים, החדש ביותר מימין
+Banda	תחום
+Modo	מצב
+Finale W	מוצא W
+ROS	SWR
+Efficienza	נצילות
+Cancella storico…	מחק היסטוריה…
+Apri il file	פתח את הקובץ
+File di testo con «;»: si apre con Excel	קובץ טקסט עם ״;״: נפתח ב-Excel
+Annulla	ביטול
+È già aperta una sessione di FT991A-CTRL: mi chiudo.	FT991A-CTRL כבר פתוח: העותק הזה ייסגר.
+Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}	שגיאה לא צפויה: {0}\n\nהפרטים נשמרו ב:\n{1}
+in attesa dell'audio…	ממתין לשמע…
+{0:0} s  bianco {1:0}%	{0:0} שנ׳  לבן {1:0}%
+Carico il modello DeepCW…	טוען את מודל DeepCW…
+DeepCW non disponibile: {0}	DeepCW אינו זמין: {0}
+modello non trovato	המודל לא נמצא
+{0:0} WPM  {1:0.0}:1  peso {2}{3:0}%  S/N {4:0} dB	{0:0} WPM  {1:0.0}:1  משקל {2}{3:0}%  S/N {4:0} dB
+Pitch {0} Hz · decoder {1:0} Hz	Pitch {0} Hz · מפענח {1:0} Hz
+CAT scollegato	CAT מנותק
+QSY: radio non collegata	QSY: המכשיר אינו מחובר
+QSY con un clic solo in CW o CW-R	QSY בלחיצה רק ב-CW או CW-R
+QSY {0} (segnale a {1:0} Hz)	QSY {0} (אות ב-{1:0} Hz)
+Efficienza RF {0:0}%	נצילות RF {0:0}%
+Il finale rende meno del {0:0}% con {1:0} W in uscita (di solito sta fra il 30 e il 67%).\n\nControlla ROS e antenna, tensione di alimentazione, banda e accordatore. Se si ripete con un carico fittizio, fai controllare il finale.	נצילות דרגת המוצא נמוכה מ-{0:0}% במוצא של {1:0} W (בדרך כלל היא בין 30 ל-67%).\n\nבדוק SWR ואנטנה, מתח הזנה, תחום ומכוונן אנטנה. אם זה חוזר גם עם עומס דמה, מסור את דרגת המוצא לבדיקה.
+CAT non connesso.	CAT אינו מחובר.
+{0}/{1} · corrette {2} · malformate {3} · timeout {4} · rifiutate {5} · media {6:0.0} ms · max {7:0} ms	{0}/{1} · תקינות {2} · פגומות {3} · חריגות זמן {4} · נדחו {5} · ממוצע {6:0.0} ms · מרבי {7:0} ms
+{0}  — interrotto: CAT disconnesso	{0}  — הופסק: CAT נותק
+Inviare alla radio il comando di impostazione\n\n{0}\n\n?	לשלוח למכשיר את פקודת ההגדרה הזו?\n\n{0}\n\n
+Conferma	אישור
+inviato	נשלח
+Lettura {0}/{1}…	קורא {0}/{1}…
+Istantanea A: {0} valori. Ora cambia DT GAIN sulla radio e premi «Istantanea B».	תמונת מצב A: {0} ערכים. עכשיו שנה DT GAIN במכשיר ולחץ על ״תמונת מצב B״.
+Interrotto: CAT disconnesso.	הופסק: CAT נותק.
+Nessuna differenza: il valore modificato non è leggibile con EX001-153 né con i livelli interrogati.	אין הבדל: הערך ששונה אינו ניתן לקריאה באמצעות EX001-153 ולא דרך הרמות שנשאלו.
+Nessuna differenza trovata.	לא נמצא הבדל.
+Differenze trovate: vedi il log.	נמצאו הבדלים: ראה ביומן.
+Confronto istantanee A → B	השוואת תמונות מצב A → B
+Log su file non disponibile: {0}	יומן לקובץ אינו זמין: {0}
+Log degli errori non disponibile: {0}	יומן השגיאות אינו זמין: {0}
+Storico dell'efficienza non scritto: {0}	היסטוריית הנצילות לא נכתבה: {0}
+Radio non trovata all'avvio	המכשיר לא נמצא בהפעלה
+nessuna porta: apri ⚙ Impostazioni	אין יציאה: פתח ⚙ הגדרות
+ponte {0}	גשר {0}
+rigctld non avviato sulla porta {0}: {1} (porta già usata?)	rigctld לא הופעל ביציאה {0}: {1} (היציאה כבר בשימוש?)
+Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)	גשר {0} לא הופעל: {1} (זוג com0com קיים? היציאה פנויה?)
+Riconnessione annullata.	ההתחברות מחדש בוטלה.
+Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.	אין יציאת CAT: בחר Enhanced COM Port ב-⚙ הגדרות.
+Impossibile aprire {0}: {1}  (porta occupata da un altro programma?)	לא ניתן לפתוח את {0}: {1}  (היציאה תפוסה בידי תוכנה אחרת?)
+Radio collegata su {0} · risposta {1}	המכשיר מחובר ב-{0} · תשובה {1}
+La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, handshake coerente con il menu 033, nessun altro programma sulla porta.	המכשיר אינו עונה ל-ID;  → בדוק: Enhanced COM Port, מהירות = תפריט 031, handshake תואם לתפריט 033, אין תוכנה אחרת ביציאה.
+Errore iniziale CAT: {0}	שגיאת CAT ראשונית: {0}
+{0}: riprovo ogni 3 s (premi Stop per annullare).	{0}: מנסה שוב כל 3 שניות (לחץ Stop לביטול).
+In attesa di {0} (radio spenta o cavo staccato?) · tentativo {1}	ממתין ל-{0} (מכשיר כבוי או כבל מנותק?) · ניסיון {1}
+una porta	יציאה
+Riconnessione a {0} · tentativo {1}…	מתחבר מחדש אל {0} · ניסיון {1}…
+Disconnetti	התנתק
+CAT disconnesso.	CAT נותק.
+Collegamento perso	החיבור אבד
+RM6 grezzo {0}	RM6 גולמי {0}
+La radio non risponde su {0} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s	המכשיר אינו עונה ב-{0} (כבוי? מהירות או תפריט 033 CAT RTS?): מנסה שוב כל 2 שניות
+Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	מחזור {0:0} ms · חריגות זמן {1} · שגיאות {2}  (פרטים ב-LOG / TEST)
+Errore: {0}	שגיאה: {0}
+Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	קבוע הזמן של AGC {0} (תפריט {1:D3}): מ-20 עד 4000 ms. נשמר במכשיר.
+Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	קבוע זמן: פעיל עם AGC FAST, MID או SLOW (אין כזה עם AGC OFF)
+Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	הספק RF חלקי ההספק שצורכת דרגת המוצא בלבד:\nV·I בשידור פחות 1.05 × V·I בקליטה.\nירוק מעל 55%, צהוב 45–55%, אדום מתחת ל-45%. לחיצה: היסטוריה.
+{0}\nRicezione: {1:0.0} W	{0}\nקליטה: {1:0.0} W
+{0} · finale: {1:0} W	{0} · דרגת מוצא: {1:0} W
+Frequenza fuori gamma: {0} Hz	תדר מחוץ לטווח: {0} Hz
+Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5	תדר לא תקין: כתוב ב-kHz, למשל 7074 או 144300.5
+Riconnessione automatica disattivata.	ההתחברות האוטומטית מחדש כובתה.
+QSY dalla finestra CW: {0}	QSY מחלון CW: {0}
+Radio non collegata.	המכשיר אינו מחובר.
+Lettura EX{0}… ({1}/153)	קורא EX{0}… ({1}/153)
+Letti {0}/153 · senza risposta {1} · cambiati {2} rispetto alla lettura precedente · {3:HH:mm:ss}	נקראו {0}/153 · ללא תשובה {1} · השתנו {2} לעומת הקריאה הקודמת · {3:HH:mm:ss}
+Lettura interrotta ({0} letti).	הקריאה הופסקה (נקראו {0}).
+Lettura interrotta: {0}	הקריאה הופסקה: {0}
+{0} (prima {1})	{0} (קודם {1})
+Tabella copiata negli appunti.	הטבלה הועתקה ללוח.
+Testo separato da tabulazioni	טקסט מופרד בטאבים
+Tutti i file	כל הקבצים
+Salvato in {0}	נשמר ב-{0}
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	קליטה: מד S · שידור: לחץ לבחירת PO, SWR או ALC
+Disconnetti la radio per cambiare porta, velocità o handshake	נתק את המכשיר כדי לשנות יציאה, מהירות או handshake
+Lettura stato: da 50 a 2000 ms	קריאת מצב: מ-50 עד 2000 ms
+Porta rigctld: da 1024 a 65535	יציאת rigctld: מ-1024 עד 65535
+Avviso di efficienza: da 5 a 100 W	התרעת נצילות: מ-5 עד 100 W
+Corrente in ricezione: da 0 a 5 A	זרם בקליטה: מ-0 עד 5 A
+Scegli la porta del ponte attivo	בחר את היציאה של הגשר הפעיל
+I due ponti devono usare porte diverse	שני הגשרים חייבים להשתמש ביציאות שונות
+Un ponte non può usare la porta della radio	גשר אינו יכול להשתמש ביציאת המכשיר
+Nessuna trasmissione misurata finora.	עדיין לא נמדד אף שידור.
+{0} trasmissioni · media {1:0}%{2} · minima {3:0}%	{0} שידורים · ממוצע {1:0}%{2} · מזערי {3:0}%
+ · ultimi 30 giorni {0:0}%	 · 30 הימים האחרונים {0:0}%
+Storico non leggibile: {0}	לא ניתן לקרוא את ההיסטוריה: {0}
+Cancellare tutto lo storico dell'efficienza? Non si può recuperare.	למחוק את כל היסטוריית הנצילות? לא ניתן לשחזר.
+nessuna scheda di registrazione con {0}	אין התקן הקלטה עם {0}
+PortAudio non disponibile: {0}	PortAudio אינו זמין: {0}
+Scegli la porta della radio per riconoscere la sua scheda audio	בחר את יציאת המכשיר כדי לזהות את כרטיס הקול שלו
+Nessuna scheda di registrazione riconosciuta sullo stesso cavo USB di {0}	לא זוהה התקן הקלטה על אותו כבל USB עם {0}
+Più schede sullo stesso cavo USB di {0}: {1}	כמה כרטיסים על אותו כבל USB עם {0}: {1}
+✓ È la scheda della radio su {0}	✓ זהו כרטיס הקול של המכשיר ב-{0}
+⚠ La scheda della radio su {0} è «{1}», non quella scelta	⚠ כרטיס הקול של המכשיר ב-{0} הוא ״{1}״, לא זה שנבחר
+audio in uso dalla finestra CW: elenco non riletto	השמע בשימוש חלון CW: הרשימה לא רועננה
+scegli una scheda	בחר כרטיס
+Ferma	עצור
+nessun audio	אין שמע
+ · SATURA: abbassa DATA OUT LEVEL	 · רוויה: הנמך DATA OUT LEVEL
+ · molto basso	 · נמוך מאוד
+nessuno (solo PTT via CAT)	ללא (PTT דרך CAT בלבד)
+RTS del programma	RTS של התוכנה
+DTR del programma	DTR של התוכנה
+nessuna risposta	אין תגובה
+CAT già connesso.	CAT כבר מחובר.
+Comando CAT vuoto.	פקודת CAT ריקה.
+Inviare un solo comando CAT per volta.	שלח פקודת CAT אחת בכל פעם.
+Il comando CAT deve contenere solo caratteri ASCII stampabili.	פקודת CAT חייבת להכיל רק תווי ASCII הניתנים להדפסה.
+Lettura seriale interrotta: {0}	הקריאה הטורית נקטעה: {0}
+RX byte non validi: {0}  (baud rate diverso dal menu 031?)	בתי RX לא תקינים: {0}  (מהירות שונה מתפריט 031?)
+?;  (comando precedente rifiutato dalla radio)	?;  (המכשיר דחה את הפקודה הקודמת)
+?;  (la radio ha rifiutato {0})	?;  (המכשיר דחה את {0})
+{0}  (non richiesto, scartato)	{0}  (לא התבקש, נזרק)
+{0}  (inatteso per {1}, scartato)	{0}  (לא צפוי עבור {1}, נזרק)
+Scrittura di {0} bloccata: con handshake RTS/CTS la radio non dà il consenso (menu 033?).	כתיבת {0} נחסמה: עם handshake RTS/CTS המכשיר אינו נותן אישור (תפריט 033?).
+Scrittura seriale fallita: {0}	הכתיבה הטורית נכשלה: {0}
+La radio ha rifiutato {0}	המכשיר דחה את {0}
+Timeout: nessuna risposta a {0} entro {1} ms	חריגת זמן: אין תשובה ל-{0} בתוך {1} ms
+Nessuna risposta a {0}	אין תשובה ל-{0}
+Errore interno CAT: {0}	שגיאת CAT פנימית: {0}
+Risposta non valida a {0}: {1}	תשובה לא תקינה ל-{0}: {1}
+Porta aperta: {0}	היציאה נפתחה: {0}
+{0} · nessun handshake, RTS basso	{0} · ללא handshake, RTS נמוך
+Porta chiusa.	היציאה נסגרה.
+Ponte CAT attivo su {0} · PTT da {1}	גשר CAT פעיל ב-{0} · PTT מ-{1}
+Ponte CAT attivo su {0}	גשר CAT פעיל ב-{0}
+Ponte CAT su {0} fermato	גשר CAT ב-{0} נעצר
+Ponte {0}: lettura interrotta ({1})	גשר {0}: הקריאה נקטעה ({1})
+Ponte {0}: scrittura fallita ({1})	גשר {0}: הכתיבה נכשלה ({1})
+Ponte {0}: PTT {1} da {2}	גשר {0}: PTT {1} מ-{2}
+Ponte {0}: {1} → {2}	גשר {0}: {1} → {2}
+Server rigctld attivo su {0}	שרת rigctld פעיל ב-{0}
+Server rigctld fermato	שרת rigctld נעצר
+rigctld: collegato {0}	rigctld: התחבר {0}
+rigctld: scollegato	rigctld: התנתק
+rigctld: comando non gestito «{0}»	rigctld: פקודה לא נתמכת ״{0}״
+rigctld: «{0}» → errore {1}: {2}	rigctld: ״{0}״ → שגיאה {1}: {2}
+CONFRONTO ISTANTANEE:\n{0}	השוואת תמונות מצב:\n{0}
+Audio non collegato	השמע אינו מחובר
+Audio fermo	השמע נעצר
+Scegli la scheda audio nelle Impostazioni	בחר את כרטיס הקול בהגדרות
+«{0}» ({1}) non trovata: riprovo ogni 3 s	״{0}״ ({1}) לא נמצא: מנסה שוב כל 3 שניות
+Il dispositivo «{0}» ({1}) non si apre: {2}. Prova un altro driver.	ההתקן ״{0}״ ({1}) אינו נפתח: {2}. נסה מנהל התקן אחר.
+Nessun audio da «{0}» da 2 s	אין שמע מ-״{0}״ כבר 2 שניות
+{0} (riprovo ogni 3 s)	{0} (מנסה שוב כל 3 שניות)
+{0}: riprovo ogni 3 s	{0}: מנסה שוב כל 3 שניות
+Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	השמע ברוויה: הנמך את תפריט 073 DATA OUT LEVEL
+Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	השמע דומם (אפסים בלבד): כרטיס שגוי או מיקרופון חסום בהגדרות הפרטיות של Windows
+Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	השמע נמוך מאוד (מתחת ל-−50 dBFS): הגבר את תפריט 073 DATA OUT LEVEL או בדוק את הכרטיס
