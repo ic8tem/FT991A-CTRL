@@ -1,0 +1,340 @@
+# FT991A-CTRL - zh-tw - chiave italiana<TAB>traduzione
+Decoder	解碼器
+DeepCW: rete neurale, più precisa, circa 2 s di ritardo. Classico: immediato.	DeepCW：神經網路，較準確，延遲約 2 秒。經典：即時。
+Classico	經典
+Aggancio	追蹤
+Il decoder segue il segnale più vicino al pitch, entro ±100 Hz, senza toccare la radio	解碼器在 ±100 Hz 範圍內追蹤最接近音調（pitch）的訊號，不更動無線電機
+Velocità, rapporto linea/punto e peso misurati dal decoder classico	經典解碼器測得的速度、劃點比與權重
+Audio…	音訊…
+Driver e scheda audio (Impostazioni)	音訊驅動程式與音效卡（設定）
+✕ Pulisci	✕ 清除
+Svuota testo e cascata (Ctrl+Canc)	清空文字與瀑布圖（Ctrl+Del）
+Clic: QSY su quel segnale · rotella: secondi visibili · Ctrl+rotella: intensità · Maiusc+rotella: bianco	點擊：QSY 到該訊號 · 滾輪：可見秒數 · Ctrl+滾輪：強度 · Shift+滾輪：白電平
+Pitch CW della radio (comando KP) e frequenza su cui lavora il decoder	無線電機的 CW 音調（KP 指令）與解碼器的工作頻率
+Livello dell'audio in ingresso (dBFS)	輸入音訊電平（dBFS）
+FT-991A CTRL — Efficienza del finale bassa	FT-991A CTRL — 末級效率偏低
+Non avvisare più fino alla prossima apertura del programma	下次開啟程式之前不再提醒
+Storico…	歷史…
+Chiudi	關閉
+FT-991A CTRL — Log CAT e test	FT-991A CTRL — CAT 記錄與測試
+Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori	連續送出 1000 次 FA; 讀取，統計正確回應、逾時與錯誤
+Comando	指令
+Esempio: IF;  EX031;  MG;	範例：IF;  EX031;  MG;
+Leggi	讀取
+Invia e attende la risposta con lo stesso prefisso	送出並等待相同前綴的回應
+Imposta	設定
+Invia senza attendere risposta (comandi di impostazione)	送出但不等待回應（設定指令）
+Istantanea A	快照 A
+Legge (solo lettura) tutti i menu EX001-EX153 e i livelli principali	讀取（唯讀）所有選單 EX001-EX153 與主要電平
+Istantanea B e confronta	快照 B 並比較
+Studio DT GAIN: istantanea A → cambia DT GAIN sulla radio → istantanea B	DT GAIN 研究：快照 A → 在無線電機上變更 DT GAIN → 快照 B
+Scorrimento automatico	自動捲動
+Nascondi traffico normale (solo errori e scarti)	隱藏正常通訊（僅錯誤與捨棄）
+Copia	複製
+Pulisci	清除
+Connetti	連線
+Finestra CW decoder indipendente	獨立的 CW 解碼器視窗
+Legge tutti i menu EX001–153 (sola lettura)	讀取所有選單 EX001–153（唯讀）
+⚙ Impostazioni	⚙ 設定
+Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CAT 連接埠與速率、rigctld 伺服器、CAT 轉送到虛擬 COM 埠
+● DISCONNESSO	● 未連線
+Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	頻率，單位 kHz（例如 14074 或 144300,5）+ Enter = VFO A · Shift+Enter = VFO B
+Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	滾輪：100 Hz · Shift+滾輪：10 Hz · Ctrl+滾輪：1 kHz
+In split la radio trasmette sul VFO B	異頻（split）時無線電機在 VFO B 上發射
+Rotella: sintonia del VFO B	滾輪：調諧 VFO B
+Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	在 VFO A 上接收，在 VFO B 上發射（FT3; / FT2;）
+VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz 並開啟 SPLIT
+VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz 並開啟 SPLIT
+Copia VFO A in VFO B (AB;)	將 VFO A 複製到 VFO B（AB;）
+Copia VFO B in VFO A (BA;)	將 VFO B 複製到 VFO A（BA;）
+Scambia VFO A e B (SV;)	交換 VFO A 與 B（SV;）
+Potenza in uscita in watt (RM5 convertito con la tabella Hamlib), fondo scala 100 W	輸出功率，單位瓦（RM5 依 Hamlib 表換算），滿刻度 100 W
+Barra: RM6 grezzo (0-255). Testo: ROS con la tabella Hamlib (FT-991, da verificare sul 991A); poco affidabile su VHF/UHF	長條：RM6 原始值（0-255）。文字：依 Hamlib 表的 SWR（FT-991，需在 991A 上核實）；在 VHF/UHF 上不太可靠
+Valore grezzo RM4 (0-255)	RM4 原始值（0-255）
+Tensione di alimentazione (RM8) e corrente assorbita in trasmissione (RM7), con le tabelle Hamlib del FT-991: da verificare con un voltmetro e un amperometro	電源電壓（RM8）與發射電流（RM7），依 FT-991 的 Hamlib 表：需用電壓表與電流表核實
+Efficienza RF	射頻效率
+Riduzione digitale del rumore	數位降噪
+Attenuatore 12 dB	12 dB 衰減器
+Filtro stretto	窄濾波器
+Preamplificatore (PA0)	前置放大器（PA0）
+FILTRI	濾波器
+Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)	濾波器寬度（SH0，索引 00-21：以 Hz 計的寬度取決於模式）
+IF shift (IS0) in Hz · doppio clic = 0	IF shift（IS0），單位 Hz · 按兩下 = 0
+NB LIV	NB 電平
+Livello noise blanker (NL0)	Noise blanker 電平（NL0）
+DNR LIV	DNR 電平
+Livello DNR (RL0)	DNR 電平（RL0）
+Frequenza notch manuale (BP01) × 10 Hz	手動陷波頻率（BP01）× 10 Hz
+Frequenza contour (CO01) in Hz	Contour 頻率（CO01），單位 Hz
+Notch manuale (BP00)	手動陷波（BP00）
+Notch automatico (BC0)	自動陷波（BC0）
+Shift a 0 Hz (IS0+0000)	Shift 歸 0 Hz（IS0+0000）
+Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	按兩下 SHIFT = 0。寬度是選單 SH0 的索引：以 Hz 計的值取決於模式（SSB、CW、DATA）。
+Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	功率（PC）：HF/50 MHz 5-100 W，144/430 MHz 5-50 W
+MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN（MG）。DT GAIN 沒有公開的 CAT 指令：見 LOG / TEST → 快照
+Livello processore (PL)	壓縮器電平（PL）
+Livello monitor (ML1)	監聽電平（ML1）
+Guadagno VOX (VG)	VOX 增益（VG）
+Ritardo VOX (VD) in ms	VOX 延遲（VD），單位 ms
+Processore di parola (PR0)	語音處理器（PR0）
+Equalizzatore parametrico microfono (PR1)	麥克風參數等化器（PR1）
+MESSAGGI VOCALI	語音訊息
+Riproduce le memorie del voice keyer (PB01–PB05). Le memorie CW non sono ancora gestite.	播放語音鍵控器的記憶（PB01–PB05）。尚不支援 CW 記憶。
+Velocità keyer (KS) in WPM	電鍵速度（KS），單位 WPM
+Keyer elettronico (KR)	電子電鍵（KR）
+Allinea il segnale CW al pitch (ZI;)	將 CW 訊號對準音調（ZI;）
+Clarifier in ricezione (RT)	接收微調（RT）
+Clarifier in trasmissione (XT)	發射微調（XT）
+−10 Hz (RD) · Shift = −100 Hz	−10 Hz (RD) · Shift = −100 Hz
++10 Hz (RU) · Shift = +100 Hz	+10 Hz (RU) · Shift = +100 Hz
+Azzera il clarifier (RC;)	微調歸零（RC;）
+MEMORIE	記憶
+VFO / memoria (VM;)	VFO / 記憶（VM;）
+Salva nel Quick Memory Bank (QI;)	存入 Quick Memory Bank（QI;）
+Richiama il Quick Memory Bank (QR;)	叫出 Quick Memory Bank（QR;）
+TX1; / TX0; — il PTT viene sempre rilasciato alla chiusura	TX1; / TX0; — 關閉程式時一律釋放 PTT
+Trasmissione manuale (MX)	手動發射（MX）
+Accordatore interno acceso/spento (AC001/AC000)	內建天調開/關（AC001/AC000）
+Avvia la sintonia dell'accordatore (AC002;)	啟動天調調諧（AC002;）
+SWR ALTO	SWR 過高
+Premi Connetti (porta e velocità in ⚙ Impostazioni).	請按「連線」（連接埠與速率在 ⚙ 設定中）。
+FT-991A CTRL — Menu EX001–153 (sola lettura)	FT-991A CTRL — 選單 EX001–153（唯讀）
+Leggi tutti	全部讀取
+Legge EX001–EX153 (solo comandi di lettura EXnnn;) attraverso la coda CAT	透過 CAT 佇列讀取 EX001–EX153（僅 EXnnn; 讀取指令）
+Interrompi	中斷
+Filtro	篩選器
+Numero, nome o valore (es. 033, CAT, DATA, MIC)	編號、名稱或值（例如 033、CAT、DATA、MIC）
+Solo cambiate	僅已變更
+Mostra solo le voci diverse dalla lettura precedente	只顯示與上次讀取不同的項目
+Salva…	儲存…
+Salva la tabella in un file di testo (TSV)	將表格儲存為文字檔（TSV）
+Copia la tabella visibile negli appunti (TSV, incollabile in Excel)	將可見表格複製到剪貼簿（TSV，可貼到 Excel）
+Sola lettura: la finestra non scrive mai i menu. Le voci in giallo sono cambiate rispetto alla lettura precedente (studio DT GAIN: leggi, cambia DT GAIN sulla radio, rileggi).	唯讀：此視窗從不寫入選單。黃色項目與上次讀取相比有變化（DT GAIN 研究：讀取，在無線電機上變更 DT GAIN，再次讀取）。
+Doppio clic su una riga: rilegge solo quella voce	按兩下一列：只重新讀取該項目
+N.	編號
+Voce	項目
+Valore	值
+Grezzo	原始值
+Prima	之前
+Valori ammessi	允許的值
+FT-991A CTRL — Impostazioni	FT-991A CTRL — 設定
+Cambia subito in tutte le finestre, con OK	按 OK 後立即在所有視窗中切換
+Lingua	語言
+Radio	無線電機
+RADIO	無線電機
+Porta CAT	CAT 連接埠
+Enhanced COM Port del CP210x (non la Standard)	CP210x 的 Enhanced COM Port（不是 Standard）
+Aggiorna elenco porte	重新整理連接埠清單
+Velocità	速度
+Deve coincidere con il menu 031 CAT RATE	必須與選單 031 CAT RATE 一致
+Deve essere coerente con il menu 033 CAT RTS della radio	必須與無線電機選單 033 CAT RTS 相符
+RTS off  (menu 033 = DISABLE)	RTS off  (選單 033 = DISABLE)
+RTS/CTS  (menu 033 = ENABLE)	RTS/CTS  (選單 033 = ENABLE)
+Lettura stato ogni	讀取狀態間隔
+ms  (50–2000; 150 consigliato)	ms  (50–2000；建議 150)
+Connetti all'avvio	啟動時連線
+Riconnetti da solo se la porta sparisce	連接埠消失時自動重新連線
+Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna	USB 線拔出或無線電機關閉：每 3 秒重試，直到連接埠恢復
+Log su file	記錄檔
+File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni	每日檔案位於 %AppData%\FT991A-CTRL\logs，保留 14 天
+spento	關閉
+eventi ed errori (consigliato)	事件與錯誤（建議）
+tutto il traffico (prove con la radio)	全部通訊（與無線電機測試）
+Errori dettagliati	詳細錯誤
+File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore\ncontesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.\nLo stesso errore ripetuto entro 60 s viene solo contato.	單獨的檔案 errori-aaaammgg.log（30 天），無論選擇哪個級別都有效：每個錯誤記錄\n情境（連接埠、無線電機、頻率、模式）、含堆疊的例外與最近 40 個 CAT 訊框。\n60 秒內重複的相同錯誤只計數。
+Apri cartella	開啟資料夾
+Audio CW	CW 音訊
+AUDIO PER IL DECODER CW	CW 解碼器的音訊
+MME  (il più compatibile)	MME  (相容性最好)
+WASAPI  (consigliato)	WASAPI  (建議)
+WDM-KS  (latenza minima, a volte capriccioso)	WDM-KS  (延遲最小，有時不穩定)
+Ingresso RX	RX 輸入
+La scheda audio della radio si chiama «USB Audio CODEC»	無線電機的音效卡名為「USB Audio CODEC」
+Rileggi le schede audio	重新讀取音效卡
+Scheda della radio	無線電機的音效卡
+Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)	選擇與 CAT 連接埠在同一 USB 線上的音效卡（不發射任何內容）
+Prova	測試
+Prova 5 s	測試 5 秒
+Apre la scheda per 5 secondi e mostra il livello	開啟音效卡 5 秒並顯示電平
+Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé.	USB 音訊電平在無線電機上調整（選單 073 DATA OUT LEVEL）。使用 MME 或 WASAPI 時，WSJT-X/JTDX 可同時使用同一音效卡；WDM-KS 可能獨占音效卡。
+Altri programmi	其他程式
+SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)	RIGCTLD 伺服器  (WSJT-X · JTDX · MSHV)
+Attivo sulla porta	啟用，連接埠
+accetta anche da altri PC della rete	也接受網路中的其他電腦
+Di norma solo 127.0.0.1: i programmi digitali girano su questo PC	通常只用 127.0.0.1：數位模式程式在本機執行
+Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma.	在數位模式程式中：Radio =「Hamlib NET rigctl」，伺服器 127.0.0.1:4532，PTT = CAT，Split = Rig（或 Fake It）。頻率、模式、PTT、split 與電平都經過本程式的同一 CAT 佇列。
+RIBALTAMENTO CAT SU COM VIRTUALI  (com0com)	CAT 轉送到虛擬 COM 埠  (com0com)
+Porta (lato radio)	連接埠（電機側）
+PTT dalle linee del programma	來自程式訊號線的 PTT
+Ponte 1	橋接 1
+Ponte 2	橋接 2
+Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	用 com0com 建立兩對連接埠（例如 COM11↔COM12 與 COM13↔COM14）。在此選擇每對的一端（COM11、COM13）；在另一個程式中選擇另一端（COM12、COM14），就像它是 FT-991A 一樣。指令經過唯一的佇列：真實連接埠只歸本程式使用。AI1 會被忽略。
+Strumenti ed efficienza	儀表與效率
+Strumento a lancetta nella finestra principale	主視窗中的指針儀表
+S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	接收時為 S；發射時為 PO、SWR 或 ALC（點擊儀表切換）。視窗會變寬。
+EFFICIENZA DEL FINALE	末級效率
+Avvisa sotto il 20%, solo da	低於 20% 時提醒，僅從
+A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	小功率時線性末級的效率本來就低：5 到 100 W
+W in su	W 起
+Corrente in ricezione	接收電流
+0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = 從無線電機讀取的值（RM7）。如果您用電流表測過，請寫在這裡，例如 1,8
+A  (0 = dalla radio)	A  (0 = 來自無線電機)
+Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	效率 = 射頻功率 ÷（發射時 V·I − 1.05 × 接收時 V·I）。每次發射一列。超過 10 A 時電流為估計值（Hamlib 表）。
+Ultime 200 trasmissioni, la più recente a destra	最近 200 次發射，最新的在右側
+Banda	波段
+Modo	模式
+Finale W	末級 W
+ROS	SWR
+Efficienza	效率
+Cancella storico…	清除歷史…
+Apri il file	開啟檔案
+File di testo con «;»: si apre con Excel	以「;」分隔的文字檔：可用 Excel 開啟
+Annulla	取消
+È già aperta una sessione di FT991A-CTRL: mi chiudo.	FT991A-CTRL 已在執行：本副本即將關閉。
+Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}	未預期的錯誤：{0}\n\n詳細資料已儲存到：\n{1}
+in attesa dell'audio…	等待音訊…
+{0:0} s  bianco {1:0}%	{0:0} 秒  白 {1:0}%
+Carico il modello DeepCW…	正在載入 DeepCW 模型…
+DeepCW non disponibile: {0}	DeepCW 無法使用：{0}
+modello non trovato	找不到模型
+{0:0} WPM  {1:0.0}:1  peso {2}{3:0}%  S/N {4:0} dB	{0:0} WPM  {1:0.0}:1  權重 {2}{3:0}%  S/N {4:0} dB
+Pitch {0} Hz · decoder {1:0} Hz	音調 {0} Hz · 解碼器 {1:0} Hz
+CAT scollegato	CAT 未連線
+QSY: radio non collegata	QSY：無線電機未連線
+QSY con un clic solo in CW o CW-R	點擊 QSY 僅限 CW 或 CW-R
+QSY {0} (segnale a {1:0} Hz)	QSY {0}（訊號在 {1:0} Hz）
+Efficienza RF {0:0}%	射頻效率 {0:0}%
+Il finale rende meno del {0:0}% con {1:0} W in uscita (di solito sta fra il 30 e il 67%).\n\nControlla ROS e antenna, tensione di alimentazione, banda e accordatore. Se si ripete con un carico fittizio, fai controllare il finale.	輸出 {1:0} W 時末級效率低於 {0:0}%（通常在 30% 到 67% 之間）。\n\n請檢查 SWR 與天線、電源電壓、波段與天調。如果接假負載時仍然如此，請檢修末級。
+CAT non connesso.	CAT 未連線。
+{0}/{1} · corrette {2} · malformate {3} · timeout {4} · rifiutate {5} · media {6:0.0} ms · max {7:0} ms	{0}/{1} · 正確 {2} · 格式錯誤 {3} · 逾時 {4} · 拒絕 {5} · 平均 {6:0.0} ms · 最大 {7:0} ms
+{0}  — interrotto: CAT disconnesso	{0}  — 已中斷：CAT 斷線
+Inviare alla radio il comando di impostazione\n\n{0}\n\n?	將此設定指令送到無線電機？\n\n{0}\n\n
+Conferma	確認
+inviato	已送出
+Lettura {0}/{1}…	正在讀取 {0}/{1}…
+Istantanea A: {0} valori. Ora cambia DT GAIN sulla radio e premi «Istantanea B».	快照 A：{0} 個值。現在在無線電機上變更 DT GAIN，然後按「快照 B」。
+Interrotto: CAT disconnesso.	已中斷：CAT 斷線。
+Nessuna differenza: il valore modificato non è leggibile con EX001-153 né con i livelli interrogati.	沒有差異：變更的值無法透過 EX001-153 或所查詢的電平讀取。
+Nessuna differenza trovata.	未發現差異。
+Differenze trovate: vedi il log.	發現差異：見記錄。
+Confronto istantanee A → B	快照比較 A → B
+Log su file non disponibile: {0}	記錄檔無法使用：{0}
+Log degli errori non disponibile: {0}	錯誤記錄無法使用：{0}
+Storico dell'efficienza non scritto: {0}	效率歷史未寫入：{0}
+Radio non trovata all'avvio	啟動時找不到無線電機
+nessuna porta: apri ⚙ Impostazioni	沒有連接埠：請開啟 ⚙ 設定
+ponte {0}	橋接 {0}
+rigctld non avviato sulla porta {0}: {1} (porta già usata?)	rigctld 未能在連接埠 {0} 啟動：{1}（連接埠已被占用？）
+Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)	橋接 {0} 未啟動：{1}（com0com 埠對存在嗎？連接埠空閒嗎？）
+Riconnessione annullata.	已取消重新連線。
+Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.	沒有 CAT 連接埠：請在 ⚙ 設定中選擇 Enhanced COM Port。
+Impossibile aprire {0}: {1}  (porta occupata da un altro programma?)	無法開啟 {0}：{1}  （連接埠被其他程式占用？）
+Radio collegata su {0} · risposta {1}	無線電機已連線到 {0} · 回應 {1}
+La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, handshake coerente con il menu 033, nessun altro programma sulla porta.	無線電機不回應 ID;  → 請檢查：Enhanced COM Port、速率 = 選單 031、handshake 與選單 033 相符、沒有其他程式占用連接埠。
+Errore iniziale CAT: {0}	CAT 初始錯誤：{0}
+{0}: riprovo ogni 3 s (premi Stop per annullare).	{0}：每 3 秒重試（按 Stop 取消）。
+In attesa di {0} (radio spenta o cavo staccato?) · tentativo {1}	等待 {0}（無線電機關閉或線材拔出？）· 第 {1} 次嘗試
+una porta	連接埠
+Riconnessione a {0} · tentativo {1}…	正在重新連線 {0} · 第 {1} 次嘗試…
+Disconnetti	中斷連線
+CAT disconnesso.	CAT 已斷線。
+Collegamento perso	連線中斷
+RM6 grezzo {0}	RM6 原始值 {0}
+La radio non risponde su {0} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s	無線電機在 {0} 上不回應（關機？速率或選單 033 CAT RTS？）：每 2 秒重試
+Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	週期 {0:0} ms · 逾時 {1} · 錯誤 {2}  （詳見 LOG / TEST）
+Errore: {0}	錯誤：{0}
+Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	AGC {0} 的時間常數（選單 {1:D3}）：20 到 4000 ms。儲存在無線電機中。
+Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	時間常數：在 AGC FAST、MID 或 SLOW 時有效（AGC OFF 時沒有）
+Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	射頻功率除以僅末級消耗的功率：\n發射時 V·I 減去 1.05 × 接收時 V·I。\n高於 55% 為綠色，45–55% 為黃色，低於 45% 為紅色。點擊：歷史。
+{0}\nRicezione: {1:0.0} W	{0}\n接收：{1:0.0} W
+{0} · finale: {1:0} W	{0} · 末級：{1:0} W
+Frequenza fuori gamma: {0} Hz	頻率超出範圍：{0} Hz
+Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5	頻率無效：請以 kHz 輸入，例如 7074 或 144300.5
+Riconnessione automatica disattivata.	自動重新連線已關閉。
+QSY dalla finestra CW: {0}	來自 CW 視窗的 QSY：{0}
+Radio non collegata.	無線電機未連線。
+Lettura EX{0}… ({1}/153)	正在讀取 EX{0}…（{1}/153）
+Letti {0}/153 · senza risposta {1} · cambiati {2} rispetto alla lettura precedente · {3:HH:mm:ss}	已讀 {0}/153 · 無回應 {1} · 與上次讀取相比已變更 {2} · {3:HH:mm:ss}
+Lettura interrotta ({0} letti).	讀取已中斷（已讀 {0}）。
+Lettura interrotta: {0}	讀取已中斷：{0}
+{0} (prima {1})	{0}（之前 {1}）
+Tabella copiata negli appunti.	表格已複製到剪貼簿。
+Testo separato da tabulazioni	定位字元分隔的文字
+Tutti i file	所有檔案
+Salvato in {0}	已儲存到 {0}
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	接收：S 表 · 發射：點擊選擇 PO、SWR 或 ALC
+Disconnetti la radio per cambiare porta, velocità o handshake	要變更連接埠、速率或 handshake，請先中斷無線電機連線
+Lettura stato: da 50 a 2000 ms	讀取狀態：50 到 2000 ms
+Porta rigctld: da 1024 a 65535	rigctld 連接埠：1024 到 65535
+Avviso di efficienza: da 5 a 100 W	效率提醒：5 到 100 W
+Corrente in ricezione: da 0 a 5 A	接收電流：0 到 5 A
+Scegli la porta del ponte attivo	請選擇已啟用橋接的連接埠
+I due ponti devono usare porte diverse	兩個橋接必須使用不同的連接埠
+Un ponte non può usare la porta della radio	橋接不能使用無線電機的連接埠
+Nessuna trasmissione misurata finora.	目前尚未測量過發射。
+{0} trasmissioni · media {1:0}%{2} · minima {3:0}%	{0} 次發射 · 平均 {1:0}%{2} · 最低 {3:0}%
+ · ultimi 30 giorni {0:0}%	 · 最近 30 天 {0:0}%
+Storico non leggibile: {0}	無法讀取歷史：{0}
+Cancellare tutto lo storico dell'efficienza? Non si può recuperare.	清除全部效率歷史？無法復原。
+nessuna scheda di registrazione con {0}	{0} 沒有錄音裝置
+PortAudio non disponibile: {0}	PortAudio 無法使用：{0}
+Scegli la porta della radio per riconoscere la sua scheda audio	請選擇無線電機的連接埠以辨識其音效卡
+Nessuna scheda di registrazione riconosciuta sullo stesso cavo USB di {0}	在與 {0} 相同的 USB 線上未辨識到錄音裝置
+Più schede sullo stesso cavo USB di {0}: {1}	在與 {0} 相同的 USB 線上有多張音效卡：{1}
+✓ È la scheda della radio su {0}	✓ 這是 {0} 上無線電機的音效卡
+⚠ La scheda della radio su {0} è «{1}», non quella scelta	⚠ {0} 上無線電機的音效卡是「{1}」，不是所選的音效卡
+audio in uso dalla finestra CW: elenco non riletto	音訊正由 CW 視窗使用：清單未重新整理
+scegli una scheda	請選擇音效卡
+Ferma	停止
+nessun audio	沒有音訊
+ · SATURA: abbassa DATA OUT LEVEL	 · 過載：請降低 DATA OUT LEVEL
+ · molto basso	 · 非常低
+nessuno (solo PTT via CAT)	無（僅透過 CAT 的 PTT）
+RTS del programma	程式的 RTS
+DTR del programma	程式的 DTR
+nessuna risposta	沒有回應
+CAT già connesso.	CAT 已經連線。
+Comando CAT vuoto.	CAT 指令為空。
+Inviare un solo comando CAT per volta.	每次只能送出一條 CAT 指令。
+Il comando CAT deve contenere solo caratteri ASCII stampabili.	CAT 指令只能包含可列印的 ASCII 字元。
+Lettura seriale interrotta: {0}	序列埠讀取中斷：{0}
+RX byte non validi: {0}  (baud rate diverso dal menu 031?)	無效的 RX 位元組：{0}  （速率與選單 031 不同？）
+?;  (comando precedente rifiutato dalla radio)	?;  （上一條指令被無線電機拒絕）
+?;  (la radio ha rifiutato {0})	?;  （無線電機拒絕了 {0}）
+{0}  (non richiesto, scartato)	{0}  （未請求，已捨棄）
+{0}  (inatteso per {1}, scartato)	{0}  （對 {1} 而言非預期，已捨棄）
+Scrittura di {0} bloccata: con handshake RTS/CTS la radio non dà il consenso (menu 033?).	寫入 {0} 受阻：使用 RTS/CTS handshake 時無線電機未給出許可（選單 033？）。
+Scrittura seriale fallita: {0}	序列埠寫入失敗：{0}
+La radio ha rifiutato {0}	無線電機拒絕了 {0}
+Timeout: nessuna risposta a {0} entro {1} ms	逾時：{0} 在 {1} ms 內沒有回應
+Nessuna risposta a {0}	{0} 沒有回應
+Errore interno CAT: {0}	CAT 內部錯誤：{0}
+Risposta non valida a {0}: {1}	對 {0} 的回應無效：{1}
+Porta aperta: {0}	連接埠已開啟：{0}
+{0} · nessun handshake, RTS basso	{0} · 無 handshake，RTS 低
+Porta chiusa.	連接埠已關閉。
+Ponte CAT attivo su {0} · PTT da {1}	CAT 橋接在 {0} 上啟用 · PTT 來自 {1}
+Ponte CAT attivo su {0}	CAT 橋接在 {0} 上啟用
+Ponte CAT su {0} fermato	{0} 上的 CAT 橋接已停止
+Ponte {0}: lettura interrotta ({1})	橋接 {0}：讀取中斷（{1}）
+Ponte {0}: scrittura fallita ({1})	橋接 {0}：寫入失敗（{1}）
+Ponte {0}: PTT {1} da {2}	橋接 {0}：PTT {1}，來自 {2}
+Ponte {0}: {1} → {2}	橋接 {0}：{1} → {2}
+Server rigctld attivo su {0}	rigctld 伺服器已在 {0} 啟用
+Server rigctld fermato	rigctld 伺服器已停止
+rigctld: collegato {0}	rigctld：已連線 {0}
+rigctld: scollegato	rigctld：已斷線
+rigctld: comando non gestito «{0}»	rigctld：不支援的指令「{0}」
+rigctld: «{0}» → errore {1}: {2}	rigctld：「{0}」 → 錯誤 {1}：{2}
+CONFRONTO ISTANTANEE:\n{0}	快照比較：\n{0}
+Audio non collegato	音訊未連線
+Audio fermo	音訊已停止
+Scegli la scheda audio nelle Impostazioni	請在設定中選擇音效卡
+«{0}» ({1}) non trovata: riprovo ogni 3 s	找不到「{0}」（{1}）：每 3 秒重試
+Il dispositivo «{0}» ({1}) non si apre: {2}. Prova un altro driver.	裝置「{0}」（{1}）無法開啟：{2}。請嘗試其他驅動程式。
+Nessun audio da «{0}» da 2 s	「{0}」已 2 秒沒有音訊
+{0} (riprovo ogni 3 s)	{0}（每 3 秒重試）
+{0}: riprovo ogni 3 s	{0}：每 3 秒重試
+Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	音訊過載：請降低選單 073 DATA OUT LEVEL
+Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	音訊靜音（全為零）：音效卡不對，或麥克風被 Windows 隱私權設定封鎖
+Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	音訊非常低（低於 −50 dBFS）：請提高選單 073 DATA OUT LEVEL 或檢查音效卡

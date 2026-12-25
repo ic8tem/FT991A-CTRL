@@ -1,0 +1,340 @@
+# FT991A-CTRL - ja - chiave italiana<TAB>traduzione
+Decoder	デコーダー
+DeepCW: rete neurale, più precisa, circa 2 s di ritardo. Classico: immediato.	DeepCW: ニューラルネットワーク、より正確、約2秒の遅れ。クラシック: 即時。
+Classico	クラシック
+Aggancio	追従
+Il decoder segue il segnale più vicino al pitch, entro ±100 Hz, senza toccare la radio	デコーダーは±100 Hz以内でピッチに最も近い信号を追います。無線機には触れません
+Velocità, rapporto linea/punto e peso misurati dal decoder classico	クラシックデコーダーが測定した速度、長短点比、ウェイト
+Audio…	音声…
+Driver e scheda audio (Impostazioni)	オーディオドライバーとサウンドカード(設定)
+✕ Pulisci	✕ クリア
+Svuota testo e cascata (Ctrl+Canc)	テキストとウォーターフォールを消去 (Ctrl+Del)
+Clic: QSY su quel segnale · rotella: secondi visibili · Ctrl+rotella: intensità · Maiusc+rotella: bianco	クリック: その信号へQSY · ホイール: 表示秒数 · Ctrl+ホイール: 強さ · Shift+ホイール: 白レベル
+Pitch CW della radio (comando KP) e frequenza su cui lavora il decoder	無線機のCWピッチ(KPコマンド)とデコーダーの動作周波数
+Livello dell'audio in ingresso (dBFS)	入力音声レベル (dBFS)
+FT-991A CTRL — Efficienza del finale bassa	FT-991A CTRL — 終段の効率が低い
+Non avvisare più fino alla prossima apertura del programma	次にプログラムを開くまで警告しない
+Storico…	履歴…
+Chiudi	閉じる
+FT-991A CTRL — Log CAT e test	FT-991A CTRL — CATログとテスト
+Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori	FA; の読み取りを1000回続けて送り、正しい応答、タイムアウト、エラーを数えます
+Comando	コマンド
+Esempio: IF;  EX031;  MG;	例: IF;  EX031;  MG;
+Leggi	読み取り
+Invia e attende la risposta con lo stesso prefisso	送信して同じ接頭辞の応答を待ちます
+Imposta	設定
+Invia senza attendere risposta (comandi di impostazione)	応答を待たずに送信します(設定コマンド)
+Istantanea A	スナップショットA
+Legge (solo lettura) tutti i menu EX001-EX153 e i livelli principali	全メニューEX001-EX153と主なレベルを読み取ります(読み取り専用)
+Istantanea B e confronta	スナップショットBと比較
+Studio DT GAIN: istantanea A → cambia DT GAIN sulla radio → istantanea B	DT GAINの調査: スナップショットA → 無線機でDT GAINを変更 → スナップショットB
+Scorrimento automatico	自動スクロール
+Nascondi traffico normale (solo errori e scarti)	通常の通信を隠す(エラーと破棄のみ)
+Copia	コピー
+Pulisci	クリア
+Connetti	接続
+Finestra CW decoder indipendente	独立したCWデコーダーウィンドウ
+Legge tutti i menu EX001–153 (sola lettura)	全メニューEX001–153を読み取ります(読み取り専用)
+⚙ Impostazioni	⚙ 設定
+Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CATポートと速度、rigctldサーバー、仮想COMポートへのCAT中継
+● DISCONNESSO	● 未接続
+Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	周波数 kHz(例: 14074 または 144300,5)+ Enter = VFO A · Shift+Enter = VFO B
+Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	ホイール: 100 Hz · Shift+ホイール: 10 Hz · Ctrl+ホイール: 1 kHz
+In split la radio trasmette sul VFO B	スプリットでは無線機はVFO Bで送信します
+Rotella: sintonia del VFO B	ホイール: VFO Bの同調
+Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	VFO Aで受信、VFO Bで送信 (FT3; / FT2;)
+VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz とSPLIT
+VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz とSPLIT
+Copia VFO A in VFO B (AB;)	VFO AをVFO Bへコピー (AB;)
+Copia VFO B in VFO A (BA;)	VFO BをVFO Aへコピー (BA;)
+Scambia VFO A e B (SV;)	VFO AとBを入れ替え (SV;)
+Potenza in uscita in watt (RM5 convertito con la tabella Hamlib), fondo scala 100 W	出力(ワット、RM5をHamlibの表で換算)、フルスケール100 W
+Barra: RM6 grezzo (0-255). Testo: ROS con la tabella Hamlib (FT-991, da verificare sul 991A); poco affidabile su VHF/UHF	バー: RM6の生値(0-255)。文字: Hamlibの表によるSWR(FT-991用、991Aでは要確認)。VHF/UHFではあまり信頼できません
+Valore grezzo RM4 (0-255)	RM4の生値 (0-255)
+Tensione di alimentazione (RM8) e corrente assorbita in trasmissione (RM7), con le tabelle Hamlib del FT-991: da verificare con un voltmetro e un amperometro	電源電圧(RM8)と送信時の電流(RM7)。FT-991用のHamlibの表による値で、電圧計と電流計での確認が必要です
+Efficienza RF	RF効率
+Riduzione digitale del rumore	デジタルノイズリダクション
+Attenuatore 12 dB	アッテネーター 12 dB
+Filtro stretto	ナローフィルター
+Preamplificatore (PA0)	プリアンプ (PA0)
+FILTRI	フィルター
+Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)	フィルター幅(SH0、番号00-21: Hzでの幅はモードによります)
+IF shift (IS0) in Hz · doppio clic = 0	IFシフト (IS0) Hz · ダブルクリック = 0
+NB LIV	NBレベル
+Livello noise blanker (NL0)	ノイズブランカーのレベル (NL0)
+DNR LIV	DNRレベル
+Livello DNR (RL0)	DNRのレベル (RL0)
+Frequenza notch manuale (BP01) × 10 Hz	マニュアルノッチの周波数 (BP01) × 10 Hz
+Frequenza contour (CO01) in Hz	コンツアーの周波数 (CO01) Hz
+Notch manuale (BP00)	マニュアルノッチ (BP00)
+Notch automatico (BC0)	オートノッチ (BC0)
+Shift a 0 Hz (IS0+0000)	シフトを0 Hzに (IS0+0000)
+Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	SHIFTをダブルクリック = 0。幅はメニューSH0の番号で、Hzでの値はモード(SSB、CW、DATA)によります。
+Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	出力 (PC): HF/50 MHz 5-100 W、144/430 MHz 5-50 W
+MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG)。DT GAINには公開されたCATコマンドがありません: LOG / TEST → スナップショットを参照
+Livello processore (PL)	プロセッサーのレベル (PL)
+Livello monitor (ML1)	モニターのレベル (ML1)
+Guadagno VOX (VG)	VOXゲイン (VG)
+Ritardo VOX (VD) in ms	VOXディレイ (VD) ms
+Processore di parola (PR0)	スピーチプロセッサー (PR0)
+Equalizzatore parametrico microfono (PR1)	マイクのパラメトリックイコライザー (PR1)
+MESSAGGI VOCALI	音声メッセージ
+Riproduce le memorie del voice keyer (PB01–PB05). Le memorie CW non sono ancora gestite.	ボイスキーヤーのメモリーを再生します(PB01–PB05)。CWメモリーは未対応です。
+Velocità keyer (KS) in WPM	キーヤーの速度 (KS) WPM
+Keyer elettronico (KR)	エレキー (KR)
+Allinea il segnale CW al pitch (ZI;)	CW信号をピッチに合わせます (ZI;)
+Clarifier in ricezione (RT)	受信クラリファイア (RT)
+Clarifier in trasmissione (XT)	送信クラリファイア (XT)
+−10 Hz (RD) · Shift = −100 Hz	−10 Hz (RD) · Shift = −100 Hz
++10 Hz (RU) · Shift = +100 Hz	+10 Hz (RU) · Shift = +100 Hz
+Azzera il clarifier (RC;)	クラリファイアをゼロに (RC;)
+MEMORIE	メモリー
+VFO / memoria (VM;)	VFO / メモリー (VM;)
+Salva nel Quick Memory Bank (QI;)	Quick Memory Bankに保存 (QI;)
+Richiama il Quick Memory Bank (QR;)	Quick Memory Bankを呼び出し (QR;)
+TX1; / TX0; — il PTT viene sempre rilasciato alla chiusura	TX1; / TX0; — 終了時には必ずPTTを解除します
+Trasmissione manuale (MX)	手動送信 (MX)
+Accordatore interno acceso/spento (AC001/AC000)	内蔵アンテナチューナー オン/オフ (AC001/AC000)
+Avvia la sintonia dell'accordatore (AC002;)	アンテナチューナーの同調を開始 (AC002;)
+SWR ALTO	SWR過大
+Premi Connetti (porta e velocità in ⚙ Impostazioni).	「接続」を押してください(ポートと速度は ⚙ 設定)。
+FT-991A CTRL — Menu EX001–153 (sola lettura)	FT-991A CTRL — メニューEX001–153(読み取り専用)
+Leggi tutti	すべて読み取り
+Legge EX001–EX153 (solo comandi di lettura EXnnn;) attraverso la coda CAT	CATキュー経由でEX001–EX153を読み取ります(読み取りコマンドEXnnn;のみ)
+Interrompi	中断
+Filtro	フィルター
+Numero, nome o valore (es. 033, CAT, DATA, MIC)	番号、名前、値(例: 033、CAT、DATA、MIC)
+Solo cambiate	変更分のみ
+Mostra solo le voci diverse dalla lettura precedente	前回の読み取りと異なる項目だけを表示
+Salva…	保存…
+Salva la tabella in un file di testo (TSV)	表をテキストファイルに保存 (TSV)
+Copia la tabella visibile negli appunti (TSV, incollabile in Excel)	表示中の表をクリップボードにコピー(TSV、Excelに貼り付け可)
+Sola lettura: la finestra non scrive mai i menu. Le voci in giallo sono cambiate rispetto alla lettura precedente (studio DT GAIN: leggi, cambia DT GAIN sulla radio, rileggi).	読み取り専用: このウィンドウはメニューに書き込みません。黄色の項目は前回の読み取りから変わったものです(DT GAINの調査: 読み取り、無線機でDT GAINを変更、再度読み取り)。
+Doppio clic su una riga: rilegge solo quella voce	行をダブルクリック: その項目だけ読み直します
+N.	番号
+Voce	項目
+Valore	値
+Grezzo	生値
+Prima	前回
+Valori ammessi	設定できる値
+FT-991A CTRL — Impostazioni	FT-991A CTRL — 設定
+Cambia subito in tutte le finestre, con OK	OKですべてのウィンドウがすぐに切り替わります
+Lingua	言語
+Radio	無線機
+RADIO	無線機
+Porta CAT	CATポート
+Enhanced COM Port del CP210x (non la Standard)	CP210xのEnhanced COM Port(Standardではありません)
+Aggiorna elenco porte	ポート一覧を更新
+Velocità	速度
+Deve coincidere con il menu 031 CAT RATE	メニュー031 CAT RATEと一致させてください
+Deve essere coerente con il menu 033 CAT RTS della radio	無線機のメニュー033 CAT RTSに合わせてください
+RTS off  (menu 033 = DISABLE)	RTS off  (メニュー033 = DISABLE)
+RTS/CTS  (menu 033 = ENABLE)	RTS/CTS  (メニュー033 = ENABLE)
+Lettura stato ogni	状態の読み取り間隔
+ms  (50–2000; 150 consigliato)	ms  (50–2000、推奨150)
+Connetti all'avvio	起動時に接続
+Riconnetti da solo se la porta sparisce	ポートが消えたら自動で再接続
+Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna	USBケーブルが抜けたか無線機が切れたとき: ポートが戻るまで3秒ごとに再試行
+Log su file	ログファイル
+File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni	%AppData%\FT991A-CTRL\logs に毎日のファイル、14日間保存
+spento	オフ
+eventi ed errori (consigliato)	イベントとエラー(推奨)
+tutto il traffico (prove con la radio)	すべての通信(無線機での試験)
+Errori dettagliati	詳細なエラー
+File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore\ncontesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.\nLo stesso errore ripetuto entro 60 s viene solo contato.	別ファイル errori-aaaammgg.log(30日間)。選んだレベルに関係なく有効で、エラーごとに\n状況(ポート、無線機、周波数、モード)、スタック付きの例外、直近40個のCATフレームを記録します。\n60秒以内に繰り返した同じエラーは回数だけ数えます。
+Apri cartella	フォルダーを開く
+Audio CW	CW音声
+AUDIO PER IL DECODER CW	CWデコーダー用の音声
+MME  (il più compatibile)	MME  (互換性が最も高い)
+WASAPI  (consigliato)	WASAPI  (推奨)
+WDM-KS  (latenza minima, a volte capriccioso)	WDM-KS  (遅延は最小、時々不安定)
+Ingresso RX	RX入力
+La scheda audio della radio si chiama «USB Audio CODEC»	無線機のサウンドカードの名前は「USB Audio CODEC」です
+Rileggi le schede audio	サウンドカードを読み直す
+Scheda della radio	無線機のカード
+Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)	CATポートと同じUSBケーブルのサウンドカードを選びます(何も送信しません)
+Prova	テスト
+Prova 5 s	テスト 5秒
+Apre la scheda per 5 secondi e mostra il livello	カードを5秒間開いてレベルを表示します
+Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé.	USB音声のレベルは無線機で調整します(メニュー073 DATA OUT LEVEL)。MMEかWASAPIなら同じカードをWSJT-X/JTDXと同時に使えます。WDM-KSはカードを占有することがあります。
+Altri programmi	他のプログラム
+SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)	RIGCTLDサーバー  (WSJT-X · JTDX · MSHV)
+Attivo sulla porta	有効、ポート
+accetta anche da altri PC della rete	ネットワークの他のPCも受け付ける
+Di norma solo 127.0.0.1: i programmi digitali girano su questo PC	通常は127.0.0.1のみ: デジタルモードのプログラムはこのPCで動きます
+Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma.	デジタルモードのプログラムでは: Radio =「Hamlib NET rigctl」、サーバー 127.0.0.1:4532、PTT = CAT、Split = Rig(または Fake It)。周波数、モード、PTT、スプリット、レベルは、このプログラムの同じCATキューを通ります。
+RIBALTAMENTO CAT SU COM VIRTUALI  (com0com)	仮想COMポートへのCAT中継  (com0com)
+Porta (lato radio)	ポート(無線機側)
+PTT dalle linee del programma	プログラムの信号線によるPTT
+Ponte 1	中継 1
+Ponte 2	中継 2
+Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	com0comで2組のペアを作ります(例: COM11↔COM12とCOM13↔COM14)。ここでは各ペアの片側(COM11、COM13)を選び、相手のプログラムではもう片側(COM12、COM14)をFT-991Aとして選びます。コマンドは1つのキューを通り、実際のポートはこのプログラムだけが使います。AI1は無視されます。
+Strumenti ed efficienza	メーターと効率
+Strumento a lancetta nella finestra principale	メインウィンドウに指針メーター
+S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	受信時はS、送信時はPO、SWR、ALC(メーターをクリックで切り替え)。ウィンドウが広がります。
+EFFICIENZA DEL FINALE	終段の効率
+Avvisa sotto il 20%, solo da	20%未満で警告、ただし
+A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	低出力ではリニア終段の効率は本質的に低くなります: 5～100 W
+W in su	W以上のみ
+Corrente in ricezione	受信時の電流
+0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = 無線機から読んだ値 (RM7)。電流計で測った場合はここに書いてください。例: 1,8
+A  (0 = dalla radio)	A  (0 = 無線機から)
+Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	効率 = RF出力 ÷(送信時のV·I − 1.05 × 受信時のV·I)。送信ごとに1行。10 Aを超える電流は推定値です(Hamlibの表)。
+Ultime 200 trasmissioni, la più recente a destra	最近の200回の送信、最新は右端
+Banda	バンド
+Modo	モード
+Finale W	終段 W
+ROS	SWR
+Efficienza	効率
+Cancella storico…	履歴を消去…
+Apri il file	ファイルを開く
+File di testo con «;»: si apre con Excel	「;」区切りのテキストファイル: Excelで開けます
+Annulla	キャンセル
+È già aperta una sessione di FT991A-CTRL: mi chiudo.	FT991A-CTRLはすでに開いています。このコピーは終了します。
+Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}	予期しないエラー: {0}\n\n詳細の保存先:\n{1}
+in attesa dell'audio…	音声を待っています…
+{0:0} s  bianco {1:0}%	{0:0}秒  白 {1:0}%
+Carico il modello DeepCW…	DeepCWモデルを読み込み中…
+DeepCW non disponibile: {0}	DeepCWは使えません: {0}
+modello non trovato	モデルが見つかりません
+{0:0} WPM  {1:0.0}:1  peso {2}{3:0}%  S/N {4:0} dB	{0:0} WPM  {1:0.0}:1  ウェイト {2}{3:0}%  S/N {4:0} dB
+Pitch {0} Hz · decoder {1:0} Hz	ピッチ {0} Hz · デコーダー {1:0} Hz
+CAT scollegato	CAT未接続
+QSY: radio non collegata	QSY: 無線機が接続されていません
+QSY con un clic solo in CW o CW-R	クリックでのQSYはCWかCW-Rのみ
+QSY {0} (segnale a {1:0} Hz)	QSY {0}(信号 {1:0} Hz)
+Efficienza RF {0:0}%	RF効率 {0:0}%
+Il finale rende meno del {0:0}% con {1:0} W in uscita (di solito sta fra il 30 e il 67%).\n\nControlla ROS e antenna, tensione di alimentazione, banda e accordatore. Se si ripete con un carico fittizio, fai controllare il finale.	出力{1:0} Wで終段の効率が{0:0}%を下回っています(通常は30～67%)。\n\nSWRとアンテナ、電源電圧、バンド、アンテナチューナーを確認してください。ダミーロードでも繰り返す場合は、終段の点検を依頼してください。
+CAT non connesso.	CATが接続されていません。
+{0}/{1} · corrette {2} · malformate {3} · timeout {4} · rifiutate {5} · media {6:0.0} ms · max {7:0} ms	{0}/{1} · 正常 {2} · 不正 {3} · タイムアウト {4} · 拒否 {5} · 平均 {6:0.0} ms · 最大 {7:0} ms
+{0}  — interrotto: CAT disconnesso	{0}  — 中断: CATが切断されました
+Inviare alla radio il comando di impostazione\n\n{0}\n\n?	この設定コマンドを無線機に送りますか?\n\n{0}\n\n
+Conferma	確認
+inviato	送信しました
+Lettura {0}/{1}…	読み取り中 {0}/{1}…
+Istantanea A: {0} valori. Ora cambia DT GAIN sulla radio e premi «Istantanea B».	スナップショットA: {0}個の値。無線機でDT GAINを変えてから「スナップショットB」を押してください。
+Interrotto: CAT disconnesso.	中断: CATが切断されました。
+Nessuna differenza: il valore modificato non è leggibile con EX001-153 né con i livelli interrogati.	違いはありません: 変更した値はEX001-153でも、問い合わせたレベルでも読み取れません。
+Nessuna differenza trovata.	違いは見つかりませんでした。
+Differenze trovate: vedi il log.	違いが見つかりました: ログを参照。
+Confronto istantanee A → B	スナップショットの比較 A → B
+Log su file non disponibile: {0}	ログファイルが使えません: {0}
+Log degli errori non disponibile: {0}	エラーログが使えません: {0}
+Storico dell'efficienza non scritto: {0}	効率の履歴を書き込めませんでした: {0}
+Radio non trovata all'avvio	起動時に無線機が見つかりません
+nessuna porta: apri ⚙ Impostazioni	ポートなし: ⚙ 設定を開いてください
+ponte {0}	中継 {0}
+rigctld non avviato sulla porta {0}: {1} (porta già usata?)	rigctldをポート{0}で開始できません: {1}(ポートは使用中?)
+Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)	中継{0}を開始できません: {1}(com0comのペアはありますか? ポートは空いていますか?)
+Riconnessione annullata.	再接続を取り消しました。
+Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.	CATポートがありません: ⚙ 設定でEnhanced COM Portを選んでください。
+Impossibile aprire {0}: {1}  (porta occupata da un altro programma?)	{0}を開けません: {1}  (他のプログラムがポートを使用中?)
+Radio collegata su {0} · risposta {1}	無線機を{0}に接続しました · 応答 {1}
+La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, handshake coerente con il menu 033, nessun altro programma sulla porta.	無線機がID;に応答しません  → 確認: Enhanced COM Port、速度 = メニュー031、ハンドシェイクはメニュー033と一致、ポートを使う他のプログラムがないこと。
+Errore iniziale CAT: {0}	CATの初期エラー: {0}
+{0}: riprovo ogni 3 s (premi Stop per annullare).	{0}: 3秒ごとに再試行します(取り消すにはStopを押す)。
+In attesa di {0} (radio spenta o cavo staccato?) · tentativo {1}	{0}を待っています(無線機が切れているかケーブルが抜けている?)· {1}回目
+una porta	ポート
+Riconnessione a {0} · tentativo {1}…	{0}に再接続中 · {1}回目…
+Disconnetti	切断
+CAT disconnesso.	CATが切断されました。
+Collegamento perso	接続が切れました
+RM6 grezzo {0}	RM6の生値 {0}
+La radio non risponde su {0} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s	無線機が{0}で応答しません(電源オフ? 速度またはメニュー033 CAT RTS?): 2秒ごとに再試行します
+Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	周期 {0:0} ms · タイムアウト {1} · エラー {2}  (詳細は LOG / TEST)
+Errore: {0}	エラー: {0}
+Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	AGC {0} の時定数(メニュー{1:D3}): 20～4000 ms。無線機に保存されます。
+Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	時定数: AGC FAST、MID、SLOWで有効(AGC OFFにはありません)
+Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF出力を終段だけの消費電力で割った値:\n送信時のV·Iから1.05 × 受信時のV·Iを引いたもの。\n55%超は緑、45–55%は黄、45%未満は赤。クリック: 履歴。
+{0}\nRicezione: {1:0.0} W	{0}\n受信: {1:0.0} W
+{0} · finale: {1:0} W	{0} · 終段: {1:0} W
+Frequenza fuori gamma: {0} Hz	周波数が範囲外です: {0} Hz
+Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5	無効な周波数: kHzで入力してください。例: 7074 または 144300.5
+Riconnessione automatica disattivata.	自動再接続をオフにしました。
+QSY dalla finestra CW: {0}	CWウィンドウからのQSY: {0}
+Radio non collegata.	無線機が接続されていません。
+Lettura EX{0}… ({1}/153)	読み取り中 EX{0}… ({1}/153)
+Letti {0}/153 · senza risposta {1} · cambiati {2} rispetto alla lettura precedente · {3:HH:mm:ss}	読み取り {0}/153 · 応答なし {1} · 前回から変更 {2} · {3:HH:mm:ss}
+Lettura interrotta ({0} letti).	読み取りを中断しました({0}個読み取り済み)。
+Lettura interrotta: {0}	読み取りを中断しました: {0}
+{0} (prima {1})	{0}(前回 {1})
+Tabella copiata negli appunti.	表をクリップボードにコピーしました。
+Testo separato da tabulazioni	タブ区切りテキスト
+Tutti i file	すべてのファイル
+Salvato in {0}	{0} に保存しました
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	受信: Sメーター · 送信: クリックでPO、SWR、ALCを選択
+Disconnetti la radio per cambiare porta, velocità o handshake	ポート、速度、ハンドシェイクを変えるには無線機を切断してください
+Lettura stato: da 50 a 2000 ms	状態の読み取り: 50～2000 ms
+Porta rigctld: da 1024 a 65535	rigctldのポート: 1024～65535
+Avviso di efficienza: da 5 a 100 W	効率の警告: 5～100 W
+Corrente in ricezione: da 0 a 5 A	受信時の電流: 0～5 A
+Scegli la porta del ponte attivo	有効な中継のポートを選んでください
+I due ponti devono usare porte diverse	2つの中継には別々のポートが必要です
+Un ponte non può usare la porta della radio	中継に無線機のポートは使えません
+Nessuna trasmissione misurata finora.	測定した送信はまだありません。
+{0} trasmissioni · media {1:0}%{2} · minima {3:0}%	送信 {0}回 · 平均 {1:0}%{2} · 最低 {3:0}%
+ · ultimi 30 giorni {0:0}%	 · 過去30日 {0:0}%
+Storico non leggibile: {0}	履歴を読み取れません: {0}
+Cancellare tutto lo storico dell'efficienza? Non si può recuperare.	効率の履歴をすべて消去しますか? 元に戻せません。
+nessuna scheda di registrazione con {0}	{0}に録音デバイスがありません
+PortAudio non disponibile: {0}	PortAudioが使えません: {0}
+Scegli la porta della radio per riconoscere la sua scheda audio	サウンドカードを見分けるため、無線機のポートを選んでください
+Nessuna scheda di registrazione riconosciuta sullo stesso cavo USB di {0}	{0}と同じUSBケーブルに録音デバイスが見つかりません
+Più schede sullo stesso cavo USB di {0}: {1}	{0}と同じUSBケーブルに複数のカードがあります: {1}
+✓ È la scheda della radio su {0}	✓ {0}の無線機のサウンドカードです
+⚠ La scheda della radio su {0} è «{1}», non quella scelta	⚠ {0}の無線機のサウンドカードは「{1}」で、選択中のものではありません
+audio in uso dalla finestra CW: elenco non riletto	音声はCWウィンドウが使用中: 一覧は更新していません
+scegli una scheda	カードを選んでください
+Ferma	停止
+nessun audio	音声なし
+ · SATURA: abbassa DATA OUT LEVEL	 · 過大: DATA OUT LEVELを下げてください
+ · molto basso	 · とても低い
+nessuno (solo PTT via CAT)	なし(CATによるPTTのみ)
+RTS del programma	プログラムのRTS
+DTR del programma	プログラムのDTR
+nessuna risposta	応答なし
+CAT già connesso.	CATはすでに接続されています。
+Comando CAT vuoto.	CATコマンドが空です。
+Inviare un solo comando CAT per volta.	CATコマンドは一度に1つだけ送ってください。
+Il comando CAT deve contenere solo caratteri ASCII stampabili.	CATコマンドには印字可能なASCII文字だけが使えます。
+Lettura seriale interrotta: {0}	シリアルの読み取りが中断しました: {0}
+RX byte non validi: {0}  (baud rate diverso dal menu 031?)	不正なRXバイト: {0}  (速度がメニュー031と違う?)
+?;  (comando precedente rifiutato dalla radio)	?;  (前のコマンドは無線機に拒否されました)
+?;  (la radio ha rifiutato {0})	?;  (無線機が{0}を拒否しました)
+{0}  (non richiesto, scartato)	{0}  (要求していないため破棄)
+{0}  (inatteso per {1}, scartato)	{0}  ({1}に対して想定外のため破棄)
+Scrittura di {0} bloccata: con handshake RTS/CTS la radio non dà il consenso (menu 033?).	{0}を書き込めません: RTS/CTSハンドシェイクで無線機が許可を出しません(メニュー033?)。
+Scrittura seriale fallita: {0}	シリアルの書き込みに失敗: {0}
+La radio ha rifiutato {0}	無線機が{0}を拒否しました
+Timeout: nessuna risposta a {0} entro {1} ms	タイムアウト: {0}への応答が{1} ms以内にありません
+Nessuna risposta a {0}	{0}への応答がありません
+Errore interno CAT: {0}	CATの内部エラー: {0}
+Risposta non valida a {0}: {1}	{0}への応答が不正です: {1}
+Porta aperta: {0}	ポートを開きました: {0}
+{0} · nessun handshake, RTS basso	{0} · ハンドシェイクなし、RTSロー
+Porta chiusa.	ポートを閉じました。
+Ponte CAT attivo su {0} · PTT da {1}	CAT中継が{0}で有効 · PTTは{1}から
+Ponte CAT attivo su {0}	CAT中継が{0}で有効
+Ponte CAT su {0} fermato	{0}のCAT中継を停止しました
+Ponte {0}: lettura interrotta ({1})	中継 {0}: 読み取りが中断しました ({1})
+Ponte {0}: scrittura fallita ({1})	中継 {0}: 書き込みに失敗しました ({1})
+Ponte {0}: PTT {1} da {2}	中継 {0}: PTT {1}、{2}から
+Ponte {0}: {1} → {2}	中継 {0}: {1} → {2}
+Server rigctld attivo su {0}	rigctldサーバーが{0}で有効
+Server rigctld fermato	rigctldサーバーを停止しました
+rigctld: collegato {0}	rigctld: 接続 {0}
+rigctld: scollegato	rigctld: 切断
+rigctld: comando non gestito «{0}»	rigctld: 未対応のコマンド「{0}」
+rigctld: «{0}» → errore {1}: {2}	rigctld: 「{0}」 → エラー {1}: {2}
+CONFRONTO ISTANTANEE:\n{0}	スナップショットの比較:\n{0}
+Audio non collegato	音声が接続されていません
+Audio fermo	音声を停止しました
+Scegli la scheda audio nelle Impostazioni	設定でサウンドカードを選んでください
+«{0}» ({1}) non trovata: riprovo ogni 3 s	「{0}」({1})が見つかりません: 3秒ごとに再試行します
+Il dispositivo «{0}» ({1}) non si apre: {2}. Prova un altro driver.	デバイス「{0}」({1})を開けません: {2}。別のドライバーを試してください。
+Nessun audio da «{0}» da 2 s	「{0}」から2秒間音声がありません
+{0} (riprovo ogni 3 s)	{0} (3秒ごとに再試行します)
+{0}: riprovo ogni 3 s	{0}: 3秒ごとに再試行します
+Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	音声が過大です: メニュー073 DATA OUT LEVELを下げてください
+Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	音声が無音です(すべてゼロ): カードが違うか、Windowsのプライバシー設定でマイクがブロックされています
+Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	音声がとても低い(−50 dBFS未満): メニュー073 DATA OUT LEVELを上げるか、カードを確認してください

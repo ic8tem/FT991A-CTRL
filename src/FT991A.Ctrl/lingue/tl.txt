@@ -13,7 +13,7 @@ Clic: QSY su quel segnale · rotella: secondi visibili · Ctrl+rotella: intensit
 Pitch CW della radio (comando KP) e frequenza su cui lavora il decoder	CW pitch ng radyo (utos na KP) at frequency na ginagamit ng decoder
 Livello dell'audio in ingresso (dBFS)	Antas ng pumapasok na audio (dBFS)
 FT-991A CTRL — Efficienza del finale bassa	FT-991A CTRL — Mababa ang kahusayan ng final stage
-Non avvisare più fino alla prossima apertura del programma	Huwag nang magbabala hanggang sa susunod na pagbukas ng programa
+Non avvisare più fino alla prossima apertura del programma	Huwag nang magbabala hanggang sa susunod na pagbukas
 Storico…	Kasaysayan…
 Chiudi	Isara
 FT-991A CTRL — Log CAT e test	FT-991A CTRL — CAT log at mga pagsubok
