@@ -50,6 +50,7 @@ Nella barra del titolo: versione, potenza impostata, velocità CW, SPLIT e ora U
 - S-meter in unità S (calibrazione Hamlib, provvisoria), PO in watt, ROS come rapporto (tabella Hamlib), ALC grezzo 0-255, avviso SWR ALTO
 - riga DC: tensione di alimentazione e, in trasmissione, corrente assorbita (tabelle Hamlib, da verificare)
 - **Efficienza RF** del finale: potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Verde oltre il 55%, giallo 45–55%, rosso sotto il 45%; avviso solo sotto il 20% (da 20 W in su, regolabile). Storico di ogni trasmissione in Impostazioni › Strumenti ed efficienza, nel file `%AppData%\FT991A-CTRL\efficienza-finale.csv`. Oltre 10 A la corrente è stimata: da verificare con un amperometro
+- **38 lingue** (italiano di partenza): si sceglie in alto nella finestra Impostazioni e cambia subito in tutte le finestre; al primo avvio vale la lingua di Windows, se prevista. Restano in italiano i log su file, lo storico CSV e le tabelle TSV esportate; i nomi dei menu della radio sono quelli del manuale
 - **strumento a lancetta** facoltativo (Impostazioni › Strumenti ed efficienza): S in ricezione; PO, ROS o ALC in trasmissione (clic per cambiare)
 - pulsanti **GitHub** e **Ko-fi**
 - una sola copia aperta alla volta: la seconda avvisa «È già aperta una sessione di FT991A-CTRL: mi chiudo.»

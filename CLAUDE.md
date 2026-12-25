@@ -73,6 +73,11 @@ Struttura:
 - `AppSettings` — porta, baud, RTS, intervallo lettura, connessione all'avvio, riconnessione, livello del log su file, rigctld, due ponti, posizione finestra e scheda, in `%AppData%\FT991A-CTRL\settings.json`.
 - Icona: `src/FT991A.Ctrl/app.ico` («991» e onda verde su fondo scuro), generata da `tools/make-icon.ps1`; assegnata all'exe (`ApplicationIcon`) e a tutte le finestre.
 - `SettingsWindow` — finestra Impostazioni (radio, rigctld, ponti com0com); porta/baud/RTS bloccati con radio collegata.
+- **Lingue** (38, richiesta dell'utente): `src/FT991A.Ctrl/lingue/<codice>.txt`, incorporati nell'exe (quindi anche in zip e installer); chiave = testo italiano, `<TAB>`, traduzione, `\n` letterale.
+  - `Lang.cs` (senza WPF, compilato anche dai test): `Lang.M("testo {0}", valori)` crea un `Txt` con `.It` (log) e `.Local` (schermo); `Lang.E(ex)` e `Lang.L(testo)` traducono i messaggi di FT991A.Cat e FT991A.Cw, riconosciuti con i modelli di `Lang.LibraryMessages`: le librerie restano in italiano.
+  - `Ui.cs`: `Ui.Attach(this)` dopo `InitializeComponent` traduce lo XAML (che resta in italiano); i testi messi dal codice passano da `Ui.Set` / `Ui.Tip` / `Ui.Show`, non da `.Text = "…"`. Il cambio di lingua vale subito.
+  - Mai tradurre: log su file, CSV, TSV, comandi CAT, rigctld, nomi e valori dei menu EX (`Ft991Menu.cs`), scritte dei comandi della radio. La cultura del processo non si cambia (da lei dipendono i nomi dei file di log).
+  - Testo nuovo: `python3 tools/controlla-lingue.py --chiavi`, poi la traduzione nei 37 file, poi `python3 tools/controlla-lingue.py` (e `--larghezze` per i punti stretti). Senza traduzione si vede l'italiano.
 
 ## Decisioni prese
 - Una sola coda CAT; nessun componente legge la porta direttamente.

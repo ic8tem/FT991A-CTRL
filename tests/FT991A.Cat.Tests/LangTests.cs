@@ -49,7 +49,7 @@ public sealed class LangTests : IDisposable
         {
             var it = string.Format(key, "FA;", "COM9", "XYZ");
             var shown = Lang.Message(it);
-            Assert.NotEqual(it, shown);
+            if (Lang.T(key) != key) Assert.NotEqual(it, shown);     // «Ponte» in portoghese è uguale
             Assert.Contains("FA;", shown);
         }
     }

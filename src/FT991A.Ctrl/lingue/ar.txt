@@ -60,9 +60,9 @@ Preamplificatore (PA0)	المضخم الأولي (PA0)
 FILTRI	المرشِّحات
 Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)	عرض المرشِّح (SH0، المؤشر 00-21: العرض بوحدة Hz يعتمد على النمط)
 IF shift (IS0) in Hz · doppio clic = 0	IF shift ‏(IS0) بوحدة Hz · نقر مزدوج = 0
-NB LIV	مستوى NB
+NB LIV	شدة NB
 Livello noise blanker (NL0)	مستوى noise blanker ‏(NL0)
-DNR LIV	مستوى DNR
+DNR LIV	شدة DNR
 Livello DNR (RL0)	مستوى DNR ‏(RL0)
 Frequenza notch manuale (BP01) × 10 Hz	تردد notch اليدوي (BP01) × 10 Hz
 Frequenza contour (CO01) in Hz	تردد contour ‏(CO01) بوحدة Hz
