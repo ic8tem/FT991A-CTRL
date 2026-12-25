@@ -1,0 +1,340 @@
+# FT991A-CTRL - hi - chiave italiana<TAB>traduzione
+Decoder	डिकोडर
+DeepCW: rete neurale, più precisa, circa 2 s di ritardo. Classico: immediato.	DeepCW: न्यूरल नेटवर्क, अधिक सटीक, लगभग 2 सेकंड की देरी। क्लासिक: तुरंत।
+Classico	क्लासिक
+Aggancio	ट्रैकिंग
+Il decoder segue il segnale più vicino al pitch, entro ±100 Hz, senza toccare la radio	डिकोडर रेडियो को छुए बिना ±100 Hz के भीतर pitch के सबसे निकट सिग्नल का पीछा करता है
+Velocità, rapporto linea/punto e peso misurati dal decoder classico	क्लासिक डिकोडर द्वारा मापी गई गति, डैश/डॉट अनुपात और भार
+Audio…	ऑडियो…
+Driver e scheda audio (Impostazioni)	ऑडियो ड्राइवर और साउंड कार्ड (सेटिंग्स)
+✕ Pulisci	✕ साफ़ करें
+Svuota testo e cascata (Ctrl+Canc)	टेक्स्ट और वॉटरफ़ॉल साफ़ करता है (Ctrl+Del)
+Clic: QSY su quel segnale · rotella: secondi visibili · Ctrl+rotella: intensità · Maiusc+rotella: bianco	क्लिक: उस सिग्नल पर QSY · पहिया: दिखने वाले सेकंड · Ctrl+पहिया: तीव्रता · Shift+पहिया: सफ़ेद
+Pitch CW della radio (comando KP) e frequenza su cui lavora il decoder	रेडियो का CW pitch (कमांड KP) और वह आवृत्ति जिस पर डिकोडर काम करता है
+Livello dell'audio in ingresso (dBFS)	आने वाले ऑडियो का स्तर (dBFS)
+FT-991A CTRL — Efficienza del finale bassa	FT-991A CTRL — फ़ाइनल स्टेज की कम दक्षता
+Non avvisare più fino alla prossima apertura del programma	प्रोग्राम अगली बार खुलने तक फिर चेतावनी न दें
+Storico…	इतिहास…
+Chiudi	बंद करें
+FT-991A CTRL — Log CAT e test	FT-991A CTRL — CAT लॉग और परीक्षण
+Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori	लगातार 1000 FA; रीड भेजता है और सही जवाब, टाइमआउट और त्रुटियाँ गिनता है
+Comando	कमांड
+Esempio: IF;  EX031;  MG;	उदाहरण: IF;  EX031;  MG;
+Leggi	पढ़ें
+Invia e attende la risposta con lo stesso prefisso	भेजता है और उसी उपसर्ग वाले जवाब की प्रतीक्षा करता है
+Imposta	सेट करें
+Invia senza attendere risposta (comandi di impostazione)	जवाब की प्रतीक्षा किए बिना भेजता है (सेटिंग कमांड)
+Istantanea A	स्नैपशॉट A
+Legge (solo lettura) tutti i menu EX001-EX153 e i livelli principali	सभी मेनू EX001-EX153 और मुख्य स्तर पढ़ता है (केवल पढ़ना)
+Istantanea B e confronta	स्नैपशॉट B और तुलना
+Studio DT GAIN: istantanea A → cambia DT GAIN sulla radio → istantanea B	DT GAIN अध्ययन: स्नैपशॉट A → रेडियो पर DT GAIN बदलें → स्नैपशॉट B
+Scorrimento automatico	स्वचालित स्क्रॉल
+Nascondi traffico normale (solo errori e scarti)	सामान्य ट्रैफ़िक छिपाएँ (केवल त्रुटियाँ और छोड़े गए)
+Copia	कॉपी करें
+Pulisci	साफ़ करें
+Connetti	जोड़ें
+Finestra CW decoder indipendente	CW डिकोडर की अलग विंडो
+Legge tutti i menu EX001–153 (sola lettura)	सभी मेनू EX001–153 पढ़ता है (केवल पढ़ना)
+⚙ Impostazioni	⚙ सेटिंग्स
+Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CAT पोर्ट और गति, rigctld सर्वर, वर्चुअल COM पोर्ट पर CAT अग्रेषण
+● DISCONNESSO	● डिस्कनेक्ट
+Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	आवृत्ति kHz में (जैसे 14074 या 144300,5) + Enter = VFO A · Shift+Enter = VFO B
+Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	पहिया: 100 Hz · Shift+पहिया: 10 Hz · Ctrl+पहिया: 1 kHz
+In split la radio trasmette sul VFO B	split में रेडियो VFO B पर प्रसारण करता है
+Rotella: sintonia del VFO B	पहिया: VFO B की ट्यूनिंग
+Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	VFO A पर सुनना, VFO B पर प्रसारण (FT3; / FT2;)
+VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz और SPLIT
+VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz और SPLIT
+Copia VFO A in VFO B (AB;)	VFO A को VFO B में कॉपी करता है (AB;)
+Copia VFO B in VFO A (BA;)	VFO B को VFO A में कॉपी करता है (BA;)
+Scambia VFO A e B (SV;)	VFO A और B की अदला-बदली (SV;)
+Potenza in uscita in watt (RM5 convertito con la tabella Hamlib), fondo scala 100 W	आउटपुट पावर वाट में (RM5, Hamlib तालिका से परिवर्तित), पूर्ण स्केल 100 W
+Barra: RM6 grezzo (0-255). Testo: ROS con la tabella Hamlib (FT-991, da verificare sul 991A); poco affidabile su VHF/UHF	पट्टी: कच्चा RM6 (0-255)। टेक्स्ट: Hamlib तालिका के अनुसार SWR (FT-991, 991A पर जाँच बाकी); VHF/UHF पर कम भरोसेमंद
+Valore grezzo RM4 (0-255)	RM4 का कच्चा मान (0-255)
+Tensione di alimentazione (RM8) e corrente assorbita in trasmissione (RM7), con le tabelle Hamlib del FT-991: da verificare con un voltmetro e un amperometro	सप्लाई वोल्टेज (RM8) और प्रसारण में करंट (RM7), FT-991 की Hamlib तालिकाओं के अनुसार: वोल्टमीटर और एमीटर से जाँचना है
+Efficienza RF	RF दक्षता
+Riduzione digitale del rumore	डिजिटल शोर कमी
+Attenuatore 12 dB	12 dB एटेन्यूएटर
+Filtro stretto	संकरा फ़िल्टर
+Preamplificatore (PA0)	प्रीएम्पलीफ़ायर (PA0)
+FILTRI	फ़िल्टर
+Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)	फ़िल्टर की चौड़ाई (SH0, सूचकांक 00-21: Hz में चौड़ाई मोड पर निर्भर है)
+IF shift (IS0) in Hz · doppio clic = 0	IF shift (IS0) Hz में · डबल क्लिक = 0
+NB LIV	NB स्तर
+Livello noise blanker (NL0)	noise blanker का स्तर (NL0)
+DNR LIV	DNR स्तर
+Livello DNR (RL0)	DNR का स्तर (RL0)
+Frequenza notch manuale (BP01) × 10 Hz	मैनुअल notch की आवृत्ति (BP01) × 10 Hz
+Frequenza contour (CO01) in Hz	contour की आवृत्ति (CO01) Hz में
+Notch manuale (BP00)	मैनुअल notch (BP00)
+Notch automatico (BC0)	स्वचालित notch (BC0)
+Shift a 0 Hz (IS0+0000)	shift 0 Hz पर (IS0+0000)
+Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	SHIFT पर डबल क्लिक = 0। चौड़ाई मेनू SH0 का सूचकांक है: Hz में मान मोड पर निर्भर है (SSB, CW, DATA)।
+Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	पावर (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
+MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG)। DT GAIN के लिए कोई दर्ज CAT कमांड नहीं है: देखें LOG / TEST → स्नैपशॉट
+Livello processore (PL)	प्रोसेसर का स्तर (PL)
+Livello monitor (ML1)	मॉनिटर का स्तर (ML1)
+Guadagno VOX (VG)	VOX गेन (VG)
+Ritardo VOX (VD) in ms	VOX देरी (VD) ms में
+Processore di parola (PR0)	स्पीच प्रोसेसर (PR0)
+Equalizzatore parametrico microfono (PR1)	माइक्रोफ़ोन का पैरामीट्रिक इक्वलाइज़र (PR1)
+MESSAGGI VOCALI	वॉइस संदेश
+Riproduce le memorie del voice keyer (PB01–PB05). Le memorie CW non sono ancora gestite.	voice keyer की मेमोरी चलाता है (PB01–PB05)। CW मेमोरी अभी समर्थित नहीं हैं।
+Velocità keyer (KS) in WPM	keyer की गति (KS) WPM में
+Keyer elettronico (KR)	इलेक्ट्रॉनिक keyer (KR)
+Allinea il segnale CW al pitch (ZI;)	CW सिग्नल को pitch से मिलाता है (ZI;)
+Clarifier in ricezione (RT)	अभिग्रहण में clarifier (RT)
+Clarifier in trasmissione (XT)	प्रसारण में clarifier (XT)
+−10 Hz (RD) · Shift = −100 Hz	−10 Hz (RD) · Shift = −100 Hz
++10 Hz (RU) · Shift = +100 Hz	+10 Hz (RU) · Shift = +100 Hz
+Azzera il clarifier (RC;)	clarifier को शून्य करता है (RC;)
+MEMORIE	मेमोरी
+VFO / memoria (VM;)	VFO / मेमोरी (VM;)
+Salva nel Quick Memory Bank (QI;)	Quick Memory Bank में सहेजता है (QI;)
+Richiama il Quick Memory Bank (QR;)	Quick Memory Bank वापस लाता है (QR;)
+TX1; / TX0; — il PTT viene sempre rilasciato alla chiusura	TX1; / TX0; — बंद करते समय PTT हमेशा छोड़ दिया जाता है
+Trasmissione manuale (MX)	मैनुअल प्रसारण (MX)
+Accordatore interno acceso/spento (AC001/AC000)	आंतरिक एंटीना ट्यूनर चालू/बंद (AC001/AC000)
+Avvia la sintonia dell'accordatore (AC002;)	एंटीना ट्यूनर की ट्यूनिंग शुरू करता है (AC002;)
+SWR ALTO	SWR अधिक
+Premi Connetti (porta e velocità in ⚙ Impostazioni).	«जोड़ें» दबाएँ (पोर्ट और गति ⚙ सेटिंग्स में)।
+FT-991A CTRL — Menu EX001–153 (sola lettura)	FT-991A CTRL — मेनू EX001–153 (केवल पढ़ना)
+Leggi tutti	सभी पढ़ें
+Legge EX001–EX153 (solo comandi di lettura EXnnn;) attraverso la coda CAT	CAT कतार से EX001–EX153 पढ़ता है (केवल रीड कमांड EXnnn;)
+Interrompi	बीच में रोकें
+Filtro	फ़िल्टर
+Numero, nome o valore (es. 033, CAT, DATA, MIC)	संख्या, नाम या मान (जैसे 033, CAT, DATA, MIC)
+Solo cambiate	केवल बदले हुए
+Mostra solo le voci diverse dalla lettura precedente	केवल पिछली बार से अलग आइटम दिखाता है
+Salva…	सहेजें…
+Salva la tabella in un file di testo (TSV)	तालिका को टेक्स्ट फ़ाइल में सहेजता है (TSV)
+Copia la tabella visibile negli appunti (TSV, incollabile in Excel)	दिख रही तालिका क्लिपबोर्ड पर कॉपी करता है (TSV, Excel में चिपका सकते हैं)
+Sola lettura: la finestra non scrive mai i menu. Le voci in giallo sono cambiate rispetto alla lettura precedente (studio DT GAIN: leggi, cambia DT GAIN sulla radio, rileggi).	केवल पढ़ना: यह विंडो मेनू में कभी नहीं लिखती। पीले आइटम पिछली बार से बदले हैं (DT GAIN अध्ययन: पढ़ें, रेडियो पर DT GAIN बदलें, फिर पढ़ें)।
+Doppio clic su una riga: rilegge solo quella voce	पंक्ति पर डबल क्लिक: केवल वही आइटम दोबारा पढ़ता है
+N.	सं.
+Voce	आइटम
+Valore	मान
+Grezzo	कच्चा
+Prima	पहले
+Valori ammessi	मान्य मान
+FT-991A CTRL — Impostazioni	FT-991A CTRL — सेटिंग्स
+Cambia subito in tutte le finestre, con OK	OK के साथ सभी विंडो में तुरंत बदलती है
+Lingua	भाषा
+Radio	रेडियो
+RADIO	रेडियो
+Porta CAT	CAT पोर्ट
+Enhanced COM Port del CP210x (non la Standard)	CP210x का Enhanced COM Port (Standard नहीं)
+Aggiorna elenco porte	पोर्ट सूची ताज़ा करें
+Velocità	गति
+Deve coincidere con il menu 031 CAT RATE	मेनू 031 CAT RATE के बराबर होनी चाहिए
+Deve essere coerente con il menu 033 CAT RTS della radio	रेडियो के मेनू 033 CAT RTS के अनुरूप होना चाहिए
+RTS off  (menu 033 = DISABLE)	RTS off  (मेनू 033 = DISABLE)
+RTS/CTS  (menu 033 = ENABLE)	RTS/CTS  (मेनू 033 = ENABLE)
+Lettura stato ogni	स्थिति पढ़ें हर
+ms  (50–2000; 150 consigliato)	ms  (50–2000; 150 की सलाह)
+Connetti all'avvio	प्रारंभ पर कनेक्ट करें
+Riconnetti da solo se la porta sparisce	पोर्ट गायब होने पर अपने आप फिर जोड़ें
+Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna	USB केबल निकली या रेडियो बंद: पोर्ट लौटने तक हर 3 सेकंड में फिर कोशिश
+Log su file	फ़ाइल में लॉग
+File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni	%AppData%\FT991A-CTRL\logs में दैनिक फ़ाइलें, 14 दिन रखी जाती हैं
+spento	बंद
+eventi ed errori (consigliato)	घटनाएँ और त्रुटियाँ (अनुशंसित)
+tutto il traffico (prove con la radio)	सारा ट्रैफ़िक (रेडियो के साथ परीक्षण)
+Errori dettagliati	विस्तृत त्रुटियाँ
+File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore\ncontesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.\nLo stesso errore ripetuto entro 60 s viene solo contato.	अलग फ़ाइल errori-aaaammgg.log (30 दिन), चुना स्तर कोई भी हो सक्रिय: हर त्रुटि के लिए\nसंदर्भ (पोर्ट, रेडियो, आवृत्ति, मोड), स्टैक सहित अपवाद और अंतिम 40 CAT फ़्रेम।\n60 सेकंड के भीतर दोहराई गई वही त्रुटि केवल गिनी जाती है।
+Apri cartella	फ़ोल्डर खोलें
+Audio CW	CW ऑडियो
+AUDIO PER IL DECODER CW	CW डिकोडर के लिए ऑडियो
+MME  (il più compatibile)	MME  (सबसे संगत)
+WASAPI  (consigliato)	WASAPI  (अनुशंसित)
+WDM-KS  (latenza minima, a volte capriccioso)	WDM-KS  (सबसे कम देरी, कभी-कभी नखरीला)
+Ingresso RX	RX इनपुट
+La scheda audio della radio si chiama «USB Audio CODEC»	रेडियो के साउंड कार्ड का नाम “USB Audio CODEC” है
+Rileggi le schede audio	साउंड कार्ड दोबारा पढ़ें
+Scheda della radio	रेडियो का कार्ड
+Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)	CAT पोर्ट वाली USB केबल पर लगा साउंड कार्ड चुनता है (कुछ प्रसारित नहीं करता)
+Prova	परीक्षण
+Prova 5 s	परीक्षण 5 सेकंड
+Apre la scheda per 5 secondi e mostra il livello	कार्ड को 5 सेकंड के लिए खोलकर स्तर दिखाता है
+Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé.	USB ऑडियो का स्तर रेडियो पर सेट होता है (मेनू 073 DATA OUT LEVEL)। MME या WASAPI के साथ वही कार्ड WSJT-X/JTDX भी साथ में इस्तेमाल कर सकता है; WDM-KS उसे अपने लिए रोक सकता है।
+Altri programmi	अन्य प्रोग्राम
+SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)	RIGCTLD सर्वर  (WSJT-X · JTDX · MSHV)
+Attivo sulla porta	इस पोर्ट पर सक्रिय
+accetta anche da altri PC della rete	नेटवर्क के दूसरे पीसी भी स्वीकार करें
+Di norma solo 127.0.0.1: i programmi digitali girano su questo PC	सामान्यतः केवल 127.0.0.1: डिजिटल प्रोग्राम इसी पीसी पर चलते हैं
+Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma.	डिजिटल प्रोग्राम में: Radio = “Hamlib NET rigctl”, सर्वर 127.0.0.1:4532, PTT = CAT, Split = Rig (या Fake It)। आवृत्ति, मोड, PTT, split और स्तर इस प्रोग्राम की उसी CAT कतार से गुज़रते हैं।
+RIBALTAMENTO CAT SU COM VIRTUALI  (com0com)	वर्चुअल COM पोर्ट पर CAT अग्रेषण  (com0com)
+Porta (lato radio)	पोर्ट (रेडियो की ओर)
+PTT dalle linee del programma	प्रोग्राम की लाइनों से PTT
+Ponte 1	ब्रिज 1
+Ponte 2	ब्रिज 2
+Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	com0com से दो जोड़े बनाएँ (जैसे COM11↔COM12 और COM13↔COM14)। यहाँ हर जोड़े का एक सिरा चुनें (COM11, COM13); दूसरे प्रोग्राम में दूसरा सिरा (COM12, COM14) चुनें, मानो वह FT-991A हो। कमांड एक ही कतार से गुज़रते हैं: असली पोर्ट केवल इसी प्रोग्राम के पास रहता है। AI1 को अनदेखा किया जाता है।
+Strumenti ed efficienza	मीटर और दक्षता
+Strumento a lancetta nella finestra principale	मुख्य विंडो में सुई वाला मीटर
+S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	अभिग्रहण में S; प्रसारण में PO, SWR या ALC (बदलने के लिए मीटर पर क्लिक करें)। विंडो चौड़ी हो जाती है।
+EFFICIENZA DEL FINALE	फ़ाइनल स्टेज की दक्षता
+Avvisa sotto il 20%, solo da	20% से नीचे चेतावनी, केवल
+A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	कम पावर पर लीनियर फ़ाइनल स्टेज की दक्षता स्वभाव से कम होती है: 5 से 100 W
+W in su	W या अधिक पर
+Corrente in ricezione	अभिग्रहण में करंट
+0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = रेडियो से पढ़ा गया (RM7)। यदि एमीटर से मापा है तो यहाँ लिखें, जैसे 1,8
+A  (0 = dalla radio)	A  (0 = रेडियो से)
+Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	दक्षता = RF पावर ÷ (प्रसारण में V·I − 1.05 × अभिग्रहण में V·I)। हर प्रसारण की एक पंक्ति। 10 A से ऊपर करंट अनुमानित है (Hamlib तालिका)।
+Ultime 200 trasmissioni, la più recente a destra	अंतिम 200 प्रसारण, सबसे नया दाईं ओर
+Banda	बैंड
+Modo	मोड
+Finale W	फ़ाइनल W
+ROS	SWR
+Efficienza	दक्षता
+Cancella storico…	इतिहास मिटाएँ…
+Apri il file	फ़ाइल खोलें
+File di testo con «;»: si apre con Excel	“;” वाली टेक्स्ट फ़ाइल: Excel में खुलती है
+Annulla	रद्द करें
+È già aperta una sessione di FT991A-CTRL: mi chiudo.	FT991A-CTRL पहले से खुला है: यह प्रति बंद हो रही है।
+Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}	अनपेक्षित त्रुटि: {0}\n\nविवरण यहाँ सहेजे गए:\n{1}
+in attesa dell'audio…	ऑडियो की प्रतीक्षा…
+{0:0} s  bianco {1:0}%	{0:0} से.  सफ़ेद {1:0}%
+Carico il modello DeepCW…	DeepCW मॉडल लोड हो रहा है…
+DeepCW non disponibile: {0}	DeepCW उपलब्ध नहीं: {0}
+modello non trovato	मॉडल नहीं मिला
+{0:0} WPM  {1:0.0}:1  peso {2}{3:0}%  S/N {4:0} dB	{0:0} WPM  {1:0.0}:1  भार {2}{3:0}%  S/N {4:0} dB
+Pitch {0} Hz · decoder {1:0} Hz	Pitch {0} Hz · डिकोडर {1:0} Hz
+CAT scollegato	CAT डिस्कनेक्ट
+QSY: radio non collegata	QSY: रेडियो जुड़ा नहीं है
+QSY con un clic solo in CW o CW-R	क्लिक से QSY केवल CW या CW-R में
+QSY {0} (segnale a {1:0} Hz)	QSY {0} (सिग्नल {1:0} Hz पर)
+Efficienza RF {0:0}%	RF दक्षता {0:0}%
+Il finale rende meno del {0:0}% con {1:0} W in uscita (di solito sta fra il 30 e il 67%).\n\nControlla ROS e antenna, tensione di alimentazione, banda e accordatore. Se si ripete con un carico fittizio, fai controllare il finale.	{1:0} W आउटपुट पर फ़ाइनल स्टेज की दक्षता {0:0}% से कम है (आमतौर पर 30 से 67% के बीच रहती है)।\n\nSWR और एंटीना, सप्लाई वोल्टेज, बैंड और एंटीना ट्यूनर जाँचें। यदि डमी लोड पर भी ऐसा हो तो फ़ाइनल स्टेज की जाँच करवाएँ।
+CAT non connesso.	CAT जुड़ा नहीं है।
+{0}/{1} · corrette {2} · malformate {3} · timeout {4} · rifiutate {5} · media {6:0.0} ms · max {7:0} ms	{0}/{1} · सही {2} · विकृत {3} · टाइमआउट {4} · अस्वीकृत {5} · औसत {6:0.0} ms · अधिकतम {7:0} ms
+{0}  — interrotto: CAT disconnesso	{0}  — रुका: CAT डिस्कनेक्ट हुआ
+Inviare alla radio il comando di impostazione\n\n{0}\n\n?	यह सेटिंग कमांड रेडियो को भेजें?\n\n{0}\n\n
+Conferma	पुष्टि
+inviato	भेजा गया
+Lettura {0}/{1}…	पढ़ रहा है {0}/{1}…
+Istantanea A: {0} valori. Ora cambia DT GAIN sulla radio e premi «Istantanea B».	स्नैपशॉट A: {0} मान। अब रेडियो पर DT GAIN बदलें और “स्नैपशॉट B” दबाएँ।
+Interrotto: CAT disconnesso.	रुका: CAT डिस्कनेक्ट हुआ।
+Nessuna differenza: il valore modificato non è leggibile con EX001-153 né con i livelli interrogati.	कोई अंतर नहीं: बदला हुआ मान न EX001-153 से पढ़ा जा सकता है, न पूछे गए स्तरों से।
+Nessuna differenza trovata.	कोई अंतर नहीं मिला।
+Differenze trovate: vedi il log.	अंतर मिले: लॉग देखें।
+Confronto istantanee A → B	स्नैपशॉट की तुलना A → B
+Log su file non disponibile: {0}	फ़ाइल लॉग उपलब्ध नहीं: {0}
+Log degli errori non disponibile: {0}	त्रुटि लॉग उपलब्ध नहीं: {0}
+Storico dell'efficienza non scritto: {0}	दक्षता का इतिहास नहीं लिखा गया: {0}
+Radio non trovata all'avvio	शुरू में रेडियो नहीं मिला
+nessuna porta: apri ⚙ Impostazioni	कोई पोर्ट नहीं: ⚙ सेटिंग्स खोलें
+ponte {0}	ब्रिज {0}
+rigctld non avviato sulla porta {0}: {1} (porta già usata?)	rigctld पोर्ट {0} पर शुरू नहीं हुआ: {1} (पोर्ट पहले से इस्तेमाल में?)
+Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)	ब्रिज {0} शुरू नहीं हुआ: {1} (com0com जोड़ा मौजूद है? पोर्ट खाली है?)
+Riconnessione annullata.	फिर से जोड़ना रद्द किया।
+Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.	कोई CAT पोर्ट नहीं: ⚙ सेटिंग्स में Enhanced COM Port चुनें।
+Impossibile aprire {0}: {1}  (porta occupata da un altro programma?)	{0} नहीं खुला: {1}  (पोर्ट किसी और प्रोग्राम के पास?)
+Radio collegata su {0} · risposta {1}	रेडियो {0} पर जुड़ा · जवाब {1}
+La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, handshake coerente con il menu 033, nessun altro programma sulla porta.	रेडियो ID; का जवाब नहीं देता  → जाँचें: Enhanced COM Port, गति = मेनू 031, handshake मेनू 033 के अनुरूप, पोर्ट पर कोई और प्रोग्राम नहीं।
+Errore iniziale CAT: {0}	CAT की प्रारंभिक त्रुटि: {0}
+{0}: riprovo ogni 3 s (premi Stop per annullare).	{0}: हर 3 सेकंड में फिर कोशिश (रद्द करने के लिए Stop दबाएँ)।
+In attesa di {0} (radio spenta o cavo staccato?) · tentativo {1}	{0} की प्रतीक्षा (रेडियो बंद या केबल निकली?) · प्रयास {1}
+una porta	पोर्ट
+Riconnessione a {0} · tentativo {1}…	{0} से फिर जुड़ रहा है · प्रयास {1}…
+Disconnetti	डिस्कनेक्ट करें
+CAT disconnesso.	CAT डिस्कनेक्ट हुआ।
+Collegamento perso	कनेक्शन टूट गया
+RM6 grezzo {0}	कच्चा RM6 {0}
+La radio non risponde su {0} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s	रेडियो {0} पर जवाब नहीं देता (बंद? गति या मेनू 033 CAT RTS?): हर 2 सेकंड में फिर कोशिश
+Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	चक्र {0:0} ms · टाइमआउट {1} · त्रुटियाँ {2}  (विवरण LOG / TEST में)
+Errore: {0}	त्रुटि: {0}
+Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	AGC {0} का समय स्थिरांक (मेनू {1:D3}): 20 से 4000 ms। रेडियो में सहेजा रहता है।
+Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	समय स्थिरांक: AGC FAST, MID या SLOW में सक्रिय (AGC OFF में नहीं होता)
+Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF पावर को केवल फ़ाइनल स्टेज की खपत से भाग:\nप्रसारण में V·I घटा 1.05 × अभिग्रहण में V·I।\n55% से ऊपर हरा, 45–55% पीला, 45% से नीचे लाल। क्लिक: इतिहास।
+{0}\nRicezione: {1:0.0} W	{0}\nअभिग्रहण: {1:0.0} W
+{0} · finale: {1:0} W	{0} · फ़ाइनल स्टेज: {1:0} W
+Frequenza fuori gamma: {0} Hz	सीमा से बाहर आवृत्ति: {0} Hz
+Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5	अमान्य आवृत्ति: kHz में लिखें, जैसे 7074 या 144300.5
+Riconnessione automatica disattivata.	स्वचालित पुनः जोड़ना बंद किया गया।
+QSY dalla finestra CW: {0}	CW विंडो से QSY: {0}
+Radio non collegata.	रेडियो जुड़ा नहीं है।
+Lettura EX{0}… ({1}/153)	पढ़ रहा है EX{0}… ({1}/153)
+Letti {0}/153 · senza risposta {1} · cambiati {2} rispetto alla lettura precedente · {3:HH:mm:ss}	पढ़े {0}/153 · बिना जवाब {1} · पिछली बार से बदले {2} · {3:HH:mm:ss}
+Lettura interrotta ({0} letti).	पढ़ना रुका ({0} पढ़े)।
+Lettura interrotta: {0}	पढ़ना रुका: {0}
+{0} (prima {1})	{0} (पहले {1})
+Tabella copiata negli appunti.	तालिका क्लिपबोर्ड पर कॉपी हुई।
+Testo separato da tabulazioni	टैब से अलग टेक्स्ट
+Tutti i file	सभी फ़ाइलें
+Salvato in {0}	{0} में सहेजा गया
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	अभिग्रहण: S-मीटर · प्रसारण: PO, SWR या ALC चुनने के लिए क्लिक करें
+Disconnetti la radio per cambiare porta, velocità o handshake	पोर्ट, गति या handshake बदलने के लिए रेडियो डिस्कनेक्ट करें
+Lettura stato: da 50 a 2000 ms	स्थिति पढ़ना: 50 से 2000 ms
+Porta rigctld: da 1024 a 65535	rigctld पोर्ट: 1024 से 65535
+Avviso di efficienza: da 5 a 100 W	दक्षता चेतावनी: 5 से 100 W
+Corrente in ricezione: da 0 a 5 A	अभिग्रहण में करंट: 0 से 5 A
+Scegli la porta del ponte attivo	सक्रिय ब्रिज का पोर्ट चुनें
+I due ponti devono usare porte diverse	दोनों ब्रिज को अलग-अलग पोर्ट चाहिए
+Un ponte non può usare la porta della radio	ब्रिज रेडियो का पोर्ट इस्तेमाल नहीं कर सकता
+Nessuna trasmissione misurata finora.	अब तक कोई प्रसारण नहीं मापा गया।
+{0} trasmissioni · media {1:0}%{2} · minima {3:0}%	{0} प्रसारण · औसत {1:0}%{2} · न्यूनतम {3:0}%
+ · ultimi 30 giorni {0:0}%	 · अंतिम 30 दिन {0:0}%
+Storico non leggibile: {0}	इतिहास पढ़ा नहीं जा सका: {0}
+Cancellare tutto lo storico dell'efficienza? Non si può recuperare.	दक्षता का पूरा इतिहास मिटाएँ? इसे वापस नहीं लाया जा सकता।
+nessuna scheda di registrazione con {0}	{0} के साथ कोई रिकॉर्डिंग उपकरण नहीं
+PortAudio non disponibile: {0}	PortAudio उपलब्ध नहीं: {0}
+Scegli la porta della radio per riconoscere la sua scheda audio	साउंड कार्ड पहचानने के लिए रेडियो का पोर्ट चुनें
+Nessuna scheda di registrazione riconosciuta sullo stesso cavo USB di {0}	{0} वाली USB केबल पर कोई रिकॉर्डिंग उपकरण नहीं पहचाना गया
+Più schede sullo stesso cavo USB di {0}: {1}	{0} वाली USB केबल पर कई कार्ड: {1}
+✓ È la scheda della radio su {0}	✓ यह {0} पर लगे रेडियो का साउंड कार्ड है
+⚠ La scheda della radio su {0} è «{1}», non quella scelta	⚠ {0} पर लगे रेडियो का साउंड कार्ड “{1}” है, चुना हुआ नहीं
+audio in uso dalla finestra CW: elenco non riletto	ऑडियो CW विंडो के उपयोग में: सूची ताज़ा नहीं हुई
+scegli una scheda	कार्ड चुनें
+Ferma	रोकें
+nessun audio	कोई ऑडियो नहीं
+ · SATURA: abbassa DATA OUT LEVEL	 · सीमा से अधिक: DATA OUT LEVEL घटाएँ
+ · molto basso	 · बहुत कम
+nessuno (solo PTT via CAT)	कोई नहीं (केवल CAT से PTT)
+RTS del programma	प्रोग्राम का RTS
+DTR del programma	प्रोग्राम का DTR
+nessuna risposta	कोई जवाब नहीं
+CAT già connesso.	CAT पहले से जुड़ा है।
+Comando CAT vuoto.	CAT कमांड खाली है।
+Inviare un solo comando CAT per volta.	एक बार में केवल एक CAT कमांड भेजें।
+Il comando CAT deve contenere solo caratteri ASCII stampabili.	CAT कमांड में केवल छपने योग्य ASCII वर्ण होने चाहिए।
+Lettura seriale interrotta: {0}	सीरियल पढ़ना रुका: {0}
+RX byte non validi: {0}  (baud rate diverso dal menu 031?)	अमान्य RX बाइट: {0}  (गति मेनू 031 से अलग?)
+?;  (comando precedente rifiutato dalla radio)	?;  (रेडियो ने पिछला कमांड अस्वीकार किया)
+?;  (la radio ha rifiutato {0})	?;  (रेडियो ने {0} अस्वीकार किया)
+{0}  (non richiesto, scartato)	{0}  (माँगा नहीं गया, छोड़ा)
+{0}  (inatteso per {1}, scartato)	{0}  ({1} के लिए अनपेक्षित, छोड़ा)
+Scrittura di {0} bloccata: con handshake RTS/CTS la radio non dà il consenso (menu 033?).	{0} लिखना रुका: RTS/CTS handshake में रेडियो अनुमति नहीं देता (मेनू 033?)।
+Scrittura seriale fallita: {0}	सीरियल लिखना विफल: {0}
+La radio ha rifiutato {0}	रेडियो ने {0} अस्वीकार किया
+Timeout: nessuna risposta a {0} entro {1} ms	टाइमआउट: {0} का {1} ms में कोई जवाब नहीं
+Nessuna risposta a {0}	{0} का कोई जवाब नहीं
+Errore interno CAT: {0}	CAT की आंतरिक त्रुटि: {0}
+Risposta non valida a {0}: {1}	{0} का अमान्य जवाब: {1}
+Porta aperta: {0}	पोर्ट खुला: {0}
+{0} · nessun handshake, RTS basso	{0} · handshake नहीं, RTS निम्न
+Porta chiusa.	पोर्ट बंद हुआ।
+Ponte CAT attivo su {0} · PTT da {1}	CAT ब्रिज {0} पर सक्रिय · PTT का स्रोत {1}
+Ponte CAT attivo su {0}	CAT ब्रिज {0} पर सक्रिय
+Ponte CAT su {0} fermato	{0} पर CAT ब्रिज रुका
+Ponte {0}: lettura interrotta ({1})	ब्रिज {0}: पढ़ना रुका ({1})
+Ponte {0}: scrittura fallita ({1})	ब्रिज {0}: लिखना विफल ({1})
+Ponte {0}: PTT {1} da {2}	ब्रिज {0}: PTT {1}, स्रोत {2}
+Ponte {0}: {1} → {2}	ब्रिज {0}: {1} → {2}
+Server rigctld attivo su {0}	rigctld सर्वर {0} पर सक्रिय
+Server rigctld fermato	rigctld सर्वर रुका
+rigctld: collegato {0}	rigctld: जुड़ा {0}
+rigctld: scollegato	rigctld: डिस्कनेक्ट
+rigctld: comando non gestito «{0}»	rigctld: असमर्थित कमांड “{0}”
+rigctld: «{0}» → errore {1}: {2}	rigctld: “{0}” → त्रुटि {1}: {2}
+CONFRONTO ISTANTANEE:\n{0}	स्नैपशॉट की तुलना:\n{0}
+Audio non collegato	ऑडियो जुड़ा नहीं है
+Audio fermo	ऑडियो रुका
+Scegli la scheda audio nelle Impostazioni	सेटिंग्स में साउंड कार्ड चुनें
+«{0}» ({1}) non trovata: riprovo ogni 3 s	“{0}” ({1}) नहीं मिला: हर 3 सेकंड में फिर कोशिश
+Il dispositivo «{0}» ({1}) non si apre: {2}. Prova un altro driver.	उपकरण “{0}” ({1}) नहीं खुलता: {2}। दूसरा ड्राइवर आज़माएँ।
+Nessun audio da «{0}» da 2 s	“{0}” से 2 सेकंड से कोई ऑडियो नहीं
+{0} (riprovo ogni 3 s)	{0} (हर 3 सेकंड में फिर कोशिश)
+{0}: riprovo ogni 3 s	{0}: हर 3 सेकंड में फिर कोशिश
+Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	ऑडियो सीमा से अधिक: मेनू 073 DATA OUT LEVEL घटाएँ
+Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	ऑडियो मौन (केवल शून्य): ग़लत कार्ड या माइक्रोफ़ोन Windows की गोपनीयता से अवरुद्ध
+Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	ऑडियो बहुत कम (−50 dBFS से नीचे): मेनू 073 DATA OUT LEVEL बढ़ाएँ या कार्ड जाँचें

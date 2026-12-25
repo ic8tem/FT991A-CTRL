@@ -1,0 +1,340 @@
+# FT991A-CTRL - th - chiave italiana<TAB>traduzione
+Decoder	ตัวถอดรหัส
+DeepCW: rete neurale, più precisa, circa 2 s di ritardo. Classico: immediato.	DeepCW: โครงข่ายประสาท แม่นยำกว่า หน่วงประมาณ 2 วินาที คลาสสิก: ทันที
+Classico	คลาสสิก
+Aggancio	ติดตาม
+Il decoder segue il segnale più vicino al pitch, entro ±100 Hz, senza toccare la radio	ตัวถอดรหัสติดตามสัญญาณที่ใกล้ pitch ที่สุดภายใน ±100 Hz โดยไม่แตะต้องวิทยุ
+Velocità, rapporto linea/punto e peso misurati dal decoder classico	ความเร็ว อัตราส่วนขีด/จุด และน้ำหนัก ที่วัดโดยตัวถอดรหัสคลาสสิก
+Audio…	เสียง…
+Driver e scheda audio (Impostazioni)	ไดรเวอร์และการ์ดเสียง (การตั้งค่า)
+✕ Pulisci	✕ ล้าง
+Svuota testo e cascata (Ctrl+Canc)	ล้างข้อความและวอเตอร์ฟอลล์ (Ctrl+Del)
+Clic: QSY su quel segnale · rotella: secondi visibili · Ctrl+rotella: intensità · Maiusc+rotella: bianco	คลิก: QSY ไปที่สัญญาณนั้น · ล้อ: จำนวนวินาทีที่เห็น · Ctrl+ล้อ: ความเข้ม · Shift+ล้อ: สีขาว
+Pitch CW della radio (comando KP) e frequenza su cui lavora il decoder	pitch CW ของวิทยุ (คำสั่ง KP) และความถี่ที่ตัวถอดรหัสทำงานอยู่
+Livello dell'audio in ingresso (dBFS)	ระดับเสียงขาเข้า (dBFS)
+FT-991A CTRL — Efficienza del finale bassa	FT-991A CTRL — ประสิทธิภาพภาคสุดท้ายต่ำ
+Non avvisare più fino alla prossima apertura del programma	ไม่ต้องเตือนอีกจนกว่าจะเปิดโปรแกรมครั้งถัดไป
+Storico…	ประวัติ…
+Chiudi	ปิด
+FT-991A CTRL — Log CAT e test	FT-991A CTRL — บันทึก CAT และการทดสอบ
+Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori	ส่งคำสั่งอ่าน FA; ต่อเนื่อง 1000 ครั้ง แล้วนับคำตอบที่ถูกต้อง หมดเวลา และข้อผิดพลาด
+Comando	คำสั่ง
+Esempio: IF;  EX031;  MG;	ตัวอย่าง: IF;  EX031;  MG;
+Leggi	อ่าน
+Invia e attende la risposta con lo stesso prefisso	ส่งแล้วรอคำตอบที่มีคำนำหน้าเดียวกัน
+Imposta	ตั้งค่า
+Invia senza attendere risposta (comandi di impostazione)	ส่งโดยไม่รอคำตอบ (คำสั่งตั้งค่า)
+Istantanea A	สแนปช็อต A
+Legge (solo lettura) tutti i menu EX001-EX153 e i livelli principali	อ่าน (อ่านอย่างเดียว) เมนู EX001-EX153 ทั้งหมดและระดับหลัก
+Istantanea B e confronta	สแนปช็อต B และเปรียบเทียบ
+Studio DT GAIN: istantanea A → cambia DT GAIN sulla radio → istantanea B	ศึกษา DT GAIN: สแนปช็อต A → เปลี่ยน DT GAIN ที่วิทยุ → สแนปช็อต B
+Scorrimento automatico	เลื่อนอัตโนมัติ
+Nascondi traffico normale (solo errori e scarti)	ซ่อนการสื่อสารปกติ (เฉพาะข้อผิดพลาดและที่ทิ้ง)
+Copia	คัดลอก
+Pulisci	ล้าง
+Connetti	เชื่อมต่อ
+Finestra CW decoder indipendente	หน้าต่างตัวถอดรหัส CW แยกต่างหาก
+Legge tutti i menu EX001–153 (sola lettura)	อ่านเมนู EX001–153 ทั้งหมด (อ่านอย่างเดียว)
+⚙ Impostazioni	⚙ การตั้งค่า
+Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	พอร์ตและความเร็ว CAT, เซิร์ฟเวอร์ rigctld, ส่งต่อ CAT ไปยังพอร์ต COM เสมือน
+● DISCONNESSO	● ไม่ได้เชื่อมต่อ
+Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	ความถี่เป็น kHz (เช่น 14074 หรือ 144300,5) + Enter = VFO A · Shift+Enter = VFO B
+Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	ล้อ: 100 Hz · Shift+ล้อ: 10 Hz · Ctrl+ล้อ: 1 kHz
+In split la radio trasmette sul VFO B	เมื่อ split วิทยุจะส่งที่ VFO B
+Rotella: sintonia del VFO B	ล้อ: จูน VFO B
+Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	รับฟังที่ VFO A ส่งที่ VFO B (FT3; / FT2;)
+VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz และ SPLIT
+VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz และ SPLIT
+Copia VFO A in VFO B (AB;)	คัดลอก VFO A ไป VFO B (AB;)
+Copia VFO B in VFO A (BA;)	คัดลอก VFO B ไป VFO A (BA;)
+Scambia VFO A e B (SV;)	สลับ VFO A กับ B (SV;)
+Potenza in uscita in watt (RM5 convertito con la tabella Hamlib), fondo scala 100 W	กำลังส่งเป็นวัตต์ (RM5 แปลงด้วยตาราง Hamlib) เต็มสเกล 100 W
+Barra: RM6 grezzo (0-255). Testo: ROS con la tabella Hamlib (FT-991, da verificare sul 991A); poco affidabile su VHF/UHF	แถบ: ค่าดิบ RM6 (0-255) ข้อความ: SWR ตามตาราง Hamlib (FT-991 ต้องตรวจสอบกับ 991A) เชื่อถือได้น้อยบน VHF/UHF
+Valore grezzo RM4 (0-255)	ค่าดิบ RM4 (0-255)
+Tensione di alimentazione (RM8) e corrente assorbita in trasmissione (RM7), con le tabelle Hamlib del FT-991: da verificare con un voltmetro e un amperometro	แรงดันไฟเลี้ยง (RM8) และกระแสขณะส่ง (RM7) ตามตาราง Hamlib ของ FT-991: ต้องตรวจสอบด้วยโวลต์มิเตอร์และแอมมิเตอร์
+Efficienza RF	ประสิทธิภาพ RF
+Riduzione digitale del rumore	ลดสัญญาณรบกวนแบบดิจิทัล
+Attenuatore 12 dB	ตัวลดทอน 12 dB
+Filtro stretto	ตัวกรองแคบ
+Preamplificatore (PA0)	ปรีแอมป์ (PA0)
+FILTRI	ตัวกรอง
+Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)	ความกว้างตัวกรอง (SH0 ดัชนี 00-21: ความกว้างเป็น Hz ขึ้นกับโหมด)
+IF shift (IS0) in Hz · doppio clic = 0	IF shift (IS0) เป็น Hz · ดับเบิลคลิก = 0
+NB LIV	ระดับ NB
+Livello noise blanker (NL0)	ระดับ noise blanker (NL0)
+DNR LIV	ระดับ DNR
+Livello DNR (RL0)	ระดับ DNR (RL0)
+Frequenza notch manuale (BP01) × 10 Hz	ความถี่ notch แบบปรับเอง (BP01) × 10 Hz
+Frequenza contour (CO01) in Hz	ความถี่ contour (CO01) เป็น Hz
+Notch manuale (BP00)	notch แบบปรับเอง (BP00)
+Notch automatico (BC0)	notch อัตโนมัติ (BC0)
+Shift a 0 Hz (IS0+0000)	shift เป็น 0 Hz (IS0+0000)
+Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	ดับเบิลคลิกที่ SHIFT = 0 ความกว้างคือดัชนีของเมนู SH0: ค่าเป็น Hz ขึ้นกับโหมด (SSB, CW, DATA)
+Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	กำลัง (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
+MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG) ส่วน DT GAIN ไม่มีคำสั่ง CAT ในเอกสาร: ดู LOG / TEST → สแนปช็อต
+Livello processore (PL)	ระดับโปรเซสเซอร์ (PL)
+Livello monitor (ML1)	ระดับมอนิเตอร์ (ML1)
+Guadagno VOX (VG)	เกน VOX (VG)
+Ritardo VOX (VD) in ms	หน่วงเวลา VOX (VD) เป็น ms
+Processore di parola (PR0)	โปรเซสเซอร์เสียงพูด (PR0)
+Equalizzatore parametrico microfono (PR1)	อีควอไลเซอร์พาราเมตริกของไมโครโฟน (PR1)
+MESSAGGI VOCALI	ข้อความเสียง
+Riproduce le memorie del voice keyer (PB01–PB05). Le memorie CW non sono ancora gestite.	เล่นหน่วยความจำของ voice keyer (PB01–PB05) ยังไม่รองรับหน่วยความจำ CW
+Velocità keyer (KS) in WPM	ความเร็ว keyer (KS) เป็น WPM
+Keyer elettronico (KR)	คีย์อิเล็กทรอนิกส์ (KR)
+Allinea il segnale CW al pitch (ZI;)	ปรับสัญญาณ CW ให้ตรงกับ pitch (ZI;)
+Clarifier in ricezione (RT)	Clarifier ขณะรับ (RT)
+Clarifier in trasmissione (XT)	Clarifier ขณะส่ง (XT)
+−10 Hz (RD) · Shift = −100 Hz	−10 Hz (RD) · Shift = −100 Hz
++10 Hz (RU) · Shift = +100 Hz	+10 Hz (RU) · Shift = +100 Hz
+Azzera il clarifier (RC;)	ตั้ง clarifier เป็นศูนย์ (RC;)
+MEMORIE	หน่วยความจำ
+VFO / memoria (VM;)	VFO / หน่วยความจำ (VM;)
+Salva nel Quick Memory Bank (QI;)	บันทึกลง Quick Memory Bank (QI;)
+Richiama il Quick Memory Bank (QR;)	เรียก Quick Memory Bank (QR;)
+TX1; / TX0; — il PTT viene sempre rilasciato alla chiusura	TX1; / TX0; — ปล่อย PTT เสมอเมื่อปิดโปรแกรม
+Trasmissione manuale (MX)	ส่งด้วยมือ (MX)
+Accordatore interno acceso/spento (AC001/AC000)	จูนเนอร์สายอากาศภายใน เปิด/ปิด (AC001/AC000)
+Avvia la sintonia dell'accordatore (AC002;)	เริ่มจูนสายอากาศ (AC002;)
+SWR ALTO	SWR สูง
+Premi Connetti (porta e velocità in ⚙ Impostazioni).	กด เชื่อมต่อ (พอร์ตและความเร็วอยู่ใน ⚙ การตั้งค่า)
+FT-991A CTRL — Menu EX001–153 (sola lettura)	FT-991A CTRL — เมนู EX001–153 (อ่านอย่างเดียว)
+Leggi tutti	อ่านทั้งหมด
+Legge EX001–EX153 (solo comandi di lettura EXnnn;) attraverso la coda CAT	อ่าน EX001–EX153 (เฉพาะคำสั่งอ่าน EXnnn;) ผ่านคิว CAT
+Interrompi	ยกเลิกการอ่าน
+Filtro	ตัวกรอง
+Numero, nome o valore (es. 033, CAT, DATA, MIC)	หมายเลข ชื่อ หรือค่า (เช่น 033, CAT, DATA, MIC)
+Solo cambiate	เฉพาะที่เปลี่ยน
+Mostra solo le voci diverse dalla lettura precedente	แสดงเฉพาะรายการที่ต่างจากการอ่านครั้งก่อน
+Salva…	บันทึก…
+Salva la tabella in un file di testo (TSV)	บันทึกตารางเป็นไฟล์ข้อความ (TSV)
+Copia la tabella visibile negli appunti (TSV, incollabile in Excel)	คัดลอกตารางที่เห็นไปยังคลิปบอร์ด (TSV วางใน Excel ได้)
+Sola lettura: la finestra non scrive mai i menu. Le voci in giallo sono cambiate rispetto alla lettura precedente (studio DT GAIN: leggi, cambia DT GAIN sulla radio, rileggi).	อ่านอย่างเดียว: หน้าต่างนี้ไม่เคยเขียนเมนู รายการสีเหลืองเปลี่ยนไปจากการอ่านครั้งก่อน (ศึกษา DT GAIN: อ่าน เปลี่ยน DT GAIN ที่วิทยุ แล้วอ่านอีกครั้ง)
+Doppio clic su una riga: rilegge solo quella voce	ดับเบิลคลิกที่แถว: อ่านเฉพาะรายการนั้นใหม่
+N.	ที่
+Voce	รายการ
+Valore	ค่า
+Grezzo	ค่าดิบ
+Prima	ก่อนหน้า
+Valori ammessi	ค่าที่ใช้ได้
+FT-991A CTRL — Impostazioni	FT-991A CTRL — การตั้งค่า
+Cambia subito in tutte le finestre, con OK	เปลี่ยนทันทีในทุกหน้าต่างเมื่อกด OK
+Lingua	ภาษา
+Radio	วิทยุ
+RADIO	วิทยุ
+Porta CAT	พอร์ต CAT
+Enhanced COM Port del CP210x (non la Standard)	Enhanced COM Port ของ CP210x (ไม่ใช่ Standard)
+Aggiorna elenco porte	รีเฟรชรายการพอร์ต
+Velocità	ความเร็ว
+Deve coincidere con il menu 031 CAT RATE	ต้องตรงกับเมนู 031 CAT RATE
+Deve essere coerente con il menu 033 CAT RTS della radio	ต้องสอดคล้องกับเมนู 033 CAT RTS ของวิทยุ
+RTS off  (menu 033 = DISABLE)	RTS off  (เมนู 033 = DISABLE)
+RTS/CTS  (menu 033 = ENABLE)	RTS/CTS  (เมนู 033 = ENABLE)
+Lettura stato ogni	อ่านสถานะทุก
+ms  (50–2000; 150 consigliato)	ms  (50–2000 แนะนำ 150)
+Connetti all'avvio	เชื่อมต่อเมื่อเริ่มโปรแกรม
+Riconnetti da solo se la porta sparisce	เชื่อมต่อใหม่เองหากพอร์ตหายไป
+Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna	สาย USB หลุดหรือวิทยุปิดอยู่: ลองใหม่ทุก 3 วินาทีจนกว่าพอร์ตจะกลับมา
+Log su file	บันทึกลงไฟล์
+File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni	ไฟล์รายวันใน %AppData%\FT991A-CTRL\logs เก็บไว้ 14 วัน
+spento	ปิด
+eventi ed errori (consigliato)	เหตุการณ์และข้อผิดพลาด (แนะนำ)
+tutto il traffico (prove con la radio)	การสื่อสารทั้งหมด (ทดสอบกับวิทยุ)
+Errori dettagliati	ข้อผิดพลาดโดยละเอียด
+File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore\ncontesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.\nLo stesso errore ripetuto entro 60 s viene solo contato.	ไฟล์แยก errori-aaaammgg.log (30 วัน) ทำงานไม่ว่าจะเลือกระดับใด: สำหรับแต่ละข้อผิดพลาด\nบริบท (พอร์ต วิทยุ ความถี่ โหมด) ข้อยกเว้นพร้อมสแตก และเฟรม CAT 40 เฟรมล่าสุด\nข้อผิดพลาดเดียวกันที่ซ้ำภายใน 60 วินาทีจะนับอย่างเดียว
+Apri cartella	เปิดโฟลเดอร์
+Audio CW	เสียง CW
+AUDIO PER IL DECODER CW	เสียงสำหรับตัวถอดรหัส CW
+MME  (il più compatibile)	MME  (เข้ากันได้มากที่สุด)
+WASAPI  (consigliato)	WASAPI  (แนะนำ)
+WDM-KS  (latenza minima, a volte capriccioso)	WDM-KS  (หน่วงน้อยที่สุด บางครั้งไม่เสถียร)
+Ingresso RX	อินพุต RX
+La scheda audio della radio si chiama «USB Audio CODEC»	การ์ดเสียงของวิทยุชื่อ “USB Audio CODEC”
+Rileggi le schede audio	อ่านการ์ดเสียงใหม่
+Scheda della radio	การ์ดของวิทยุ
+Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)	เลือกการ์ดเสียงที่อยู่บนสาย USB เดียวกับพอร์ต CAT (ไม่ส่งสัญญาณใด ๆ)
+Prova	ทดสอบ
+Prova 5 s	ทดสอบ 5 วินาที
+Apre la scheda per 5 secondi e mostra il livello	เปิดการ์ด 5 วินาทีและแสดงระดับ
+Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé.	ระดับเสียง USB ปรับที่วิทยุ (เมนู 073 DATA OUT LEVEL) เมื่อใช้ MME หรือ WASAPI การ์ดเดียวกันใช้พร้อมกับ WSJT-X/JTDX ได้ ส่วน WDM-KS อาจยึดการ์ดไว้ใช้เอง
+Altri programmi	โปรแกรมอื่น
+SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)	เซิร์ฟเวอร์ RIGCTLD  (WSJT-X · JTDX · MSHV)
+Attivo sulla porta	ทำงานที่พอร์ต
+accetta anche da altri PC della rete	รับจากพีซีเครื่องอื่นในเครือข่ายด้วย
+Di norma solo 127.0.0.1: i programmi digitali girano su questo PC	ปกติใช้เฉพาะ 127.0.0.1: โปรแกรมดิจิทัลทำงานบนพีซีเครื่องนี้
+Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma.	ในโปรแกรมดิจิทัล: Radio = “Hamlib NET rigctl”, เซิร์ฟเวอร์ 127.0.0.1:4532, PTT = CAT, Split = Rig (หรือ Fake It) ความถี่ โหมด PTT split และระดับต่าง ๆ ผ่านคิว CAT เดียวกันของโปรแกรมนี้
+RIBALTAMENTO CAT SU COM VIRTUALI  (com0com)	ส่งต่อ CAT ไปยังพอร์ต COM เสมือน  (com0com)
+Porta (lato radio)	พอร์ต (ฝั่งวิทยุ)
+PTT dalle linee del programma	PTT จากสายสัญญาณของโปรแกรม
+Ponte 1	บริดจ์ 1
+Ponte 2	บริดจ์ 2
+Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	ใช้ com0com สร้างสองคู่ (เช่น COM11↔COM12 และ COM13↔COM14) ที่นี่ให้เลือกปลายหนึ่งของแต่ละคู่ (COM11, COM13) ในอีกโปรแกรมให้เลือกปลายอีกด้าน (COM12, COM14) เสมือนเป็น FT-991A คำสั่งผ่านคิวเดียว: พอร์ตจริงเป็นของโปรแกรมนี้เท่านั้น AI1 จะถูกละเว้น
+Strumenti ed efficienza	มิเตอร์และประสิทธิภาพ
+Strumento a lancetta nella finestra principale	มิเตอร์เข็มในหน้าต่างหลัก
+S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	S ขณะรับ; PO, SWR หรือ ALC ขณะส่ง (คลิกที่มิเตอร์เพื่อเปลี่ยน) หน้าต่างจะกว้างขึ้น
+EFFICIENZA DEL FINALE	ประสิทธิภาพภาคสุดท้าย
+Avvisa sotto il 20%, solo da	เตือนเมื่อต่ำกว่า 20% เฉพาะตั้งแต่
+A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	ที่กำลังต่ำ ภาคสุดท้ายแบบเชิงเส้นมีประสิทธิภาพต่ำโดยธรรมชาติ: 5 ถึง 100 W
+W in su	W ขึ้นไป
+Corrente in ricezione	กระแสขณะรับ
+0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = ค่าที่อ่านจากวิทยุ (RM7) หากวัดด้วยแอมมิเตอร์แล้วให้เขียนที่นี่ เช่น 1,8
+A  (0 = dalla radio)	A  (0 = จากวิทยุ)
+Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	ประสิทธิภาพ = กำลัง RF ÷ (V·I ขณะส่ง − 1.05 × V·I ขณะรับ) หนึ่งแถวต่อการส่งหนึ่งครั้ง เกิน 10 A กระแสเป็นค่าประมาณ (ตาราง Hamlib)
+Ultime 200 trasmissioni, la più recente a destra	การส่ง 200 ครั้งล่าสุด ล่าสุดอยู่ทางขวา
+Banda	แบนด์
+Modo	โหมด
+Finale W	ท้าย W
+ROS	SWR
+Efficienza	ประสิทธิภาพ
+Cancella storico…	ลบประวัติ…
+Apri il file	เปิดไฟล์
+File di testo con «;»: si apre con Excel	ไฟล์ข้อความคั่นด้วย “;”: เปิดด้วย Excel ได้
+Annulla	ยกเลิก
+È già aperta una sessione di FT991A-CTRL: mi chiudo.	FT991A-CTRL เปิดอยู่แล้ว: สำเนานี้จะปิดลง
+Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}	ข้อผิดพลาดที่ไม่คาดคิด: {0}\n\nบันทึกรายละเอียดไว้ที่:\n{1}
+in attesa dell'audio…	กำลังรอเสียง…
+{0:0} s  bianco {1:0}%	{0:0} วิ  ขาว {1:0}%
+Carico il modello DeepCW…	กำลังโหลดโมเดล DeepCW…
+DeepCW non disponibile: {0}	ใช้ DeepCW ไม่ได้: {0}
+modello non trovato	ไม่พบโมเดล
+{0:0} WPM  {1:0.0}:1  peso {2}{3:0}%  S/N {4:0} dB	{0:0} WPM  {1:0.0}:1  น้ำหนัก {2}{3:0}%  S/N {4:0} dB
+Pitch {0} Hz · decoder {1:0} Hz	Pitch {0} Hz · ตัวถอดรหัส {1:0} Hz
+CAT scollegato	CAT ไม่ได้เชื่อมต่อ
+QSY: radio non collegata	QSY: วิทยุไม่ได้เชื่อมต่อ
+QSY con un clic solo in CW o CW-R	QSY ด้วยการคลิกได้เฉพาะ CW หรือ CW-R
+QSY {0} (segnale a {1:0} Hz)	QSY {0} (สัญญาณที่ {1:0} Hz)
+Efficienza RF {0:0}%	ประสิทธิภาพ RF {0:0}%
+Il finale rende meno del {0:0}% con {1:0} W in uscita (di solito sta fra il 30 e il 67%).\n\nControlla ROS e antenna, tensione di alimentazione, banda e accordatore. Se si ripete con un carico fittizio, fai controllare il finale.	ภาคสุดท้ายมีประสิทธิภาพต่ำกว่า {0:0}% ที่กำลังออก {1:0} W (ปกติอยู่ระหว่าง 30 ถึง 67%)\n\nตรวจสอบ SWR และสายอากาศ แรงดันไฟเลี้ยง ย่าน และจูนเนอร์สายอากาศ หากเกิดซ้ำกับดัมมีโหลด ควรส่งภาคสุดท้ายไปตรวจ
+CAT non connesso.	CAT ไม่ได้เชื่อมต่อ
+{0}/{1} · corrette {2} · malformate {3} · timeout {4} · rifiutate {5} · media {6:0.0} ms · max {7:0} ms	{0}/{1} · ถูกต้อง {2} · ผิดรูปแบบ {3} · หมดเวลา {4} · ถูกปฏิเสธ {5} · เฉลี่ย {6:0.0} ms · สูงสุด {7:0} ms
+{0}  — interrotto: CAT disconnesso	{0}  — หยุด: CAT หลุดการเชื่อมต่อ
+Inviare alla radio il comando di impostazione\n\n{0}\n\n?	ส่งคำสั่งตั้งค่านี้ไปยังวิทยุหรือไม่?\n\n{0}\n\n
+Conferma	ยืนยัน
+inviato	ส่งแล้ว
+Lettura {0}/{1}…	กำลังอ่าน {0}/{1}…
+Istantanea A: {0} valori. Ora cambia DT GAIN sulla radio e premi «Istantanea B».	สแนปช็อต A: {0} ค่า ตอนนี้เปลี่ยน DT GAIN ที่วิทยุแล้วกด “สแนปช็อต B”
+Interrotto: CAT disconnesso.	หยุด: CAT หลุดการเชื่อมต่อ
+Nessuna differenza: il valore modificato non è leggibile con EX001-153 né con i livelli interrogati.	ไม่มีความแตกต่าง: ค่าที่เปลี่ยนอ่านไม่ได้ทั้งด้วย EX001-153 และระดับที่สอบถาม
+Nessuna differenza trovata.	ไม่พบความแตกต่าง
+Differenze trovate: vedi il log.	พบความแตกต่าง: ดูบันทึก
+Confronto istantanee A → B	เปรียบเทียบสแนปช็อต A → B
+Log su file non disponibile: {0}	ใช้บันทึกลงไฟล์ไม่ได้: {0}
+Log degli errori non disponibile: {0}	ใช้บันทึกข้อผิดพลาดไม่ได้: {0}
+Storico dell'efficienza non scritto: {0}	เขียนประวัติประสิทธิภาพไม่ได้: {0}
+Radio non trovata all'avvio	ไม่พบวิทยุเมื่อเริ่มโปรแกรม
+nessuna porta: apri ⚙ Impostazioni	ไม่มีพอร์ต: เปิด ⚙ การตั้งค่า
+ponte {0}	บริดจ์ {0}
+rigctld non avviato sulla porta {0}: {1} (porta già usata?)	rigctld ไม่ทำงานที่พอร์ต {0}: {1} (พอร์ตถูกใช้อยู่แล้ว?)
+Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)	บริดจ์ {0} ไม่ทำงาน: {1} (มีคู่ com0com หรือไม่? พอร์ตว่างหรือไม่?)
+Riconnessione annullata.	ยกเลิกการเชื่อมต่อใหม่แล้ว
+Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.	ไม่มีพอร์ต CAT: เลือก Enhanced COM Port ใน ⚙ การตั้งค่า
+Impossibile aprire {0}: {1}  (porta occupata da un altro programma?)	เปิด {0} ไม่ได้: {1}  (โปรแกรมอื่นใช้พอร์ตอยู่?)
+Radio collegata su {0} · risposta {1}	วิทยุเชื่อมต่อที่ {0} แล้ว · คำตอบ {1}
+La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, handshake coerente con il menu 033, nessun altro programma sulla porta.	วิทยุไม่ตอบ ID;  → ตรวจสอบ: Enhanced COM Port, ความเร็ว = เมนู 031, handshake ตรงกับเมนู 033, ไม่มีโปรแกรมอื่นใช้พอร์ต
+Errore iniziale CAT: {0}	ข้อผิดพลาด CAT เริ่มต้น: {0}
+{0}: riprovo ogni 3 s (premi Stop per annullare).	{0}: ลองใหม่ทุก 3 วินาที (กด Stop เพื่อยกเลิก)
+In attesa di {0} (radio spenta o cavo staccato?) · tentativo {1}	กำลังรอ {0} (วิทยุปิดหรือสายหลุด?) · ครั้งที่ {1}
+una porta	พอร์ต
+Riconnessione a {0} · tentativo {1}…	กำลังเชื่อมต่อ {0} ใหม่ · ครั้งที่ {1}…
+Disconnetti	ตัดการเชื่อมต่อ
+CAT disconnesso.	CAT ตัดการเชื่อมต่อแล้ว
+Collegamento perso	การเชื่อมต่อขาดหาย
+RM6 grezzo {0}	ค่าดิบ RM6 {0}
+La radio non risponde su {0} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s	วิทยุไม่ตอบที่ {0} (ปิดอยู่? ความเร็วหรือเมนู 033 CAT RTS?): ลองใหม่ทุก 2 วินาที
+Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	รอบ {0:0} ms · หมดเวลา {1} · ข้อผิดพลาด {2}  (รายละเอียดใน LOG / TEST)
+Errore: {0}	ข้อผิดพลาด: {0}
+Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	ค่าคงที่เวลาของ AGC {0} (เมนู {1:D3}): 20 ถึง 4000 ms บันทึกอยู่ในวิทยุ
+Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	ค่าคงที่เวลา: ใช้ได้กับ AGC FAST, MID หรือ SLOW (AGC OFF ไม่มี)
+Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	กำลัง RF หารด้วยกำลังที่ภาคสุดท้ายใช้เท่านั้น:\nV·I ขณะส่ง ลบ 1.05 × V·I ขณะรับ\nเขียวเกิน 55% เหลือง 45–55% แดงต่ำกว่า 45% คลิก: ประวัติ
+{0}\nRicezione: {1:0.0} W	{0}\nรับ: {1:0.0} W
+{0} · finale: {1:0} W	{0} · ภาคสุดท้าย: {1:0} W
+Frequenza fuori gamma: {0} Hz	ความถี่นอกช่วง: {0} Hz
+Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5	ความถี่ไม่ถูกต้อง: เขียนเป็น kHz เช่น 7074 หรือ 144300.5
+Riconnessione automatica disattivata.	ปิดการเชื่อมต่อใหม่อัตโนมัติแล้ว
+QSY dalla finestra CW: {0}	QSY จากหน้าต่าง CW: {0}
+Radio non collegata.	วิทยุไม่ได้เชื่อมต่อ
+Lettura EX{0}… ({1}/153)	กำลังอ่าน EX{0}… ({1}/153)
+Letti {0}/153 · senza risposta {1} · cambiati {2} rispetto alla lettura precedente · {3:HH:mm:ss}	อ่านแล้ว {0}/153 · ไม่มีคำตอบ {1} · เปลี่ยน {2} จากการอ่านครั้งก่อน · {3:HH:mm:ss}
+Lettura interrotta ({0} letti).	หยุดอ่าน (อ่านแล้ว {0})
+Lettura interrotta: {0}	หยุดอ่าน: {0}
+{0} (prima {1})	{0} (ก่อนหน้า {1})
+Tabella copiata negli appunti.	คัดลอกตารางไปยังคลิปบอร์ดแล้ว
+Testo separato da tabulazioni	ข้อความคั่นด้วยแท็บ
+Tutti i file	ไฟล์ทั้งหมด
+Salvato in {0}	บันทึกที่ {0}
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	รับ: S-meter · ส่ง: คลิกเพื่อเลือก PO, SWR หรือ ALC
+Disconnetti la radio per cambiare porta, velocità o handshake	ตัดการเชื่อมต่อวิทยุเพื่อเปลี่ยนพอร์ต ความเร็ว หรือ handshake
+Lettura stato: da 50 a 2000 ms	อ่านสถานะ: 50 ถึง 2000 ms
+Porta rigctld: da 1024 a 65535	พอร์ต rigctld: 1024 ถึง 65535
+Avviso di efficienza: da 5 a 100 W	การเตือนประสิทธิภาพ: 5 ถึง 100 W
+Corrente in ricezione: da 0 a 5 A	กระแสขณะรับ: 0 ถึง 5 A
+Scegli la porta del ponte attivo	เลือกพอร์ตของบริดจ์ที่เปิดใช้
+I due ponti devono usare porte diverse	บริดจ์ทั้งสองต้องใช้พอร์ตต่างกัน
+Un ponte non può usare la porta della radio	บริดจ์ใช้พอร์ตของวิทยุไม่ได้
+Nessuna trasmissione misurata finora.	ยังไม่มีการวัดการส่ง
+{0} trasmissioni · media {1:0}%{2} · minima {3:0}%	ส่ง {0} ครั้ง · เฉลี่ย {1:0}%{2} · ต่ำสุด {3:0}%
+ · ultimi 30 giorni {0:0}%	 · 30 วันล่าสุด {0:0}%
+Storico non leggibile: {0}	อ่านประวัติไม่ได้: {0}
+Cancellare tutto lo storico dell'efficienza? Non si può recuperare.	ลบประวัติประสิทธิภาพทั้งหมดหรือไม่? กู้คืนไม่ได้
+nessuna scheda di registrazione con {0}	ไม่มีอุปกรณ์บันทึกเสียงใน {0}
+PortAudio non disponibile: {0}	ใช้ PortAudio ไม่ได้: {0}
+Scegli la porta della radio per riconoscere la sua scheda audio	เลือกพอร์ตของวิทยุเพื่อจำแนกการ์ดเสียงของวิทยุ
+Nessuna scheda di registrazione riconosciuta sullo stesso cavo USB di {0}	ไม่พบอุปกรณ์บันทึกเสียงบนสาย USB เดียวกับ {0}
+Più schede sullo stesso cavo USB di {0}: {1}	มีหลายการ์ดบนสาย USB เดียวกับ {0}: {1}
+✓ È la scheda della radio su {0}	✓ นี่คือการ์ดเสียงของวิทยุที่ {0}
+⚠ La scheda della radio su {0} è «{1}», non quella scelta	⚠ การ์ดเสียงของวิทยุที่ {0} คือ “{1}” ไม่ใช่การ์ดที่เลือก
+audio in uso dalla finestra CW: elenco non riletto	หน้าต่าง CW ใช้เสียงอยู่: ไม่ได้รีเฟรชรายการ
+scegli una scheda	เลือกการ์ด
+Ferma	หยุด
+nessun audio	ไม่มีเสียง
+ · SATURA: abbassa DATA OUT LEVEL	 · แรงเกิน: ลด DATA OUT LEVEL
+ · molto basso	 · เบามาก
+nessuno (solo PTT via CAT)	ไม่มี (PTT ผ่าน CAT เท่านั้น)
+RTS del programma	RTS ของโปรแกรม
+DTR del programma	DTR ของโปรแกรม
+nessuna risposta	ไม่มีการตอบกลับ
+CAT già connesso.	CAT เชื่อมต่ออยู่แล้ว
+Comando CAT vuoto.	คำสั่ง CAT ว่างเปล่า
+Inviare un solo comando CAT per volta.	ส่งคำสั่ง CAT ครั้งละหนึ่งคำสั่งเท่านั้น
+Il comando CAT deve contenere solo caratteri ASCII stampabili.	คำสั่ง CAT ต้องมีเฉพาะอักขระ ASCII ที่พิมพ์ได้
+Lettura seriale interrotta: {0}	การอ่านพอร์ตอนุกรมถูกขัดจังหวะ: {0}
+RX byte non validi: {0}  (baud rate diverso dal menu 031?)	ไบต์ RX ไม่ถูกต้อง: {0}  (ความเร็วต่างจากเมนู 031?)
+?;  (comando precedente rifiutato dalla radio)	?;  (วิทยุปฏิเสธคำสั่งก่อนหน้า)
+?;  (la radio ha rifiutato {0})	?;  (วิทยุปฏิเสธ {0})
+{0}  (non richiesto, scartato)	{0}  (ไม่ได้ร้องขอ ทิ้งแล้ว)
+{0}  (inatteso per {1}, scartato)	{0}  (ไม่คาดคิดสำหรับ {1} ทิ้งแล้ว)
+Scrittura di {0} bloccata: con handshake RTS/CTS la radio non dà il consenso (menu 033?).	เขียน {0} ไม่ได้: เมื่อใช้ handshake RTS/CTS วิทยุไม่อนุญาต (เมนู 033?)
+Scrittura seriale fallita: {0}	เขียนพอร์ตอนุกรมล้มเหลว: {0}
+La radio ha rifiutato {0}	วิทยุปฏิเสธ {0}
+Timeout: nessuna risposta a {0} entro {1} ms	หมดเวลา: ไม่มีคำตอบสำหรับ {0} ภายใน {1} ms
+Nessuna risposta a {0}	ไม่มีคำตอบสำหรับ {0}
+Errore interno CAT: {0}	ข้อผิดพลาดภายใน CAT: {0}
+Risposta non valida a {0}: {1}	คำตอบไม่ถูกต้องสำหรับ {0}: {1}
+Porta aperta: {0}	เปิดพอร์ตแล้ว: {0}
+{0} · nessun handshake, RTS basso	{0} · ไม่มี handshake, RTS ต่ำ
+Porta chiusa.	ปิดพอร์ตแล้ว
+Ponte CAT attivo su {0} · PTT da {1}	บริดจ์ CAT ทำงานที่ {0} · PTT จาก {1}
+Ponte CAT attivo su {0}	บริดจ์ CAT ทำงานที่ {0}
+Ponte CAT su {0} fermato	บริดจ์ CAT ที่ {0} หยุดแล้ว
+Ponte {0}: lettura interrotta ({1})	บริดจ์ {0}: การอ่านถูกขัดจังหวะ ({1})
+Ponte {0}: scrittura fallita ({1})	บริดจ์ {0}: การเขียนล้มเหลว ({1})
+Ponte {0}: PTT {1} da {2}	บริดจ์ {0}: PTT {1} จาก {2}
+Ponte {0}: {1} → {2}	บริดจ์ {0}: {1} → {2}
+Server rigctld attivo su {0}	เซิร์ฟเวอร์ rigctld ทำงานที่ {0}
+Server rigctld fermato	เซิร์ฟเวอร์ rigctld หยุดแล้ว
+rigctld: collegato {0}	rigctld: เชื่อมต่อแล้ว {0}
+rigctld: scollegato	rigctld: ตัดการเชื่อมต่อแล้ว
+rigctld: comando non gestito «{0}»	rigctld: คำสั่งที่ไม่รองรับ “{0}”
+rigctld: «{0}» → errore {1}: {2}	rigctld: “{0}” → ข้อผิดพลาด {1}: {2}
+CONFRONTO ISTANTANEE:\n{0}	เปรียบเทียบสแนปช็อต:\n{0}
+Audio non collegato	เสียงไม่ได้เชื่อมต่อ
+Audio fermo	เสียงหยุดแล้ว
+Scegli la scheda audio nelle Impostazioni	เลือกการ์ดเสียงในการตั้งค่า
+«{0}» ({1}) non trovata: riprovo ogni 3 s	ไม่พบ “{0}” ({1}): ลองใหม่ทุก 3 วินาที
+Il dispositivo «{0}» ({1}) non si apre: {2}. Prova un altro driver.	เปิดอุปกรณ์ “{0}” ({1}) ไม่ได้: {2} ลองไดรเวอร์อื่น
+Nessun audio da «{0}» da 2 s	ไม่มีเสียงจาก “{0}” มา 2 วินาที
+{0} (riprovo ogni 3 s)	{0} (ลองใหม่ทุก 3 วินาที)
+{0}: riprovo ogni 3 s	{0}: ลองใหม่ทุก 3 วินาที
+Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	เสียงแรงเกิน: ลดเมนู 073 DATA OUT LEVEL
+Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	เสียงเงียบ (มีแต่ศูนย์): การ์ดผิดหรือไมโครโฟนถูกบล็อกโดยความเป็นส่วนตัวของ Windows
+Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	เสียงเบามาก (ต่ำกว่า −50 dBFS): เพิ่มเมนู 073 DATA OUT LEVEL หรือตรวจสอบการ์ด
