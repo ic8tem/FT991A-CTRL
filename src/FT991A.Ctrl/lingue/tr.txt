@@ -1,0 +1,340 @@
+# FT991A-CTRL - tr - chiave italiana<TAB>traduzione
+Decoder	Çözücü
+DeepCW: rete neurale, più precisa, circa 2 s di ritardo. Classico: immediato.	DeepCW: sinir ağı, daha doğru, yaklaşık 2 s gecikme. Klasik: anında.
+Classico	Klasik
+Aggancio	Takip
+Il decoder segue il segnale più vicino al pitch, entro ±100 Hz, senza toccare la radio	Çözücü, telsize dokunmadan ±100 Hz içinde pitch'e en yakın sinyali izler
+Velocità, rapporto linea/punto e peso misurati dal decoder classico	Klasik çözücünün ölçtüğü hız, çizgi/nokta oranı ve ağırlık
+Audio…	Ses…
+Driver e scheda audio (Impostazioni)	Ses sürücüsü ve ses kartı (Ayarlar)
+✕ Pulisci	✕ Temizle
+Svuota testo e cascata (Ctrl+Canc)	Metni ve şelaleyi temizler (Ctrl+Del)
+Clic: QSY su quel segnale · rotella: secondi visibili · Ctrl+rotella: intensità · Maiusc+rotella: bianco	Tıklama: o sinyale QSY · tekerlek: görünen saniyeler · Ctrl+tekerlek: yoğunluk · Shift+tekerlek: beyaz
+Pitch CW della radio (comando KP) e frequenza su cui lavora il decoder	Telsizin CW pitch'i (KP komutu) ve çözücünün çalıştığı frekans
+Livello dell'audio in ingresso (dBFS)	Giriş ses seviyesi (dBFS)
+FT-991A CTRL — Efficienza del finale bassa	FT-991A CTRL — Çıkış katı verimi düşük
+Non avvisare più fino alla prossima apertura del programma	Program bir daha açılana kadar uyarma
+Storico…	Geçmiş…
+Chiudi	Kapat
+FT-991A CTRL — Log CAT e test	FT-991A CTRL — CAT günlüğü ve testler
+Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori	Art arda 1000 FA; okuması gönderir; doğru yanıtları, zaman aşımlarını ve hataları sayar
+Comando	Komut
+Esempio: IF;  EX031;  MG;	Örnek: IF;  EX031;  MG;
+Leggi	Oku
+Invia e attende la risposta con lo stesso prefisso	Gönderir ve aynı önekli yanıtı bekler
+Imposta	Ayarla
+Invia senza attendere risposta (comandi di impostazione)	Yanıt beklemeden gönderir (ayar komutları)
+Istantanea A	Anlık görüntü A
+Legge (solo lettura) tutti i menu EX001-EX153 e i livelli principali	Tüm EX001-EX153 menülerini ve ana seviyeleri okur (salt okunur)
+Istantanea B e confronta	Anlık görüntü B ve karşılaştır
+Studio DT GAIN: istantanea A → cambia DT GAIN sulla radio → istantanea B	DT GAIN incelemesi: anlık görüntü A → telsizde DT GAIN değerini değiştir → anlık görüntü B
+Scorrimento automatico	Otomatik kaydırma
+Nascondi traffico normale (solo errori e scarti)	Normal trafiği gizle (yalnızca hatalar ve atılanlar)
+Copia	Kopyala
+Pulisci	Temizle
+Connetti	Bağlan
+Finestra CW decoder indipendente	Bağımsız CW çözücü penceresi
+Legge tutti i menu EX001–153 (sola lettura)	Tüm EX001–153 menülerini okur (salt okunur)
+⚙ Impostazioni	⚙ Ayarlar
+Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CAT portu ve hızı, rigctld sunucusu, CAT'in sanal COM portlarına aktarılması
+● DISCONNESSO	● BAĞLI DEĞİL
+Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	kHz cinsinden frekans (ör. 14074 veya 144300,5) + Enter = VFO A · Shift+Enter = VFO B
+Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Tekerlek: 100 Hz · Shift+tekerlek: 10 Hz · Ctrl+tekerlek: 1 kHz
+In split la radio trasmette sul VFO B	Split'te telsiz VFO B'de gönderir
+Rotella: sintonia del VFO B	Tekerlek: VFO B ayarı
+Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	VFO A'da dinleme, VFO B'de gönderme (FT3; / FT2;)
+VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz ve SPLIT
+VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz ve SPLIT
+Copia VFO A in VFO B (AB;)	Kopyalar: VFO A → VFO B (AB;)
+Copia VFO B in VFO A (BA;)	Kopyalar: VFO B → VFO A (BA;)
+Scambia VFO A e B (SV;)	VFO A ile B'yi değiştirir (SV;)
+Potenza in uscita in watt (RM5 convertito con la tabella Hamlib), fondo scala 100 W	Watt cinsinden çıkış gücü (RM5, Hamlib tablosuyla dönüştürülmüş), tam skala 100 W
+Barra: RM6 grezzo (0-255). Testo: ROS con la tabella Hamlib (FT-991, da verificare sul 991A); poco affidabile su VHF/UHF	Çubuk: ham RM6 (0-255). Metin: Hamlib tablosuna göre SWR (FT-991, 991A'da doğrulanmalı); VHF/UHF'de pek güvenilir değil
+Valore grezzo RM4 (0-255)	Ham RM4 değeri (0-255)
+Tensione di alimentazione (RM8) e corrente assorbita in trasmissione (RM7), con le tabelle Hamlib del FT-991: da verificare con un voltmetro e un amperometro	Besleme gerilimi (RM8) ve göndermede çekilen akım (RM7), FT-991 Hamlib tablolarına göre: voltmetre ve ampermetreyle doğrulanmalı
+Efficienza RF	RF verimi
+Riduzione digitale del rumore	Dijital gürültü azaltma
+Attenuatore 12 dB	12 dB zayıflatıcı
+Filtro stretto	Dar filtre
+Preamplificatore (PA0)	Ön yükselteç (PA0)
+FILTRI	FİLTRELER
+Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)	Filtre genişliği (SH0, indeks 00-21: Hz cinsinden genişlik moda bağlıdır)
+IF shift (IS0) in Hz · doppio clic = 0	IF shift (IS0), Hz · çift tıklama = 0
+NB LIV	NB SEV
+Livello noise blanker (NL0)	Noise blanker seviyesi (NL0)
+DNR LIV	DNR SEV
+Livello DNR (RL0)	DNR seviyesi (RL0)
+Frequenza notch manuale (BP01) × 10 Hz	Elle notch frekansı (BP01) × 10 Hz
+Frequenza contour (CO01) in Hz	Contour frekansı (CO01), Hz
+Notch manuale (BP00)	Elle notch (BP00)
+Notch automatico (BC0)	Otomatik notch (BC0)
+Shift a 0 Hz (IS0+0000)	Shift 0 Hz'e (IS0+0000)
+Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	SHIFT'e çift tıklama = 0. Genişlik SH0 menüsünün indeksidir: Hz değeri moda bağlıdır (SSB, CW, DATA).
+Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Güç (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
+MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). DT GAIN için belgelenmiş bir CAT komutu yoktur: bkz. LOG / TEST → Anlık görüntü
+Livello processore (PL)	İşlemci seviyesi (PL)
+Livello monitor (ML1)	Monitör seviyesi (ML1)
+Guadagno VOX (VG)	VOX kazancı (VG)
+Ritardo VOX (VD) in ms	VOX gecikmesi (VD), ms
+Processore di parola (PR0)	Konuşma işlemcisi (PR0)
+Equalizzatore parametrico microfono (PR1)	Parametrik mikrofon ekolayzeri (PR1)
+MESSAGGI VOCALI	SESLİ MESAJLAR
+Riproduce le memorie del voice keyer (PB01–PB05). Le memorie CW non sono ancora gestite.	Voice keyer belleklerini çalar (PB01–PB05). CW bellekleri henüz desteklenmiyor.
+Velocità keyer (KS) in WPM	Keyer hızı (KS), WPM
+Keyer elettronico (KR)	Elektronik maniple (KR)
+Allinea il segnale CW al pitch (ZI;)	CW sinyalini pitch'e hizalar (ZI;)
+Clarifier in ricezione (RT)	Almada clarifier (RT)
+Clarifier in trasmissione (XT)	Göndermede clarifier (XT)
+−10 Hz (RD) · Shift = −100 Hz	−10 Hz (RD) · Shift = −100 Hz
++10 Hz (RU) · Shift = +100 Hz	+10 Hz (RU) · Shift = +100 Hz
+Azzera il clarifier (RC;)	Clarifier'ı sıfırlar (RC;)
+MEMORIE	BELLEKLER
+VFO / memoria (VM;)	VFO / bellek (VM;)
+Salva nel Quick Memory Bank (QI;)	Quick Memory Bank'a kaydeder (QI;)
+Richiama il Quick Memory Bank (QR;)	Quick Memory Bank'ı çağırır (QR;)
+TX1; / TX0; — il PTT viene sempre rilasciato alla chiusura	TX1; / TX0; — kapanışta PTT her zaman bırakılır
+Trasmissione manuale (MX)	Elle gönderme (MX)
+Accordatore interno acceso/spento (AC001/AC000)	Dahili anten tuner açık/kapalı (AC001/AC000)
+Avvia la sintonia dell'accordatore (AC002;)	Anten tuner ayarını başlatır (AC002;)
+SWR ALTO	YÜKSEK SWR
+Premi Connetti (porta e velocità in ⚙ Impostazioni).	Bağlan'a bas (port ve hız: ⚙ Ayarlar).
+FT-991A CTRL — Menu EX001–153 (sola lettura)	FT-991A CTRL — EX001–153 menüleri (salt okunur)
+Leggi tutti	Tümünü oku
+Legge EX001–EX153 (solo comandi di lettura EXnnn;) attraverso la coda CAT	EX001–EX153 menülerini CAT kuyruğu üzerinden okur (yalnızca EXnnn; okuma komutları)
+Interrompi	Kes
+Filtro	Filtre
+Numero, nome o valore (es. 033, CAT, DATA, MIC)	Numara, ad veya değer (ör. 033, CAT, DATA, MIC)
+Solo cambiate	Yalnızca değişenler
+Mostra solo le voci diverse dalla lettura precedente	Yalnızca önceki okumadan farklı öğeleri gösterir
+Salva…	Kaydet…
+Salva la tabella in un file di testo (TSV)	Tabloyu bir metin dosyasına kaydeder (TSV)
+Copia la tabella visibile negli appunti (TSV, incollabile in Excel)	Görünen tabloyu panoya kopyalar (TSV, Excel'e yapıştırılabilir)
+Sola lettura: la finestra non scrive mai i menu. Le voci in giallo sono cambiate rispetto alla lettura precedente (studio DT GAIN: leggi, cambia DT GAIN sulla radio, rileggi).	Salt okunur: bu pencere menülere asla yazmaz. Sarı öğeler önceki okumaya göre değişmiştir (DT GAIN incelemesi: oku, telsizde DT GAIN değerini değiştir, yeniden oku).
+Doppio clic su una riga: rilegge solo quella voce	Bir satıra çift tıklama: yalnızca o öğeyi yeniden okur
+N.	No
+Voce	Öğe
+Valore	Değer
+Grezzo	Ham
+Prima	Önce
+Valori ammessi	İzin verilen değerler
+FT-991A CTRL — Impostazioni	FT-991A CTRL — Ayarlar
+Cambia subito in tutte le finestre, con OK	OK ile tüm pencerelerde hemen değişir
+Lingua	Dil
+Radio	Telsiz
+RADIO	TELSİZ
+Porta CAT	CAT portu
+Enhanced COM Port del CP210x (non la Standard)	CP210x'in Enhanced COM Port'u (Standard değil)
+Aggiorna elenco porte	Port listesini yenile
+Velocità	Hız
+Deve coincidere con il menu 031 CAT RATE	031 CAT RATE menüsüyle aynı olmalı
+Deve essere coerente con il menu 033 CAT RTS della radio	Telsizin 033 CAT RTS menüsüyle uyumlu olmalı
+RTS off  (menu 033 = DISABLE)	RTS off  (menü 033 = DISABLE)
+RTS/CTS  (menu 033 = ENABLE)	RTS/CTS  (menü 033 = ENABLE)
+Lettura stato ogni	Durum okuma aralığı
+ms  (50–2000; 150 consigliato)	ms  (50–2000; önerilen 150)
+Connetti all'avvio	Açılışta bağlan
+Riconnetti da solo se la porta sparisce	Port kaybolursa kendiliğinden yeniden bağlan
+Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna	USB kablosu çıkmış veya telsiz kapalı: port geri gelene kadar 3 s'de bir dener
+Log su file	Dosyaya günlük
+File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni	%AppData%\FT991A-CTRL\logs içinde günlük dosyalar, 14 gün saklanır
+spento	kapalı
+eventi ed errori (consigliato)	olaylar ve hatalar (önerilen)
+tutto il traffico (prove con la radio)	tüm trafik (telsizle denemeler)
+Errori dettagliati	Ayrıntılı hatalar
+File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore\ncontesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.\nLo stesso errore ripetuto entro 60 s viene solo contato.	Ayrı dosya errori-aaaammgg.log (30 gün), seçilen seviye ne olursa olsun etkindir: her hata için\nbağlam (port, telsiz, frekans, mod), yığınıyla birlikte istisna ve son 40 CAT çerçevesi.\n60 s içinde yinelenen aynı hata yalnızca sayılır.
+Apri cartella	Klasörü aç
+Audio CW	CW sesi
+AUDIO PER IL DECODER CW	CW ÇÖZÜCÜ İÇİN SES
+MME  (il più compatibile)	MME  (en uyumlu)
+WASAPI  (consigliato)	WASAPI  (önerilen)
+WDM-KS  (latenza minima, a volte capriccioso)	WDM-KS  (en az gecikme, bazen kaprisli)
+Ingresso RX	RX girişi
+La scheda audio della radio si chiama «USB Audio CODEC»	Telsizin ses kartının adı “USB Audio CODEC”tir
+Rileggi le schede audio	Ses kartlarını yeniden oku
+Scheda della radio	Telsizin kartı
+Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)	CAT portuyla aynı USB kablosundaki ses kartını seçer (hiçbir şey göndermez)
+Prova	Deneme
+Prova 5 s	Deneme 5 s
+Apre la scheda per 5 secondi e mostra il livello	Kartı 5 saniye açar ve seviyeyi gösterir
+Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé.	USB ses seviyesi telsizden ayarlanır (menü 073 DATA OUT LEVEL). MME veya WASAPI ile aynı kartı WSJT-X/JTDX de aynı anda kullanabilir; WDM-KS kartı kendine ayırabilir.
+Altri programmi	Diğer programlar
+SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)	RIGCTLD SUNUCUSU  (WSJT-X · JTDX · MSHV)
+Attivo sulla porta	Etkin olduğu port
+accetta anche da altri PC della rete	ağdaki diğer bilgisayarları da kabul et
+Di norma solo 127.0.0.1: i programmi digitali girano su questo PC	Normalde yalnızca 127.0.0.1: dijital programlar bu bilgisayarda çalışır
+Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma.	Dijital programda: Radio = “Hamlib NET rigctl”, sunucu 127.0.0.1:4532, PTT = CAT, Split = Rig (veya Fake It). Frekans, mod, PTT, split ve seviyeler bu programın aynı CAT kuyruğundan geçer.
+RIBALTAMENTO CAT SU COM VIRTUALI  (com0com)	CAT'İN SANAL COM PORTLARINA AKTARILMASI  (com0com)
+Porta (lato radio)	Port (telsiz tarafı)
+PTT dalle linee del programma	Program hatlarından PTT
+Ponte 1	Köprü 1
+Ponte 2	Köprü 2
+Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	com0com ile iki çift oluştur (ör. COM11↔COM12 ve COM13↔COM14). Burada her çiftin bir ucunu seç (COM11, COM13); diğer programda öteki ucu (COM12, COM14) FT-991A'ymış gibi seç. Komutlar tek kuyruktan geçer: gerçek port yalnızca bu programda kalır. AI1 yok sayılır.
+Strumenti ed efficienza	Göstergeler ve verim
+Strumento a lancetta nella finestra principale	Ana pencerede ibreli gösterge
+S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	Almada S; göndermede PO, SWR veya ALC (değiştirmek için göstergeye tıkla). Pencere genişler.
+EFFICIENZA DEL FINALE	ÇIKIŞ KATI VERİMİ
+Avvisa sotto il 20%, solo da	%20 altında uyar, yalnızca en az
+A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Düşük güçte doğrusal bir çıkış katının verimi doğası gereği düşüktür: 5 ile 100 W arası
+W in su	W için
+Corrente in ricezione	Alma akımı
+0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = telsizden okunan (RM7). Ampermetreyle ölçtüysen buraya yaz, ör. 1,8
+A  (0 = dalla radio)	A  (0 = telsizden)
+Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Verim = RF gücü ÷ (göndermede V·I − almada 1,05 × V·I). Her gönderme için bir satır. 10 A üzerinde akım tahminidir (Hamlib tablosu).
+Ultime 200 trasmissioni, la più recente a destra	Son 200 gönderme, en yenisi sağda
+Banda	Bant
+Modo	Mod
+Finale W	Çıkış W
+ROS	SWR
+Efficienza	Verim
+Cancella storico…	Geçmişi sil…
+Apri il file	Dosyayı aç
+File di testo con «;»: si apre con Excel	“;” ile ayrılmış metin dosyası: Excel ile açılır
+Annulla	İptal
+È già aperta una sessione di FT991A-CTRL: mi chiudo.	FT991A-CTRL zaten açık: bu kopya kapanıyor.
+Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}	Beklenmeyen hata: {0}\n\nAyrıntılar şuraya kaydedildi:\n{1}
+in attesa dell'audio…	ses bekleniyor…
+{0:0} s  bianco {1:0}%	{0:0} s  beyaz %{1:0}
+Carico il modello DeepCW…	DeepCW modeli yükleniyor…
+DeepCW non disponibile: {0}	DeepCW kullanılamıyor: {0}
+modello non trovato	model bulunamadı
+{0:0} WPM  {1:0.0}:1  peso {2}{3:0}%  S/N {4:0} dB	{0:0} WPM  {1:0.0}:1  ağırlık %{2}{3:0}  S/N {4:0} dB
+Pitch {0} Hz · decoder {1:0} Hz	Pitch {0} Hz · çözücü {1:0} Hz
+CAT scollegato	CAT bağlı değil
+QSY: radio non collegata	QSY: telsiz bağlı değil
+QSY con un clic solo in CW o CW-R	Tıklamayla QSY yalnızca CW veya CW-R'de
+QSY {0} (segnale a {1:0} Hz)	QSY {0} (sinyal {1:0} Hz'de)
+Efficienza RF {0:0}%	RF verimi %{0:0}
+Il finale rende meno del {0:0}% con {1:0} W in uscita (di solito sta fra il 30 e il 67%).\n\nControlla ROS e antenna, tensione di alimentazione, banda e accordatore. Se si ripete con un carico fittizio, fai controllare il finale.	Çıkış katının verimi {1:0} W çıkışta %{0:0} altında (genellikle %30 ile %67 arasındadır).\n\nSWR ve anteni, besleme gerilimini, bandı ve anten tuner'ı kontrol et. Yapay yükle de yinelenirse çıkış katını kontrol ettir.
+CAT non connesso.	CAT bağlı değil.
+{0}/{1} · corrette {2} · malformate {3} · timeout {4} · rifiutate {5} · media {6:0.0} ms · max {7:0} ms	{0}/{1} · doğru {2} · bozuk {3} · zaman aşımı {4} · reddedilen {5} · ortalama {6:0.0} ms · en çok {7:0} ms
+{0}  — interrotto: CAT disconnesso	{0}  — kesildi: CAT bağlantısı koptu
+Inviare alla radio il comando di impostazione\n\n{0}\n\n?	Bu ayar komutu telsize gönderilsin mi?\n\n{0}\n\n
+Conferma	Onay
+inviato	gönderildi
+Lettura {0}/{1}…	Okunuyor {0}/{1}…
+Istantanea A: {0} valori. Ora cambia DT GAIN sulla radio e premi «Istantanea B».	Anlık görüntü A: {0} değer. Şimdi telsizde DT GAIN değerini değiştir ve “Anlık görüntü B”ye bas.
+Interrotto: CAT disconnesso.	Kesildi: CAT bağlantısı koptu.
+Nessuna differenza: il valore modificato non è leggibile con EX001-153 né con i livelli interrogati.	Fark yok: değiştirilen değer ne EX001-153 ile ne de sorgulanan seviyelerle okunabiliyor.
+Nessuna differenza trovata.	Fark bulunamadı.
+Differenze trovate: vedi il log.	Fark bulundu: günlüğe bak.
+Confronto istantanee A → B	Anlık görüntü karşılaştırması A → B
+Log su file non disponibile: {0}	Dosyaya günlük kullanılamıyor: {0}
+Log degli errori non disponibile: {0}	Hata günlüğü kullanılamıyor: {0}
+Storico dell'efficienza non scritto: {0}	Verim geçmişi yazılamadı: {0}
+Radio non trovata all'avvio	Başlangıçta telsiz bulunamadı
+nessuna porta: apri ⚙ Impostazioni	port yok: ⚙ Ayarlar'ı aç
+ponte {0}	köprü {0}
+rigctld non avviato sulla porta {0}: {1} (porta già usata?)	rigctld {0} portunda başlatılamadı: {1} (port zaten kullanımda mı?)
+Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)	Köprü {0} başlatılamadı: {1} (com0com çifti var mı? port boş mu?)
+Riconnessione annullata.	Yeniden bağlanma iptal edildi.
+Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.	CAT portu yok: ⚙ Ayarlar'da Enhanced COM Port'u seç.
+Impossibile aprire {0}: {1}  (porta occupata da un altro programma?)	{0} açılamıyor: {1}  (port başka bir programca mı kullanılıyor?)
+Radio collegata su {0} · risposta {1}	Telsiz {0} üzerinde bağlı · yanıt {1}
+La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, handshake coerente con il menu 033, nessun altro programma sulla porta.	Telsiz ID; komutuna yanıt vermiyor  → kontrol et: Enhanced COM Port, hız = menü 031, handshake menü 033 ile uyumlu, portta başka program yok.
+Errore iniziale CAT: {0}	İlk CAT hatası: {0}
+{0}: riprovo ogni 3 s (premi Stop per annullare).	{0}: 3 s'de bir yeniden deneniyor (iptal için Stop'a bas).
+In attesa di {0} (radio spenta o cavo staccato?) · tentativo {1}	{0} bekleniyor (telsiz kapalı mı, kablo çıkmış mı?) · deneme {1}
+una porta	bir port
+Riconnessione a {0} · tentativo {1}…	{0} portuna yeniden bağlanılıyor · deneme {1}…
+Disconnetti	Bağlantıyı kes
+CAT disconnesso.	CAT bağlantısı kesildi.
+Collegamento perso	Bağlantı koptu
+RM6 grezzo {0}	Ham RM6 {0}
+La radio non risponde su {0} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s	Telsiz {0} üzerinde yanıt vermiyor (kapalı mı? hız mı, menü 033 CAT RTS mi?): 2 s'de bir yeniden deneniyor
+Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Döngü {0:0} ms · zaman aşımı {1} · hata {2}  (ayrıntılar LOG / TEST'te)
+Errore: {0}	Hata: {0}
+Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	AGC {0} zaman sabiti (menü {1:D3}): 20 ile 4000 ms arası. Telsizde kayıtlı kalır.
+Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Zaman sabiti: AGC FAST, MID veya SLOW ile etkindir (AGC OFF'ta yoktur)
+Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF gücünün yalnızca çıkış katının çektiği güce oranı:\ngöndermede V·I eksi almada 1,05 × V·I.\nYeşil %55 üzeri, sarı %45–55, kırmızı %45 altı. Tıklama: geçmiş.
+{0}\nRicezione: {1:0.0} W	{0}\nAlma: {1:0.0} W
+{0} · finale: {1:0} W	{0} · çıkış katı: {1:0} W
+Frequenza fuori gamma: {0} Hz	Frekans aralık dışında: {0} Hz
+Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5	Geçersiz frekans: kHz olarak yaz, ör. 7074 veya 144300.5
+Riconnessione automatica disattivata.	Otomatik yeniden bağlanma kapatıldı.
+QSY dalla finestra CW: {0}	CW penceresinden QSY: {0}
+Radio non collegata.	Telsiz bağlı değil.
+Lettura EX{0}… ({1}/153)	Okunuyor EX{0}… ({1}/153)
+Letti {0}/153 · senza risposta {1} · cambiati {2} rispetto alla lettura precedente · {3:HH:mm:ss}	Okunan {0}/153 · yanıtsız {1} · önceki okumaya göre değişen {2} · {3:HH:mm:ss}
+Lettura interrotta ({0} letti).	Okuma kesildi ({0} okundu).
+Lettura interrotta: {0}	Okuma kesildi: {0}
+{0} (prima {1})	{0} (önce {1})
+Tabella copiata negli appunti.	Tablo panoya kopyalandı.
+Testo separato da tabulazioni	Sekmeyle ayrılmış metin
+Tutti i file	Tüm dosyalar
+Salvato in {0}	Kaydedildi: {0}
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	Alma: S-metre · Gönderme: PO, SWR veya ALC seçmek için tıkla
+Disconnetti la radio per cambiare porta, velocità o handshake	Portu, hızı veya handshake'i değiştirmek için telsiz bağlantısını kes
+Lettura stato: da 50 a 2000 ms	Durum okuma: 50 ile 2000 ms arası
+Porta rigctld: da 1024 a 65535	rigctld portu: 1024 ile 65535 arası
+Avviso di efficienza: da 5 a 100 W	Verim uyarısı: 5 ile 100 W arası
+Corrente in ricezione: da 0 a 5 A	Alma akımı: 0 ile 5 A arası
+Scegli la porta del ponte attivo	Etkin köprünün portunu seç
+I due ponti devono usare porte diverse	İki köprü farklı portlar kullanmalı
+Un ponte non può usare la porta della radio	Bir köprü telsizin portunu kullanamaz
+Nessuna trasmissione misurata finora.	Şimdiye kadar ölçülen gönderme yok.
+{0} trasmissioni · media {1:0}%{2} · minima {3:0}%	{0} gönderme · ortalama %{1:0}{2} · en düşük %{3:0}
+ · ultimi 30 giorni {0:0}%	 · son 30 gün %{0:0}
+Storico non leggibile: {0}	Geçmiş okunamıyor: {0}
+Cancellare tutto lo storico dell'efficienza? Non si può recuperare.	Tüm verim geçmişi silinsin mi? Geri alınamaz.
+nessuna scheda di registrazione con {0}	{0} ile kayıt aygıtı yok
+PortAudio non disponibile: {0}	PortAudio kullanılamıyor: {0}
+Scegli la porta della radio per riconoscere la sua scheda audio	Ses kartının tanınması için telsizin portunu seç
+Nessuna scheda di registrazione riconosciuta sullo stesso cavo USB di {0}	{0} ile aynı USB kablosunda tanınan kayıt aygıtı yok
+Più schede sullo stesso cavo USB di {0}: {1}	{0} ile aynı USB kablosunda birden çok kart: {1}
+✓ È la scheda della radio su {0}	✓ Bu, {0} üzerindeki telsizin ses kartı
+⚠ La scheda della radio su {0} è «{1}», non quella scelta	⚠ {0} üzerindeki telsizin ses kartı “{1}”, seçilen kart değil
+audio in uso dalla finestra CW: elenco non riletto	ses CW penceresince kullanılıyor: liste yenilenmedi
+scegli una scheda	bir kart seç
+Ferma	Durdur
+nessun audio	ses yok
+ · SATURA: abbassa DATA OUT LEVEL	 · DOYUMDA: DATA OUT LEVEL'ı düşür
+ · molto basso	 · çok düşük
+nessuno (solo PTT via CAT)	yok (yalnızca CAT üzerinden PTT)
+RTS del programma	Programın RTS'i
+DTR del programma	Programın DTR'i
+nessuna risposta	yanıt yok
+CAT già connesso.	CAT zaten bağlı.
+Comando CAT vuoto.	Boş CAT komutu.
+Inviare un solo comando CAT per volta.	Her seferinde yalnızca bir CAT komutu gönder.
+Il comando CAT deve contenere solo caratteri ASCII stampabili.	CAT komutu yalnızca yazdırılabilir ASCII karakterler içermelidir.
+Lettura seriale interrotta: {0}	Seri okuma kesildi: {0}
+RX byte non validi: {0}  (baud rate diverso dal menu 031?)	Geçersiz RX baytları: {0}  (hız menü 031'den farklı mı?)
+?;  (comando precedente rifiutato dalla radio)	?;  (önceki komut telsizce reddedildi)
+?;  (la radio ha rifiutato {0})	?;  (telsiz {0} komutunu reddetti)
+{0}  (non richiesto, scartato)	{0}  (istenmedi, atıldı)
+{0}  (inatteso per {1}, scartato)	{0}  ({1} için beklenmiyordu, atıldı)
+Scrittura di {0} bloccata: con handshake RTS/CTS la radio non dà il consenso (menu 033?).	{0} yazılamadı: RTS/CTS handshake ile telsiz izin vermiyor (menü 033?).
+Scrittura seriale fallita: {0}	Seri yazma başarısız: {0}
+La radio ha rifiutato {0}	Telsiz {0} komutunu reddetti
+Timeout: nessuna risposta a {0} entro {1} ms	Zaman aşımı: {0} için {1} ms içinde yanıt yok
+Nessuna risposta a {0}	{0} için yanıt yok
+Errore interno CAT: {0}	CAT iç hatası: {0}
+Risposta non valida a {0}: {1}	{0} için geçersiz yanıt: {1}
+Porta aperta: {0}	Port açıldı: {0}
+{0} · nessun handshake, RTS basso	{0} · handshake yok, RTS düşük
+Porta chiusa.	Port kapandı.
+Ponte CAT attivo su {0} · PTT da {1}	CAT köprüsü {0} üzerinde etkin · PTT kaynağı {1}
+Ponte CAT attivo su {0}	CAT köprüsü {0} üzerinde etkin
+Ponte CAT su {0} fermato	{0} üzerindeki CAT köprüsü durduruldu
+Ponte {0}: lettura interrotta ({1})	Köprü {0}: okuma kesildi ({1})
+Ponte {0}: scrittura fallita ({1})	Köprü {0}: yazma başarısız ({1})
+Ponte {0}: PTT {1} da {2}	Köprü {0}: PTT {1}, kaynak {2}
+Ponte {0}: {1} → {2}	Köprü {0}: {1} → {2}
+Server rigctld attivo su {0}	rigctld sunucusu {0} üzerinde etkin
+Server rigctld fermato	rigctld sunucusu durduruldu
+rigctld: collegato {0}	rigctld: bağlandı {0}
+rigctld: scollegato	rigctld: bağlantı kesildi
+rigctld: comando non gestito «{0}»	rigctld: desteklenmeyen komut “{0}”
+rigctld: «{0}» → errore {1}: {2}	rigctld: “{0}” → hata {1}: {2}
+CONFRONTO ISTANTANEE:\n{0}	ANLIK GÖRÜNTÜ KARŞILAŞTIRMASI:\n{0}
+Audio non collegato	Ses bağlı değil
+Audio fermo	Ses durduruldu
+Scegli la scheda audio nelle Impostazioni	Ayarlar'da ses kartını seç
+«{0}» ({1}) non trovata: riprovo ogni 3 s	“{0}” ({1}) bulunamadı: 3 s'de bir yeniden deneniyor
+Il dispositivo «{0}» ({1}) non si apre: {2}. Prova un altro driver.	“{0}” ({1}) aygıtı açılmıyor: {2}. Başka bir sürücü dene.
+Nessun audio da «{0}» da 2 s	“{0}” aygıtından 2 s'dir ses yok
+{0} (riprovo ogni 3 s)	{0} (3 s'de bir yeniden deneniyor)
+{0}: riprovo ogni 3 s	{0}: 3 s'de bir yeniden deneniyor
+Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Ses DOYUMDA: menü 073 DATA OUT LEVEL değerini düşür
+Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Ses yok (yalnızca sıfırlar): yanlış kart veya mikrofon Windows gizlilik ayarlarınca engellenmiş
+Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Ses çok düşük (−50 dBFS altında): menü 073 DATA OUT LEVEL değerini yükselt veya kartı kontrol et

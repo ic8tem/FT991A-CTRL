@@ -1,0 +1,340 @@
+# FT991A-CTRL - af - chiave italiana<TAB>traduzione
+Decoder	Dekodeerder
+DeepCW: rete neurale, più precisa, circa 2 s di ritardo. Classico: immediato.	DeepCW: neurale netwerk, akkurater, ongeveer 2 s vertraging. Klassiek: onmiddellik.
+Classico	Klassiek
+Aggancio	Volg
+Il decoder segue il segnale più vicino al pitch, entro ±100 Hz, senza toccare la radio	Die dekodeerder volg die sein naaste aan die pitch, binne ±100 Hz, sonder om die radio te verstel
+Velocità, rapporto linea/punto e peso misurati dal decoder classico	Spoed, streep/punt-verhouding en gewig, gemeet deur die klassieke dekodeerder
+Audio…	Klank…
+Driver e scheda audio (Impostazioni)	Klankdrywer en klankkaart (Instellings)
+✕ Pulisci	✕ Maak skoon
+Svuota testo e cascata (Ctrl+Canc)	Vee die teks en waterval uit (Ctrl+Del)
+Clic: QSY su quel segnale · rotella: secondi visibili · Ctrl+rotella: intensità · Maiusc+rotella: bianco	Klik: QSY na daardie sein · wiel: sigbare sekondes · Ctrl+wiel: intensiteit · Shift+wiel: wit
+Pitch CW della radio (comando KP) e frequenza su cui lavora il decoder	CW-pitch van die radio (opdrag KP) en frekwensie waarop die dekodeerder werk
+Livello dell'audio in ingresso (dBFS)	Vlak van die inkomende klank (dBFS)
+FT-991A CTRL — Efficienza del finale bassa	FT-991A CTRL — Lae doeltreffendheid van die eindtrap
+Non avvisare più fino alla prossima apertura del programma	Moenie weer waarsku voordat die program weer oopgemaak word nie
+Storico…	Geskiedenis…
+Chiudi	Maak toe
+FT-991A CTRL — Log CAT e test	FT-991A CTRL — CAT-log en toetse
+Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori	Stuur 1000 FA;-lesings ná mekaar en tel korrekte antwoorde, tydverstrykings en foute
+Comando	Opdrag
+Esempio: IF;  EX031;  MG;	Voorbeeld: IF;  EX031;  MG;
+Leggi	Lees
+Invia e attende la risposta con lo stesso prefisso	Stuur en wag vir die antwoord met dieselfde voorvoegsel
+Imposta	Stel
+Invia senza attendere risposta (comandi di impostazione)	Stuur sonder om vir 'n antwoord te wag (stelopdragte)
+Istantanea A	Momentopname A
+Legge (solo lettura) tutti i menu EX001-EX153 e i livelli principali	Lees (leesalleen) al die kieslyste EX001-EX153 en die hoofvlakke
+Istantanea B e confronta	Momentopname B en vergelyk
+Studio DT GAIN: istantanea A → cambia DT GAIN sulla radio → istantanea B	DT GAIN-studie: momentopname A → verander DT GAIN op die radio → momentopname B
+Scorrimento automatico	Outomatiese blaai
+Nascondi traffico normale (solo errori e scarti)	Versteek normale verkeer (net foute en weggooi)
+Copia	Kopieer
+Pulisci	Maak skoon
+Connetti	Koppel
+Finestra CW decoder indipendente	Onafhanklike CW-dekodeervenster
+Legge tutti i menu EX001–153 (sola lettura)	Lees al die kieslyste EX001–153 (leesalleen)
+⚙ Impostazioni	⚙ Instellings
+Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CAT-poort en -spoed, rigctld-bediener, CAT-deurgee na virtuele COM-poorte
+● DISCONNESSO	● ONTKOPPEL
+Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Frekwensie in kHz (bv. 14074 of 144300,5) + Enter = VFO A · Shift+Enter = VFO B
+Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Wiel: 100 Hz · Shift+wiel: 10 Hz · Ctrl+wiel: 1 kHz
+In split la radio trasmette sul VFO B	In split saai die radio op VFO B uit
+Rotella: sintonia del VFO B	Wiel: stem VFO B in
+Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Luister op VFO A, saai uit op VFO B (FT3; / FT2;)
+VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz en SPLIT
+VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz en SPLIT
+Copia VFO A in VFO B (AB;)	Kopieer VFO A na VFO B (AB;)
+Copia VFO B in VFO A (BA;)	Kopieer VFO B na VFO A (BA;)
+Scambia VFO A e B (SV;)	Ruil VFO A en B om (SV;)
+Potenza in uscita in watt (RM5 convertito con la tabella Hamlib), fondo scala 100 W	Uitsetdrywing in watt (RM5 omgereken met die Hamlib-tabel), volskaal 100 W
+Barra: RM6 grezzo (0-255). Testo: ROS con la tabella Hamlib (FT-991, da verificare sul 991A); poco affidabile su VHF/UHF	Balk: rou RM6 (0-255). Teks: SWR volgens die Hamlib-tabel (FT-991, moet op die 991A nagegaan word); nie baie betroubaar op VHF/UHF nie
+Valore grezzo RM4 (0-255)	Rou RM4-waarde (0-255)
+Tensione di alimentazione (RM8) e corrente assorbita in trasmissione (RM7), con le tabelle Hamlib del FT-991: da verificare con un voltmetro e un amperometro	Toevoerspanning (RM8) en stroom tydens uitsending (RM7) volgens die Hamlib-tabelle vir die FT-991: moet met 'n voltmeter en ammeter nagegaan word
+Efficienza RF	RF-doeltreffendheid
+Riduzione digitale del rumore	Digitale ruisvermindering
+Attenuatore 12 dB	12 dB-verswakker
+Filtro stretto	Nou filter
+Preamplificatore (PA0)	Voorversterker (PA0)
+FILTRI	FILTERS
+Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)	Filterwydte (SH0, indeks 00-21: die wydte in Hz hang van die modus af)
+IF shift (IS0) in Hz · doppio clic = 0	IF-shift (IS0) in Hz · dubbelklik = 0
+NB LIV	NB VLAK
+Livello noise blanker (NL0)	Vlak van noise blanker (NL0)
+DNR LIV	DNR VLAK
+Livello DNR (RL0)	DNR-vlak (RL0)
+Frequenza notch manuale (BP01) × 10 Hz	Frekwensie van handnotch (BP01) × 10 Hz
+Frequenza contour (CO01) in Hz	Contour-frekwensie (CO01) in Hz
+Notch manuale (BP00)	Handnotch (BP00)
+Notch automatico (BC0)	Outomatiese notch (BC0)
+Shift a 0 Hz (IS0+0000)	Shift na 0 Hz (IS0+0000)
+Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Dubbelklik op SHIFT = 0. Die wydte is die indeks van kieslys SH0: die waarde in Hz hang van die modus af (SSB, CW, DATA).
+Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Drywing (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
+MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). DT GAIN het geen gedokumenteerde CAT-opdrag nie: sien LOG / TEST → Momentopname
+Livello processore (PL)	Verwerkervlak (PL)
+Livello monitor (ML1)	Monitorvlak (ML1)
+Guadagno VOX (VG)	VOX-versterking (VG)
+Ritardo VOX (VD) in ms	VOX-vertraging (VD) in ms
+Processore di parola (PR0)	Spraakverwerker (PR0)
+Equalizzatore parametrico microfono (PR1)	Parametriese mikrofoonvereffenaar (PR1)
+MESSAGGI VOCALI	STEMBOODSKAPPE
+Riproduce le memorie del voice keyer (PB01–PB05). Le memorie CW non sono ancora gestite.	Speel die geheues van die voice keyer (PB01–PB05). CW-geheues word nog nie ondersteun nie.
+Velocità keyer (KS) in WPM	Spoed van die keyer (KS) in WPM
+Keyer elettronico (KR)	Elektroniese sleutel (KR)
+Allinea il segnale CW al pitch (ZI;)	Stem die CW-sein op die pitch af (ZI;)
+Clarifier in ricezione (RT)	Clarifier by ontvangs (RT)
+Clarifier in trasmissione (XT)	Clarifier by uitsending (XT)
+−10 Hz (RD) · Shift = −100 Hz	−10 Hz (RD) · Shift = −100 Hz
++10 Hz (RU) · Shift = +100 Hz	+10 Hz (RU) · Shift = +100 Hz
+Azzera il clarifier (RC;)	Stel die clarifier op nul (RC;)
+MEMORIE	GEHEUES
+VFO / memoria (VM;)	VFO / geheue (VM;)
+Salva nel Quick Memory Bank (QI;)	Stoor in die Quick Memory Bank (QI;)
+Richiama il Quick Memory Bank (QR;)	Roep die Quick Memory Bank op (QR;)
+TX1; / TX0; — il PTT viene sempre rilasciato alla chiusura	TX1; / TX0; — die PTT word altyd by afsluiting gelos
+Trasmissione manuale (MX)	Handuitsending (MX)
+Accordatore interno acceso/spento (AC001/AC000)	Interne antennetuner aan/af (AC001/AC000)
+Avvia la sintonia dell'accordatore (AC002;)	Begin die antennetuner se instemming (AC002;)
+SWR ALTO	HOË SWR
+Premi Connetti (porta e velocità in ⚙ Impostazioni).	Druk Koppel (poort en spoed in ⚙ Instellings).
+FT-991A CTRL — Menu EX001–153 (sola lettura)	FT-991A CTRL — Kieslyste EX001–153 (leesalleen)
+Leggi tutti	Lees alles
+Legge EX001–EX153 (solo comandi di lettura EXnnn;) attraverso la coda CAT	Lees EX001–EX153 (net leesopdragte EXnnn;) deur die CAT-tou
+Interrompi	Onderbreek
+Filtro	Filter
+Numero, nome o valore (es. 033, CAT, DATA, MIC)	Nommer, naam of waarde (bv. 033, CAT, DATA, MIC)
+Solo cambiate	Net veranderdes
+Mostra solo le voci diverse dalla lettura precedente	Wys net items wat van die vorige lesing verskil
+Salva…	Stoor…
+Salva la tabella in un file di testo (TSV)	Stoor die tabel in 'n tekslêer (TSV)
+Copia la tabella visibile negli appunti (TSV, incollabile in Excel)	Kopieer die sigbare tabel na die knipbord (TSV, kan in Excel geplak word)
+Sola lettura: la finestra non scrive mai i menu. Le voci in giallo sono cambiate rispetto alla lettura precedente (studio DT GAIN: leggi, cambia DT GAIN sulla radio, rileggi).	Leesalleen: hierdie venster skryf nooit na die kieslyste nie. Geel items het sedert die vorige lesing verander (DT GAIN-studie: lees, verander DT GAIN op die radio, lees weer).
+Doppio clic su una riga: rilegge solo quella voce	Dubbelklik op 'n ry: lees net daardie item weer
+N.	Nr.
+Voce	Item
+Valore	Waarde
+Grezzo	Rou
+Prima	Voorheen
+Valori ammessi	Toegelate waardes
+FT-991A CTRL — Impostazioni	FT-991A CTRL — Instellings
+Cambia subito in tutte le finestre, con OK	Verander dadelik in alle vensters, met OK
+Lingua	Taal
+Radio	Radio
+RADIO	RADIO
+Porta CAT	CAT-poort
+Enhanced COM Port del CP210x (non la Standard)	Enhanced COM Port van die CP210x (nie die Standard nie)
+Aggiorna elenco porte	Verfris die poortlys
+Velocità	Spoed
+Deve coincidere con il menu 031 CAT RATE	Moet met kieslys 031 CAT RATE ooreenstem
+Deve essere coerente con il menu 033 CAT RTS della radio	Moet met kieslys 033 CAT RTS van die radio ooreenstem
+RTS off  (menu 033 = DISABLE)	RTS off  (kieslys 033 = DISABLE)
+RTS/CTS  (menu 033 = ENABLE)	RTS/CTS  (kieslys 033 = ENABLE)
+Lettura stato ogni	Lees status elke
+ms  (50–2000; 150 consigliato)	ms  (50–2000; 150 aanbeveel)
+Connetti all'avvio	Koppel by aanskakel
+Riconnetti da solo se la porta sparisce	Koppel vanself weer as die poort verdwyn
+Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna	USB-kabel uit of radio af: probeer elke 3 s totdat die poort terug is
+Log su file	Log na lêer
+File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni	Daaglikse lêers in %AppData%\FT991A-CTRL\logs, 14 dae lank bewaar
+spento	af
+eventi ed errori (consigliato)	gebeure en foute (aanbeveel)
+tutto il traffico (prove con la radio)	alle verkeer (toetse met die radio)
+Errori dettagliati	Gedetailleerde foute
+File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore\ncontesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.\nLo stesso errore ripetuto entro 60 s viene solo contato.	Aparte lêer errori-aaaammgg.log (30 dae), aktief ongeag die gekose vlak: vir elke fout\nkonteks (poort, radio, frekwensie, modus), uitsondering met stapel en laaste 40 CAT-rame.\nDieselfde fout binne 60 s word net getel.
+Apri cartella	Maak vouer oop
+Audio CW	CW-klank
+AUDIO PER IL DECODER CW	KLANK VIR DIE CW-DEKODEERDER
+MME  (il più compatibile)	MME  (die versoenbaarste)
+WASAPI  (consigliato)	WASAPI  (aanbeveel)
+WDM-KS  (latenza minima, a volte capriccioso)	WDM-KS  (minste vertraging, soms wispelturig)
+Ingresso RX	RX-inset
+La scheda audio della radio si chiama «USB Audio CODEC»	Die radio se klankkaart heet “USB Audio CODEC”
+Rileggi le schede audio	Lees die klankkaarte weer
+Scheda della radio	Radio se klankkaart
+Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)	Kies die klankkaart aan dieselfde USB-kabel as die CAT-poort (saai niks uit nie)
+Prova	Toets
+Prova 5 s	Toets 5 s
+Apre la scheda per 5 secondi e mostra il livello	Maak die kaart 5 sekondes lank oop en wys die vlak
+Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé.	Die USB-klankvlak word op die radio gestel (kieslys 073 DATA OUT LEVEL). Met MME of WASAPI kan WSJT-X/JTDX dieselfde kaart terselfdertyd gebruik; WDM-KS kan dit vir homself hou.
+Altri programmi	Ander programme
+SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)	RIGCTLD-BEDIENER  (WSJT-X · JTDX · MSHV)
+Attivo sulla porta	Aktief op poort
+accetta anche da altri PC della rete	aanvaar ook ander rekenaars op die netwerk
+Di norma solo 127.0.0.1: i programmi digitali girano su questo PC	Normaalweg net 127.0.0.1: die digitale programme loop op hierdie rekenaar
+Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma.	In die digitale program: Radio = “Hamlib NET rigctl”, bediener 127.0.0.1:4532, PTT = CAT, Split = Rig (of Fake It). Frekwensie, modus, PTT, split en vlakke gaan deur dieselfde CAT-tou van hierdie program.
+RIBALTAMENTO CAT SU COM VIRTUALI  (com0com)	CAT-DEURGEE NA VIRTUELE COM-POORTE  (com0com)
+Porta (lato radio)	Poort (radiokant)
+PTT dalle linee del programma	PTT van die program se lyne
+Ponte 1	Brug 1
+Ponte 2	Brug 2
+Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	Skep twee pare met com0com (bv. COM11↔COM12 en COM13↔COM14). Kies hier een kant van elke paar (COM11, COM13); kies in die ander program die ander kant (COM12, COM14) asof dit die FT-991A is. Die opdragte gaan deur een tou: die werklike poort bly net vir hierdie program. AI1 word geïgnoreer.
+Strumenti ed efficienza	Meters en doeltreffendheid
+Strumento a lancetta nella finestra principale	Naaldmeter in die hoofvenster
+S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	S by ontvangs; PO, SWR of ALC by uitsending (klik op die meter om te verander). Die venster word breër.
+EFFICIENZA DEL FINALE	DOELTREFFENDHEID VAN DIE EINDTRAP
+Avvisa sotto il 20%, solo da	Waarsku onder 20%, net vanaf
+A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	By lae drywing het 'n lineêre eindtrap uiteraard 'n lae doeltreffendheid: van 5 tot 100 W
+W in su	W
+Corrente in ricezione	Stroom by ontvangs
+0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = die waarde van die radio (RM7). As jy dit met 'n ammeter gemeet het, skryf dit hier, bv. 1,8
+A  (0 = dalla radio)	A  (0 = van die radio)
+Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Doeltreffendheid = RF-drywing ÷ (V·I by uitsending − 1,05 × V·I by ontvangs). Een ry per uitsending. Bo 10 A is die stroom geskat (Hamlib-tabel).
+Ultime 200 trasmissioni, la più recente a destra	Laaste 200 uitsendings, die nuutste regs
+Banda	Band
+Modo	Modus
+Finale W	Eindtr. W
+ROS	SWR
+Efficienza	Doeltreffendheid
+Cancella storico…	Vee geskiedenis uit…
+Apri il file	Maak lêer oop
+File di testo con «;»: si apre con Excel	Tekslêer met “;”: maak in Excel oop
+Annulla	Kanselleer
+È già aperta una sessione di FT991A-CTRL: mi chiudo.	FT991A-CTRL is reeds oop: hierdie kopie sluit nou.
+Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}	Onverwagte fout: {0}\n\nBesonderhede gestoor in:\n{1}
+in attesa dell'audio…	wag vir klank…
+{0:0} s  bianco {1:0}%	{0:0} s  wit {1:0}%
+Carico il modello DeepCW…	Laai die DeepCW-model…
+DeepCW non disponibile: {0}	DeepCW nie beskikbaar nie: {0}
+modello non trovato	model nie gevind nie
+{0:0} WPM  {1:0.0}:1  peso {2}{3:0}%  S/N {4:0} dB	{0:0} WPM  {1:0.0}:1  gewig {2}{3:0}%  S/N {4:0} dB
+Pitch {0} Hz · decoder {1:0} Hz	Pitch {0} Hz · dekodeerder {1:0} Hz
+CAT scollegato	CAT ontkoppel
+QSY: radio non collegata	QSY: radio nie gekoppel nie
+QSY con un clic solo in CW o CW-R	QSY met 'n klik net in CW of CW-R
+QSY {0} (segnale a {1:0} Hz)	QSY {0} (sein by {1:0} Hz)
+Efficienza RF {0:0}%	RF-doeltreffendheid {0:0}%
+Il finale rende meno del {0:0}% con {1:0} W in uscita (di solito sta fra il 30 e il 67%).\n\nControlla ROS e antenna, tensione di alimentazione, banda e accordatore. Se si ripete con un carico fittizio, fai controllare il finale.	Die eindtrap se doeltreffendheid is onder {0:0}% by {1:0} W uitset (dit is gewoonlik tussen 30 en 67%).\n\nGaan SWR en antenna, toevoerspanning, band en antennetuner na. As dit weer met 'n kunslas gebeur, laat die eindtrap nagaan.
+CAT non connesso.	CAT nie gekoppel nie.
+{0}/{1} · corrette {2} · malformate {3} · timeout {4} · rifiutate {5} · media {6:0.0} ms · max {7:0} ms	{0}/{1} · korrek {2} · misvormd {3} · tydverstryking {4} · geweier {5} · gemiddeld {6:0.0} ms · maks. {7:0} ms
+{0}  — interrotto: CAT disconnesso	{0}  — onderbreek: CAT ontkoppel
+Inviare alla radio il comando di impostazione\n\n{0}\n\n?	Stuur hierdie stelopdrag na die radio?\n\n{0}\n\n
+Conferma	Bevestiging
+inviato	gestuur
+Lettura {0}/{1}…	Lees {0}/{1}…
+Istantanea A: {0} valori. Ora cambia DT GAIN sulla radio e premi «Istantanea B».	Momentopname A: {0} waardes. Verander nou DT GAIN op die radio en druk “Momentopname B”.
+Interrotto: CAT disconnesso.	Onderbreek: CAT ontkoppel.
+Nessuna differenza: il valore modificato non è leggibile con EX001-153 né con i livelli interrogati.	Geen verskil nie: die veranderde waarde kan nie met EX001-153 of met die gevraagde vlakke gelees word nie.
+Nessuna differenza trovata.	Geen verskil gevind nie.
+Differenze trovate: vedi il log.	Verskille gevind: sien die log.
+Confronto istantanee A → B	Vergelyking van momentopnames A → B
+Log su file non disponibile: {0}	Log na lêer nie beskikbaar nie: {0}
+Log degli errori non disponibile: {0}	Foutlog nie beskikbaar nie: {0}
+Storico dell'efficienza non scritto: {0}	Doeltreffendheidsgeskiedenis nie geskryf nie: {0}
+Radio non trovata all'avvio	Radio nie by aanskakeling gevind nie
+nessuna porta: apri ⚙ Impostazioni	geen poort: open ⚙ Instellings
+ponte {0}	brug {0}
+rigctld non avviato sulla porta {0}: {1} (porta già usata?)	rigctld nie op poort {0} begin nie: {1} (poort reeds in gebruik?)
+Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)	Brug {0} nie begin nie: {1} (bestaan die com0com-paar? is die poort vry?)
+Riconnessione annullata.	Herkoppeling gekanselleer.
+Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.	Geen CAT-poort nie: kies die Enhanced COM Port in ⚙ Instellings.
+Impossibile aprire {0}: {1}  (porta occupata da un altro programma?)	Kan {0} nie oopmaak nie: {1}  (poort deur 'n ander program gebruik?)
+Radio collegata su {0} · risposta {1}	Radio gekoppel op {0} · antwoord {1}
+La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, handshake coerente con il menu 033, nessun altro programma sulla porta.	Die radio antwoord nie op ID;  → gaan na: Enhanced COM Port, spoed = kieslys 031, handshake volgens kieslys 033, geen ander program op die poort nie.
+Errore iniziale CAT: {0}	Aanvanklike CAT-fout: {0}
+{0}: riprovo ogni 3 s (premi Stop per annullare).	{0}: probeer elke 3 s weer (druk Stop om te kanselleer).
+In attesa di {0} (radio spenta o cavo staccato?) · tentativo {1}	Wag vir {0} (radio af of kabel uit?) · poging {1}
+una porta	'n poort
+Riconnessione a {0} · tentativo {1}…	Herkoppel aan {0} · poging {1}…
+Disconnetti	Ontkoppel
+CAT disconnesso.	CAT ontkoppel.
+Collegamento perso	Verbinding verloor
+RM6 grezzo {0}	Rou RM6 {0}
+La radio non risponde su {0} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s	Die radio antwoord nie op {0} nie (af? spoed of kieslys 033 CAT RTS?): probeer elke 2 s weer
+Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Siklus {0:0} ms · tydverstrykings {1} · foute {2}  (besonderhede in LOG / TEST)
+Errore: {0}	Fout: {0}
+Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Tydkonstante van AGC {0} (kieslys {1:D3}): 20 tot 4000 ms. Bly in die radio gestoor.
+Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Tydkonstante: aktief met AGC FAST, MID of SLOW (bestaan nie met AGC OFF nie)
+Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF-drywing gedeel deur die drywing wat net die eindtrap gebruik:\nV·I by uitsending minus 1,05 × V·I by ontvangs.\nGroen bo 55%, geel 45–55%, rooi onder 45%. Klik: geskiedenis.
+{0}\nRicezione: {1:0.0} W	{0}\nOntvangs: {1:0.0} W
+{0} · finale: {1:0} W	{0} · eindtrap: {1:0} W
+Frequenza fuori gamma: {0} Hz	Frekwensie buite bereik: {0} Hz
+Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5	Ongeldige frekwensie: tik die kHz, bv. 7074 of 144300.5
+Riconnessione automatica disattivata.	Outomatiese herkoppeling afgeskakel.
+QSY dalla finestra CW: {0}	QSY uit die CW-venster: {0}
+Radio non collegata.	Radio nie gekoppel nie.
+Lettura EX{0}… ({1}/153)	Lees EX{0}… ({1}/153)
+Letti {0}/153 · senza risposta {1} · cambiati {2} rispetto alla lettura precedente · {3:HH:mm:ss}	Gelees {0}/153 · sonder antwoord {1} · verander {2} sedert die vorige lesing · {3:HH:mm:ss}
+Lettura interrotta ({0} letti).	Lees onderbreek ({0} gelees).
+Lettura interrotta: {0}	Lees onderbreek: {0}
+{0} (prima {1})	{0} (voorheen {1})
+Tabella copiata negli appunti.	Tabel na die knipbord gekopieer.
+Testo separato da tabulazioni	Tab-geskeide teks
+Tutti i file	Alle lêers
+Salvato in {0}	Gestoor in {0}
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	Ontvangs: S-meter · Uitsending: klik om PO, SWR of ALC te kies
+Disconnetti la radio per cambiare porta, velocità o handshake	Ontkoppel die radio om poort, spoed of handshake te verander
+Lettura stato: da 50 a 2000 ms	Statuslesing: van 50 tot 2000 ms
+Porta rigctld: da 1024 a 65535	rigctld-poort: van 1024 tot 65535
+Avviso di efficienza: da 5 a 100 W	Doeltreffendheidswaarskuwing: van 5 tot 100 W
+Corrente in ricezione: da 0 a 5 A	Stroom by ontvangs: van 0 tot 5 A
+Scegli la porta del ponte attivo	Kies die poort van die aktiewe brug
+I due ponti devono usare porte diverse	Die twee brûe moet verskillende poorte gebruik
+Un ponte non può usare la porta della radio	'n Brug kan nie die radio se poort gebruik nie
+Nessuna trasmissione misurata finora.	Nog geen uitsending gemeet nie.
+{0} trasmissioni · media {1:0}%{2} · minima {3:0}%	{0} uitsendings · gemiddeld {1:0}%{2} · laagste {3:0}%
+ · ultimi 30 giorni {0:0}%	 · laaste 30 dae {0:0}%
+Storico non leggibile: {0}	Geskiedenis kan nie gelees word nie: {0}
+Cancellare tutto lo storico dell'efficienza? Non si può recuperare.	Vee die hele doeltreffendheidsgeskiedenis uit? Dit kan nie herstel word nie.
+nessuna scheda di registrazione con {0}	geen opneemtoestel met {0}
+PortAudio non disponibile: {0}	PortAudio nie beskikbaar nie: {0}
+Scegli la porta della radio per riconoscere la sua scheda audio	Kies die radio se poort om sy klankkaart te herken
+Nessuna scheda di registrazione riconosciuta sullo stesso cavo USB di {0}	Geen opneemtoestel op dieselfde USB-kabel as {0} herken nie
+Più schede sullo stesso cavo USB di {0}: {1}	Verskeie kaarte op dieselfde USB-kabel as {0}: {1}
+✓ È la scheda della radio su {0}	✓ Dit is die klankkaart van die radio op {0}
+⚠ La scheda della radio su {0} è «{1}», non quella scelta	⚠ Die klankkaart van die radio op {0} is “{1}”, nie die gekose een nie
+audio in uso dalla finestra CW: elenco non riletto	klank deur die CW-venster gebruik: lys nie verfris nie
+scegli una scheda	kies 'n kaart
+Ferma	Stop
+nessun audio	geen klank
+ · SATURA: abbassa DATA OUT LEVEL	 · VERSADIG: verlaag DATA OUT LEVEL
+ · molto basso	 · baie laag
+nessuno (solo PTT via CAT)	geen (net PTT via CAT)
+RTS del programma	RTS van die program
+DTR del programma	DTR van die program
+nessuna risposta	geen antwoord
+CAT già connesso.	CAT reeds gekoppel.
+Comando CAT vuoto.	Leë CAT-opdrag.
+Inviare un solo comando CAT per volta.	Stuur net een CAT-opdrag op 'n slag.
+Il comando CAT deve contenere solo caratteri ASCII stampabili.	Die CAT-opdrag mag net drukbare ASCII-karakters bevat.
+Lettura seriale interrotta: {0}	Serielees onderbreek: {0}
+RX byte non validi: {0}  (baud rate diverso dal menu 031?)	Ongeldige RX-grepe: {0}  (spoed verskil van kieslys 031?)
+?;  (comando precedente rifiutato dalla radio)	?;  (vorige opdrag deur die radio geweier)
+?;  (la radio ha rifiutato {0})	?;  (die radio het {0} geweier)
+{0}  (non richiesto, scartato)	{0}  (nie aangevra nie, weggegooi)
+{0}  (inatteso per {1}, scartato)	{0}  (onverwag vir {1}, weggegooi)
+Scrittura di {0} bloccata: con handshake RTS/CTS la radio non dà il consenso (menu 033?).	Skryf van {0} geblokkeer: met RTS/CTS-handshake gee die radio nie toestemming nie (kieslys 033?).
+Scrittura seriale fallita: {0}	Serieskryf het misluk: {0}
+La radio ha rifiutato {0}	Die radio het {0} geweier
+Timeout: nessuna risposta a {0} entro {1} ms	Tydverstryking: geen antwoord op {0} binne {1} ms nie
+Nessuna risposta a {0}	Geen antwoord op {0} nie
+Errore interno CAT: {0}	Interne CAT-fout: {0}
+Risposta non valida a {0}: {1}	Ongeldige antwoord op {0}: {1}
+Porta aperta: {0}	Poort oop: {0}
+{0} · nessun handshake, RTS basso	{0} · geen handshake, RTS laag
+Porta chiusa.	Poort gesluit.
+Ponte CAT attivo su {0} · PTT da {1}	CAT-brug aktief op {0} · PTT van {1}
+Ponte CAT attivo su {0}	CAT-brug aktief op {0}
+Ponte CAT su {0} fermato	CAT-brug op {0} gestop
+Ponte {0}: lettura interrotta ({1})	Brug {0}: lees onderbreek ({1})
+Ponte {0}: scrittura fallita ({1})	Brug {0}: skryf het misluk ({1})
+Ponte {0}: PTT {1} da {2}	Brug {0}: PTT {1} van {2}
+Ponte {0}: {1} → {2}	Brug {0}: {1} → {2}
+Server rigctld attivo su {0}	rigctld-bediener aktief op {0}
+Server rigctld fermato	rigctld-bediener gestop
+rigctld: collegato {0}	rigctld: {0} gekoppel
+rigctld: scollegato	rigctld: ontkoppel
+rigctld: comando non gestito «{0}»	rigctld: opdrag nie ondersteun nie “{0}”
+rigctld: «{0}» → errore {1}: {2}	rigctld: “{0}” → fout {1}: {2}
+CONFRONTO ISTANTANEE:\n{0}	VERGELYKING VAN MOMENTOPNAMES:\n{0}
+Audio non collegato	Klank nie gekoppel nie
+Audio fermo	Klank gestop
+Scegli la scheda audio nelle Impostazioni	Kies die klankkaart in Instellings
+«{0}» ({1}) non trovata: riprovo ogni 3 s	“{0}” ({1}) nie gevind nie: probeer elke 3 s weer
+Il dispositivo «{0}» ({1}) non si apre: {2}. Prova un altro driver.	Die toestel “{0}” ({1}) maak nie oop nie: {2}. Probeer 'n ander drywer.
+Nessun audio da «{0}» da 2 s	Al 2 s geen klank van “{0}” nie
+{0} (riprovo ogni 3 s)	{0} (probeer elke 3 s weer)
+{0}: riprovo ogni 3 s	{0}: probeer elke 3 s weer
+Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Klank VERSADIG: verlaag kieslys 073 DATA OUT LEVEL
+Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Klank stil (net nulle): verkeerde kaart of mikrofoon deur Windows se privaatheid geblokkeer
+Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Klank baie laag (onder −50 dBFS): verhoog kieslys 073 DATA OUT LEVEL of gaan die kaart na

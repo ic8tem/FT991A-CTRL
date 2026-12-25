@@ -1,0 +1,340 @@
+# FT991A-CTRL - tl - chiave italiana<TAB>traduzione
+Decoder	Decoder
+DeepCW: rete neurale, più precisa, circa 2 s di ritardo. Classico: immediato.	DeepCW: neural network, mas tumpak, mga 2 s ang antala. Klasiko: agad-agad.
+Classico	Klasiko
+Aggancio	Sundan
+Il decoder segue il segnale più vicino al pitch, entro ±100 Hz, senza toccare la radio	Sinusundan ng decoder ang signal na pinakamalapit sa pitch, sa loob ng ±100 Hz, nang hindi ginagalaw ang radyo
+Velocità, rapporto linea/punto e peso misurati dal decoder classico	Bilis, ratio ng dash/dot at bigat na sinukat ng klasikong decoder
+Audio…	Audio…
+Driver e scheda audio (Impostazioni)	Driver at sound card (Mga Setting)
+✕ Pulisci	✕ Linisin
+Svuota testo e cascata (Ctrl+Canc)	Binubura ang teksto at waterfall (Ctrl+Del)
+Clic: QSY su quel segnale · rotella: secondi visibili · Ctrl+rotella: intensità · Maiusc+rotella: bianco	Click: QSY sa signal na iyon · gulong: mga segundong nakikita · Ctrl+gulong: tindi · Shift+gulong: puti
+Pitch CW della radio (comando KP) e frequenza su cui lavora il decoder	CW pitch ng radyo (utos na KP) at frequency na ginagamit ng decoder
+Livello dell'audio in ingresso (dBFS)	Antas ng pumapasok na audio (dBFS)
+FT-991A CTRL — Efficienza del finale bassa	FT-991A CTRL — Mababa ang kahusayan ng final stage
+Non avvisare più fino alla prossima apertura del programma	Huwag nang magbabala hanggang sa susunod na pagbukas ng programa
+Storico…	Kasaysayan…
+Chiudi	Isara
+FT-991A CTRL — Log CAT e test	FT-991A CTRL — CAT log at mga pagsubok
+Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori	Nagpapadala ng 1000 sunod-sunod na pagbasa ng FA; at binibilang ang tamang sagot, timeout at error
+Comando	Utos
+Esempio: IF;  EX031;  MG;	Halimbawa: IF;  EX031;  MG;
+Leggi	Basahin
+Invia e attende la risposta con lo stesso prefisso	Nagpapadala at naghihintay ng sagot na may parehong prefix
+Imposta	I-set
+Invia senza attendere risposta (comandi di impostazione)	Nagpapadala nang hindi naghihintay ng sagot (mga utos sa pag-set)
+Istantanea A	Snapshot A
+Legge (solo lettura) tutti i menu EX001-EX153 e i livelli principali	Binabasa (basa lang) ang lahat ng menu EX001-EX153 at ang mga pangunahing antas
+Istantanea B e confronta	Snapshot B at ihambing
+Studio DT GAIN: istantanea A → cambia DT GAIN sulla radio → istantanea B	Pag-aaral ng DT GAIN: snapshot A → baguhin ang DT GAIN sa radyo → snapshot B
+Scorrimento automatico	Awtomatikong pag-scroll
+Nascondi traffico normale (solo errori e scarti)	Itago ang normal na trapiko (mga error at itinapon lang)
+Copia	Kopyahin
+Pulisci	Linisin
+Connetti	Kumonekta
+Finestra CW decoder indipendente	Hiwalay na window ng CW decoder
+Legge tutti i menu EX001–153 (sola lettura)	Binabasa ang lahat ng menu EX001–153 (basa lang)
+⚙ Impostazioni	⚙ Mga Setting
+Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CAT port at bilis, rigctld server, pagpasa ng CAT sa mga virtual COM port
+● DISCONNESSO	● HINDI NAKAKONEKTA
+Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Frequency sa kHz (hal. 14074 o 144300,5) + Enter = VFO A · Shift+Enter = VFO B
+Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Gulong: 100 Hz · Shift+gulong: 10 Hz · Ctrl+gulong: 1 kHz
+In split la radio trasmette sul VFO B	Sa split, nagpapadala ang radyo sa VFO B
+Rotella: sintonia del VFO B	Gulong: tuning ng VFO B
+Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Pakikinig sa VFO A, pagpapadala sa VFO B (FT3; / FT2;)
+VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz at SPLIT
+VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz at SPLIT
+Copia VFO A in VFO B (AB;)	Kinokopya ang VFO A sa VFO B (AB;)
+Copia VFO B in VFO A (BA;)	Kinokopya ang VFO B sa VFO A (BA;)
+Scambia VFO A e B (SV;)	Pinagpapalit ang VFO A at B (SV;)
+Potenza in uscita in watt (RM5 convertito con la tabella Hamlib), fondo scala 100 W	Output power sa watt (RM5 na na-convert gamit ang talahanayan ng Hamlib), full scale 100 W
+Barra: RM6 grezzo (0-255). Testo: ROS con la tabella Hamlib (FT-991, da verificare sul 991A); poco affidabile su VHF/UHF	Bar: hilaw na RM6 (0-255). Teksto: SWR ayon sa talahanayan ng Hamlib (FT-991, kailangang tiyakin sa 991A); hindi gaanong maaasahan sa VHF/UHF
+Valore grezzo RM4 (0-255)	Hilaw na halaga ng RM4 (0-255)
+Tensione di alimentazione (RM8) e corrente assorbita in trasmissione (RM7), con le tabelle Hamlib del FT-991: da verificare con un voltmetro e un amperometro	Boltahe ng supply (RM8) at kuryenteng hinihila sa pagpapadala (RM7), ayon sa mga talahanayan ng Hamlib para sa FT-991: kailangang tiyakin gamit ang voltmeter at ammeter
+Efficienza RF	Kahusayan ng RF
+Riduzione digitale del rumore	Digital na pagbawas ng ingay
+Attenuatore 12 dB	Attenuator na 12 dB
+Filtro stretto	Makitid na filter
+Preamplificatore (PA0)	Preamplifier (PA0)
+FILTRI	MGA FILTER
+Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)	Lapad ng filter (SH0, index 00-21: nakadepende sa mode ang lapad sa Hz)
+IF shift (IS0) in Hz · doppio clic = 0	IF shift (IS0) sa Hz · double click = 0
+NB LIV	NB LEV
+Livello noise blanker (NL0)	Antas ng noise blanker (NL0)
+DNR LIV	DNR LEV
+Livello DNR (RL0)	Antas ng DNR (RL0)
+Frequenza notch manuale (BP01) × 10 Hz	Frequency ng manual notch (BP01) × 10 Hz
+Frequenza contour (CO01) in Hz	Frequency ng contour (CO01) sa Hz
+Notch manuale (BP00)	Manual notch (BP00)
+Notch automatico (BC0)	Awtomatikong notch (BC0)
+Shift a 0 Hz (IS0+0000)	Shift sa 0 Hz (IS0+0000)
+Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Double click sa SHIFT = 0. Ang lapad ay index ng menu SH0: nakadepende sa mode ang halaga sa Hz (SSB, CW, DATA).
+Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Power (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
+MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). Walang dokumentadong CAT command ang DT GAIN: tingnan ang LOG / TEST → Snapshot
+Livello processore (PL)	Antas ng processor (PL)
+Livello monitor (ML1)	Antas ng monitor (ML1)
+Guadagno VOX (VG)	VOX gain (VG)
+Ritardo VOX (VD) in ms	VOX delay (VD) sa ms
+Processore di parola (PR0)	Speech processor (PR0)
+Equalizzatore parametrico microfono (PR1)	Parametric equalizer ng mikropono (PR1)
+MESSAGGI VOCALI	MGA MENSAHENG BOSES
+Riproduce le memorie del voice keyer (PB01–PB05). Le memorie CW non sono ancora gestite.	Pinatutugtog ang mga memorya ng voice keyer (PB01–PB05). Hindi pa suportado ang mga memorya ng CW.
+Velocità keyer (KS) in WPM	Bilis ng keyer (KS) sa WPM
+Keyer elettronico (KR)	Elektronikong keyer (KR)
+Allinea il segnale CW al pitch (ZI;)	Itinatapat ang signal ng CW sa pitch (ZI;)
+Clarifier in ricezione (RT)	Clarifier sa pagtanggap (RT)
+Clarifier in trasmissione (XT)	Clarifier sa pagpapadala (XT)
+−10 Hz (RD) · Shift = −100 Hz	−10 Hz (RD) · Shift = −100 Hz
++10 Hz (RU) · Shift = +100 Hz	+10 Hz (RU) · Shift = +100 Hz
+Azzera il clarifier (RC;)	Ibinabalik sa zero ang clarifier (RC;)
+MEMORIE	MGA MEMORYA
+VFO / memoria (VM;)	VFO / memorya (VM;)
+Salva nel Quick Memory Bank (QI;)	Sine-save sa Quick Memory Bank (QI;)
+Richiama il Quick Memory Bank (QR;)	Tinatawag ang Quick Memory Bank (QR;)
+TX1; / TX0; — il PTT viene sempre rilasciato alla chiusura	TX1; / TX0; — laging binibitawan ang PTT sa pagsara
+Trasmissione manuale (MX)	Manual na pagpapadala (MX)
+Accordatore interno acceso/spento (AC001/AC000)	Panloob na antenna tuner bukas/sarado (AC001/AC000)
+Avvia la sintonia dell'accordatore (AC002;)	Sinisimulan ang pag-tune ng antenna tuner (AC002;)
+SWR ALTO	MATAAS NA SWR
+Premi Connetti (porta e velocità in ⚙ Impostazioni).	Pindutin ang Kumonekta (port at bilis sa ⚙ Mga Setting).
+FT-991A CTRL — Menu EX001–153 (sola lettura)	FT-991A CTRL — Mga menu EX001–153 (basa lang)
+Leggi tutti	Basahin lahat
+Legge EX001–EX153 (solo comandi di lettura EXnnn;) attraverso la coda CAT	Binabasa ang EX001–EX153 (mga utos sa pagbasa na EXnnn; lang) sa pamamagitan ng CAT queue
+Interrompi	Ihinto
+Filtro	Filter
+Numero, nome o valore (es. 033, CAT, DATA, MIC)	Numero, pangalan o halaga (hal. 033, CAT, DATA, MIC)
+Solo cambiate	Mga nagbago lang
+Mostra solo le voci diverse dalla lettura precedente	Ipinapakita lang ang mga item na naiiba sa nakaraang pagbasa
+Salva…	I-save…
+Salva la tabella in un file di testo (TSV)	Sine-save ang talahanayan sa text file (TSV)
+Copia la tabella visibile negli appunti (TSV, incollabile in Excel)	Kinokopya sa clipboard ang nakikitang talahanayan (TSV, maaaring i-paste sa Excel)
+Sola lettura: la finestra non scrive mai i menu. Le voci in giallo sono cambiate rispetto alla lettura precedente (studio DT GAIN: leggi, cambia DT GAIN sulla radio, rileggi).	Basa lang: hindi kailanman nagsusulat sa mga menu ang window na ito. Nagbago ang mga dilaw na item mula sa nakaraang pagbasa (pag-aaral ng DT GAIN: basahin, baguhin ang DT GAIN sa radyo, basahin muli).
+Doppio clic su una riga: rilegge solo quella voce	Double click sa isang hilera: binabasa muli ang item na iyon lang
+N.	Blg.
+Voce	Item
+Valore	Halaga
+Grezzo	Hilaw
+Prima	Dati
+Valori ammessi	Mga pinapayagang halaga
+FT-991A CTRL — Impostazioni	FT-991A CTRL — Mga Setting
+Cambia subito in tutte le finestre, con OK	Nagbabago agad sa lahat ng window, sa OK
+Lingua	Wika
+Radio	Radyo
+RADIO	RADYO
+Porta CAT	CAT port
+Enhanced COM Port del CP210x (non la Standard)	Enhanced COM Port ng CP210x (hindi ang Standard)
+Aggiorna elenco porte	I-refresh ang listahan ng port
+Velocità	Bilis
+Deve coincidere con il menu 031 CAT RATE	Dapat tugma sa menu 031 CAT RATE
+Deve essere coerente con il menu 033 CAT RTS della radio	Dapat tugma sa menu 033 CAT RTS ng radyo
+RTS off  (menu 033 = DISABLE)	RTS off  (menu 033 = DISABLE)
+RTS/CTS  (menu 033 = ENABLE)	RTS/CTS  (menu 033 = ENABLE)
+Lettura stato ogni	Basahin ang estado tuwing
+ms  (50–2000; 150 consigliato)	ms  (50–2000; inirerekomenda ang 150)
+Connetti all'avvio	Kumonekta sa pagsisimula
+Riconnetti da solo se la porta sparisce	Kusang kumonekta muli kung mawala ang port
+Cavo USB staccato o radio spenta: riprova ogni 3 s finché la porta torna	Natanggal ang USB cable o patay ang radyo: sumusubok tuwing 3 s hanggang bumalik ang port
+Log su file	Log sa file
+File giornalieri in %AppData%\FT991A-CTRL\logs, conservati 14 giorni	Mga pang-araw-araw na file sa %AppData%\FT991A-CTRL\logs, itinatago nang 14 na araw
+spento	naka-off
+eventi ed errori (consigliato)	mga pangyayari at error (inirerekomenda)
+tutto il traffico (prove con la radio)	lahat ng trapiko (mga pagsubok sa radyo)
+Errori dettagliati	Mga detalyadong error
+File a parte errori-aaaammgg.log (30 giorni), attivo qualunque sia il livello scelto: per ogni errore\ncontesto (porta, radio, frequenza, modo), eccezione con stack e ultimi 40 frame CAT.\nLo stesso errore ripetuto entro 60 s viene solo contato.	Hiwalay na file errori-aaaammgg.log (30 araw), aktibo anuman ang piniling antas: para sa bawat error\nkonteksto (port, radyo, frequency, mode), exception na may stack at huling 40 CAT frame.\nBinibilang lang ang parehong error na naulit sa loob ng 60 s.
+Apri cartella	Buksan ang folder
+Audio CW	Audio ng CW
+AUDIO PER IL DECODER CW	AUDIO PARA SA CW DECODER
+MME  (il più compatibile)	MME  (pinakatugma)
+WASAPI  (consigliato)	WASAPI  (inirerekomenda)
+WDM-KS  (latenza minima, a volte capriccioso)	WDM-KS  (pinakamababang latency, minsan ay mapili)
+Ingresso RX	RX input
+La scheda audio della radio si chiama «USB Audio CODEC»	“USB Audio CODEC” ang pangalan ng sound card ng radyo
+Rileggi le schede audio	Basahin muli ang mga sound card
+Scheda della radio	Card ng radyo
+Sceglie la scheda audio collegata allo stesso cavo USB della porta CAT (non trasmette nulla)	Pinipili ang sound card na nasa parehong USB cable ng CAT port (walang ipinapadala)
+Prova	Pagsubok
+Prova 5 s	Pagsubok 5 s
+Apre la scheda per 5 secondi e mostra il livello	Binubuksan ang card nang 5 segundo at ipinapakita ang antas
+Il livello dell'audio USB si regola sulla radio (menu 073 DATA OUT LEVEL). Con MME o WASAPI la stessa scheda può essere usata insieme da WSJT-X/JTDX; WDM-KS può tenerla per sé.	Sa radyo itinatakda ang antas ng USB audio (menu 073 DATA OUT LEVEL). Sa MME o WASAPI, maaaring sabay na gamitin ng WSJT-X/JTDX ang parehong card; maaaring sarilinin ito ng WDM-KS.
+Altri programmi	Ibang programa
+SERVER RIGCTLD  (WSJT-X · JTDX · MSHV)	RIGCTLD SERVER  (WSJT-X · JTDX · MSHV)
+Attivo sulla porta	Aktibo sa port
+accetta anche da altri PC della rete	tanggapin din ang ibang PC sa network
+Di norma solo 127.0.0.1: i programmi digitali girano su questo PC	Karaniwang 127.0.0.1 lang: tumatakbo sa PC na ito ang mga digital na programa
+Nel programma digitale: Radio = «Hamlib NET rigctl», server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Frequenze, modo, PTT, split e livelli passano dalla stessa coda CAT del programma.	Sa digital na programa: Radio = “Hamlib NET rigctl”, server 127.0.0.1:4532, PTT = CAT, Split = Rig (o Fake It). Dumadaan sa iisang CAT queue ng programang ito ang frequency, mode, PTT, split at mga antas.
+RIBALTAMENTO CAT SU COM VIRTUALI  (com0com)	PAGPASA NG CAT SA MGA VIRTUAL COM PORT  (com0com)
+Porta (lato radio)	Port (panig ng radyo)
+PTT dalle linee del programma	PTT mula sa mga linya ng programa
+Ponte 1	Tulay 1
+Ponte 2	Tulay 2
+Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	Gamit ang com0com, gumawa ng dalawang pares (hal. COM11↔COM12 at COM13↔COM14). Dito piliin ang isang dulo ng bawat pares (COM11, COM13); sa kabilang programa piliin ang kabilang dulo (COM12, COM14) na parang ito ang FT-991A. Dumadaan sa iisang queue ang mga utos: sa programang ito lang ang tunay na port. Hindi pinapansin ang AI1.
+Strumenti ed efficienza	Mga metro at kahusayan
+Strumento a lancetta nella finestra principale	Metrong may karayom sa pangunahing window
+S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	S sa pagtanggap; PO, SWR o ALC sa pagpapadala (i-click ang metro para palitan). Lumalapad ang window.
+EFFICIENZA DEL FINALE	KAHUSAYAN NG FINAL STAGE
+Avvisa sotto il 20%, solo da	Magbabala kapag mababa sa 20%, mula lang sa
+A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Sa mababang power, likas na mababa ang kahusayan ng linear na final stage: mula 5 hanggang 100 W
+W in su	W pataas
+Corrente in ricezione	Kuryente sa pagtanggap
+0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = ang nabasa mula sa radyo (RM7). Kung nasukat mo ito gamit ang ammeter, isulat dito, hal. 1,8
+A  (0 = dalla radio)	A  (0 = mula sa radyo)
+Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Kahusayan = RF power ÷ (V·I sa pagpapadala − 1,05 × V·I sa pagtanggap). Isang hilera bawat pagpapadala. Tantiya ang kuryente kapag lampas sa 10 A (talahanayan ng Hamlib).
+Ultime 200 trasmissioni, la più recente a destra	Huling 200 pagpapadala, pinakabago sa kanan
+Banda	Banda
+Modo	Mode
+Finale W	Final W
+ROS	SWR
+Efficienza	Kahusayan
+Cancella storico…	Burahin ang kasaysayan…
+Apri il file	Buksan ang file
+File di testo con «;»: si apre con Excel	Text file na may “;”: nabubuksan sa Excel
+Annulla	Kanselahin
+È già aperta una sessione di FT991A-CTRL: mi chiudo.	Bukas na ang FT991A-CTRL: magsasara ang kopyang ito.
+Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}	Hindi inaasahang error: {0}\n\nNa-save ang mga detalye sa:\n{1}
+in attesa dell'audio…	naghihintay ng audio…
+{0:0} s  bianco {1:0}%	{0:0} s  puti {1:0}%
+Carico il modello DeepCW…	Nilo-load ang DeepCW model…
+DeepCW non disponibile: {0}	Hindi magamit ang DeepCW: {0}
+modello non trovato	hindi nahanap ang model
+{0:0} WPM  {1:0.0}:1  peso {2}{3:0}%  S/N {4:0} dB	{0:0} WPM  {1:0.0}:1  bigat {2}{3:0}%  S/N {4:0} dB
+Pitch {0} Hz · decoder {1:0} Hz	Pitch {0} Hz · decoder {1:0} Hz
+CAT scollegato	Hindi nakakonekta ang CAT
+QSY: radio non collegata	QSY: hindi nakakonekta ang radyo
+QSY con un clic solo in CW o CW-R	QSY sa click ay sa CW o CW-R lang
+QSY {0} (segnale a {1:0} Hz)	QSY {0} (signal sa {1:0} Hz)
+Efficienza RF {0:0}%	Kahusayan ng RF {0:0}%
+Il finale rende meno del {0:0}% con {1:0} W in uscita (di solito sta fra il 30 e il 67%).\n\nControlla ROS e antenna, tensione di alimentazione, banda e accordatore. Se si ripete con un carico fittizio, fai controllare il finale.	Mababa sa {0:0}% ang kahusayan ng final stage sa {1:0} W na output (karaniwang nasa pagitan ng 30 at 67%).\n\nSuriin ang SWR at antenna, boltahe ng supply, banda at antenna tuner. Kung maulit ito gamit ang dummy load, ipasuri ang final stage.
+CAT non connesso.	Hindi nakakonekta ang CAT.
+{0}/{1} · corrette {2} · malformate {3} · timeout {4} · rifiutate {5} · media {6:0.0} ms · max {7:0} ms	{0}/{1} · tama {2} · sira ang anyo {3} · timeout {4} · tinanggihan {5} · karaniwan {6:0.0} ms · pinakamataas {7:0} ms
+{0}  — interrotto: CAT disconnesso	{0}  — itinigil: nadiskonekta ang CAT
+Inviare alla radio il comando di impostazione\n\n{0}\n\n?	Ipadala sa radyo ang utos na ito sa pag-set?\n\n{0}\n\n
+Conferma	Kumpirmasyon
+inviato	naipadala
+Lettura {0}/{1}…	Binabasa {0}/{1}…
+Istantanea A: {0} valori. Ora cambia DT GAIN sulla radio e premi «Istantanea B».	Snapshot A: {0} halaga. Ngayon baguhin ang DT GAIN sa radyo at pindutin ang “Snapshot B”.
+Interrotto: CAT disconnesso.	Itinigil: nadiskonekta ang CAT.
+Nessuna differenza: il valore modificato non è leggibile con EX001-153 né con i livelli interrogati.	Walang pagkakaiba: hindi mabasa ang binagong halaga sa EX001-153 o sa mga antas na tinanong.
+Nessuna differenza trovata.	Walang nahanap na pagkakaiba.
+Differenze trovate: vedi il log.	May nahanap na pagkakaiba: tingnan ang log.
+Confronto istantanee A → B	Paghahambing ng mga snapshot A → B
+Log su file non disponibile: {0}	Hindi magamit ang log sa file: {0}
+Log degli errori non disponibile: {0}	Hindi magamit ang log ng error: {0}
+Storico dell'efficienza non scritto: {0}	Hindi naisulat ang kasaysayan ng kahusayan: {0}
+Radio non trovata all'avvio	Hindi nahanap ang radyo sa pagsisimula
+nessuna porta: apri ⚙ Impostazioni	walang port: ⚙ Mga Setting
+ponte {0}	tulay {0}
+rigctld non avviato sulla porta {0}: {1} (porta già usata?)	Hindi nagsimula ang rigctld sa port {0}: {1} (ginagamit na ba ang port?)
+Ponte {0} non avviato: {1} (coppia com0com esistente? porta libera?)	Hindi nagsimula ang tulay {0}: {1} (may pares ba ng com0com? libre ba ang port?)
+Riconnessione annullata.	Kinansela ang muling pagkonekta.
+Nessuna porta CAT: scegli la Enhanced COM Port in ⚙ Impostazioni.	Walang CAT port: piliin ang Enhanced COM Port sa ⚙ Mga Setting.
+Impossibile aprire {0}: {1}  (porta occupata da un altro programma?)	Hindi mabuksan ang {0}: {1}  (ginagamit ba ng ibang programa ang port?)
+Radio collegata su {0} · risposta {1}	Nakakonekta ang radyo sa {0} · sagot {1}
+La radio non risponde a ID;  → verifica: Enhanced COM Port, baud = menu 031, handshake coerente con il menu 033, nessun altro programma sulla porta.	Hindi sumasagot ang radyo sa ID;  → suriin: Enhanced COM Port, bilis = menu 031, handshake na tugma sa menu 033, walang ibang programa sa port.
+Errore iniziale CAT: {0}	Unang error ng CAT: {0}
+{0}: riprovo ogni 3 s (premi Stop per annullare).	{0}: sumusubok muli tuwing 3 s (pindutin ang Stop para kanselahin).
+In attesa di {0} (radio spenta o cavo staccato?) · tentativo {1}	Hinihintay ang {0} (patay ang radyo o natanggal ang cable?) · subok {1}
+una porta	isang port
+Riconnessione a {0} · tentativo {1}…	Kumokonekta muli sa {0} · subok {1}…
+Disconnetti	Idiskonekta
+CAT disconnesso.	Nadiskonekta ang CAT.
+Collegamento perso	Nawala ang koneksyon
+RM6 grezzo {0}	Hilaw na RM6 {0}
+La radio non risponde su {0} (spenta? velocità o menu 033 CAT RTS?): riprovo ogni 2 s	Hindi sumasagot ang radyo sa {0} (patay? bilis o menu 033 CAT RTS?): sumusubok muli tuwing 2 s
+Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Siklo {0:0} ms · timeout {1} · error {2}  (mga detalye sa LOG / TEST)
+Errore: {0}	Error: {0}
+Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Time constant ng AGC {0} (menu {1:D3}): mula 20 hanggang 4000 ms. Nananatiling naka-save sa radyo.
+Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Time constant: aktibo sa AGC FAST, MID o SLOW (wala nito sa AGC OFF)
+Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF power na hinati sa power na hinihila ng final stage lang:\nV·I sa pagpapadala bawas ang 1,05 × V·I sa pagtanggap.\nBerde kapag higit sa 55%, dilaw 45–55%, pula kapag mababa sa 45%. Click: kasaysayan.
+{0}\nRicezione: {1:0.0} W	{0}\nPagtanggap: {1:0.0} W
+{0} · finale: {1:0} W	{0} · final stage: {1:0} W
+Frequenza fuori gamma: {0} Hz	Wala sa saklaw ang frequency: {0} Hz
+Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5	Hindi wastong frequency: isulat sa kHz, hal. 7074 o 144300.5
+Riconnessione automatica disattivata.	Pinatay ang awtomatikong muling pagkonekta.
+QSY dalla finestra CW: {0}	QSY mula sa window ng CW: {0}
+Radio non collegata.	Hindi nakakonekta ang radyo.
+Lettura EX{0}… ({1}/153)	Binabasa ang EX{0}… ({1}/153)
+Letti {0}/153 · senza risposta {1} · cambiati {2} rispetto alla lettura precedente · {3:HH:mm:ss}	Nabasa {0}/153 · walang sagot {1} · nagbago {2} mula sa nakaraang pagbasa · {3:HH:mm:ss}
+Lettura interrotta ({0} letti).	Itinigil ang pagbasa ({0} ang nabasa).
+Lettura interrotta: {0}	Itinigil ang pagbasa: {0}
+{0} (prima {1})	{0} (dati {1})
+Tabella copiata negli appunti.	Nakopya ang talahanayan sa clipboard.
+Testo separato da tabulazioni	Tekstong hinati ng tab
+Tutti i file	Lahat ng file
+Salvato in {0}	Na-save sa {0}
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	Pagtanggap: S-meter · Pagpapadala: i-click para pumili ng PO, SWR o ALC
+Disconnetti la radio per cambiare porta, velocità o handshake	Idiskonekta ang radyo para baguhin ang port, bilis o handshake
+Lettura stato: da 50 a 2000 ms	Pagbasa ng estado: mula 50 hanggang 2000 ms
+Porta rigctld: da 1024 a 65535	rigctld port: mula 1024 hanggang 65535
+Avviso di efficienza: da 5 a 100 W	Babala sa kahusayan: mula 5 hanggang 100 W
+Corrente in ricezione: da 0 a 5 A	Kuryente sa pagtanggap: mula 0 hanggang 5 A
+Scegli la porta del ponte attivo	Piliin ang port ng aktibong tulay
+I due ponti devono usare porte diverse	Dapat magkaiba ang port ng dalawang tulay
+Un ponte non può usare la porta della radio	Hindi maaaring gamitin ng tulay ang port ng radyo
+Nessuna trasmissione misurata finora.	Wala pang nasukat na pagpapadala.
+{0} trasmissioni · media {1:0}%{2} · minima {3:0}%	{0} pagpapadala · karaniwan {1:0}%{2} · pinakamababa {3:0}%
+ · ultimi 30 giorni {0:0}%	 · huling 30 araw {0:0}%
+Storico non leggibile: {0}	Hindi mabasa ang kasaysayan: {0}
+Cancellare tutto lo storico dell'efficienza? Non si può recuperare.	Burahin ang buong kasaysayan ng kahusayan? Hindi na ito mababawi.
+nessuna scheda di registrazione con {0}	walang recording device sa {0}
+PortAudio non disponibile: {0}	Hindi magamit ang PortAudio: {0}
+Scegli la porta della radio per riconoscere la sua scheda audio	Piliin ang port ng radyo para makilala ang sound card nito
+Nessuna scheda di registrazione riconosciuta sullo stesso cavo USB di {0}	Walang nakilalang recording device sa parehong USB cable ng {0}
+Più schede sullo stesso cavo USB di {0}: {1}	Maraming card sa parehong USB cable ng {0}: {1}
+✓ È la scheda della radio su {0}	✓ Ito ang sound card ng radyo sa {0}
+⚠ La scheda della radio su {0} è «{1}», non quella scelta	⚠ “{1}” ang sound card ng radyo sa {0}, hindi ang napili
+audio in uso dalla finestra CW: elenco non riletto	ginagamit ng window ng CW ang audio: hindi na-refresh ang listahan
+scegli una scheda	pumili ng card
+Ferma	Ihinto
+nessun audio	walang audio
+ · SATURA: abbassa DATA OUT LEVEL	 · SOBRA: babaan ang DATA OUT LEVEL
+ · molto basso	 · napakahina
+nessuno (solo PTT via CAT)	wala (PTT sa CAT lang)
+RTS del programma	RTS ng programa
+DTR del programma	DTR ng programa
+nessuna risposta	walang sagot
+CAT già connesso.	Nakakonekta na ang CAT.
+Comando CAT vuoto.	Walang laman ang utos ng CAT.
+Inviare un solo comando CAT per volta.	Isang utos ng CAT lang ang ipadala sa bawat pagkakataon.
+Il comando CAT deve contenere solo caratteri ASCII stampabili.	Mga napi-print na ASCII character lang ang dapat laman ng utos ng CAT.
+Lettura seriale interrotta: {0}	Naputol ang pagbasa sa serial: {0}
+RX byte non validi: {0}  (baud rate diverso dal menu 031?)	Hindi wastong mga RX byte: {0}  (iba ba ang bilis sa menu 031?)
+?;  (comando precedente rifiutato dalla radio)	?;  (tinanggihan ng radyo ang nakaraang utos)
+?;  (la radio ha rifiutato {0})	?;  (tinanggihan ng radyo ang {0})
+{0}  (non richiesto, scartato)	{0}  (hindi hiniling, itinapon)
+{0}  (inatteso per {1}, scartato)	{0}  (hindi inaasahan para sa {1}, itinapon)
+Scrittura di {0} bloccata: con handshake RTS/CTS la radio non dà il consenso (menu 033?).	Naharang ang pagsulat ng {0}: sa RTS/CTS handshake, hindi nagbibigay ng pahintulot ang radyo (menu 033?).
+Scrittura seriale fallita: {0}	Nabigo ang pagsulat sa serial: {0}
+La radio ha rifiutato {0}	Tinanggihan ng radyo ang {0}
+Timeout: nessuna risposta a {0} entro {1} ms	Timeout: walang sagot sa {0} sa loob ng {1} ms
+Nessuna risposta a {0}	Walang sagot sa {0}
+Errore interno CAT: {0}	Panloob na error ng CAT: {0}
+Risposta non valida a {0}: {1}	Hindi wastong sagot sa {0}: {1}
+Porta aperta: {0}	Bukas ang port: {0}
+{0} · nessun handshake, RTS basso	{0} · walang handshake, mababa ang RTS
+Porta chiusa.	Isinara ang port.
+Ponte CAT attivo su {0} · PTT da {1}	Aktibo ang CAT bridge sa {0} · PTT mula sa {1}
+Ponte CAT attivo su {0}	Aktibo ang CAT bridge sa {0}
+Ponte CAT su {0} fermato	Itinigil ang CAT bridge sa {0}
+Ponte {0}: lettura interrotta ({1})	Tulay {0}: naputol ang pagbasa ({1})
+Ponte {0}: scrittura fallita ({1})	Tulay {0}: nabigo ang pagsulat ({1})
+Ponte {0}: PTT {1} da {2}	Tulay {0}: PTT {1} mula sa {2}
+Ponte {0}: {1} → {2}	Tulay {0}: {1} → {2}
+Server rigctld attivo su {0}	Aktibo ang rigctld server sa {0}
+Server rigctld fermato	Itinigil ang rigctld server
+rigctld: collegato {0}	rigctld: kumonekta {0}
+rigctld: scollegato	rigctld: nadiskonekta
+rigctld: comando non gestito «{0}»	rigctld: hindi suportadong utos “{0}”
+rigctld: «{0}» → errore {1}: {2}	rigctld: “{0}” → error {1}: {2}
+CONFRONTO ISTANTANEE:\n{0}	PAGHAHAMBING NG MGA SNAPSHOT:\n{0}
+Audio non collegato	Hindi nakakonekta ang audio
+Audio fermo	Huminto ang audio
+Scegli la scheda audio nelle Impostazioni	Piliin ang sound card sa Mga Setting
+«{0}» ({1}) non trovata: riprovo ogni 3 s	Hindi nahanap ang “{0}” ({1}): sumusubok muli tuwing 3 s
+Il dispositivo «{0}» ({1}) non si apre: {2}. Prova un altro driver.	Hindi mabuksan ang device na “{0}” ({1}): {2}. Subukan ang ibang driver.
+Nessun audio da «{0}» da 2 s	Walang audio mula sa “{0}” sa loob ng 2 s
+{0} (riprovo ogni 3 s)	{0} (sumusubok muli tuwing 3 s)
+{0}: riprovo ogni 3 s	{0}: sumusubok muli tuwing 3 s
+Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	SOBRA ang audio: babaan ang menu 073 DATA OUT LEVEL
+Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Walang tunog (puro zero): maling card o hinarang ng privacy ng Windows ang mikropono
+Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Napakahina ng audio (mababa sa −50 dBFS): itaas ang menu 073 DATA OUT LEVEL o suriin ang card
