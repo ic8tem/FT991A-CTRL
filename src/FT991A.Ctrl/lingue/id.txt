@@ -39,9 +39,12 @@ Legge tutti i menu EX001–153 (sola lettura)	Membaca semua menu EX001–153 (ha
 Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	Port dan kecepatan CAT, server rigctld, penerusan CAT ke port COM virtual
 ● DISCONNESSO	● TERPUTUS
 Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Frekuensi dalam kHz (mis. 14074 atau 144300,5) + Enter = VFO A · Shift+Enter = VFO B
-Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Roda: 100 Hz · Shift+roda: 10 Hz · Ctrl+roda: 1 kHz
+Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.	Frekuensi dial — putar roda mouse di sini untuk mengubahnya: di atas digit mengubah digit itu, di tempat lain ±1 kHz. Klik setengah atas digit untuk menaikkannya satu, setengah bawah untuk menurunkannya (klik kanan menaikkannya). Klik di samping digit untuk mengetik frekuensi.
+Frequenza di sintonia	Frekuensi dial
+Frequenza in MHz (per esempio 14.074 o 14,074):	Frekuensi dalam MHz (mis. 14.074 atau 14,074):
+Frequenza non capita: {0}	Frekuensi tidak dipahami: {0}
+Interrompere la trasmissione o la sintonizzazione prima di modificare la frequenza.	Hentikan pemancaran atau tuning sebelum mengubah frekuensi dial.
 In split la radio trasmette sul VFO B	Saat split radio memancar di VFO B
-Rotella: sintonia del VFO B	Roda: penalaan VFO B
 Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Mendengar di VFO A, memancar di VFO B (FT3; / FT2;)
 VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz dan SPLIT
 VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz dan SPLIT
@@ -69,7 +72,6 @@ Frequenza contour (CO01) in Hz	Frekuensi contour (CO01) dalam Hz
 Notch manuale (BP00)	Notch manual (BP00)
 Notch automatico (BC0)	Notch otomatis (BC0)
 Shift a 0 Hz (IS0+0000)	Shift ke 0 Hz (IS0+0000)
-Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Klik ganda pada SHIFT = 0. Lebar adalah indeks menu SH0: nilai dalam Hz bergantung pada mode (SSB, CW, DATA).
 Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Daya (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
 MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). DT GAIN tidak punya perintah CAT yang terdokumentasi: lihat LOG / TEST → Cuplikan
 Livello processore (PL)	Level prosesor (PL)

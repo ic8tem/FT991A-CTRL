@@ -39,9 +39,12 @@ Legge tutti i menu EX001–153 (sola lettura)	Binabasa ang lahat ng menu EX001�
 Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CAT port at bilis, rigctld server, pagpasa ng CAT sa mga virtual COM port
 ● DISCONNESSO	● HINDI NAKAKONEKTA
 Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Frequency sa kHz (hal. 14074 o 144300,5) + Enter = VFO A · Shift+Enter = VFO B
-Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Gulong: 100 Hz · Shift+gulong: 10 Hz · Ctrl+gulong: 1 kHz
+Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.	Frequency ng dial — iikot dito ang gulong ng mouse para palitan: kapag nasa ibabaw ng digit, ang digit na iyon ang nagbabago, sa iba ay ±1 kHz. I-click ang itaas na kalahati ng digit para itaas ng isa, ang ibabang kalahati para ibaba (itinataas ito ng right click). Mag-click sa tabi ng mga digit para i-type ang frequency.
+Frequenza di sintonia	Frequency ng dial
+Frequenza in MHz (per esempio 14.074 o 14,074):	Frequency sa MHz (hal. 14.074 o 14,074):
+Frequenza non capita: {0}	Hindi naintindihan ang frequency: {0}
+Interrompere la trasmissione o la sintonizzazione prima di modificare la frequenza.	Itigil muna ang pagpapadala o pag-tune bago palitan ang frequency.
 In split la radio trasmette sul VFO B	Sa split, nagpapadala ang radyo sa VFO B
-Rotella: sintonia del VFO B	Gulong: tuning ng VFO B
 Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Pakikinig sa VFO A, pagpapadala sa VFO B (FT3; / FT2;)
 VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz at SPLIT
 VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz at SPLIT
@@ -69,7 +72,6 @@ Frequenza contour (CO01) in Hz	Frequency ng contour (CO01) sa Hz
 Notch manuale (BP00)	Manual notch (BP00)
 Notch automatico (BC0)	Awtomatikong notch (BC0)
 Shift a 0 Hz (IS0+0000)	Shift sa 0 Hz (IS0+0000)
-Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Double click sa SHIFT = 0. Ang lapad ay index ng menu SH0: nakadepende sa mode ang halaga sa Hz (SSB, CW, DATA).
 Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Power (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
 MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). Walang dokumentadong CAT command ang DT GAIN: tingnan ang LOG / TEST → Snapshot
 Livello processore (PL)	Antas ng processor (PL)

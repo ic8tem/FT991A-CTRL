@@ -39,9 +39,12 @@ Legge tutti i menu EX001–153 (sola lettura)	קורא את כל התפריטי�
 Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	יציאה ומהירות CAT, שרת rigctld, העברת CAT ליציאות COM וירטואליות
 ● DISCONNESSO	● מנותק
 Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	תדר ב-kHz (למשל 14074 או 144300,5) + Enter = VFO A · Shift+Enter = VFO B
-Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	גלגלת: 100 Hz · Shift+גלגלת: 10 Hz · Ctrl+גלגלת: 1 kHz
+Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.	תדר החוגה — סובב כאן את גלגלת העכבר כדי לשנות אותו: מעל ספרה זה משנה את אותה ספרה, במקום אחר ‎±1 kHz. לחיצה על החצי העליון של ספרה מעלה אותה באחד, על החצי התחתון מורידה אותה (לחיצה ימנית מעלה). לחץ לצד הספרות כדי להקליד את התדר.
+Frequenza di sintonia	תדר החוגה
+Frequenza in MHz (per esempio 14.074 o 14,074):	תדר ב-MHz (למשל 14.074 או 14,074):
+Frequenza non capita: {0}	התדר לא הובן: {0}
+Interrompere la trasmissione o la sintonizzazione prima di modificare la frequenza.	הפסק לשדר או לכוונן לפני שינוי תדר החוגה.
 In split la radio trasmette sul VFO B	במצב split המכשיר משדר ב-VFO B
-Rotella: sintonia del VFO B	גלגלת: כוונון VFO B
 Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	האזנה ב-VFO A, שידור ב-VFO B (FT3; / FT2;)
 VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz עם SPLIT
 VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz עם SPLIT
@@ -69,7 +72,6 @@ Frequenza contour (CO01) in Hz	תדר contour (CO01) ב-Hz
 Notch manuale (BP00)	notch ידני (BP00)
 Notch automatico (BC0)	notch אוטומטי (BC0)
 Shift a 0 Hz (IS0+0000)	shift ל-0 Hz (IS0+0000)
-Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	לחיצה כפולה על SHIFT = 0. הרוחב הוא האינדקס של תפריט SH0: הערך ב-Hz תלוי באופן השידור (SSB, CW, DATA).
 Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	הספק (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
 MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). ל-DT GAIN אין פקודת CAT מתועדת: ראה LOG / TEST, תמונת מצב
 Livello processore (PL)	רמת המעבד (PL)

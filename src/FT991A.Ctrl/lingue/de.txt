@@ -39,9 +39,12 @@ Legge tutti i menu EX001–153 (sola lettura)	Liest alle Menüs EX001–153 (nur
 Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CAT-Port und Geschwindigkeit, rigctld-Server, CAT-Spiegelung auf virtuelle COM-Ports
 ● DISCONNESSO	● GETRENNT
 Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Frequenz in kHz (z. B. 14074 oder 144300,5) + Enter = VFO A · Umschalt+Enter = VFO B
-Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Mausrad: 100 Hz · Umschalt+Mausrad: 10 Hz · Strg+Mausrad: 1 kHz
+Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.	Frequenz — hier das Mausrad drehen, um sie zu ändern: über einer Ziffer ändert sich diese Ziffer, anderswo ±1 kHz. Auf die obere Hälfte einer Ziffer klicken, um sie um eins zu erhöhen, auf die untere Hälfte, um sie zu senken (Rechtsklick erhöht). Neben die Ziffern klicken, um die Frequenz einzutippen.
+Frequenza di sintonia	Frequenz
+Frequenza in MHz (per esempio 14.074 o 14,074):	Frequenz in MHz (z. B. 14.074 oder 14,074):
+Frequenza non capita: {0}	Frequenz nicht verstanden: {0}
+Interrompere la trasmissione o la sintonizzazione prima di modificare la frequenza.	Beenden Sie Senden oder Abstimmen, bevor Sie die Dial-Frequenz ändern.
 In split la radio trasmette sul VFO B	Bei Split sendet das Funkgerät auf VFO B
-Rotella: sintonia del VFO B	Mausrad: Abstimmung von VFO B
 Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Hören auf VFO A, Senden auf VFO B (FT3; / FT2;)
 VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz und SPLIT
 VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz und SPLIT
@@ -69,7 +72,6 @@ Frequenza contour (CO01) in Hz	Contour-Frequenz (CO01) in Hz
 Notch manuale (BP00)	Manueller Notch (BP00)
 Notch automatico (BC0)	Automatischer Notch (BC0)
 Shift a 0 Hz (IS0+0000)	Shift auf 0 Hz (IS0+0000)
-Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Doppelklick auf SHIFT = 0. Die Breite ist der Index des Menüs SH0: der Wert in Hz hängt von der Betriebsart ab (SSB, CW, DATA).
 Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Leistung (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
 MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). Für DT GAIN ist kein CAT-Befehl dokumentiert: siehe LOG / TEST → Aufnahme
 Livello processore (PL)	Prozessorpegel (PL)

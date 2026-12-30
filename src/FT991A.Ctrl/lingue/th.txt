@@ -39,9 +39,12 @@ Legge tutti i menu EX001–153 (sola lettura)	อ่านเมนู EX001–1
 Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	พอร์ตและความเร็ว CAT, เซิร์ฟเวอร์ rigctld, ส่งต่อ CAT ไปยังพอร์ต COM เสมือน
 ● DISCONNESSO	● ไม่ได้เชื่อมต่อ
 Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	ความถี่เป็น kHz (เช่น 14074 หรือ 144300,5) + Enter = VFO A · Shift+Enter = VFO B
-Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	ล้อ: 100 Hz · Shift+ล้อ: 10 Hz · Ctrl+ล้อ: 1 kHz
+Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.	ความถี่หน้าปัด — หมุนล้อเมาส์ตรงนี้เพื่อเปลี่ยน: เหนือตัวเลขจะเปลี่ยนตัวเลขนั้น ที่อื่น ±1 kHz คลิกครึ่งบนของตัวเลขเพิ่มหนึ่ง ครึ่งล่างลดหนึ่ง (คลิกขวาเพิ่ม) คลิกข้างตัวเลขเพื่อพิมพ์ความถี่
+Frequenza di sintonia	ความถี่หน้าปัด
+Frequenza in MHz (per esempio 14.074 o 14,074):	ความถี่เป็น MHz (เช่น 14.074 หรือ 14,074):
+Frequenza non capita: {0}	ไม่เข้าใจความถี่: {0}
+Interrompere la trasmissione o la sintonizzazione prima di modificare la frequenza.	หยุดส่งหรือจูนก่อนเปลี่ยนความถี่หน้าปัด
 In split la radio trasmette sul VFO B	เมื่อ split วิทยุจะส่งที่ VFO B
-Rotella: sintonia del VFO B	ล้อ: จูน VFO B
 Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	รับฟังที่ VFO A ส่งที่ VFO B (FT3; / FT2;)
 VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz และ SPLIT
 VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz และ SPLIT
@@ -69,7 +72,6 @@ Frequenza contour (CO01) in Hz	ความถี่ contour (CO01) เป็น
 Notch manuale (BP00)	notch แบบปรับเอง (BP00)
 Notch automatico (BC0)	notch อัตโนมัติ (BC0)
 Shift a 0 Hz (IS0+0000)	shift เป็น 0 Hz (IS0+0000)
-Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	ดับเบิลคลิกที่ SHIFT = 0 ความกว้างคือดัชนีของเมนู SH0: ค่าเป็น Hz ขึ้นกับโหมด (SSB, CW, DATA)
 Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	กำลัง (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
 MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG) ส่วน DT GAIN ไม่มีคำสั่ง CAT ในเอกสาร: ดู LOG / TEST → สแนปช็อต
 Livello processore (PL)	ระดับโปรเซสเซอร์ (PL)

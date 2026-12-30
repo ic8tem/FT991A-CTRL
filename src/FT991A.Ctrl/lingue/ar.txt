@@ -39,9 +39,12 @@ Legge tutti i menu EX001–153 (sola lettura)	يقرأ جميع القوائم E
 Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	منفذ CAT وسرعته، وخادم rigctld، وتمرير CAT إلى منافذ COM افتراضية
 ● DISCONNESSO	● غير متصل
 Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	التردد بوحدة kHz (مثل 14074 أو 144300,5) + Enter = VFO A · Shift+Enter = VFO B
-Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	العجلة: 100 Hz · Shift+العجلة: 10 Hz · Ctrl+العجلة: 1 kHz
+Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.	تردد القرص — أدر عجلة الفأر هنا لتغييره: فوق رقم يغيّر ذلك الرقم، وفي غير ذلك ‎±1 kHz. انقر على النصف العلوي لرقم لزيادته بواحد، وعلى النصف السفلي لإنقاصه (النقر الأيمن يزيده). انقر بجانب الأرقام لكتابة التردد.
+Frequenza di sintonia	تردد القرص
+Frequenza in MHz (per esempio 14.074 o 14,074):	التردد بـ MHz (مثل 14.074 أو 14,074):
+Frequenza non capita: {0}	التردد غير مفهوم: {0}
+Interrompere la trasmissione o la sintonizzazione prima di modificare la frequenza.	أوقف الإرسال أو التوليف قبل تغيير تردد القرص.
 In split la radio trasmette sul VFO B	في وضع split يرسل الجهاز على VFO B
-Rotella: sintonia del VFO B	العجلة: توليف VFO B
 Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	الاستماع على VFO A والإرسال على VFO B (FT3; / FT2;)
 VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz مع SPLIT
 VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz مع SPLIT
@@ -69,7 +72,6 @@ Frequenza contour (CO01) in Hz	تردد contour ‏(CO01) بوحدة Hz
 Notch manuale (BP00)	‏notch يدوي (BP00)
 Notch automatico (BC0)	‏notch تلقائي (BC0)
 Shift a 0 Hz (IS0+0000)	إعادة shift إلى 0 Hz ‏(IS0+0000)
-Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	نقر مزدوج على SHIFT = 0. العرض هو مؤشر القائمة SH0: القيمة بوحدة Hz تعتمد على النمط (SSB وCW وDATA).
 Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	القدرة (PC): ‏HF/50 MHz ‏5-100 W، ‏144/430 MHz ‏5-50 W
 MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN ‏(MG). لا يوجد أمر CAT موثّق لـ DT GAIN: انظر LOG / TEST ثم لقطة
 Livello processore (PL)	مستوى المعالج (PL)

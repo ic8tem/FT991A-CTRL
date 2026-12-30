@@ -39,9 +39,12 @@ Legge tutti i menu EX001–153 (sola lettura)	Читає всі меню EX001�
 Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	Порт і швидкість CAT, сервер rigctld, передавання CAT на віртуальні COM-порти
 ● DISCONNESSO	● ВІДКЛЮЧЕНО
 Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Частота в кГц (напр. 14074 або 144300,5) + Enter = VFO A · Shift+Enter = VFO B
-Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Коліщатко: 100 Гц · Shift+коліщатко: 10 Гц · Ctrl+коліщатко: 1 кГц
+Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.	Частота шкали — прокрутіть тут коліщатко миші, щоб змінити її: над цифрою змінюється ця цифра, деінде ±1 кГц. Клацніть верхню половину цифри, щоб збільшити її на один, нижню — щоб зменшити (права кнопка збільшує). Клацніть поруч із цифрами, щоб ввести частоту.
+Frequenza di sintonia	Частота шкали
+Frequenza in MHz (per esempio 14.074 o 14,074):	Частота в МГц (напр. 14.074 або 14,074):
+Frequenza non capita: {0}	Частоту не розпізнано: {0}
+Interrompere la trasmissione o la sintonizzazione prima di modificare la frequenza.	Зупиніть передачу або налаштування тоном перед зміною частоти.
 In split la radio trasmette sul VFO B	У режимі split трансивер передає на VFO B
-Rotella: sintonia del VFO B	Коліщатко: налаштування VFO B
 Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Приймання на VFO A, передавання на VFO B (FT3; / FT2;)
 VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 кГц і SPLIT
 VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 кГц і SPLIT
@@ -69,7 +72,6 @@ Frequenza contour (CO01) in Hz	Частота contour (CO01) у Гц
 Notch manuale (BP00)	Ручний notch (BP00)
 Notch automatico (BC0)	Автоматичний notch (BC0)
 Shift a 0 Hz (IS0+0000)	Shift на 0 Гц (IS0+0000)
-Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Подвійне клацання на SHIFT = 0. Ширина — індекс меню SH0: значення в Гц залежить від режиму (SSB, CW, DATA).
 Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Потужність (PC): HF/50 МГц 5-100 Вт, 144/430 МГц 5-50 Вт
 MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). Для DT GAIN немає документованої команди CAT: див. LOG / TEST → Знімок
 Livello processore (PL)	Рівень процесора (PL)

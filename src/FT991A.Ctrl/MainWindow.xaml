@@ -45,8 +45,8 @@
                 ToolTip="Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B"/>
       </StackPanel>
       <TextBlock x:Name="VfoAText" Text="--.---.---" FontFamily="Consolas" FontSize="40" FontWeight="SemiBold"
-                 Background="Transparent" Cursor="SizeNS" MouseWheel="VfoA_MouseWheel"
-                 ToolTip="Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz"/>
+                 Background="Transparent" Cursor="Hand"
+                 ToolTip="Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza."/>
       <StackPanel Orientation="Horizontal">
        <TextBlock Text="VFO B " Style="{StaticResource Lbl}"/>
        <Border x:Name="TxBBadge" Background="{StaticResource TxBrush}" CornerRadius="3" Padding="4,0" Margin="0,0,4,0" Visibility="Collapsed"
@@ -54,7 +54,8 @@
         <TextBlock Text="TX" FontWeight="Bold" FontSize="10"/>
        </Border>
        <TextBlock x:Name="VfoBText" Text="--.---.---" FontFamily="Consolas" FontSize="16" VerticalAlignment="Center" MinWidth="110"
-                  Background="Transparent" Cursor="SizeNS" MouseWheel="VfoB_MouseWheel" ToolTip="Rotella: sintonia del VFO B"/>
+                  Background="Transparent" Cursor="Hand"
+                  ToolTip="Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza."/>
        <ToggleButton x:Name="SplitToggle" Content="SPLIT" Click="Split_Click" Margin="8,2,2,2" FontWeight="SemiBold"
                      ToolTip="Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)"/>
        <Button Content="UP 1" Tag="1000" Click="SplitUp_Click" ToolTip="VFO B = VFO A + 1 kHz e SPLIT"/>
@@ -128,7 +129,7 @@
        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="230"/><ColumnDefinition Width="118"/></Grid.ColumnDefinitions>
        <StackPanel>
         <WrapPanel x:Name="BandPanel"/>
-        <WrapPanel Margin="0,4,0,0">
+        <WrapPanel x:Name="ModePanel" Margin="0,4,0,0">
          <Button Content="LSB" Tag="1" Click="Mode_Click" MinWidth="44"/>
          <Button Content="USB" Tag="2" Click="Mode_Click" MinWidth="44"/>
          <Button Content="CW" Tag="3" Click="Mode_Click" MinWidth="44"/>
@@ -184,46 +185,55 @@
      <!-- FILTRI -->
      <TabItem Header="FILTRI">
       <Grid>
-       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition Width="150"/></Grid.ColumnDefinitions>
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
        <StackPanel>
-        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="54"/></Grid.ColumnDefinitions>
          <TextBlock Text="WIDTH" Style="{StaticResource Lbl}"/>
          <Slider x:Name="WidthSlider" Grid.Column="1" Minimum="0" Maximum="21" IsSnapToTickEnabled="True" TickFrequency="1" Tag="SH0|2" ValueChanged="Level_ValueChanged"
                  ToolTip="Larghezza filtro (SH0, indice 00-21: la larghezza in Hz dipende dal modo)"/>
-         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=WidthSlider, StringFormat={}{0:0}}"/></Grid>
-        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+         <TextBlock Grid.Column="2" Style="{StaticResource Val}" x:Name="WidthText" Text="—"/></Grid>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="54"/></Grid.ColumnDefinitions>
          <TextBlock Text="SHIFT" Style="{StaticResource Lbl}"/>
          <Slider x:Name="ShiftSlider" Grid.Column="1" Minimum="-1200" Maximum="1200" SmallChange="20" LargeChange="100" TickFrequency="20" IsSnapToTickEnabled="True" Tag="IS0|±4" ValueChanged="Level_ValueChanged"
                  ToolTip="IF shift (IS0) in Hz · doppio clic = 0" MouseDoubleClick="ResetSlider_DoubleClick"/>
-         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=ShiftSlider, StringFormat={}{0:0}}"/></Grid>
-        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=ShiftSlider, StringFormat={}{0:0} Hz}"/></Grid>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="54"/></Grid.ColumnDefinitions>
          <TextBlock Text="NB LIV" Style="{StaticResource Lbl}"/>
          <Slider Grid.Column="1" x:Name="NbLevelSlider" Minimum="0" Maximum="10" IsSnapToTickEnabled="True" TickFrequency="1" Tag="NL0|3" ValueChanged="Level_ValueChanged" ToolTip="Livello noise blanker (NL0)"/>
-         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=NbLevelSlider, StringFormat={}{0:0}}"/></Grid>
-        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=NbLevelSlider, StringFormat={}{0:0}/10}"/></Grid>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="54"/></Grid.ColumnDefinitions>
          <TextBlock Text="DNR LIV" Style="{StaticResource Lbl}"/>
          <Slider Grid.Column="1" x:Name="DnrLevelSlider" Minimum="1" Maximum="15" IsSnapToTickEnabled="True" TickFrequency="1" Tag="RL0|2" ValueChanged="Level_ValueChanged" ToolTip="Livello DNR (RL0)"/>
-         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=DnrLevelSlider, StringFormat={}{0:0}}"/></Grid>
+         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=DnrLevelSlider, StringFormat={}{0:0}/15}"/></Grid>
        </StackPanel>
-       <StackPanel Grid.Column="1" Margin="8,0,0,0">
-        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
-         <TextBlock Text="NOTCH" Style="{StaticResource Lbl}"/>
+       <StackPanel Grid.Column="1" Margin="16,0,0,0">
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="54"/></Grid.ColumnDefinitions>
+         <TextBlock Text="NOTCH">
+          <TextBlock.Style>
+           <Style TargetType="TextBlock" BasedOn="{StaticResource Lbl}">
+            <Style.Triggers>
+             <DataTrigger Binding="{Binding IsChecked, ElementName=NotchToggle}" Value="True">
+              <Setter Property="FontWeight" Value="Bold"/>
+              <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+             </DataTrigger>
+            </Style.Triggers>
+           </Style>
+          </TextBlock.Style>
+         </TextBlock>
          <Slider Grid.Column="1" x:Name="NotchSlider" Minimum="1" Maximum="320" Tag="BP01|3" ValueChanged="Level_ValueChanged" ToolTip="Frequenza notch manuale (BP01) × 10 Hz"/>
-         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=NotchSlider, StringFormat='{}{0:0}0'}"/></Grid>
-        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=NotchSlider, StringFormat='{}{0:0}0 Hz'}"/></Grid>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition/><ColumnDefinition Width="54"/></Grid.ColumnDefinitions>
          <TextBlock Text="CONTOUR" Style="{StaticResource Lbl}"/>
          <Slider Grid.Column="1" x:Name="ContourSlider" Minimum="10" Maximum="3200" SmallChange="10" LargeChange="100" Tag="CO01|4" ValueChanged="Level_ValueChanged" ToolTip="Frequenza contour (CO01) in Hz"/>
-         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=ContourSlider, StringFormat={}{0:0}}"/></Grid>
+         <TextBlock Grid.Column="2" Style="{StaticResource Val}" Text="{Binding Value, ElementName=ContourSlider, StringFormat={}{0:0} Hz}"/></Grid>
         <UniformGrid Columns="3" Margin="0,6,0,0">
-         <ToggleButton Content="NOTCH" Tag="BP00|3" Click="Toggle_Click" ToolTip="Notch manuale (BP00)"/>
+         <ToggleButton x:Name="NotchToggle" Content="NOTCH" Tag="BP00|3" Click="Toggle_Click" ToolTip="Notch manuale (BP00)"/>
          <ToggleButton Content="DNF" Tag="BC0|1" Click="Toggle_Click" ToolTip="Notch automatico (BC0)"/>
          <ToggleButton Content="CONT" Tag="CO00|4" Click="Toggle_Click" ToolTip="Contour (CO00)"/>
          <ToggleButton Content="APF" Tag="CO02|4" Click="Toggle_Click" ToolTip="Audio peak filter, CW (CO02)"/>
          <Button Content="RESET" Click="FilterReset_Click" ToolTip="Shift a 0 Hz (IS0+0000)"/>
         </UniformGrid>
        </StackPanel>
-       <TextBlock Grid.Column="2" Margin="8,0,0,0" TextWrapping="Wrap" Style="{StaticResource Lbl}"
-                  Text="Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA)."/>
       </Grid>
      </TabItem>
 

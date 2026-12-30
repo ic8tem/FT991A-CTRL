@@ -39,9 +39,12 @@ Legge tutti i menu EX001–153 (sola lettura)	تمام مینو EX001–153 پڑ
 Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CAT پورٹ اور رفتار، rigctld سرور، ورچوئل COM پورٹس پر CAT کی ترسیل
 ● DISCONNESSO	● منقطع
 Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	فریکوئنسی kHz میں (مثلاً 14074 یا 144300,5) + Enter = VFO A · Shift+Enter = VFO B
-Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	پہیہ: 100 Hz · Shift+پہیہ: 10 Hz · Ctrl+پہیہ: 1 kHz
+Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.	ڈائل فریکوئنسی — بدلنے کے لیے یہاں ماؤس وہیل گھمائیں: ہندسے پر وہی ہندسہ بدلتا ہے، کہیں اور ‎±1 kHz۔ ہندسے کے اوپری نصف پر کلک سے ایک بڑھتا ہے، نچلے نصف پر کم ہوتا ہے (دائیں کلک بڑھاتا ہے)۔ فریکوئنسی ٹائپ کرنے کے لیے ہندسوں کے پاس کلک کریں۔
+Frequenza di sintonia	ڈائل فریکوئنسی
+Frequenza in MHz (per esempio 14.074 o 14,074):	MHz میں فریکوئنسی (مثلاً 14.074 یا 14,074):
+Frequenza non capita: {0}	فریکوئنسی سمجھ نہیں آئی: {0}
+Interrompere la trasmissione o la sintonizzazione prima di modificare la frequenza.	ڈائل فریکوئنسی بدلنے سے پہلے ٹرانسمٹ یا ٹیوننگ روکیں۔
 In split la radio trasmette sul VFO B	split میں ریڈیو VFO B پر نشر کرتا ہے
-Rotella: sintonia del VFO B	پہیہ: VFO B کی ٹیوننگ
 Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	VFO A پر سماعت، VFO B پر نشریات (FT3; / FT2;)
 VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz اور SPLIT
 VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz اور SPLIT
@@ -69,7 +72,6 @@ Frequenza contour (CO01) in Hz	contour کی فریکوئنسی (CO01) Hz میں
 Notch manuale (BP00)	دستی notch (BP00)
 Notch automatico (BC0)	خودکار notch (BC0)
 Shift a 0 Hz (IS0+0000)	shift کو 0 Hz پر (IS0+0000)
-Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	SHIFT پر ڈبل کلک = 0۔ چوڑائی مینو SH0 کا اشاریہ ہے: Hz میں قدر موڈ پر منحصر ہے (SSB، CW، DATA)۔
 Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	پاور (PC): HF/50 MHz 5-100 W، 144/430 MHz 5-50 W
 MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG)۔ DT GAIN کی کوئی دستاویزی CAT کمانڈ نہیں: دیکھیں LOG / TEST، اسنیپ شاٹ
 Livello processore (PL)	پروسیسر کی سطح (PL)

@@ -39,9 +39,12 @@ Legge tutti i menu EX001–153 (sola lettura)	Prebere vse menije EX001–153 (sa
 Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	Vrata in hitrost CAT, strežnik rigctld, zrcaljenje na navidezna vrata COM
 ● DISCONNESSO	● NI POVEZAVE
 Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Frekvenca v kHz (npr. 14074 ali 144300,5) + Enter = VFO A · Shift+Enter = VFO B
-Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Kolesce: 100 Hz · Shift+kolesce: 10 Hz · Ctrl+kolesce: 1 kHz
+Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.	Frekvenca skale — spremenite jo z vrtenjem kolesca miške: nad števko spremeni to števko, drugje ±1 kHz. Klik na zgornjo polovico števke jo poveča za ena, na spodnjo polovico zmanjša (desni klik jo poveča). Kliknite ob števkah, da vpišete frekvenco.
+Frequenza di sintonia	Frekvenca skale
+Frequenza in MHz (per esempio 14.074 o 14,074):	Frekvenca v MHz (npr. 14.074 ali 14,074):
+Frequenza non capita: {0}	Frekvenca ni razumljiva: {0}
+Interrompere la trasmissione o la sintonizzazione prima di modificare la frequenza.	Preden spremenite frekvenco skale, ustavite oddajo ali uglaševanje.
 In split la radio trasmette sul VFO B	V načinu split radio oddaja na VFO B
-Rotella: sintonia del VFO B	Kolesce: uglaševanje VFO B
 Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Poslušanje na VFO A, oddaja na VFO B (FT3; / FT2;)
 VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz in SPLIT
 VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz in SPLIT
@@ -69,7 +72,6 @@ Frequenza contour (CO01) in Hz	Frekvenca contour (CO01) v Hz
 Notch manuale (BP00)	Ročni notch (BP00)
 Notch automatico (BC0)	Samodejni notch (BC0)
 Shift a 0 Hz (IS0+0000)	Shift na 0 Hz (IS0+0000)
-Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Dvojni klik na SHIFT = 0. Širina je indeks menija SH0: vrednost v Hz je odvisna od načina (SSB, CW, DATA).
 Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Moč (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
 MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). DT GAIN nima dokumentiranega ukaza CAT: glej LOG / TEST → Posnetek
 Livello processore (PL)	Raven procesorja (PL)

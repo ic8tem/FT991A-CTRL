@@ -39,9 +39,12 @@ Legge tutti i menu EX001–153 (sola lettura)	Leser alle menyer EX001–153 (kun
 Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CAT-port og hastighet, rigctld-server, speiling av CAT til virtuelle COM-porter
 ● DISCONNESSO	● FRAKOBLET
 Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Frekvens i kHz (f.eks. 14074 eller 144300,5) + Enter = VFO A · Shift+Enter = VFO B
-Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Musehjul: 100 Hz · Shift+musehjul: 10 Hz · Ctrl+musehjul: 1 kHz
+Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.	Frekvensskala — drei musehjulet her for å endre den: over et siffer endrer det sifferet, ellers ±1 kHz. Klikk på øvre halvdel av et siffer for å øke det med én, på nedre halvdel for å senke det (høyreklikk øker det). Klikk ved siden av sifrene for å skrive inn frekvensen.
+Frequenza di sintonia	Frekvensskala
+Frequenza in MHz (per esempio 14.074 o 14,074):	Frekvens i MHz (f.eks. 14.074 eller 14,074):
+Frequenza non capita: {0}	Frekvensen ble ikke forstått: {0}
+Interrompere la trasmissione o la sintonizzazione prima di modificare la frequenza.	Stopp sending eller tuning før du endrer dialfrekvensen.
 In split la radio trasmette sul VFO B	Ved split sender radioen på VFO B
-Rotella: sintonia del VFO B	Musehjul: avstemming av VFO B
 Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Lytting på VFO A, sending på VFO B (FT3; / FT2;)
 VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz og SPLIT
 VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz og SPLIT
@@ -69,7 +72,6 @@ Frequenza contour (CO01) in Hz	Contour-frekvens (CO01) i Hz
 Notch manuale (BP00)	Manuell notch (BP00)
 Notch automatico (BC0)	Automatisk notch (BC0)
 Shift a 0 Hz (IS0+0000)	Shift til 0 Hz (IS0+0000)
-Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Dobbeltklikk på SHIFT = 0. Bredden er indeksen i menyen SH0: verdien i Hz avhenger av modus (SSB, CW, DATA).
 Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Effekt (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
 MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). DT GAIN har ingen dokumentert CAT-kommando: se LOG / TEST → Øyeblikksbilde
 Livello processore (PL)	Prosessornivå (PL)

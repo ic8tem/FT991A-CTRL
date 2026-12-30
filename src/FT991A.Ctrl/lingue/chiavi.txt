@@ -16,6 +16,9 @@ FT-991A CTRL — Efficienza del finale bassa
 Non avvisare più fino alla prossima apertura del programma
 Storico…
 Chiudi
+Frequenza di sintonia
+Frequenza in MHz (per esempio 14.074 o 14,074):
+Annulla
 FT-991A CTRL — Log CAT e test
 Invia 1000 letture FA; consecutive e conta risposte corrette, timeout ed errori
 Comando
@@ -40,9 +43,8 @@ Legge tutti i menu EX001–153 (sola lettura)
 Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali
 ● DISCONNESSO
 Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B
-Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz
+Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.
 In split la radio trasmette sul VFO B
-Rotella: sintonia del VFO B
 Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)
 VFO B = VFO A + 1 kHz e SPLIT
 VFO B = VFO A + 5 kHz e SPLIT
@@ -70,7 +72,6 @@ Frequenza contour (CO01) in Hz
 Notch manuale (BP00)
 Notch automatico (BC0)
 Shift a 0 Hz (IS0+0000)
-Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).
 Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
 MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea
 Livello processore (PL)
@@ -191,7 +192,6 @@ Efficienza
 Cancella storico…
 Apri il file
 File di testo con «;»: si apre con Excel
-Annulla
 È già aperta una sessione di FT991A-CTRL: mi chiudo.
 Errore imprevisto: {0}\n\nDettagli salvati in:\n{1}
 in attesa dell'audio…
@@ -220,6 +220,9 @@ Nessuna differenza: il valore modificato non è leggibile con EX001-153 né con 
 Nessuna differenza trovata.
 Differenze trovate: vedi il log.
 Confronto istantanee A → B
+Frequenza non capita: {0}
+Interrompere la trasmissione o la sintonizzazione prima di modificare la frequenza.
+Frequenza fuori gamma: {0} Hz
 Log su file non disponibile: {0}
 Log degli errori non disponibile: {0}
 Storico dell'efficienza non scritto: {0}
@@ -250,7 +253,6 @@ Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)
 Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.
 {0}\nRicezione: {1:0.0} W
 {0} · finale: {1:0} W
-Frequenza fuori gamma: {0} Hz
 Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5
 Riconnessione automatica disattivata.
 QSY dalla finestra CW: {0}

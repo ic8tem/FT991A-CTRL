@@ -39,9 +39,12 @@ Legge tutti i menu EX001–153 (sola lettura)	Διαβάζει όλα τα με�
 Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	Θύρα και ταχύτητα CAT, διακομιστής rigctld, προώθηση CAT σε εικονικές θύρες COM
 ● DISCONNESSO	● ΧΩΡΙΣ ΣΥΝΔΕΣΗ
 Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Συχνότητα σε kHz (π.χ. 14074 ή 144300,5) + Enter = VFO A · Shift+Enter = VFO B
-Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Ροδέλα: 100 Hz · Shift+ροδέλα: 10 Hz · Ctrl+ροδέλα: 1 kHz
+Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.	Συχνότητα dial — γυρίστε τη ροδέλα του ποντικιού εδώ για αλλαγή: πάνω σε ψηφίο αλλάζει αυτό το ψηφίο, αλλού ±1 kHz. Κλικ στο πάνω μισό ψηφίου για να το αυξήσετε κατά ένα, στο κάτω για να το μειώσετε (το δεξί κλικ το αυξάνει). Κλικ δίπλα στα ψηφία για να πληκτρολογήσετε τη συχνότητα.
+Frequenza di sintonia	Συχνότητα dial
+Frequenza in MHz (per esempio 14.074 o 14,074):	Συχνότητα σε MHz (π.χ. 14.074 ή 14,074):
+Frequenza non capita: {0}	Η συχνότητα δεν έγινε κατανοητή: {0}
+Interrompere la trasmissione o la sintonizzazione prima di modificare la frequenza.	Σταματήστε την εκπομπή ή τον συντονισμό πριν αλλάξετε τη συχνότητα συντονισμού.
 In split la radio trasmette sul VFO B	Σε split ο πομποδέκτης εκπέμπει στο VFO B
-Rotella: sintonia del VFO B	Ροδέλα: συντονισμός του VFO B
 Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Λήψη στο VFO A, εκπομπή στο VFO B (FT3; / FT2;)
 VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz και SPLIT
 VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz και SPLIT
@@ -69,7 +72,6 @@ Frequenza contour (CO01) in Hz	Συχνότητα contour (CO01) σε Hz
 Notch manuale (BP00)	Χειροκίνητο notch (BP00)
 Notch automatico (BC0)	Αυτόματο notch (BC0)
 Shift a 0 Hz (IS0+0000)	Shift στα 0 Hz (IS0+0000)
-Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Διπλό κλικ στο SHIFT = 0. Το εύρος είναι ο δείκτης του μενού SH0: η τιμή σε Hz εξαρτάται από τον τρόπο (SSB, CW, DATA).
 Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Ισχύς (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
 MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). Το DT GAIN δεν έχει τεκμηριωμένη εντολή CAT: δες LOG / TEST → Στιγμιότυπο
 Livello processore (PL)	Στάθμη επεξεργαστή (PL)

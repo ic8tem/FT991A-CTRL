@@ -39,9 +39,12 @@ Legge tutti i menu EX001–153 (sola lettura)	Lees al die kieslyste EX001–153 
 Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CAT-poort en -spoed, rigctld-bediener, CAT-deurgee na virtuele COM-poorte
 ● DISCONNESSO	● ONTKOPPEL
 Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Frekwensie in kHz (bv. 14074 of 144300,5) + Enter = VFO A · Shift+Enter = VFO B
-Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Wiel: 100 Hz · Shift+wiel: 10 Hz · Ctrl+wiel: 1 kHz
+Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.	Afstemfrekwensie — draai die muiswiel hier om dit te verander: bo 'n syfer verander dit daardie syfer, elders ±1 kHz. Klik op die boonste helfte van 'n syfer om dit met een te verhoog, op die onderste helfte om dit te verlaag (regskliek verhoog dit). Klik langs die syfers om die frekwensie te tik.
+Frequenza di sintonia	Afstemfrekwensie
+Frequenza in MHz (per esempio 14.074 o 14,074):	Frekwensie in MHz (bv. 14.074 of 14,074):
+Frequenza non capita: {0}	Frekwensie nie verstaan nie: {0}
+Interrompere la trasmissione o la sintonizzazione prima di modificare la frequenza.	Stop eers die uitsending of afstemming voordat jy die frekwensie verander.
 In split la radio trasmette sul VFO B	In split saai die radio op VFO B uit
-Rotella: sintonia del VFO B	Wiel: stem VFO B in
 Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Luister op VFO A, saai uit op VFO B (FT3; / FT2;)
 VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz en SPLIT
 VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz en SPLIT
@@ -69,7 +72,6 @@ Frequenza contour (CO01) in Hz	Contour-frekwensie (CO01) in Hz
 Notch manuale (BP00)	Handnotch (BP00)
 Notch automatico (BC0)	Outomatiese notch (BC0)
 Shift a 0 Hz (IS0+0000)	Shift na 0 Hz (IS0+0000)
-Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Dubbelklik op SHIFT = 0. Die wydte is die indeks van kieslys SH0: die waarde in Hz hang van die modus af (SSB, CW, DATA).
 Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Drywing (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
 MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). DT GAIN het geen gedokumenteerde CAT-opdrag nie: sien LOG / TEST → Momentopname
 Livello processore (PL)	Verwerkervlak (PL)

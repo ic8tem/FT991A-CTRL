@@ -39,9 +39,12 @@ Legge tutti i menu EX001–153 (sola lettura)	Nolasa visas izvēlnes EX001–153
 Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CAT ports un ātrums, rigctld serveris, CAT pārsūtīšana uz virtuāliem COM portiem
 ● DISCONNESSO	● ATVIENOTS
 Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Frekvence kHz (piem., 14074 vai 144300,5) + Enter = VFO A · Shift+Enter = VFO B
-Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Ritenītis: 100 Hz · Shift+ritenītis: 10 Hz · Ctrl+ritenītis: 1 kHz
+Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.	Skalas frekvence — grieziet šeit peles ritenīti, lai to mainītu: virs cipara tas maina šo ciparu, citur ±1 kHz. Noklikšķiniet uz cipara augšējās puses, lai to palielinātu par vienu, uz apakšējās — lai samazinātu (labais klikšķis palielina). Noklikšķiniet blakus cipariem, lai ierakstītu frekvenci.
+Frequenza di sintonia	Skalas frekvence
+Frequenza in MHz (per esempio 14.074 o 14,074):	Frekvence MHz (piem. 14.074 vai 14,074):
+Frequenza non capita: {0}	Frekvence nav saprasta: {0}
+Interrompere la trasmissione o la sintonizzazione prima di modificare la frequenza.	Pirms skalas frekvences maiņas pārtrauciet raidīšanu vai skaņošanu.
 In split la radio trasmette sul VFO B	Split režīmā radio raida uz VFO B
-Rotella: sintonia del VFO B	Ritenītis: VFO B skaņošana
 Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Klausīšanās uz VFO A, raidīšana uz VFO B (FT3; / FT2;)
 VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz un SPLIT
 VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz un SPLIT
@@ -69,7 +72,6 @@ Frequenza contour (CO01) in Hz	Contour frekvence (CO01) Hz
 Notch manuale (BP00)	Manuālais notch (BP00)
 Notch automatico (BC0)	Automātiskais notch (BC0)
 Shift a 0 Hz (IS0+0000)	Shift uz 0 Hz (IS0+0000)
-Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Dubultklikšķis uz SHIFT = 0. Platums ir izvēlnes SH0 indekss: vērtība Hz atkarīga no režīma (SSB, CW, DATA).
 Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Jauda (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
 MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). DT GAIN nav dokumentētas CAT komandas: skat. LOG / TEST → Momentuzņēmums
 Livello processore (PL)	Procesora līmenis (PL)

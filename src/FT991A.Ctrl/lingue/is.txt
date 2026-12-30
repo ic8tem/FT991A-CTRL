@@ -39,9 +39,12 @@ Legge tutti i menu EX001–153 (sola lettura)	Les allar valmyndir EX001–153 (a
 Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CAT-tengi og hraði, rigctld-þjónn, speglun CAT á sýndar-COM-tengi
 ● DISCONNESSO	● EKKI TENGT
 Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Tíðni í kHz (t.d. 14074 eða 144300,5) + Enter = VFO A · Shift+Enter = VFO B
-Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Hjól: 100 Hz · Shift+hjól: 10 Hz · Ctrl+hjól: 1 kHz
+Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.	Skífutíðni — snúðu músarhjólinu hér til að breyta henni: yfir tölustaf breytir það honum, annars staðar ±1 kHz. Smelltu á efri helming tölustafs til að hækka um einn, á neðri helminginn til að lækka (hægrismellur hækkar). Smelltu við hlið tölustafanna til að slá tíðnina inn.
+Frequenza di sintonia	Skífutíðni
+Frequenza in MHz (per esempio 14.074 o 14,074):	Tíðni í MHz (t.d. 14.074 eða 14,074):
+Frequenza non capita: {0}	Tíðnin skildist ekki: {0}
+Interrompere la trasmissione o la sintonizzazione prima di modificare la frequenza.	Hættu að senda eða stilla áður en þú breytir tíðninni.
 In split la radio trasmette sul VFO B	Í split sendir stöðin á VFO B
-Rotella: sintonia del VFO B	Hjól: stilling VFO B
 Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Hlustun á VFO A, sending á VFO B (FT3; / FT2;)
 VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz og SPLIT
 VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz og SPLIT
@@ -69,7 +72,6 @@ Frequenza contour (CO01) in Hz	Contour-tíðni (CO01) í Hz
 Notch manuale (BP00)	Handvirkt notch (BP00)
 Notch automatico (BC0)	Sjálfvirkt notch (BC0)
 Shift a 0 Hz (IS0+0000)	Shift í 0 Hz (IS0+0000)
-Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Tvísmellur á SHIFT = 0. Breiddin er vísir valmyndar SH0: gildið í Hz fer eftir hætti (SSB, CW, DATA).
 Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Afl (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
 MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). DT GAIN hefur enga skjalfesta CAT-skipun: sjá LOG / TEST → Skyndimynd
 Livello processore (PL)	Stig örgjörva (PL)

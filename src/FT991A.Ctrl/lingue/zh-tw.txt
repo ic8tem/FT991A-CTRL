@@ -39,9 +39,12 @@ Legge tutti i menu EX001–153 (sola lettura)	讀取所有選單 EX001–153（�
 Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CAT 連接埠與速率、rigctld 伺服器、CAT 轉送到虛擬 COM 埠
 ● DISCONNESSO	● 未連線
 Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	頻率，單位 kHz（例如 14074 或 144300,5）+ Enter = VFO A · Shift+Enter = VFO B
-Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	滾輪：100 Hz · Shift+滾輪：10 Hz · Ctrl+滾輪：1 kHz
+Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.	刻度頻率 — 在此轉動滑鼠滾輪變更:在數字上會變更該位數,其他位置 ±1 kHz。點擊數字上半部加一,下半部減一(右鍵為加一)。點擊數字旁邊可輸入頻率。
+Frequenza di sintonia	刻度頻率
+Frequenza in MHz (per esempio 14.074 o 14,074):	頻率(MHz)(例如 14.074 或 14,074):
+Frequenza non capita: {0}	無法理解的頻率:{0}
+Interrompere la trasmissione o la sintonizzazione prima di modificare la frequenza.	變更頻率前請先停止發射或調諧。
 In split la radio trasmette sul VFO B	異頻（split）時無線電機在 VFO B 上發射
-Rotella: sintonia del VFO B	滾輪：調諧 VFO B
 Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	在 VFO A 上接收，在 VFO B 上發射（FT3; / FT2;）
 VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz 並開啟 SPLIT
 VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz 並開啟 SPLIT
@@ -69,7 +72,6 @@ Frequenza contour (CO01) in Hz	Contour 頻率（CO01），單位 Hz
 Notch manuale (BP00)	手動陷波（BP00）
 Notch automatico (BC0)	自動陷波（BC0）
 Shift a 0 Hz (IS0+0000)	Shift 歸 0 Hz（IS0+0000）
-Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	按兩下 SHIFT = 0。寬度是選單 SH0 的索引：以 Hz 計的值取決於模式（SSB、CW、DATA）。
 Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	功率（PC）：HF/50 MHz 5-100 W，144/430 MHz 5-50 W
 MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN（MG）。DT GAIN 沒有公開的 CAT 指令：見 LOG / TEST → 快照
 Livello processore (PL)	壓縮器電平（PL）

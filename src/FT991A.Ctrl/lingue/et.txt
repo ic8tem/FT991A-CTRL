@@ -39,9 +39,12 @@ Legge tutti i menu EX001–153 (sola lettura)	Loeb kõik menüüd EX001–153 (a
 Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CAT-port ja kiirus, rigctld-server, CAT-i edastus virtuaalsetele COM-portidele
 ● DISCONNESSO	● ÜHENDAMATA
 Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Sagedus kHz-des (nt 14074 või 144300,5) + Enter = VFO A · Shift+Enter = VFO B
-Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Ratas: 100 Hz · Shift+ratas: 10 Hz · Ctrl+ratas: 1 kHz
+Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.	Skaala sagedus — selle muutmiseks keera siin hiire ratast: numbri kohal muutub see number, mujal ±1 kHz. Klõpsa numbri ülemisel poolel, et seda ühe võrra suurendada, alumisel poolel, et vähendada (paremklõps suurendab). Klõpsa numbrite kõrval, et sagedus sisse kirjutada.
+Frequenza di sintonia	Skaala sagedus
+Frequenza in MHz (per esempio 14.074 o 14,074):	Sagedus MHz-des (nt 14.074 või 14,074):
+Frequenza non capita: {0}	Sagedust ei mõistetud: {0}
+Interrompere la trasmissione o la sintonizzazione prima di modificare la frequenza.	Lõpeta saatmine või häälestamine enne raadio sageduse muutmist.
 In split la radio trasmette sul VFO B	Spliti korral saadab raadio VFO B-l
-Rotella: sintonia del VFO B	Ratas: VFO B häälestus
 Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Kuulamine VFO A-l, saatmine VFO B-l (FT3; / FT2;)
 VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz ja SPLIT
 VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz ja SPLIT
@@ -69,7 +72,6 @@ Frequenza contour (CO01) in Hz	Contouri sagedus (CO01) Hz-des
 Notch manuale (BP00)	Käsitsi notch (BP00)
 Notch automatico (BC0)	Automaatne notch (BC0)
 Shift a 0 Hz (IS0+0000)	Shift 0 Hz-le (IS0+0000)
-Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Topeltklõps SHIFT-il = 0. Laius on menüü SH0 indeks: väärtus Hz-des sõltub režiimist (SSB, CW, DATA).
 Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Võimsus (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
 MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). DT GAIN-il pole dokumenteeritud CAT-käsku: vt LOG / TEST → Hetktõmmis
 Livello processore (PL)	Protsessori tase (PL)

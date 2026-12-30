@@ -39,9 +39,12 @@ Legge tutti i menu EX001–153 (sola lettura)	Tüm EX001–153 menülerini okur 
 Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CAT portu ve hızı, rigctld sunucusu, CAT'in sanal COM portlarına aktarılması
 ● DISCONNESSO	● BAĞLI DEĞİL
 Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	kHz cinsinden frekans (ör. 14074 veya 144300,5) + Enter = VFO A · Shift+Enter = VFO B
-Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Tekerlek: 100 Hz · Shift+tekerlek: 10 Hz · Ctrl+tekerlek: 1 kHz
+Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.	Kadran frekansı — değiştirmek için fare tekerleğini burada çevirin: bir rakamın üzerinde o rakam değişir, başka yerde ±1 kHz. Bir rakamın üst yarısına tıklayınca bir artar, alt yarısına tıklayınca bir azalır (sağ tık artırır). Frekansı yazmak için rakamların yanına tıklayın.
+Frequenza di sintonia	Kadran frekansı
+Frequenza in MHz (per esempio 14.074 o 14,074):	MHz cinsinden frekans (ör. 14.074 veya 14,074):
+Frequenza non capita: {0}	Frekans anlaşılamadı: {0}
+Interrompere la trasmissione o la sintonizzazione prima di modificare la frequenza.	VFO frekansını değiştirmeden önce gönderimi veya tune işlemini durdurun.
 In split la radio trasmette sul VFO B	Split'te telsiz VFO B'de gönderir
-Rotella: sintonia del VFO B	Tekerlek: VFO B ayarı
 Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	VFO A'da dinleme, VFO B'de gönderme (FT3; / FT2;)
 VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz ve SPLIT
 VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz ve SPLIT
@@ -69,7 +72,6 @@ Frequenza contour (CO01) in Hz	Contour frekansı (CO01), Hz
 Notch manuale (BP00)	Elle notch (BP00)
 Notch automatico (BC0)	Otomatik notch (BC0)
 Shift a 0 Hz (IS0+0000)	Shift 0 Hz'e (IS0+0000)
-Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	SHIFT'e çift tıklama = 0. Genişlik SH0 menüsünün indeksidir: Hz değeri moda bağlıdır (SSB, CW, DATA).
 Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Güç (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
 MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). DT GAIN için belgelenmiş bir CAT komutu yoktur: bkz. LOG / TEST → Anlık görüntü
 Livello processore (PL)	İşlemci seviyesi (PL)

@@ -45,7 +45,10 @@ CwWindow   ──┘   (unico proprietario └── thread lettore: frame fino 
 Finestra compatta (circa 940×400, pensata per schermi 1366×768), solo barre, niente strumenti ad ago.
 Nella barra del titolo: versione, potenza impostata, velocità CW, SPLIT e ora UTC (es. `FT-991A CTRL 0.2.0 · PWR 100 W · 20 WPM · 16:00 UTC`).
 
-- VFO A grande (rotella: 100 Hz, Shift 10 Hz, Ctrl 1 kHz), VFO B con rotella, kHz + Invio = VFO A, Shift+Invio = VFO B
+- **cambio di frequenza come in NBMODES** su VFO A e VFO B: rotella sopra una cifra = quella cifra, altrove ±1 kHz; clic sulla metà alta di una cifra = +1, sulla metà bassa = −1, clic destro = +1; clic accanto alle cifre = si scrive la frequenza in MHz. Niente in trasmissione
+- casella kHz: Invio = VFO A, Shift+Invio = VFO B
+- WIDTH in Hz reali secondo modo e NAR (tabella SH del manuale CAT); SHIFT, NOTCH e CONTOUR in Hz; NB su 10 e DNR su 15, livelli senza unità nel manuale
+- banda e modo attivi accesi in verde; con il NOTCH acceso la scritta accanto alla barra è in grassetto
 - **SPLIT**: ascolto su A, trasmissione su B (`FT3;` / `FT2;`, lettura `FT;`); UP 1 / UP 5 = B = A + 1/5 kHz e split; A→B, B→A, A⇄B
 - S-meter in unità S (calibrazione Hamlib, provvisoria), PO in watt, ROS come rapporto (tabella Hamlib), ALC grezzo 0-255, avviso SWR ALTO
 - riga DC: tensione di alimentazione e, in trasmissione, corrente assorbita (tabelle Hamlib, da verificare)

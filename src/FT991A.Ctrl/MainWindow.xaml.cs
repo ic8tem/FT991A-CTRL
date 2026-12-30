@@ -76,6 +76,9 @@ public partial class MainWindow : Window
             BandPanel.Children.Add(b);
         }
         CollectControls(this);
+        InitDials();
+        WidthSlider.ValueChanged += (_, _) => ShowWidth();
+        if (_toggles.TryGetValue("NA0", out var nar)) { nar.Checked += (_, _) => ShowWidth(); nar.Unchecked += (_, _) => ShowWidth(); }
 
         if (_settings.Left is double left && _settings.Top is double top
             && left >= SystemParameters.VirtualScreenLeft && top >= SystemParameters.VirtualScreenTop
@@ -372,6 +375,9 @@ public partial class MainWindow : Window
             _pollCts?.Cancel();
             _pollCts = null;
             _state = null;
+            CancelDials();
+            ShowBandAndMode(null, null);
+            WidthText.Text = "—";
             _cw?.UpdateRadio(null, false);
             _meter?.Update(null);
             TxBadge.Visibility = TxBBadge.Visibility = SwrAlarm.Visibility = Visibility.Collapsed;
@@ -414,18 +420,21 @@ public partial class MainWindow : Window
         _updating = true;
         try
         {
-            if (!Recently("FA", 800))
+            if (!_dialA.Wheel.Active && !Recently("FA", 800))
             {
                 _shownVfoA = s.VfoA;
                 VfoAText.Text = Ft991.FormatHz(s.VfoA);
             }
-            if (!Recently("FB", 800))
+            if (!_dialB.Wheel.Active && !Recently("FB", 800))
             {
                 _shownVfoB = s.VfoB;
                 VfoBText.Text = Ft991.FormatHz(s.VfoB);
             }
             ModeText.Text = Ft991.ModeName(s.Mode);
             BandText.Text = Ft991.BandName(s.VfoA);
+            ShowBandAndMode(s.VfoA, s.Mode);
+            WidthSlider.Maximum = Ft991.MaxWidthIndex(s.Mode);   // qui _updating è vero: niente comandi alla radio
+            WidthSlider.IsEnabled = !Ft991.HasFixedWidth(s.Mode);
 
             var split = s.Split == true;
             if (!Recently("FT")) SplitToggle.IsChecked = split;
@@ -463,6 +472,7 @@ public partial class MainWindow : Window
                 if (_sliders.TryGetValue(key, out var slider)) slider.Value = Math.Clamp(v, slider.Minimum, slider.Maximum);
                 if (_toggles.TryGetValue(key, out var toggle)) toggle.IsChecked = v != 0;
             }
+            ShowWidth();
             if (!Recently("PA0") && s.Preamp is int pa && pa is >= 0 and <= 2) PreampCombo.SelectedIndex = pa;
             if (!Recently("GT0") && s.Agc is int agc) AgcCombo.SelectedIndex = Math.Clamp(agc, 0, 4);
             // il tempo si mostra appena la radio risponde per l'AGC scelto, mai quello dell'AGC precedente
@@ -541,7 +551,7 @@ public partial class MainWindow : Window
         catch (Exception ex) { ShowStatus(Lang.E(ex), true, ex); }
     }
 
-    /// <summary>Raggruppa le impostazioni rapide (slider, rotella) e invia solo l'ultimo valore.</summary>
+    /// <summary>Raggruppa le impostazioni rapide (slider) e invia solo l'ultimo valore.</summary>
     private void QueueSet(string key, string command)
     {
         _pendingSets[key] = command;
@@ -578,6 +588,14 @@ public partial class MainWindow : Window
         var slider = (Slider)sender;
         var tag = (string)slider.Tag;
         QueueSet(tag.Split('|')[0], Format(tag, (int)Math.Round(slider.Value)));
+    }
+
+    /// <summary>Larghezza del filtro in Hz (tabella SH del manuale) per il modo, il NAR e la posizione della barra.</summary>
+    private void ShowWidth()
+    {
+        var narrow = _toggles.TryGetValue("NA0", out var t) && t.IsChecked == true;
+        int? index = _state?.Width is null ? null : (int)Math.Round(WidthSlider.Value);
+        WidthText.Text = Ft991.FilterWidthHz(_state?.Mode, narrow, index) is int hz ? $"{hz} Hz" : "—";
     }
 
     private void ResetSlider_DoubleClick(object sender, MouseButtonEventArgs e)
@@ -692,14 +710,15 @@ public partial class MainWindow : Window
     private void Band_Click(object sender, RoutedEventArgs e)
     {
         if (((Button)sender).Tag is not Ft991.Band band) return;
+        CancelDials();
         if (band.BsCode is not null) Send($"BS{band.BsCode};");
-        else SetVfo('A', band.DefaultHz, immediate: true);
+        else SetVfo('A', band.DefaultHz);
     }
 
     private void Mode_Click(object sender, RoutedEventArgs e) => Send($"MD0{(string)((Button)sender).Tag};");
-    private void AtoB_Click(object sender, RoutedEventArgs e) => Send("AB;");
-    private void BtoA_Click(object sender, RoutedEventArgs e) => Send("BA;");
-    private void Swap_Click(object sender, RoutedEventArgs e) => Send("SV;");
+    private void AtoB_Click(object sender, RoutedEventArgs e) { CancelDials(); Send("AB;"); }
+    private void BtoA_Click(object sender, RoutedEventArgs e) { CancelDials(); Send("BA;"); }
+    private void Swap_Click(object sender, RoutedEventArgs e) { CancelDials(); Send("SV;"); }
     private void Ptt_Click(object sender, RoutedEventArgs e) => Send(_state?.Tx == true ? "TX0;" : "TX1;");
     private void Tune_Click(object sender, RoutedEventArgs e) => Send("AC002;");
     private void ZeroIn_Click(object sender, RoutedEventArgs e) => Send("ZI;");
@@ -730,7 +749,7 @@ public partial class MainWindow : Window
     {
         if ((_shownVfoA ?? _state?.VfoA) is not long a) return;
         var offset = long.Parse((string)((Button)sender).Tag, CultureInfo.InvariantCulture);
-        SetVfo('B', a + offset, immediate: true);
+        SetVfo('B', a + offset);
         _userTouched["FT"] = DateTime.UtcNow;
         SplitToggle.IsChecked = true;
         Send(Ft991.SplitOn);
@@ -738,7 +757,7 @@ public partial class MainWindow : Window
 
     // ------------------------------------------------------------------ sintonia
 
-    private void SetVfo(char vfo, long hz, bool immediate)
+    private void SetVfo(char vfo, long hz)
     {
         if (!Ft991.IsValidFrequency(hz)) { ShowStatus(Lang.M("Frequenza fuori gamma: {0} Hz", hz), true); return; }
         var key = "F" + vfo;
@@ -746,26 +765,8 @@ public partial class MainWindow : Window
         else { _shownVfoB = hz; VfoBText.Text = Ft991.FormatHz(hz); }
         _userTouched[key] = DateTime.UtcNow;
         var cmd = Ft991.SetFrequency(vfo, hz);
-        if (immediate) Send(cmd); else QueueSet(key, cmd);
-    }
-
-    private static long WheelStep() =>
-        (Keyboard.Modifiers & ModifierKeys.Control) != 0 ? 1000 : (Keyboard.Modifiers & ModifierKeys.Shift) != 0 ? 10 : 100;
-
-    private void VfoA_MouseWheel(object sender, MouseWheelEventArgs e)
-    {
-        if (!_cat.IsConnected || (_shownVfoA ?? _state?.VfoA) is not long hz) return;
-        var step = WheelStep();
-        SetVfo('A', (hz / step) * step + (e.Delta > 0 ? step : -step), immediate: false);
-        e.Handled = true;
-    }
-
-    private void VfoB_MouseWheel(object sender, MouseWheelEventArgs e)
-    {
-        if (!_cat.IsConnected || (_shownVfoB ?? _state?.VfoB) is not long hz) return;
-        var step = WheelStep();
-        SetVfo('B', (hz / step) * step + (e.Delta > 0 ? step : -step), immediate: false);
-        e.Handled = true;
+        (vfo == 'A' ? _dialA : _dialB).Wheel.Cancel();   // vale l'ultima scelta, non la rotella di prima
+        Send(cmd);
     }
 
     private void FreqEntry_KeyDown(object sender, KeyEventArgs e)
@@ -775,7 +776,7 @@ public partial class MainWindow : Window
         if (decimal.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out var khz))
         {
             var vfo = (Keyboard.Modifiers & ModifierKeys.Shift) != 0 ? 'B' : 'A';
-            SetVfo(vfo, (long)Math.Round(khz * 1000m), immediate: true);
+            SetVfo(vfo, (long)Math.Round(khz * 1000m));
             FreqEntry.Clear();
         }
         else ShowStatus(Lang.M("Frequenza non valida: scrivi i kHz, es. 7074 o 144300.5"), true);
@@ -835,6 +836,7 @@ public partial class MainWindow : Window
     private async Task<bool> SetVfoAFromCwAsync(long hz)
     {
         if (!_cat.IsConnected) return false;
+        _dialA.Wheel.Cancel();
         try { await _cat.SetAsync(Ft991.SetFrequency('A', hz)); return true; }
         catch (Exception ex) { ShowStatus(Lang.M("QSY dalla finestra CW: {0}", ex), true, ex); return false; }
     }

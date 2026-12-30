@@ -39,9 +39,12 @@ Legge tutti i menu EX001–153 (sola lettura)	Beolvassa az összes EX001–153 m
 Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CAT-port és sebesség, rigctld-kiszolgáló, CAT továbbítása virtuális COM-portokra
 ● DISCONNESSO	● NINCS KAPCSOLAT
 Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Frekvencia kHz-ben (pl. 14074 vagy 144300,5) + Enter = VFO A · Shift+Enter = VFO B
-Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Görgő: 100 Hz · Shift+görgő: 10 Hz · Ctrl+görgő: 1 kHz
+Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.	Skálafrekvencia — itt az egérgörgővel módosítható: egy számjegy fölött azt a számjegyet változtatja, máshol ±1 kHz-et. Egy számjegy felső felére kattintva eggyel növeli, az alsó felére kattintva csökkenti (jobb kattintás növeli). A számjegyek mellé kattintva beírhatja a frekvenciát.
+Frequenza di sintonia	Skálafrekvencia
+Frequenza in MHz (per esempio 14.074 o 14,074):	Frekvencia MHz-ben (pl. 14.074 vagy 14,074):
+Frequenza non capita: {0}	Értelmezhetetlen frekvencia: {0}
+Interrompere la trasmissione o la sintonizzazione prima di modificare la frequenza.	Állítsa le az adást vagy a hangolást, mielőtt megváltoztatja a dial frekvenciát.
 In split la radio trasmette sul VFO B	Split módban a rádió a VFO B-n ad
-Rotella: sintonia del VFO B	Görgő: a VFO B hangolása
 Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Vétel a VFO A-n, adás a VFO B-n (FT3; / FT2;)
 VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz és SPLIT
 VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz és SPLIT
@@ -69,7 +72,6 @@ Frequenza contour (CO01) in Hz	Contour frekvenciája (CO01) Hz-ben
 Notch manuale (BP00)	Kézi notch (BP00)
 Notch automatico (BC0)	Automatikus notch (BC0)
 Shift a 0 Hz (IS0+0000)	Shift 0 Hz-re (IS0+0000)
-Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Dupla kattintás a SHIFT-en = 0. A szélesség az SH0 menü indexe: a Hz-érték az üzemmódtól függ (SSB, CW, DATA).
 Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Teljesítmény (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
 MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). A DT GAIN-hez nincs dokumentált CAT-parancs: lásd LOG / TEST → Pillanatkép
 Livello processore (PL)	Processzor szintje (PL)

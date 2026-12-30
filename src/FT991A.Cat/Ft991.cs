@@ -250,6 +250,51 @@ public static class Ft991
     public static string SwrLabel(int raw) =>
         raw >= SwrCal[^1].Raw ? "≥5:1" : SwrRatio(raw).ToString("0.0", CultureInfo.InvariantCulture) + ":1";
 
+    // ------------------------------------------------------------------ larghezza del filtro
+
+    // Manuale CAT 1711-D, comando SH, pagina 16. Indice P2; 0 = la radio non ha quel passo.
+    private static readonly int[] SsbNarrow = { 1500, 200, 400, 600, 850, 1100, 1350, 1500, 1650, 1800 };
+    private static readonly int[] SsbWide = { 2400, 0, 0, 0, 0, 0, 0, 0, 0, 1800, 1950, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2800, 2900, 3000, 3200 };
+    private static readonly int[] CwNarrow = { 500, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500 };
+    private static readonly int[] CwWide = { 2400, 0, 0, 0, 0, 0, 0, 0, 0, 0, 500, 800, 1200, 1400, 1700, 2000, 2400, 3000 };
+    private static readonly int[] DataNarrow = { 300, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500 };
+    private static readonly int[] DataWide = { 500, 0, 0, 0, 0, 0, 0, 0, 0, 0, 500, 800, 1200, 1400, 1700, 2000, 2400, 3000 };
+
+    /// <summary>AM, FM, DATA-FM e C4FM hanno un filtro fisso: SH non vale.</summary>
+    public static bool HasFixedWidth(char? mode) => mode is '4' or '5' or 'A' or 'B' or 'D' or 'E';
+
+    /// <summary>Ultimo indice SH del modo: 21 in SSB, 17 in CW, RTTY e DATA.</summary>
+    public static int MaxWidthIndex(char? mode) => mode is null or '1' or '2' ? 21 : 17;
+
+    /// <summary>
+    /// Larghezza in Hz dell'indice SH0 nel modo e con il NAR dati. Se l'indice esiste solo nell'altra colonna vale quella.
+    /// Filtri fissi dal manuale d'uso, pagina 52: AM 9 kHz (stretto 6), FM e DATA-FM 16 kHz (stretto 9), C4FM 16 kHz.
+    /// </summary>
+    public static int? FilterWidthHz(char? mode, bool narrow, int? index)
+    {
+        switch (mode)
+        {
+            case '5': return narrow ? 6000 : 9000;
+            case 'D': return 6000;
+            case '4' or 'A': return narrow ? 9000 : 16000;
+            case 'B': return 9000;
+            case 'E': return 16000;
+        }
+        var (n, w) = mode switch
+        {
+            '1' or '2' => (SsbNarrow, SsbWide),
+            '3' or '7' => (CwNarrow, CwWide),
+            '6' or '8' or '9' or 'C' => (DataNarrow, DataWide),
+            _ => (Array.Empty<int>(), Array.Empty<int>()),
+        };
+        if (index is not int i || i < 0) return null;
+        var hz = At(narrow ? n : w, i);
+        if (hz == 0) hz = At(narrow ? w : n, i);
+        return hz == 0 ? null : hz;
+
+        static int At(int[] t, int i) => i < t.Length ? t[i] : 0;
+    }
+
     // ------------------------------------------------------------------ SPLIT
 
     /// <summary>Trasmissione su VFO A (split off). Hamlib newcat per il FT-991 usa FT2/FT3, la lettura risponde FT0/FT1.</summary>

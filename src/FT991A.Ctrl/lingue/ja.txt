@@ -39,9 +39,12 @@ Legge tutti i menu EX001–153 (sola lettura)	全メニューEX001–153を読�
 Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CATポートと速度、rigctldサーバー、仮想COMポートへのCAT中継
 ● DISCONNESSO	● 未接続
 Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	周波数 kHz(例: 14074 または 144300,5)+ Enter = VFO A · Shift+Enter = VFO B
-Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	ホイール: 100 Hz · Shift+ホイール: 10 Hz · Ctrl+ホイール: 1 kHz
+Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.	ダイヤル周波数 — ここでマウスホイールを回して変更: 数字の上ではその桁が、それ以外では ±1 kHz 変わります。数字の上半分をクリックで1上げ、下半分で1下げます(右クリックで上げる)。数字の横をクリックすると周波数を入力できます。
+Frequenza di sintonia	ダイヤル周波数
+Frequenza in MHz (per esempio 14.074 o 14,074):	周波数(MHz)(例 14.074 または 14,074):
+Frequenza non capita: {0}	周波数を解釈できません: {0}
+Interrompere la trasmissione o la sintonizzazione prima di modificare la frequenza.	ダイヤル周波数を変更する前に送信またはチューンを停止してください。
 In split la radio trasmette sul VFO B	スプリットでは無線機はVFO Bで送信します
-Rotella: sintonia del VFO B	ホイール: VFO Bの同調
 Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	VFO Aで受信、VFO Bで送信 (FT3; / FT2;)
 VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz とSPLIT
 VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz とSPLIT
@@ -69,7 +72,6 @@ Frequenza contour (CO01) in Hz	コンツアーの周波数 (CO01) Hz
 Notch manuale (BP00)	マニュアルノッチ (BP00)
 Notch automatico (BC0)	オートノッチ (BC0)
 Shift a 0 Hz (IS0+0000)	シフトを0 Hzに (IS0+0000)
-Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	SHIFTをダブルクリック = 0。幅はメニューSH0の番号で、Hzでの値はモード(SSB、CW、DATA)によります。
 Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	出力 (PC): HF/50 MHz 5-100 W、144/430 MHz 5-50 W
 MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG)。DT GAINには公開されたCATコマンドがありません: LOG / TEST → スナップショットを参照
 Livello processore (PL)	プロセッサーのレベル (PL)

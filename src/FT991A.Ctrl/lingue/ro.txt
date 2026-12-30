@@ -39,9 +39,12 @@ Legge tutti i menu EX001–153 (sola lettura)	Citește toate meniurile EX001–1
 Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	Portul și viteza CAT, serverul rigctld, redirecționarea CAT către porturi COM virtuale
 ● DISCONNESSO	● DECONECTAT
 Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	Frecvența în kHz (ex. 14074 sau 144300,5) + Enter = VFO A · Shift+Enter = VFO B
-Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	Rotiță: 100 Hz · Shift+rotiță: 10 Hz · Ctrl+rotiță: 1 kHz
+Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.	Frecvența de acord — rotește rotița mouse-ului aici pentru a o schimba: peste o cifră schimbă acea cifră, altundeva ±1 kHz. Clic pe jumătatea de sus a unei cifre o mărește cu unu, pe cea de jos o micșorează (clic dreapta o mărește). Clic lângă cifre pentru a tasta frecvența.
+Frequenza di sintonia	Frecvența de acord
+Frequenza in MHz (per esempio 14.074 o 14,074):	Frecvența în MHz (ex. 14.074 sau 14,074):
+Frequenza non capita: {0}	Frecvență neînțeleasă: {0}
+Interrompere la trasmissione o la sintonizzazione prima di modificare la frequenza.	Oprește transmisia sau acordul înainte de a schimba frecvența de acord.
 In split la radio trasmette sul VFO B	În split stația emite pe VFO B
-Rotella: sintonia del VFO B	Rotiță: acordul VFO B
 Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	Ascultare pe VFO A, emisie pe VFO B (FT3; / FT2;)
 VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz și SPLIT
 VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz și SPLIT
@@ -69,7 +72,6 @@ Frequenza contour (CO01) in Hz	Frecvența contour (CO01) în Hz
 Notch manuale (BP00)	Notch manual (BP00)
 Notch automatico (BC0)	Notch automat (BC0)
 Shift a 0 Hz (IS0+0000)	Shift la 0 Hz (IS0+0000)
-Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	Dublu clic pe SHIFT = 0. Lățimea este indicele meniului SH0: valoarea în Hz depinde de mod (SSB, CW, DATA).
 Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	Putere (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
 MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG). DT GAIN nu are o comandă CAT documentată: vezi LOG / TEST → Instantaneu
 Livello processore (PL)	Nivel procesor (PL)

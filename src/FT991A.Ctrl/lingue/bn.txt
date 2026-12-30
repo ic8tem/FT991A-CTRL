@@ -39,9 +39,12 @@ Legge tutti i menu EX001–153 (sola lettura)	সব মেনু EX001–153 �
 Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali	CAT পোর্ট ও গতি, rigctld সার্ভার, ভার্চুয়াল COM পোর্টে CAT প্রেরণ
 ● DISCONNESSO	● বিচ্ছিন্ন
 Frequenza in kHz (es. 14074 o 144300,5) + Invio = VFO A · Shift+Invio = VFO B	ফ্রিকোয়েন্সি kHz-এ (যেমন 14074 বা 144300,5) + Enter = VFO A · Shift+Enter = VFO B
-Rotella: 100 Hz · Shift+rotella: 10 Hz · Ctrl+rotella: 1 kHz	চাকা: 100 Hz · Shift+চাকা: 10 Hz · Ctrl+চাকা: 1 kHz
+Frequenza di sintonia — gira la rotellina del mouse qui per cambiarla: sopra una cifra cambia quella cifra, altrove ±1 kHz. Clic sulla metà alta di una cifra la alza di uno, sulla metà bassa la abbassa (il clic destro la alza). Clic accanto alle cifre per scrivere la frequenza.	টিউনিং ফ্রিকোয়েন্সি — বদলাতে এখানে মাউসের চাকা ঘোরান: কোনো অঙ্কের উপর থাকলে সেই অঙ্ক বদলায়, অন্যত্র ±1 kHz। অঙ্কের উপরের অর্ধে ক্লিক করলে এক বাড়ে, নিচের অর্ধে ক্লিক করলে এক কমে (ডান ক্লিকে বাড়ে)। ফ্রিকোয়েন্সি লিখতে অঙ্কগুলোর পাশে ক্লিক করুন।
+Frequenza di sintonia	টিউনিং ফ্রিকোয়েন্সি
+Frequenza in MHz (per esempio 14.074 o 14,074):	MHz-এ ফ্রিকোয়েন্সি (যেমন 14.074 বা 14,074):
+Frequenza non capita: {0}	ফ্রিকোয়েন্সি বোঝা যায়নি: {0}
+Interrompere la trasmissione o la sintonizzazione prima di modificare la frequenza.	ফ্রিকোয়েন্সি বদলানোর আগে প্রেরণ বা টিউনিং বন্ধ করুন।
 In split la radio trasmette sul VFO B	split-এ রেডিও VFO B-তে প্রেরণ করে
-Rotella: sintonia del VFO B	চাকা: VFO B টিউনিং
 Ascolto su VFO A, trasmissione su VFO B (FT3; / FT2;)	VFO A-তে শোনা, VFO B-তে প্রেরণ (FT3; / FT2;)
 VFO B = VFO A + 1 kHz e SPLIT	VFO B = VFO A + 1 kHz এবং SPLIT
 VFO B = VFO A + 5 kHz e SPLIT	VFO B = VFO A + 5 kHz এবং SPLIT
@@ -69,7 +72,6 @@ Frequenza contour (CO01) in Hz	contour-এর ফ্রিকোয়েন্�
 Notch manuale (BP00)	ম্যানুয়াল notch (BP00)
 Notch automatico (BC0)	স্বয়ংক্রিয় notch (BC0)
 Shift a 0 Hz (IS0+0000)	shift 0 Hz-এ (IS0+0000)
-Doppio clic su SHIFT = 0. La larghezza è l'indice del menu SH0: il valore in Hz dipende dal modo (SSB, CW, DATA).	SHIFT-এ ডাবল ক্লিক = 0। প্রস্থ হলো SH0 মেনুর সূচক: Hz-এ মান মোডের উপর নির্ভর করে (SSB, CW, DATA)।
 Potenza (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W	শক্তি (PC): HF/50 MHz 5-100 W, 144/430 MHz 5-50 W
 MIC GAIN (MG). DT GAIN non ha un comando CAT documentato: vedi LOG / TEST → Istantanea	MIC GAIN (MG)। DT GAIN-এর কোনো নথিভুক্ত CAT কমান্ড নেই: দেখুন LOG / TEST → স্ন্যাপশট
 Livello processore (PL)	প্রসেসরের মাত্রা (PL)
