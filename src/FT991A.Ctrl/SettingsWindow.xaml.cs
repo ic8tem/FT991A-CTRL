@@ -30,7 +30,7 @@ public partial class SettingsWindow : Window
         LanguageCombo.SelectedIndex = Array.FindIndex(Lang.Languages, l => l.Code == Lang.Code);
         _settings = settings;
         _log = log;
-        NeedleBox.IsChecked = settings.Needle;
+        NeedleBox.IsChecked = settings.NeedlePanel;
         EffAlarmBox.IsChecked = settings.EfficiencyAlarm;
         EffMinBox.Text = settings.EfficiencyMinWatts.ToString("0", CultureInfo.InvariantCulture);
         CircuitBox.Text = settings.CircuitAmps.ToString("0.##", CultureInfo.GetCultureInfo("it-IT"));
@@ -113,7 +113,7 @@ public partial class SettingsWindow : Window
         if (on1 && on2 && b1 == b2) { Ui.Set(ErrorText, Lang.M("I due ponti devono usare porte diverse")); return; }
         if ((on1 && b1 == radioPort) || (on2 && b2 == radioPort)) { Ui.Set(ErrorText, Lang.M("Un ponte non può usare la porta della radio")); return; }
 
-        _settings.Needle = NeedleBox.IsChecked == true;
+        _settings.NeedlePanel = NeedleBox.IsChecked == true;
         _settings.EfficiencyAlarm = EffAlarmBox.IsChecked == true;
         _settings.EfficiencyMinWatts = effMin;
         _settings.CircuitAmps = circuitAmps;

@@ -171,7 +171,6 @@ Ponte 2	Tulay 2
 Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	Gamit ang com0com, gumawa ng dalawang pares (hal. COM11↔COM12 at COM13↔COM14). Dito piliin ang isang dulo ng bawat pares (COM11, COM13); sa kabilang programa piliin ang kabilang dulo (COM12, COM14) na parang ito ang FT-991A. Dumadaan sa iisang queue ang mga utos: sa programang ito lang ang tunay na port. Hindi pinapansin ang AI1.
 Strumenti ed efficienza	Mga metro at kahusayan
 Strumento a lancetta nella finestra principale	Metrong may karayom sa pangunahing window
-S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	S sa pagtanggap; PO, SWR o ALC sa pagpapadala (i-click ang metro para palitan). Lumalapad ang window.
 EFFICIENZA DEL FINALE	KAHUSAYAN NG FINAL STAGE
 Avvisa sotto il 20%, solo da	Magbabala kapag mababa sa 20%, mula lang sa
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Sa mababang power, likas na mababa ang kahusayan ng linear na final stage: mula 5 hanggang 100 W
@@ -260,7 +259,7 @@ Tabella copiata negli appunti.	Nakopya ang talahanayan sa clipboard.
 Testo separato da tabulazioni	Tekstong hinati ng tab
 Tutti i file	Lahat ng file
 Salvato in {0}	Na-save sa {0}
-Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	Pagtanggap: S-meter · Pagpapadala: i-click para pumili ng PO, SWR o ALC
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ID, VDD, η, ROS o ALC	Pagtanggap: S-meter · Pagpapadala: i-click para pumili ng PO, ID, VDD, η, SWR o ALC
 Disconnetti la radio per cambiare porta, velocità o handshake	Idiskonekta ang radyo para baguhin ang port, bilis o handshake
 Lettura stato: da 50 a 2000 ms	Pagbasa ng estado: mula 50 hanggang 2000 ms
 Porta rigctld: da 1024 a 65535	rigctld port: mula 1024 hanggang 65535

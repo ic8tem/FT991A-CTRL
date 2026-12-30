@@ -7,11 +7,11 @@ using FT991A.Ctrl.Cat;
 
 namespace FT991A.Ctrl;
 
-/// <summary>Grandezza scelta per la lancetta. ID, VDD ed efficienza solo nella finestra del multimetro.</summary>
+/// <summary>Grandezza scelta per la lancetta.</summary>
 public enum NeedleTx { Po, Swr, Alc, Id, Vdd, Eff }
 
 /// <summary>
-/// Strumento a lancetta facoltativo: S in ricezione, PO / ROS / ALC in trasmissione (clic per cambiare).
+/// Strumento a lancetta: S in ricezione, la grandezza scelta in trasmissione (clic per cambiare).
 /// La lancetta segue il valore grezzo della radio (0-255); le scale usano le stesse tabelle delle barre.
 /// ID (0-25 A), VDD (10-16 V) ed efficienza (0-100%) hanno scale lineari; ID e VDD si vedono anche in ricezione.
 /// Il disegno è pensato per 216×122 e si ingrandisce con la finestra.
@@ -36,7 +36,7 @@ public sealed class NeedleMeter : FrameworkElement
     public NeedleMeter()
     {
         Cursor = Cursors.Hand;
-        Ui.Tip(this, Lang.M("Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC"));
+        Ui.Tip(this, Lang.M("Ricezione: S-meter · Trasmissione: clic per scegliere PO, ID, VDD, η, ROS o ALC"));
         _timer = new DispatcherTimer(DispatcherPriority.Render) { Interval = TimeSpan.FromMilliseconds(33) };
         _timer.Tick += (_, _) => Move();
         Unloaded += (_, _) => _timer.Stop();
@@ -79,7 +79,7 @@ public sealed class NeedleMeter : FrameworkElement
 
     protected override void OnMouseLeftButtonUp(MouseButtonEventArgs e)
     {
-        TxScale = (NeedleTx)(((int)_txScale + 1) % 3);      // nella finestra principale solo PO, ROS e ALC
+        TxScale = (NeedleTx)(((int)_txScale + 1) % 6);
         TxScaleChanged?.Invoke(_txScale);
     }
 

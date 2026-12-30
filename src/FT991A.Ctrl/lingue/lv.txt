@@ -171,7 +171,6 @@ Ponte 2	Tilts 2
 Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	Ar com0com izveido divus pārus (piem., COM11↔COM12 un COM13↔COM14). Šeit izvēlies katra pāra vienu galu (COM11, COM13); otrā programmā izvēlies otru galu (COM12, COM14), it kā tas būtu FT-991A. Komandas iet caur vienu rindu: īstais ports paliek tikai šai programmai. AI1 tiek ignorēts.
 Strumenti ed efficienza	Mērinstrumenti un lietderība
 Strumento a lancetta nella finestra principale	Rādītāja instruments galvenajā logā
-S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	S uztveršanā; PO, SWR vai ALC raidīšanā (lai mainītu, klikšķini uz instrumenta). Logs kļūst platāks.
 EFFICIENZA DEL FINALE	GALA PAKĀPES LIETDERĪBA
 Avvisa sotto il 20%, solo da	Brīdināt zem 20%, tikai no
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Pie mazas jaudas lineārai gala pakāpei pēc būtības ir zema lietderība: no 5 līdz 100 W
@@ -260,7 +259,7 @@ Tabella copiata negli appunti.	Tabula nokopēta starpliktuvē.
 Testo separato da tabulazioni	Ar tabulatoriem atdalīts teksts
 Tutti i file	Visi faili
 Salvato in {0}	Saglabāts: {0}
-Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	Uztveršana: S-metrs · Raidīšana: klikšķini, lai izvēlētos PO, SWR vai ALC
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ID, VDD, η, ROS o ALC	Uztveršana: S-metrs · Raidīšana: klikšķini, lai izvēlētos PO, ID, VDD, η, SWR vai ALC
 Disconnetti la radio per cambiare porta, velocità o handshake	Lai mainītu portu, ātrumu vai handshake, atvieno radio
 Lettura stato: da 50 a 2000 ms	Stāvokļa lasīšana: no 50 līdz 2000 ms
 Porta rigctld: da 1024 a 65535	rigctld ports: no 1024 līdz 65535

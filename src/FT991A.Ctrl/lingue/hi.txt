@@ -171,7 +171,6 @@ Ponte 2	ब्रिज 2
 Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	com0com से दो जोड़े बनाएँ (जैसे COM11↔COM12 और COM13↔COM14)। यहाँ हर जोड़े का एक सिरा चुनें (COM11, COM13); दूसरे प्रोग्राम में दूसरा सिरा (COM12, COM14) चुनें, मानो वह FT-991A हो। कमांड एक ही कतार से गुज़रते हैं: असली पोर्ट केवल इसी प्रोग्राम के पास रहता है। AI1 को अनदेखा किया जाता है।
 Strumenti ed efficienza	मीटर और दक्षता
 Strumento a lancetta nella finestra principale	मुख्य विंडो में सुई वाला मीटर
-S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	अभिग्रहण में S; प्रसारण में PO, SWR या ALC (बदलने के लिए मीटर पर क्लिक करें)। विंडो चौड़ी हो जाती है।
 EFFICIENZA DEL FINALE	फ़ाइनल स्टेज की दक्षता
 Avvisa sotto il 20%, solo da	20% से नीचे चेतावनी, केवल
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	कम पावर पर लीनियर फ़ाइनल स्टेज की दक्षता स्वभाव से कम होती है: 5 से 100 W
@@ -260,7 +259,7 @@ Tabella copiata negli appunti.	तालिका क्लिपबोर्ड
 Testo separato da tabulazioni	टैब से अलग टेक्स्ट
 Tutti i file	सभी फ़ाइलें
 Salvato in {0}	{0} में सहेजा गया
-Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	अभिग्रहण: S-मीटर · प्रसारण: PO, SWR या ALC चुनने के लिए क्लिक करें
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ID, VDD, η, ROS o ALC	अभिग्रहण: S-मीटर · प्रसारण: PO, ID, VDD, η, SWR या ALC चुनने के लिए क्लिक करें
 Disconnetti la radio per cambiare porta, velocità o handshake	पोर्ट, गति या handshake बदलने के लिए रेडियो डिस्कनेक्ट करें
 Lettura stato: da 50 a 2000 ms	स्थिति पढ़ना: 50 से 2000 ms
 Porta rigctld: da 1024 a 65535	rigctld पोर्ट: 1024 से 65535

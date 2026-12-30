@@ -171,7 +171,6 @@ Ponte 2	桥接 2
 Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	用 com0com 创建两对端口（例如 COM11↔COM12 和 COM13↔COM14）。在此选择每对的一端（COM11、COM13）；在另一个程序中选择另一端（COM12、COM14），就像它是 FT-991A 一样。命令经过唯一的队列：真实端口只归本程序使用。AI1 会被忽略。
 Strumenti ed efficienza	仪表和效率
 Strumento a lancetta nella finestra principale	主窗口中的指针仪表
-S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	接收时为 S；发射时为 PO、SWR 或 ALC（单击仪表切换）。窗口会变宽。
 EFFICIENZA DEL FINALE	末级效率
 Avvisa sotto il 20%, solo da	低于 20% 时提醒，仅从
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	小功率时线性末级的效率本来就低：5 到 100 W
@@ -260,7 +259,7 @@ Tabella copiata negli appunti.	表格已复制到剪贴板。
 Testo separato da tabulazioni	制表符分隔的文本
 Tutti i file	所有文件
 Salvato in {0}	已保存到 {0}
-Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	接收：S 表 · 发射：单击选择 PO、SWR 或 ALC
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ID, VDD, η, ROS o ALC	接收：S 表 · 发射：单击选择 PO、ID、VDD、η、SWR 或 ALC
 Disconnetti la radio per cambiare porta, velocità o handshake	要更改端口、速率或 handshake，请先断开电台
 Lettura stato: da 50 a 2000 ms	读取状态：50 到 2000 ms
 Porta rigctld: da 1024 a 65535	rigctld 端口：1024 到 65535

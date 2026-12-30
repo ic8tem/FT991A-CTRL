@@ -171,7 +171,6 @@ Ponte 2	Brug 2
 Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	Maak met com0com twee paren (bijv. COM11↔COM12 en COM13↔COM14). Kies hier één kant van elk paar (COM11, COM13); kies in het andere programma de andere kant (COM12, COM14) alsof het de FT-991A is. De commando's lopen via één wachtrij: de echte poort is alleen voor dit programma. AI1 wordt genegeerd.
 Strumenti ed efficienza	Meters en rendement
 Strumento a lancetta nella finestra principale	Wijzerinstrument in het hoofdvenster
-S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	S bij ontvangst; PO, SWR of ALC bij zenden (klik op de meter om te wisselen). Het venster wordt breder.
 EFFICIENZA DEL FINALE	RENDEMENT VAN DE EINDTRAP
 Avvisa sotto il 20%, solo da	Waarschuw onder 20%, alleen vanaf
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Bij laag vermogen heeft een lineaire eindtrap van nature een laag rendement: van 5 tot 100 W
@@ -260,7 +259,7 @@ Tabella copiata negli appunti.	Tabel naar het klembord gekopieerd.
 Testo separato da tabulazioni	Tekst gescheiden door tabs
 Tutti i file	Alle bestanden
 Salvato in {0}	Opgeslagen in {0}
-Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	Ontvangst: S-meter · Zenden: klik om PO, SWR of ALC te kiezen
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ID, VDD, η, ROS o ALC	Ontvangst: S-meter · Zenden: klik om PO, ID, VDD, η, SWR of ALC te kiezen
 Disconnetti la radio per cambiare porta, velocità o handshake	Verbreek de verbinding met de radio om poort, snelheid of handshake te wijzigen
 Lettura stato: da 50 a 2000 ms	Status lezen: 50 tot 2000 ms
 Porta rigctld: da 1024 a 65535	rigctld-poort: 1024 tot 65535

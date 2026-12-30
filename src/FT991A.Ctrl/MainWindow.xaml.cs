@@ -126,7 +126,7 @@ public partial class MainWindow : Window
             catch (Exception ex) { ShowStatus(Lang.M("Storico dell'efficienza non scritto: {0}", ex), true, ex); }
         };
         _efficiency.Low += ShowEfficiencyAlert;
-        Needle.TxScaleChanged += v => { _settings.NeedleTx = v; Needle.Update(_state); };
+        Needle.TxScaleChanged += v => { _settings.NeedleTx = v; Needle.Update(_state, _efficiency.Percent); };
         ApplyInstrumentSettings();
 
         UpdatePortInfo();
@@ -379,6 +379,7 @@ public partial class MainWindow : Window
             _efficiency.Reset();
             ShowEfficiency(false);
             Needle.Update(null);
+            NeedleS.Text = NeedlePo.Text = NeedleSwr.Text = NeedleAlc.Text = "—";
             SetAgcSlot(0, null);
             PttButton.ClearValue(BackgroundProperty);
             UpdateTitle();
@@ -447,7 +448,11 @@ public partial class MainWindow : Window
             DcText.Text = Ft991.DcLabel(s.VddRaw, s.Tx ? s.IdRaw : null);
             _efficiency.Update(s, DateTime.UtcNow);
             ShowEfficiency(s.Tx);
-            if (_settings.Needle) Needle.Update(s);
+            if (_settings.NeedlePanel)
+            {
+                Needle.Update(s, _efficiency.Percent);
+                NeedleS.Text = SText.Text; NeedlePo.Text = PoText.Text; NeedleSwr.Text = SwrText.Text; NeedleAlc.Text = AlcText.Text;
+            }
             _meter?.Update(s);      // dopo il calcolo dell'efficienza
             // Allarme indicativo: RM6 grezzo ≥ 100 ≈ ROS 2,2:1 con la tabella Hamlib (da verificare).
             SwrAlarm.Visibility = s.Tx && s.SwrRaw >= 100 ? Visibility.Visible : Visibility.Collapsed;
@@ -639,9 +644,9 @@ public partial class MainWindow : Window
         _efficiency.IdqAmps = _settings.IdqAmps;
         _efficiency.AlarmMinWatts = _settings.EfficiencyMinWatts;
         Needle.TxScale = _settings.NeedleTx;
-        Needle.Visibility = _settings.Needle ? Visibility.Visible : Visibility.Collapsed;
-        Width = _settings.Needle ? 1210 : 980;
-        if (_settings.Needle) Needle.Update(_state);
+        NeedlePanel.Visibility = _settings.NeedlePanel ? Visibility.Visible : Visibility.Collapsed;
+        BarsPanel.Visibility = _settings.NeedlePanel ? Visibility.Collapsed : Visibility.Visible;
+        if (_settings.NeedlePanel) Needle.Update(_state, _efficiency.Percent);
         _meter?.Update(_state);
     }
 

@@ -171,7 +171,6 @@ Ponte 2	中継 2
 Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	com0comで2組のペアを作ります(例: COM11↔COM12とCOM13↔COM14)。ここでは各ペアの片側(COM11、COM13)を選び、相手のプログラムではもう片側(COM12、COM14)をFT-991Aとして選びます。コマンドは1つのキューを通り、実際のポートはこのプログラムだけが使います。AI1は無視されます。
 Strumenti ed efficienza	メーターと効率
 Strumento a lancetta nella finestra principale	メインウィンドウに指針メーター
-S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	受信時はS、送信時はPO、SWR、ALC(メーターをクリックで切り替え)。ウィンドウが広がります。
 EFFICIENZA DEL FINALE	終段の効率
 Avvisa sotto il 20%, solo da	20%未満で警告、ただし
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	低出力ではリニア終段の効率は本質的に低くなります: 5～100 W
@@ -260,7 +259,7 @@ Tabella copiata negli appunti.	表をクリップボードにコピーしまし�
 Testo separato da tabulazioni	タブ区切りテキスト
 Tutti i file	すべてのファイル
 Salvato in {0}	{0} に保存しました
-Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	受信: Sメーター · 送信: クリックでPO、SWR、ALCを選択
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ID, VDD, η, ROS o ALC	受信: Sメーター · 送信: クリックでPO、ID、VDD、η、SWR、ALCを選択
 Disconnetti la radio per cambiare porta, velocità o handshake	ポート、速度、ハンドシェイクを変えるには無線機を切断してください
 Lettura stato: da 50 a 2000 ms	状態の読み取り: 50～2000 ms
 Porta rigctld: da 1024 a 65535	rigctldのポート: 1024～65535

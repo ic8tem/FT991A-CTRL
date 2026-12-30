@@ -171,7 +171,6 @@ Ponte 2	Puente 2
 Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	Con com0com crea dos parejas (p. ej. COM11↔COM12 y COM13↔COM14). Elige aquí un extremo de cada pareja (COM11, COM13); en el otro programa elige el otro extremo (COM12, COM14) como si fuera el FT-991A. Los comandos pasan por la cola única: el puerto real queda solo para este programa. AI1 se ignora.
 Strumenti ed efficienza	Instrumentos y eficiencia
 Strumento a lancetta nella finestra principale	Instrumento de aguja en la ventana principal
-S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	S en recepción; PO, ROE o ALC en transmisión (clic en el instrumento para cambiar). La ventana se ensancha.
 EFFICIENZA DEL FINALE	EFICIENCIA DEL PASO FINAL
 Avvisa sotto il 20%, solo da	Avisar por debajo del 20 %, solo desde
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	A baja potencia un paso final lineal rinde poco por naturaleza: de 5 a 100 W
@@ -260,7 +259,7 @@ Tabella copiata negli appunti.	Tabla copiada al portapapeles.
 Testo separato da tabulazioni	Texto separado por tabuladores
 Tutti i file	Todos los archivos
 Salvato in {0}	Guardado en {0}
-Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	Recepción: S-meter · Transmisión: clic para elegir PO, ROE o ALC
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ID, VDD, η, ROS o ALC	Recepción: S-meter · Transmisión: clic para elegir PO, ID, VDD, η, ROE o ALC
 Disconnetti la radio per cambiare porta, velocità o handshake	Desconecta la radio para cambiar puerto, velocidad o handshake
 Lettura stato: da 50 a 2000 ms	Lectura de estado: de 50 a 2000 ms
 Porta rigctld: da 1024 a 65535	Puerto rigctld: de 1024 a 65535

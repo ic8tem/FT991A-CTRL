@@ -171,7 +171,6 @@ Ponte 2	บริดจ์ 2
 Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	ใช้ com0com สร้างสองคู่ (เช่น COM11↔COM12 และ COM13↔COM14) ที่นี่ให้เลือกปลายหนึ่งของแต่ละคู่ (COM11, COM13) ในอีกโปรแกรมให้เลือกปลายอีกด้าน (COM12, COM14) เสมือนเป็น FT-991A คำสั่งผ่านคิวเดียว: พอร์ตจริงเป็นของโปรแกรมนี้เท่านั้น AI1 จะถูกละเว้น
 Strumenti ed efficienza	มิเตอร์และประสิทธิภาพ
 Strumento a lancetta nella finestra principale	มิเตอร์เข็มในหน้าต่างหลัก
-S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	S ขณะรับ; PO, SWR หรือ ALC ขณะส่ง (คลิกที่มิเตอร์เพื่อเปลี่ยน) หน้าต่างจะกว้างขึ้น
 EFFICIENZA DEL FINALE	ประสิทธิภาพภาคสุดท้าย
 Avvisa sotto il 20%, solo da	เตือนเมื่อต่ำกว่า 20% เฉพาะตั้งแต่
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	ที่กำลังต่ำ ภาคสุดท้ายแบบเชิงเส้นมีประสิทธิภาพต่ำโดยธรรมชาติ: 5 ถึง 100 W
@@ -260,7 +259,7 @@ Tabella copiata negli appunti.	คัดลอกตารางไปยัง�
 Testo separato da tabulazioni	ข้อความคั่นด้วยแท็บ
 Tutti i file	ไฟล์ทั้งหมด
 Salvato in {0}	บันทึกที่ {0}
-Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	รับ: S-meter · ส่ง: คลิกเพื่อเลือก PO, SWR หรือ ALC
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ID, VDD, η, ROS o ALC	รับ: S-meter · ส่ง: คลิกเพื่อเลือก PO, ID, VDD, η, SWR หรือ ALC
 Disconnetti la radio per cambiare porta, velocità o handshake	ตัดการเชื่อมต่อวิทยุเพื่อเปลี่ยนพอร์ต ความเร็ว หรือ handshake
 Lettura stato: da 50 a 2000 ms	อ่านสถานะ: 50 ถึง 2000 ms
 Porta rigctld: da 1024 a 65535	พอร์ต rigctld: 1024 ถึง 65535

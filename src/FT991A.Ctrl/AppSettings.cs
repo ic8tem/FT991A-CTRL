@@ -54,8 +54,8 @@ public sealed class AppSettings
     public double? CwWidth { get; set; }
     public double? CwHeight { get; set; }
 
-    // Strumento a lancetta (facoltativo) ed efficienza del finale
-    public bool Needle { get; set; }
+    // Strumento a lancetta ed efficienza del finale
+    public bool NeedlePanel { get; set; } = true;     // lancetta al posto delle barre nella finestra principale
     public NeedleTx NeedleTx { get; set; } = NeedleTx.Po;
     public bool EfficiencyAlarm { get; set; } = true;
     public double EfficiencyMinWatts { get; set; } = 20;   // l'avviso vale da questa potenza in su
@@ -98,7 +98,6 @@ public sealed class AppSettings
         if (!Enum.IsDefined(s.CwMode)) s.CwMode = CwDecoderMode.DeepCw;
         if (!Enum.IsDefined(s.NeedleTx)) s.NeedleTx = NeedleTx.Po;
         s.EfficiencyMinWatts = Math.Clamp(s.EfficiencyMinWatts, 5, 100);
-        if (s.NeedleTx > NeedleTx.Alc) s.NeedleTx = NeedleTx.Po;
         if (!Enum.IsDefined(s.MeterScale)) s.MeterScale = NeedleTx.Po;
         s.CircuitAmps = Math.Clamp(s.CircuitAmps, 0, 5);
         s.IdqAmps = Math.Clamp(s.IdqAmps, 0, 10);

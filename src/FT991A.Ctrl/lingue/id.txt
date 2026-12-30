@@ -171,7 +171,6 @@ Ponte 2	Bridge 2
 Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	Dengan com0com buat dua pasang (mis. COM11↔COM12 dan COM13↔COM14). Di sini pilih satu ujung tiap pasang (COM11, COM13); di program lain pilih ujung satunya (COM12, COM14) seolah-olah itu FT-991A. Perintah melewati satu antrean: port asli hanya milik program ini. AI1 diabaikan.
 Strumenti ed efficienza	Meter dan efisiensi
 Strumento a lancetta nella finestra principale	Meter jarum di jendela utama
-S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	S saat menerima; PO, SWR, atau ALC saat memancar (klik meter untuk mengganti). Jendela melebar.
 EFFICIENZA DEL FINALE	EFISIENSI TINGKAT AKHIR
 Avvisa sotto il 20%, solo da	Peringatkan di bawah 20%, hanya mulai
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Pada daya rendah tingkat akhir linear memang tidak efisien: dari 5 sampai 100 W
@@ -260,7 +259,7 @@ Tabella copiata negli appunti.	Tabel disalin ke papan klip.
 Testo separato da tabulazioni	Teks dipisah tab
 Tutti i file	Semua file
 Salvato in {0}	Disimpan di {0}
-Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	Terima: S-meter · Pancar: klik untuk memilih PO, SWR, atau ALC
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ID, VDD, η, ROS o ALC	Terima: S-meter · Pancar: klik untuk memilih PO, ID, VDD, η, SWR, atau ALC
 Disconnetti la radio per cambiare porta, velocità o handshake	Putuskan radio untuk mengubah port, kecepatan, atau handshake
 Lettura stato: da 50 a 2000 ms	Pembacaan status: 50 sampai 2000 ms
 Porta rigctld: da 1024 a 65535	Port rigctld: 1024 sampai 65535

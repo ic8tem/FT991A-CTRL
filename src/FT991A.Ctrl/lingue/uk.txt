@@ -171,7 +171,6 @@ Ponte 2	Міст 2
 Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	У com0com створіть дві пари (напр. COM11↔COM12 і COM13↔COM14). Тут виберіть один кінець кожної пари (COM11, COM13); в іншій програмі виберіть інший кінець (COM12, COM14), ніби це FT-991A. Команди йдуть через єдину чергу: справжній порт залишається лише за цією програмою. AI1 ігнорується.
 Strumenti ed efficienza	Прилади та ККД
 Strumento a lancetta nella finestra principale	Стрілковий прилад у головному вікні
-S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	S під час приймання; PO, КСХ або ALC під час передавання (клацніть прилад, щоб змінити). Вікно стає ширшим.
 EFFICIENZA DEL FINALE	ККД ВИХІДНОГО КАСКАДУ
 Avvisa sotto il 20%, solo da	Попереджати нижче 20 %, лише від
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	На малій потужності лінійний вихідний каскад за своєю природою має низький ККД: від 5 до 100 Вт
@@ -260,7 +259,7 @@ Tabella copiata negli appunti.	Таблицю скопійовано в буфе
 Testo separato da tabulazioni	Текст, розділений табуляцією
 Tutti i file	Усі файли
 Salvato in {0}	Збережено в {0}
-Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	Приймання: S-метр · Передавання: клацніть, щоб вибрати PO, КСХ або ALC
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ID, VDD, η, ROS o ALC	Приймання: S-метр · Передавання: клацніть, щоб вибрати PO, ID, VDD, η, КСХ або ALC
 Disconnetti la radio per cambiare porta, velocità o handshake	Щоб змінити порт, швидкість або handshake, відключіть трансивер
 Lettura stato: da 50 a 2000 ms	Опитування стану: від 50 до 2000 мс
 Porta rigctld: da 1024 a 65535	Порт rigctld: від 1024 до 65535

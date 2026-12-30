@@ -149,7 +149,7 @@
   <TabItem x:Name="EfficiencyPage" Header="Strumenti ed efficienza">
   <StackPanel>
    <CheckBox x:Name="NeedleBox" Content="Strumento a lancetta nella finestra principale"
-             ToolTip="S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga."/>
+             ToolTip="Ricezione: S-meter · Trasmissione: clic per scegliere PO, ID, VDD, η, ROS o ALC"/>
    <TextBlock Text="EFFICIENZA DEL FINALE" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" Margin="0,8,0,2"/>
    <WrapPanel>
     <CheckBox x:Name="EffAlarmBox" Content="Avvisa sotto il 20%, solo da"/>

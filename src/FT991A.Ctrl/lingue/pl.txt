@@ -171,7 +171,6 @@ Ponte 2	Most 2
 Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	W com0com utwórz dwie pary (np. COM11↔COM12 i COM13↔COM14). Tutaj wybierz jeden koniec każdej pary (COM11, COM13); w drugim programie wybierz drugi koniec (COM12, COM14), jakby to był FT-991A. Polecenia przechodzą przez jedną kolejkę: prawdziwy port należy tylko do tego programu. AI1 jest ignorowane.
 Strumenti ed efficienza	Mierniki i sprawność
 Strumento a lancetta nella finestra principale	Miernik wskazówkowy w oknie głównym
-S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	S przy odbiorze; PO, SWR lub ALC przy nadawaniu (kliknij miernik, aby zmienić). Okno się poszerza.
 EFFICIENZA DEL FINALE	SPRAWNOŚĆ STOPNIA KOŃCOWEGO
 Avvisa sotto il 20%, solo da	Ostrzegaj poniżej 20%, tylko od
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Przy małej mocy liniowy stopień końcowy ma z natury niską sprawność: od 5 do 100 W
@@ -260,7 +259,7 @@ Tabella copiata negli appunti.	Tabelę skopiowano do schowka.
 Testo separato da tabulazioni	Tekst rozdzielany tabulatorami
 Tutti i file	Wszystkie pliki
 Salvato in {0}	Zapisano w {0}
-Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	Odbiór: S-metr · Nadawanie: kliknij, aby wybrać PO, SWR lub ALC
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ID, VDD, η, ROS o ALC	Odbiór: S-metr · Nadawanie: kliknij, aby wybrać PO, ID, VDD, η, SWR lub ALC
 Disconnetti la radio per cambiare porta, velocità o handshake	Rozłącz radio, aby zmienić port, prędkość lub handshake
 Lettura stato: da 50 a 2000 ms	Odczyt stanu: od 50 do 2000 ms
 Porta rigctld: da 1024 a 65535	Port rigctld: od 1024 do 65535

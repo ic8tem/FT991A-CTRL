@@ -171,7 +171,6 @@ Ponte 2	Köprü 2
 Con com0com crea due coppie (es. COM11↔COM12 e COM13↔COM14). Qui scegli un capo di ogni coppia (COM11, COM13); nell'altro programma scegli l'altro capo (COM12, COM14) come se fosse il FT-991A. I comandi passano dalla coda unica: la porta vera resta solo di questo programma. AI1 viene ignorato.	com0com ile iki çift oluştur (ör. COM11↔COM12 ve COM13↔COM14). Burada her çiftin bir ucunu seç (COM11, COM13); diğer programda öteki ucu (COM12, COM14) FT-991A'ymış gibi seç. Komutlar tek kuyruktan geçer: gerçek port yalnızca bu programda kalır. AI1 yok sayılır.
 Strumenti ed efficienza	Göstergeler ve verim
 Strumento a lancetta nella finestra principale	Ana pencerede ibreli gösterge
-S in ricezione; PO, ROS o ALC in trasmissione (clic sullo strumento per cambiare). La finestra si allarga.	Almada S; göndermede PO, SWR veya ALC (değiştirmek için göstergeye tıkla). Pencere genişler.
 EFFICIENZA DEL FINALE	ÇIKIŞ KATI VERİMİ
 Avvisa sotto il 20%, solo da	%20 altında uyar, yalnızca en az
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Düşük güçte doğrusal bir çıkış katının verimi doğası gereği düşüktür: 5 ile 100 W arası
@@ -260,7 +259,7 @@ Tabella copiata negli appunti.	Tablo panoya kopyalandı.
 Testo separato da tabulazioni	Sekmeyle ayrılmış metin
 Tutti i file	Tüm dosyalar
 Salvato in {0}	Kaydedildi: {0}
-Ricezione: S-meter · Trasmissione: clic per scegliere PO, ROS o ALC	Alma: S-metre · Gönderme: PO, SWR veya ALC seçmek için tıkla
+Ricezione: S-meter · Trasmissione: clic per scegliere PO, ID, VDD, η, ROS o ALC	Alma: S-metre · Gönderme: PO, ID, VDD, η, SWR veya ALC seçmek için tıkla
 Disconnetti la radio per cambiare porta, velocità o handshake	Portu, hızı veya handshake'i değiştirmek için telsiz bağlantısını kes
 Lettura stato: da 50 a 2000 ms	Durum okuma: 50 ile 2000 ms arası
 Porta rigctld: da 1024 a 65535	rigctld portu: 1024 ile 65535 arası

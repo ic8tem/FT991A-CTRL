@@ -5,15 +5,14 @@
  Icon="app.ico" Title="FT-991A CTRL" Width="980" SizeToContent="Height" ResizeMode="CanMinimize"
  Background="{StaticResource WindowBrush}" Foreground="{StaticResource TextBrush}"
  FontFamily="Segoe UI" FontSize="12">
- <!-- Compatta per schermi 1366×768: circa 980×430 (1210 con lo strumento a lancetta, facoltativo). -->
+ <!-- Compatta per schermi 1366×768: circa 980×460 (la lancetta sta al posto delle barre). -->
  <StackPanel Margin="8,6,8,6">
 
   <!-- Barra di collegamento -->
-  <DockPanel Margin="0,0,0,6" LastChildFill="False">
+  <DockPanel Margin="0,0,0,6">
    <TextBlock Text="FT-991A" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
    <TextBlock Text=" CTRL" FontSize="16" Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,12,0"/>
    <Button x:Name="ConnectButton" Content="Connetti" Click="Connect_Click" MinWidth="86"/>
-   <TextBlock x:Name="PortInfo" Style="{StaticResource Lbl}" Margin="8,0,0,0"/>
    <Button DockPanel.Dock="Right" Content="CW" Click="OpenCw_Click" MinWidth="40" ToolTip="Finestra CW decoder indipendente"/>
    <Button DockPanel.Dock="Right" Content="METER" Click="OpenMeter_Click" ToolTip="Multimetro ad ago in una finestra separata"/>
    <Button DockPanel.Dock="Right" Content="LOG / TEST" Click="OpenLog_Click"/>
@@ -23,6 +22,8 @@
    <Button DockPanel.Dock="Right" Content="♥ Ko-fi" Click="OpenLink_Click" Tag="https://ko-fi.com/ic8tem" ToolTip="https://ko-fi.com/ic8tem"/>
    <Button DockPanel.Dock="Right" Content="GitHub" Click="OpenLink_Click" Tag="https://github.com/ic8tem/FT991A-CTRL" ToolTip="https://github.com/ic8tem/FT991A-CTRL"/>
    <TextBlock DockPanel.Dock="Right" x:Name="CatStatus" Text="● DISCONNESSO" Foreground="{StaticResource WarnBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+   <!-- ultimo: se manca spazio si accorcia lui, non lo stato del CAT -->
+   <TextBlock x:Name="PortInfo" Style="{StaticResource Lbl}" Margin="8,0,8,0" TextTrimming="CharacterEllipsis"/>
   </DockPanel>
 
   <StackPanel x:Name="RadioPanel" IsEnabled="False">
@@ -30,9 +31,8 @@
    <!-- Display -->
    <Border Background="{StaticResource PanelBrush}" CornerRadius="8" Padding="12,4" Margin="0,0,0,6">
     <Grid>
-     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="300"/></Grid.ColumnDefinitions>
-     <local:NeedleMeter x:Name="Needle" Grid.Column="1" Width="216" Height="122" Margin="0,0,14,0" Visibility="Collapsed"/>
-     <StackPanel>
+     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="300"/></Grid.ColumnDefinitions>
+     <StackPanel VerticalAlignment="Center">
       <StackPanel Orientation="Horizontal">
        <TextBlock Text="VFO A" Style="{StaticResource Lbl}"/>
        <Border x:Name="TxBadge" Background="{StaticResource TxBrush}" CornerRadius="3" Padding="6,0" Margin="8,0,0,0" Visibility="Collapsed">
@@ -65,7 +65,18 @@
       </StackPanel>
      </StackPanel>
 
-     <StackPanel Grid.Column="2" VerticalAlignment="Center">
+     <StackPanel Grid.Column="1" VerticalAlignment="Center">
+      <!-- Lancetta alta 3 cm (113 px a 96 dpi) con gli stessi valori in cifre; senza lancetta, le barre -->
+      <StackPanel x:Name="NeedlePanel" Visibility="Collapsed">
+       <local:NeedleMeter x:Name="Needle" Height="113"/>
+       <DockPanel Margin="0,4,0,2" LastChildFill="False">
+        <StackPanel MinWidth="66" Orientation="Horizontal" HorizontalAlignment="Left"><TextBlock Text="S" Style="{StaticResource Lbl}" Margin="0,0,4,0"/><TextBlock x:Name="NeedleS" Text="—" FontWeight="SemiBold"/></StackPanel>
+        <StackPanel MinWidth="74" Orientation="Horizontal" HorizontalAlignment="Left"><TextBlock Text="PO" Style="{StaticResource Lbl}" Margin="0,0,4,0"/><TextBlock x:Name="NeedlePo" Text="—" FontWeight="SemiBold"/></StackPanel>
+        <StackPanel MinWidth="84" Orientation="Horizontal" HorizontalAlignment="Left"><TextBlock Text="SWR" Style="{StaticResource Lbl}" Margin="0,0,4,0"/><TextBlock x:Name="NeedleSwr" Text="—" FontWeight="SemiBold"/></StackPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right"><TextBlock Text="ALC" Style="{StaticResource Lbl}" Margin="0,0,4,0"/><TextBlock x:Name="NeedleAlc" Text="—" FontWeight="SemiBold"/></StackPanel>
+       </DockPanel>
+      </StackPanel>
+      <StackPanel x:Name="BarsPanel">
       <Grid Margin="0,2">
        <Grid.ColumnDefinitions><ColumnDefinition Width="36"/><ColumnDefinition Width="*"/><ColumnDefinition Width="62"/></Grid.ColumnDefinitions>
        <TextBlock Text="S" Style="{StaticResource Lbl}"/>
@@ -90,6 +101,7 @@
        <ProgressBar x:Name="AlcBar" Grid.Column="1" Foreground="#5B9BD5" ToolTip="Valore grezzo RM4 (0-255)"/>
        <TextBlock x:Name="AlcText" Grid.Column="2" Text="—" HorizontalAlignment="Right"/>
       </Grid>
+      </StackPanel>
       <Grid Margin="0,2">
        <Grid.ColumnDefinitions><ColumnDefinition Width="36"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
        <TextBlock Text="DC" Style="{StaticResource Lbl}"/>
