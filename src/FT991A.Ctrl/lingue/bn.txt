@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	20%-এর নিচে সতর্ক করু�
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	কম শক্তিতে লিনিয়ার ফাইনাল স্টেজের দক্ষতা স্বভাবতই কম: 5 থেকে 100 W
 W in su	W বা বেশি হলে
 Corrente in ricezione	গ্রহণে কারেন্ট
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = রেডিও থেকে পড়া মান (RM7)। অ্যামিটারে মেপে থাকলে এখানে লিখুন, যেমন 1,8
-A  (0 = dalla radio)	A  (0 = রেডিও থেকে)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	দক্ষতা = RF শক্তি ÷ (প্রেরণে V·I − 1.05 × গ্রহণে V·I)। প্রতি প্রেরণে এক সারি। 10 A-এর উপরে কারেন্ট আনুমানিক (Hamlib সারণি)।
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	দক্ষতা = RF শক্তি ÷ (VDD × ID)। প্রতি প্রেরণে এক সারি। 10 A-এর উপরে কারেন্ট আনুমানিক (Hamlib সারণি)।
 Ultime 200 trasmissioni, la più recente a destra	শেষ 200 প্রেরণ, সবচেয়ে নতুনটি ডানে
 Banda	ব্যান্ড
 Modo	মোড
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	চক্�
 Errore: {0}	ত্রুটি: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	AGC {0}-এর সময় ধ্রুবক (মেনু {1:D3}): 20 থেকে 4000 ms। রেডিওতে সংরক্ষিত থাকে।
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	সময় ধ্রুবক: AGC FAST, MID বা SLOW-এ সক্রিয় (AGC OFF-এ নেই)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF শক্তিকে শুধু ফাইনাল স্টেজের নেওয়া শক্তি দিয়ে ভাগ:\nপ্রেরণে V·I বিয়োগ 1.05 × গ্রহণে V·I।\n55%-এর উপরে সবুজ, 45–55% হলুদ, 45%-এর নিচে লাল। ক্লিক: ইতিহাস।
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF শক্তিকে শুধু ফাইনাল স্টেজের নেওয়া শক্তি দিয়ে ভাগ:\nP RF ÷ (VDD × ID).\n55%-এর উপরে সবুজ, 45–55% হলুদ, 45%-এর নিচে লাল। ক্লিক: ইতিহাস।
 {0}\nRicezione: {1:0.0} W	{0}\nগ্রহণ: {1:0.0} W
 {0} · finale: {1:0} W	{0} · ফাইনাল স্টেজ: {1:0} W
 Frequenza fuori gamma: {0} Hz	সীমার বাইরে ফ্রিকোয়েন্সি: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	“{0}” থেকে 2 সেকেন্ড �
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	অডিও অতিরিক্ত: মেনু 073 DATA OUT LEVEL কমান
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	অডিও নীরব (শুধু শূন্য): ভুল কার্ড বা Windows-এর গোপনীয়তা মাইক্রোফোন আটকে রেখেছে
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	অডিও খুব কম (−50 dBFS-এর নিচে): মেনু 073 DATA OUT LEVEL বাড়ান বা কার্ড দেখুন
+Multimetro ad ago in una finestra separata	আলাদা উইন্ডোতে কাঁটাওয়ালা মাল্টিমিটার
+FT-991A CTRL — Multimetro	FT-991A CTRL — মাল্টিমিটার
+Totale radio	রেডিও মোট
+TX a zero RF	RF ছাড়া TX

@@ -19,14 +19,15 @@ CODICI = ("en de fr es pt pt-br nl sv nb da is et lv lt pl cs hu ro el ru uk tr 
 
 # Sigle, comandi e nomi uguali in ogni lingua: scritte sui comandi della radio, indirizzi, unità di misura.
 NON_TRADURRE = {
-    "FT-991A", "CTRL", "FT-991A CTRL", "FT-991A CTRL — CW", "GitHub", "♥ Ko-fi", "MENU", "LOG / TEST",
+    "FT-991A", "CTRL", "FT-991A CTRL", "FT-991A CTRL — CW", "GitHub", "♥ Ko-fi", "MENU", "METER", "LOG / TEST",
     "VFO A", "VFO B", "TX", "RX", "kHz", "SPLIT", "UP 1", "UP 5", "A→B", "B→A", "A⇄B", "S", "PO", "SWR", "ALC", "DC",
     "LSB", "USB", "CW", "CW-R", "AM", "FM", "RTTY-L", "RTTY-U", "DATA-L", "DATA-U", "DATA-FM", "C4FM",
     "AF", "RF", "SQL", "AGC", "AGC (GT0)", "OFF", "FAST", "MID", "SLOW", "AUTO", "t", "NB", "DNR", "ATT", "NAR", "IPO", "AMP 1", "AMP 2",
     "WIDTH", "SHIFT", "NOTCH", "CONTOUR", "DNF", "CONT", "APF", "RESET", "PWR", "MIC", "PROC", "MONI", "VOX G", "VOX D", "M-EQ", "VOX",
     "VOX (VX)", "Monitor (ML0)", "Contour (CO00)", "Noise blanker", "Break-in (BI)", "Audio peak filter, CW (CO02)",
     "CW · CLAR · MEM", "SPEED", "KEYER", "BK-IN", "ZERO-IN", "CLARIFIER", "CLR", "V/M", "QMB STO", "QMB RCL",
-    "PTT", "MOX", "TUNER", "TUNE", "Handshake", "Driver", "DeepCW", "UTC", "RF W", "V", "A", "OK", "Test 1000 × FA;",
+    "PTT", "MOX", "TUNER", "TUNE", "Handshake", "Driver", "DeepCW", "UTC", "RF W", "V", "A", "ID", "VDD", "IDQ", "η %", "ID (RM7) 0–25 A", "VDD (RM8) 10–16 V",
+    "FT-991A: 2,2 A", "HF/50 MHz: 2 × 1,5 A", "IDQ: 0–10 A", "OK", "Test 1000 × FA;",
     "— WPM", "● CAT {0}", "rigctld :{0}{1}", "{0:0} dBFS · {1} Hz{2}", "Pitch {0} Hz", "Stop",
 }
 NON_TRADURRE |= {"https://ko-fi.com/ic8tem", "https://github.com/ic8tem/FT991A-CTRL"}

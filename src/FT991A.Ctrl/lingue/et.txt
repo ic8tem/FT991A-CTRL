@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	Hoiata alla 20%, ainult alates
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Väikesel võimsusel on lineaarse lõppastme kasutegur loomu poolest madal: 5 kuni 100 W
 W in su	W
 Corrente in ricezione	Vool vastuvõtul
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = raadiost loetud väärtus (RM7). Kui mõõtsid selle ampermeetriga, kirjuta see siia, nt 1,8
-A  (0 = dalla radio)	A  (0 = raadiost)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Kasutegur = RF-võimsus ÷ (V·I saatmisel − 1,05 × V·I vastuvõtul). Üks rida saatmise kohta. Üle 10 A on vool hinnanguline (Hamlibi tabel).
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Kasutegur = RF-võimsus ÷ (VDD × ID). Üks rida saatmise kohta. Üle 10 A on vool hinnanguline (Hamlibi tabel).
 Ultime 200 trasmissioni, la più recente a destra	Viimased 200 saatmist, uusim paremal
 Banda	Riba
 Modo	Režiim
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Tsükkel {
 Errore: {0}	Viga: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	AGC {0} ajakonstant (menüü {1:D3}): 20 kuni 4000 ms. Jääb raadio mällu.
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Ajakonstant: aktiivne AGC FAST, MID või SLOW korral (AGC OFF korral puudub)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF-võimsus jagatud ainult lõppastme tarbitava võimsusega:\nV·I saatmisel miinus 1,05 × V·I vastuvõtul.\nRoheline üle 55%, kollane 45–55%, punane alla 45%. Klõps: ajalugu.
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF-võimsus jagatud ainult lõppastme tarbitava võimsusega:\nP RF ÷ (VDD × ID).\nRoheline üle 55%, kollane 45–55%, punane alla 45%. Klõps: ajalugu.
 {0}\nRicezione: {1:0.0} W	{0}\nVastuvõtt: {1:0.0} W
 {0} · finale: {1:0} W	{0} · lõppaste: {1:0} W
 Frequenza fuori gamma: {0} Hz	Sagedus väljaspool vahemikku: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	„{0}“ pole 2 s heli andnud
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Heli ÜLETÜÜRITUD: vähenda menüüd 073 DATA OUT LEVEL
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Heli tumm (ainult nullid): vale kaart või Windowsi privaatsusseaded blokeerivad mikrofoni
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Heli väga vaikne (alla −50 dBFS): suurenda menüüd 073 DATA OUT LEVEL või kontrolli kaarti
+Multimetro ad ago in una finestra separata	Osutiga multimeeter eraldi aknas
+FT-991A CTRL — Multimetro	FT-991A CTRL — Multimeeter
+Totale radio	Raadio kokku
+TX a zero RF	TX ilma RF-ita

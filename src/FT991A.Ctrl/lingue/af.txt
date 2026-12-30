@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	Waarsku onder 20%, net vanaf
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	By lae drywing het 'n lineêre eindtrap uiteraard 'n lae doeltreffendheid: van 5 tot 100 W
 W in su	W
 Corrente in ricezione	Stroom by ontvangs
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = die waarde van die radio (RM7). As jy dit met 'n ammeter gemeet het, skryf dit hier, bv. 1,8
-A  (0 = dalla radio)	A  (0 = van die radio)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Doeltreffendheid = RF-drywing ÷ (V·I by uitsending − 1,05 × V·I by ontvangs). Een ry per uitsending. Bo 10 A is die stroom geskat (Hamlib-tabel).
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Doeltreffendheid = RF-drywing ÷ (VDD × ID). Een ry per uitsending. Bo 10 A is die stroom geskat (Hamlib-tabel).
 Ultime 200 trasmissioni, la più recente a destra	Laaste 200 uitsendings, die nuutste regs
 Banda	Band
 Modo	Modus
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Siklus {0:
 Errore: {0}	Fout: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Tydkonstante van AGC {0} (kieslys {1:D3}): 20 tot 4000 ms. Bly in die radio gestoor.
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Tydkonstante: aktief met AGC FAST, MID of SLOW (bestaan nie met AGC OFF nie)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF-drywing gedeel deur die drywing wat net die eindtrap gebruik:\nV·I by uitsending minus 1,05 × V·I by ontvangs.\nGroen bo 55%, geel 45–55%, rooi onder 45%. Klik: geskiedenis.
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF-drywing gedeel deur die drywing wat net die eindtrap gebruik:\nP RF ÷ (VDD × ID).\nGroen bo 55%, geel 45–55%, rooi onder 45%. Klik: geskiedenis.
 {0}\nRicezione: {1:0.0} W	{0}\nOntvangs: {1:0.0} W
 {0} · finale: {1:0} W	{0} · eindtrap: {1:0} W
 Frequenza fuori gamma: {0} Hz	Frekwensie buite bereik: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	Al 2 s geen klank van “{0}” nie
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Klank VERSADIG: verlaag kieslys 073 DATA OUT LEVEL
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Klank stil (net nulle): verkeerde kaart of mikrofoon deur Windows se privaatheid geblokkeer
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Klank baie laag (onder −50 dBFS): verhoog kieslys 073 DATA OUT LEVEL of gaan die kaart na
+Multimetro ad ago in una finestra separata	Naaldmultimeter in 'n aparte venster
+FT-991A CTRL — Multimetro	FT-991A CTRL — Multimeter
+Totale radio	Radio totaal
+TX a zero RF	TX sonder RF

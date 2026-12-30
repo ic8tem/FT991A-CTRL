@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	Waarschuw onder 20%, alleen vanaf
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Bij laag vermogen heeft een lineaire eindtrap van nature een laag rendement: van 5 tot 100 W
 W in su	W
 Corrente in ricezione	Stroom bij ontvangst
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = de door de radio gemeten waarde (RM7). Heb je hem met een ampèremeter gemeten, vul hem dan hier in, bijv. 1,8
-A  (0 = dalla radio)	A  (0 = van de radio)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Rendement = RF-vermogen ÷ (V·I bij zenden − 1,05 × V·I bij ontvangst). Eén rij per uitzending. Boven 10 A is de stroom geschat (Hamlib-tabel).
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Rendement = RF-vermogen ÷ (VDD × ID). Eén rij per uitzending. Boven 10 A is de stroom geschat (Hamlib-tabel).
 Ultime 200 trasmissioni, la più recente a destra	Laatste 200 uitzendingen, de recentste rechts
 Banda	Band
 Modo	Modus
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Cyclus {0:
 Errore: {0}	Fout: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Regeltijd van AGC {0} (menu {1:D3}): 20 tot 4000 ms. Blijft in de radio opgeslagen.
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Regeltijd: actief met AGC FAST, MID of SLOW (bij AGC OFF is er geen)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF-vermogen gedeeld door het vermogen dat alleen de eindtrap opneemt:\nV·I bij zenden min 1,05 × V·I bij ontvangst.\nGroen boven 55%, geel 45–55%, rood onder 45%. Klik: geschiedenis.
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF-vermogen gedeeld door het vermogen dat alleen de eindtrap opneemt:\nP RF ÷ (VDD × ID).\nGroen boven 55%, geel 45–55%, rood onder 45%. Klik: geschiedenis.
 {0}\nRicezione: {1:0.0} W	{0}\nOntvangst: {1:0.0} W
 {0} · finale: {1:0} W	{0} · eindtrap: {1:0} W
 Frequenza fuori gamma: {0} Hz	Frequentie buiten bereik: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	Al 2 s geen audio van “{0}”
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Audio OVERSTUURD: verlaag menu 073 DATA OUT LEVEL
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Audio stil (alleen nullen): verkeerde kaart of microfoon geblokkeerd door de privacy-instellingen van Windows
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Audio zeer zacht (onder −50 dBFS): verhoog menu 073 DATA OUT LEVEL of controleer de kaart
+Multimetro ad ago in una finestra separata	Wijzermultimeter in een apart venster
+FT-991A CTRL — Multimetro	FT-991A CTRL — Multimeter
+Totale radio	Radio totaal
+TX a zero RF	TX zonder RF

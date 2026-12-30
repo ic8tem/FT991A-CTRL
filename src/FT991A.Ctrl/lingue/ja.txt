@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	20%未満で警告、ただし
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	低出力ではリニア終段の効率は本質的に低くなります: 5～100 W
 W in su	W以上のみ
 Corrente in ricezione	受信時の電流
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = 無線機から読んだ値 (RM7)。電流計で測った場合はここに書いてください。例: 1,8
-A  (0 = dalla radio)	A  (0 = 無線機から)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	効率 = RF出力 ÷(送信時のV·I − 1.05 × 受信時のV·I)。送信ごとに1行。10 Aを超える電流は推定値です(Hamlibの表)。
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	効率 = RF出力 ÷ (VDD × ID)。送信ごとに1行。10 Aを超える電流は推定値です(Hamlibの表)。
 Ultime 200 trasmissioni, la più recente a destra	最近の200回の送信、最新は右端
 Banda	バンド
 Modo	モード
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	周期 {0:
 Errore: {0}	エラー: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	AGC {0} の時定数(メニュー{1:D3}): 20～4000 ms。無線機に保存されます。
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	時定数: AGC FAST、MID、SLOWで有効(AGC OFFにはありません)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF出力を終段だけの消費電力で割った値:\n送信時のV·Iから1.05 × 受信時のV·Iを引いたもの。\n55%超は緑、45–55%は黄、45%未満は赤。クリック: 履歴。
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF出力を終段だけの消費電力で割った値:\nP RF ÷ (VDD × ID).\n55%超は緑、45–55%は黄、45%未満は赤。クリック: 履歴。
 {0}\nRicezione: {1:0.0} W	{0}\n受信: {1:0.0} W
 {0} · finale: {1:0} W	{0} · 終段: {1:0} W
 Frequenza fuori gamma: {0} Hz	周波数が範囲外です: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	「{0}」から2秒間音声がありません
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	音声が過大です: メニュー073 DATA OUT LEVELを下げてください
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	音声が無音です(すべてゼロ): カードが違うか、Windowsのプライバシー設定でマイクがブロックされています
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	音声がとても低い(−50 dBFS未満): メニュー073 DATA OUT LEVELを上げるか、カードを確認してください
+Multimetro ad ago in una finestra separata	別ウィンドウの指針式マルチメーター
+FT-991A CTRL — Multimetro	FT-991A CTRL — マルチメーター
+Totale radio	無線機合計
+TX a zero RF	無RF時のTX

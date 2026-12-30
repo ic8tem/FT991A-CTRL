@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	เตือนเมื่อต่ำกว่า
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	ที่กำลังต่ำ ภาคสุดท้ายแบบเชิงเส้นมีประสิทธิภาพต่ำโดยธรรมชาติ: 5 ถึง 100 W
 W in su	W ขึ้นไป
 Corrente in ricezione	กระแสขณะรับ
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = ค่าที่อ่านจากวิทยุ (RM7) หากวัดด้วยแอมมิเตอร์แล้วให้เขียนที่นี่ เช่น 1,8
-A  (0 = dalla radio)	A  (0 = จากวิทยุ)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	ประสิทธิภาพ = กำลัง RF ÷ (V·I ขณะส่ง − 1.05 × V·I ขณะรับ) หนึ่งแถวต่อการส่งหนึ่งครั้ง เกิน 10 A กระแสเป็นค่าประมาณ (ตาราง Hamlib)
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	ประสิทธิภาพ = กำลัง RF ÷ (VDD × ID) หนึ่งแถวต่อการส่งหนึ่งครั้ง เกิน 10 A กระแสเป็นค่าประมาณ (ตาราง Hamlib)
 Ultime 200 trasmissioni, la più recente a destra	การส่ง 200 ครั้งล่าสุด ล่าสุดอยู่ทางขวา
 Banda	แบนด์
 Modo	โหมด
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	รอบ 
 Errore: {0}	ข้อผิดพลาด: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	ค่าคงที่เวลาของ AGC {0} (เมนู {1:D3}): 20 ถึง 4000 ms บันทึกอยู่ในวิทยุ
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	ค่าคงที่เวลา: ใช้ได้กับ AGC FAST, MID หรือ SLOW (AGC OFF ไม่มี)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	กำลัง RF หารด้วยกำลังที่ภาคสุดท้ายใช้เท่านั้น:\nV·I ขณะส่ง ลบ 1.05 × V·I ขณะรับ\nเขียวเกิน 55% เหลือง 45–55% แดงต่ำกว่า 45% คลิก: ประวัติ
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	กำลัง RF หารด้วยกำลังที่ภาคสุดท้ายใช้เท่านั้น:\nP RF ÷ (VDD × ID).\nเขียวเกิน 55% เหลือง 45–55% แดงต่ำกว่า 45% คลิก: ประวัติ
 {0}\nRicezione: {1:0.0} W	{0}\nรับ: {1:0.0} W
 {0} · finale: {1:0} W	{0} · ภาคสุดท้าย: {1:0} W
 Frequenza fuori gamma: {0} Hz	ความถี่นอกช่วง: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	ไม่มีเสียงจาก “{0}”
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	เสียงแรงเกิน: ลดเมนู 073 DATA OUT LEVEL
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	เสียงเงียบ (มีแต่ศูนย์): การ์ดผิดหรือไมโครโฟนถูกบล็อกโดยความเป็นส่วนตัวของ Windows
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	เสียงเบามาก (ต่ำกว่า −50 dBFS): เพิ่มเมนู 073 DATA OUT LEVEL หรือตรวจสอบการ์ด
+Multimetro ad ago in una finestra separata	มัลติมิเตอร์แบบเข็มในหน้าต่างแยก
+FT-991A CTRL — Multimetro	FT-991A CTRL — มัลติมิเตอร์
+Totale radio	วิทยุรวม
+TX a zero RF	TX ไม่มี RF

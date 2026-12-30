@@ -59,7 +59,15 @@ public sealed class AppSettings
     public NeedleTx NeedleTx { get; set; } = NeedleTx.Po;
     public bool EfficiencyAlarm { get; set; } = true;
     public double EfficiencyMinWatts { get; set; } = 20;   // l'avviso vale da questa potenza in su
-    public double RxAmps { get; set; }                     // corrente in ricezione a mano; 0 = misurata dalla radio
+    public double CircuitAmps { get; set; } = EfficiencyMeter.DefaultCircuitAmps;   // circuiti dell'apparato (corrente in ricezione)
+    public double IdqAmps { get; set; } = EfficiencyMeter.DefaultIdqAmps;           // riposo della coppia di finali HF/50 MHz
+
+    // Finestra del multimetro
+    public NeedleTx MeterScale { get; set; } = NeedleTx.Po;
+    public double? MeterLeft { get; set; }
+    public double? MeterTop { get; set; }
+    public double? MeterWidth { get; set; }
+    public double? MeterHeight { get; set; }
 
     // Finestra principale
     public double? Left { get; set; }
@@ -90,7 +98,10 @@ public sealed class AppSettings
         if (!Enum.IsDefined(s.CwMode)) s.CwMode = CwDecoderMode.DeepCw;
         if (!Enum.IsDefined(s.NeedleTx)) s.NeedleTx = NeedleTx.Po;
         s.EfficiencyMinWatts = Math.Clamp(s.EfficiencyMinWatts, 5, 100);
-        s.RxAmps = Math.Clamp(s.RxAmps, 0, 5);
+        if (s.NeedleTx > NeedleTx.Alc) s.NeedleTx = NeedleTx.Po;
+        if (!Enum.IsDefined(s.MeterScale)) s.MeterScale = NeedleTx.Po;
+        s.CircuitAmps = Math.Clamp(s.CircuitAmps, 0, 5);
+        s.IdqAmps = Math.Clamp(s.IdqAmps, 0, 10);
         s.CwSeconds = Math.Clamp(s.CwSeconds, 3, 20);
         s.CwIntensity = Math.Clamp(s.CwIntensity, 0, 100);
         s.CwWhite = Math.Clamp(s.CwWhite, 0, 100);

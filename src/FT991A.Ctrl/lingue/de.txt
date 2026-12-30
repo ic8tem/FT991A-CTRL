@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	Warnen unter 20 %, nur ab
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Bei kleiner Leistung hat eine lineare Endstufe naturgemäß einen schlechten Wirkungsgrad: von 5 bis 100 W
 W in su	W
 Corrente in ricezione	Strom beim Empfang
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = der vom Funkgerät gelesene Wert (RM7). Wenn du ihn mit einem Amperemeter gemessen hast, hier eintragen, z. B. 1,8
-A  (0 = dalla radio)	A  (0 = vom Funkgerät)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Wirkungsgrad = HF-Leistung ÷ (V·I beim Senden − 1,05 × V·I beim Empfang). Eine Zeile pro Sendung. Über 10 A ist der Strom geschätzt (Hamlib-Tabelle).
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Wirkungsgrad = HF-Leistung ÷ (VDD × ID). Eine Zeile pro Sendung. Über 10 A ist der Strom geschätzt (Hamlib-Tabelle).
 Ultime 200 trasmissioni, la più recente a destra	Letzte 200 Sendungen, die neueste rechts
 Banda	Band
 Modo	Modus
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Zyklus {0:
 Errore: {0}	Fehler: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Abfallzeit der AGC {0} (Menü {1:D3}): 20 bis 4000 ms. Bleibt im Funkgerät gespeichert.
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Abfallzeit: verfügbar mit AGC FAST, MID oder SLOW (bei AGC OFF gibt es keine)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	HF-Leistung geteilt durch die Leistungsaufnahme der Endstufe allein:\nV·I beim Senden minus 1,05 × V·I beim Empfang.\nGrün über 55 %, gelb 45–55 %, rot unter 45 %. Klick: Verlauf.
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	HF-Leistung geteilt durch die Leistungsaufnahme der Endstufe allein:\nP RF ÷ (VDD × ID).\nGrün über 55 %, gelb 45–55 %, rot unter 45 %. Klick: Verlauf.
 {0}\nRicezione: {1:0.0} W	{0}\nEmpfang: {1:0.0} W
 {0} · finale: {1:0} W	{0} · Endstufe: {1:0} W
 Frequenza fuori gamma: {0} Hz	Frequenz außerhalb des Bereichs: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	Seit 2 s kein Audio von „{0}“
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Audio ÜBERSTEUERT: Menü 073 DATA OUT LEVEL verringern
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Audio stumm (nur Nullen): falsche Karte oder Mikrofon durch die Windows-Datenschutzeinstellungen gesperrt
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Audio sehr leise (unter −50 dBFS): Menü 073 DATA OUT LEVEL erhöhen oder Karte prüfen
+Multimetro ad ago in una finestra separata	Zeigermultimeter in einem eigenen Fenster
+FT-991A CTRL — Multimetro	FT-991A CTRL — Multimeter
+Totale radio	Funkgerät gesamt
+TX a zero RF	TX ohne HF

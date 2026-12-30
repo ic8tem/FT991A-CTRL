@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	Varsle under 20 %, bare fra
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Ved lav effekt har et lineært slutt-trinn naturlig lav virkningsgrad: fra 5 til 100 W
 W in su	W
 Corrente in ricezione	Strøm ved mottak
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = verdien fra radioen (RM7). Har du målt den med et amperemeter, skriv den her, f.eks. 1,8
-A  (0 = dalla radio)	A  (0 = fra radioen)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Virkningsgrad = RF-effekt ÷ (V·I ved sending − 1,05 × V·I ved mottak). Én rad per sending. Over 10 A er strømmen anslått (Hamlib-tabellen).
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Virkningsgrad = RF-effekt ÷ (VDD × ID). Én rad per sending. Over 10 A er strømmen anslått (Hamlib-tabellen).
 Ultime 200 trasmissioni, la più recente a destra	De siste 200 sendingene, den nyeste til høyre
 Banda	Bånd
 Modo	Modus
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Syklus {0:
 Errore: {0}	Feil: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Tidskonstant for AGC {0} (meny {1:D3}): 20 til 4000 ms. Lagres i radioen.
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Tidskonstant: aktiv med AGC FAST, MID eller SLOW (finnes ikke med AGC OFF)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF-effekten delt på effekten som bare slutt-trinnet trekker:\nV·I ved sending minus 1,05 × V·I ved mottak.\nGrønt over 55 %, gult 45–55 %, rødt under 45 %. Klikk: historikk.
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF-effekten delt på effekten som bare slutt-trinnet trekker:\nP RF ÷ (VDD × ID).\nGrønt over 55 %, gult 45–55 %, rødt under 45 %. Klikk: historikk.
 {0}\nRicezione: {1:0.0} W	{0}\nMottak: {1:0.0} W
 {0} · finale: {1:0} W	{0} · slutt-trinn: {1:0} W
 Frequenza fuori gamma: {0} Hz	Frekvens utenfor området: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	Ingen lyd fra «{0}» på 2 s
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Lyden OVERSTYRT: senk meny 073 DATA OUT LEVEL
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Lyden stum (bare nuller): feil lydkort eller mikrofonen blokkert av personvernet i Windows
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Lyden veldig svak (under −50 dBFS): øk meny 073 DATA OUT LEVEL eller kontroller lydkortet
+Multimetro ad ago in una finestra separata	Viserinstrument i et eget vindu
+FT-991A CTRL — Multimetro	FT-991A CTRL — Multimeter
+Totale radio	Radio totalt
+TX a zero RF	TX uten RF

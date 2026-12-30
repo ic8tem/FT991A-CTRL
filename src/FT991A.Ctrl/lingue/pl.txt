@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	Ostrzegaj poniżej 20%, tylko od
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Przy małej mocy liniowy stopień końcowy ma z natury niską sprawność: od 5 do 100 W
 W in su	W wzwyż
 Corrente in ricezione	Prąd przy odbiorze
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = odczytany z radia (RM7). Jeśli zmierzono go amperomierzem, wpisz go tutaj, np. 1,8
-A  (0 = dalla radio)	A  (0 = z radia)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Sprawność = moc RF ÷ (V·I przy nadawaniu − 1,05 × V·I przy odbiorze). Jeden wiersz na nadawanie. Powyżej 10 A prąd jest szacowany (tabela Hamlib).
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Sprawność = moc RF ÷ (VDD × ID). Jeden wiersz na nadawanie. Powyżej 10 A prąd jest szacowany (tabela Hamlib).
 Ultime 200 trasmissioni, la più recente a destra	Ostatnie 200 nadawań, najnowsze po prawej
 Banda	Pasmo
 Modo	Tryb
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Cykl {0:0}
 Errore: {0}	Błąd: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Stała czasowa AGC {0} (menu {1:D3}): od 20 do 4000 ms. Pozostaje zapisana w radiu.
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Stała czasowa: aktywna przy AGC FAST, MID lub SLOW (przy AGC OFF nie występuje)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	Moc RF podzielona przez moc pobieraną przez sam stopień końcowy:\nV·I przy nadawaniu minus 1,05 × V·I przy odbiorze.\nZielony powyżej 55%, żółty 45–55%, czerwony poniżej 45%. Kliknięcie: historia.
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	Moc RF podzielona przez moc pobieraną przez sam stopień końcowy:\nP RF ÷ (VDD × ID).\nZielony powyżej 55%, żółty 45–55%, czerwony poniżej 45%. Kliknięcie: historia.
 {0}\nRicezione: {1:0.0} W	{0}\nOdbiór: {1:0.0} W
 {0} · finale: {1:0} W	{0} · stopień końcowy: {1:0} W
 Frequenza fuori gamma: {0} Hz	Częstotliwość poza zakresem: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	Brak dźwięku z „{0}” od 2 s
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Dźwięk PRZESTEROWANY: zmniejsz menu 073 DATA OUT LEVEL
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Brak dźwięku (same zera): niewłaściwa karta lub mikrofon zablokowany przez ustawienia prywatności Windows
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Dźwięk bardzo cichy (poniżej −50 dBFS): zwiększ menu 073 DATA OUT LEVEL lub sprawdź kartę
+Multimetro ad ago in una finestra separata	Multimetr wskazówkowy w osobnym oknie
+FT-991A CTRL — Multimetro	FT-991A CTRL — Multimetr
+Totale radio	Radio łącznie
+TX a zero RF	TX bez RF

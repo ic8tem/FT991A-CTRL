@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	Warn below 20%, only from
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	At low power a linear final stage is inefficient by nature: from 5 to 100 W
 W in su	W up
 Corrente in ricezione	Receive current
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = the one read from the radio (RM7). If you measured it with an ammeter write it here, e.g. 1.8
-A  (0 = dalla radio)	A  (0 = from the radio)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Efficiency = RF power ÷ (V·I on transmit − 1.05 × V·I on receive). One row per transmission. Above 10 A the current is estimated (Hamlib table).
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Efficiency = RF power ÷ (VDD × ID). One row per transmission. Above 10 A the current is estimated (Hamlib table).
 Ultime 200 trasmissioni, la più recente a destra	Last 200 transmissions, the most recent on the right
 Banda	Band
 Modo	Mode
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Cycle {0:0
 Errore: {0}	Error: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	AGC {0} delay time (menu {1:D3}): 20 to 4000 ms. It stays stored in the radio.
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Delay time: available with AGC FAST, MID or SLOW (there is none with AGC OFF)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF power divided by the power drawn by the final stage alone:\nV·I on transmit minus 1.05 × V·I on receive.\nGreen above 55%, yellow 45–55%, red below 45%. Click: history.
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF power divided by the power drawn by the final stage alone:\nP RF ÷ (VDD × ID).\nGreen above 55%, yellow 45–55%, red below 45%. Click: history.
 {0}\nRicezione: {1:0.0} W	{0}\nReceive: {1:0.0} W
 {0} · finale: {1:0} W	{0} · final stage: {1:0} W
 Frequenza fuori gamma: {0} Hz	Frequency out of range: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	No audio from “{0}” for 2 s
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Audio CLIPPING: lower menu 073 DATA OUT LEVEL
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Audio muted (zeros only): wrong sound card or microphone blocked by Windows privacy settings
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Audio very low (below −50 dBFS): raise menu 073 DATA OUT LEVEL or check the sound card
+Multimetro ad ago in una finestra separata	Needle multimeter in a separate window
+FT-991A CTRL — Multimetro	FT-991A CTRL — Multimeter
+Totale radio	Radio total
+TX a zero RF	TX at zero RF

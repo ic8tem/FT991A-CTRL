@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	نبّه تحت 20%، فقط ابتداءً من
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	عند القدرة المنخفضة تكون كفاءة المرحلة النهائية الخطية ضعيفة بطبيعتها: من 5 إلى 100 W
 W in su	W فأكثر
 Corrente in ricezione	تيار الاستقبال
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = القيمة المقروءة من الجهاز (RM7). إذا قستها بمقياس تيار فاكتبها هنا، مثل 1,8
-A  (0 = dalla radio)	A  (0 = من الجهاز)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	الكفاءة = قدرة RF ÷ (V·I عند الإرسال − 1.05 × V·I عند الاستقبال). صف لكل إرسال. فوق 10 A يكون التيار تقديريًا (جدول Hamlib).
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	الكفاءة = قدرة RF ÷ (VDD × ID). صف لكل إرسال. فوق 10 A يكون التيار تقديريًا (جدول Hamlib).
 Ultime 200 trasmissioni, la più recente a destra	آخر 200 إرسال، الأحدث إلى اليمين
 Banda	النطاق
 Modo	النمط
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	الدور
 Errore: {0}	خطأ: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	ثابت زمن AGC {0} (القائمة {1:D3}): من 20 إلى 4000 ms. يبقى محفوظًا في الجهاز.
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	ثابت الزمن: فعّال مع AGC FAST أو MID أو SLOW (لا يوجد مع AGC OFF)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	قدرة RF مقسومة على القدرة التي تسحبها المرحلة النهائية وحدها:\nV·I عند الإرسال ناقص 1.05 × V·I عند الاستقبال.\nأخضر فوق 55%، أصفر 45–55%، أحمر تحت 45%. نقرة: السجل.
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	قدرة RF مقسومة على القدرة التي تسحبها المرحلة النهائية وحدها:\nP RF ÷ (VDD × ID).\nأخضر فوق 55%، أصفر 45–55%، أحمر تحت 45%. نقرة: السجل.
 {0}\nRicezione: {1:0.0} W	{0}\nالاستقبال: {1:0.0} W
 {0} · finale: {1:0} W	{0} · المرحلة النهائية: {1:0} W
 Frequenza fuori gamma: {0} Hz	تردد خارج المدى: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	لا صوت من «{0}» منذ ثانيتين
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	الصوت متشبّع: اخفض القائمة 073 DATA OUT LEVEL
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	الصوت صامت (أصفار فقط): بطاقة خاطئة أو ميكروفون محظور بإعدادات الخصوصية في Windows
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	الصوت منخفض جدًا (تحت −50 dBFS): ارفع القائمة 073 DATA OUT LEVEL أو افحص البطاقة
+Multimetro ad ago in una finestra separata	مقياس متعدد بمؤشر في نافذة منفصلة
+FT-991A CTRL — Multimetro	FT-991A CTRL — مقياس متعدد
+Totale radio	إجمالي الجهاز
+TX a zero RF	TX بدون RF

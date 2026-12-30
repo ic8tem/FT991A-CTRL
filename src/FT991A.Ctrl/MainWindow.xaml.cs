@@ -50,6 +50,7 @@ public partial class MainWindow : Window
     private int _agcSlot;      // AGC a cui si riferisce lo slider del tempo: 1 FAST, 2 MID, 3 SLOW, 0 nessuno
 
     private CwWindow? _cw;
+    private MultimeterWindow? _meter;
     private LogWindow? _log;
     private MenuWindow? _menu;
 
@@ -372,6 +373,7 @@ public partial class MainWindow : Window
             _pollCts = null;
             _state = null;
             _cw?.UpdateRadio(null, false);
+            _meter?.Update(null);
             TxBadge.Visibility = TxBBadge.Visibility = SwrAlarm.Visibility = Visibility.Collapsed;
             DcText.Text = "—";
             _efficiency.Reset();
@@ -446,6 +448,7 @@ public partial class MainWindow : Window
             _efficiency.Update(s, DateTime.UtcNow);
             ShowEfficiency(s.Tx);
             if (_settings.Needle) Needle.Update(s);
+            _meter?.Update(s);      // dopo il calcolo dell'efficienza
             // Allarme indicativo: RM6 grezzo ≥ 100 ≈ ROS 2,2:1 con la tabella Hamlib (da verificare).
             SwrAlarm.Visibility = s.Tx && s.SwrRaw >= 100 ? Visibility.Visible : Visibility.Collapsed;
 
@@ -632,12 +635,14 @@ public partial class MainWindow : Window
 
     private void ApplyInstrumentSettings()
     {
-        _efficiency.ManualRxAmps = _settings.RxAmps;
+        _efficiency.CircuitAmps = _settings.CircuitAmps;
+        _efficiency.IdqAmps = _settings.IdqAmps;
         _efficiency.AlarmMinWatts = _settings.EfficiencyMinWatts;
         Needle.TxScale = _settings.NeedleTx;
         Needle.Visibility = _settings.Needle ? Visibility.Visible : Visibility.Collapsed;
-        Width = _settings.Needle ? 1170 : 940;
+        Width = _settings.Needle ? 1210 : 980;
         if (_settings.Needle) Needle.Update(_state);
+        _meter?.Update(_state);
     }
 
     /// <summary>In trasmissione la misura in corso, in ricezione quella dell'ultima trasmissione (attenuata).</summary>
@@ -655,7 +660,7 @@ public partial class MainWindow : Window
             EffText.Foreground = (Brush)FindResource("DimBrush");
             EffText.Opacity = 1;
         }
-        var lines = Lang.M("Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\n" +
+        var lines = Lang.M("Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\n" +
                     "Verde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.");
         if (_efficiency.RxWatts is double rx) lines = Lang.M("{0}\nRicezione: {1:0.0} W", lines, rx);
         if (_efficiency.FinalWatts is double f) lines = Lang.M("{0} · finale: {1:0} W", lines, f);
@@ -809,6 +814,18 @@ public partial class MainWindow : Window
         else { _cw.WindowState = WindowState.Normal; _cw.Activate(); }
     }
 
+    private void OpenMeter_Click(object sender, RoutedEventArgs e)
+    {
+        if (_meter is null)
+        {
+            _meter = new MultimeterWindow(_settings, _efficiency);   // indipendente come la finestra CW
+            _meter.Closed += (_, _) => _meter = null;
+            _meter.Update(_state);
+            _meter.Show();
+        }
+        else { _meter.WindowState = WindowState.Normal; _meter.Activate(); }
+    }
+
     /// <summary>QSY dalla finestra CW (clic sulla cascata): passa dalla coda CAT come ogni altro comando.</summary>
     private async Task<bool> SetVfoAFromCwAsync(long hz)
     {
@@ -859,6 +876,7 @@ public partial class MainWindow : Window
         try { await DisconnectAsync(); } catch { }
         _closeReady = true;
         _cw?.Close();
+        _meter?.Close();
         Close();
     }
 }

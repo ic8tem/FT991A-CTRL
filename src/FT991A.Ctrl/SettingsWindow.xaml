@@ -156,12 +156,14 @@
     <TextBox x:Name="EffMinBox" Width="40" Margin="4,2" VerticalAlignment="Center" ToolTip="A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W"/>
     <TextBlock Text="W in su" Style="{StaticResource Lbl}"/>
     <TextBlock Text="Corrente in ricezione" Style="{StaticResource Lbl}" Margin="18,0,0,0"/>
-    <TextBox x:Name="RxAmpsBox" Width="40" Margin="4,2" VerticalAlignment="Center"
-             ToolTip="0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8"/>
-    <TextBlock Text="A  (0 = dalla radio)" Style="{StaticResource Lbl}"/>
+    <TextBox x:Name="CircuitBox" Width="40" Margin="4,2" VerticalAlignment="Center" ToolTip="FT-991A: 2,2 A"/>
+    <TextBlock Text="A" Style="{StaticResource Lbl}"/>
+    <TextBlock Text="IDQ" Style="{StaticResource Lbl}" Margin="18,0,0,0"/>
+    <TextBox x:Name="IdqBox" Width="40" Margin="4,2" VerticalAlignment="Center" ToolTip="HF/50 MHz: 2 × 1,5 A"/>
+    <TextBlock Text="A" Style="{StaticResource Lbl}"/>
    </WrapPanel>
    <TextBlock TextWrapping="Wrap" Style="{StaticResource Lbl}" Margin="0,4,0,4"
-              Text="Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib)."/>
+              Text="Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib)."/>
    <local:EfficiencyPlot x:Name="EffPlot" Height="96" ToolTip="Ultime 200 trasmissioni, la più recente a destra"/>
    <DataGrid x:Name="EffGrid" Height="170" Margin="0,4,0,0" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
              Background="#0E141A" RowBackground="#0E141A" AlternatingRowBackground="#121A21" Foreground="#CFE3DA"

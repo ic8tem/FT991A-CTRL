@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	Vara við undir 20%, aðeins frá
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Við lítið afl hefur línulegt útgangsþrep eðlilega lága nýtni: frá 5 til 100 W
 W in su	W
 Corrente in ricezione	Straumur í móttöku
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = gildið frá stöðinni (RM7). Ef þú mældir það með straummæli skaltu skrifa það hér, t.d. 1,8
-A  (0 = dalla radio)	A  (0 = frá stöðinni)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Nýtni = RF-afl ÷ (V·I í sendingu − 1,05 × V·I í móttöku). Ein lína á sendingu. Yfir 10 A er straumurinn áætlaður (Hamlib-tafla).
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Nýtni = RF-afl ÷ (VDD × ID). Ein lína á sendingu. Yfir 10 A er straumurinn áætlaður (Hamlib-tafla).
 Ultime 200 trasmissioni, la più recente a destra	Síðustu 200 sendingar, sú nýjasta til hægri
 Banda	Band
 Modo	Háttur
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Lota {0:0}
 Errore: {0}	Villa: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Tímastuðull AGC {0} (valmynd {1:D3}): 20 til 4000 ms. Geymist í stöðinni.
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Tímastuðull: virkur með AGC FAST, MID eða SLOW (er ekki til með AGC OFF)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF-afl deilt með aflinu sem útgangsþrepið eitt notar:\nV·I í sendingu mínus 1,05 × V·I í móttöku.\nGrænt yfir 55%, gult 45–55%, rautt undir 45%. Smellur: ferill.
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF-afl deilt með aflinu sem útgangsþrepið eitt notar:\nP RF ÷ (VDD × ID).\nGrænt yfir 55%, gult 45–55%, rautt undir 45%. Smellur: ferill.
 {0}\nRicezione: {1:0.0} W	{0}\nMóttaka: {1:0.0} W
 {0} · finale: {1:0} W	{0} · útgangsþrep: {1:0} W
 Frequenza fuori gamma: {0} Hz	Tíðni utan sviðs: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	Ekkert hljóð frá „{0}“ í 2 s
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Hljóð YFIRSTÝRT: lækkaðu valmynd 073 DATA OUT LEVEL
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Hljóð þögult (aðeins núll): rangt kort eða persónuverndarstillingar Windows loka á hljóðnemann
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Hljóð mjög lágt (undir −50 dBFS): hækkaðu valmynd 073 DATA OUT LEVEL eða athugaðu kortið
+Multimetro ad ago in una finestra separata	Fjölmælir með vísi í sérstökum glugga
+FT-991A CTRL — Multimetro	FT-991A CTRL — Fjölmælir
+Totale radio	Stöð samtals
+TX a zero RF	TX án RF

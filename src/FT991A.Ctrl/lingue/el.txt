@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	Προειδοποίηση κάτω από 20%, μ�
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Σε χαμηλή ισχύ μια γραμμική τελική βαθμίδα έχει από τη φύση της μικρή απόδοση: από 5 έως 100 W
 W in su	W και πάνω
 Corrente in ricezione	Ρεύμα στη λήψη
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = αυτό που διαβάζεται από τον πομποδέκτη (RM7). Αν το μέτρησες με αμπερόμετρο γράψ' το εδώ, π.χ. 1,8
-A  (0 = dalla radio)	A  (0 = από τον πομποδέκτη)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Απόδοση = ισχύς RF ÷ (V·I στην εκπομπή − 1,05 × V·I στη λήψη). Μία γραμμή ανά εκπομπή. Πάνω από 10 A το ρεύμα είναι εκτίμηση (πίνακας Hamlib).
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Απόδοση = ισχύς RF ÷ (VDD × ID). Μία γραμμή ανά εκπομπή. Πάνω από 10 A το ρεύμα είναι εκτίμηση (πίνακας Hamlib).
 Ultime 200 trasmissioni, la più recente a destra	Τελευταίες 200 εκπομπές, η πιο πρόσφατη δεξιά
 Banda	Ζώνη
 Modo	Τρόπος
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Κύκλο
 Errore: {0}	Σφάλμα: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Σταθερά χρόνου του AGC {0} (μενού {1:D3}): από 20 έως 4000 ms. Μένει αποθηκευμένη στον πομποδέκτη.
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Σταθερά χρόνου: ενεργή με AGC FAST, MID ή SLOW (με AGC OFF δεν υπάρχει)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	Ισχύς RF διά της ισχύος που καταναλώνει μόνο η τελική βαθμίδα:\nV·I στην εκπομπή μείον 1,05 × V·I στη λήψη.\nΠράσινο πάνω από 55%, κίτρινο 45–55%, κόκκινο κάτω από 45%. Κλικ: ιστορικό.
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	Ισχύς RF διά της ισχύος που καταναλώνει μόνο η τελική βαθμίδα:\nP RF ÷ (VDD × ID).\nΠράσινο πάνω από 55%, κίτρινο 45–55%, κόκκινο κάτω από 45%. Κλικ: ιστορικό.
 {0}\nRicezione: {1:0.0} W	{0}\nΛήψη: {1:0.0} W
 {0} · finale: {1:0} W	{0} · τελική βαθμίδα: {1:0} W
 Frequenza fuori gamma: {0} Hz	Συχνότητα εκτός ορίων: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	Κανένας ήχος από «{0}» εδώ κ�
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Ήχος σε ΥΠΕΡΟΔΗΓΗΣΗ: χαμήλωσε το μενού 073 DATA OUT LEVEL
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Ήχος βουβός (μόνο μηδενικά): λάθος κάρτα ή μικρόφωνο αποκλεισμένο από το απόρρητο των Windows
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Ήχος πολύ χαμηλός (κάτω από −50 dBFS): ανέβασε το μενού 073 DATA OUT LEVEL ή έλεγξε την κάρτα
+Multimetro ad ago in una finestra separata	Αναλογικό πολύμετρο σε ξεχωριστό παράθυρο
+FT-991A CTRL — Multimetro	FT-991A CTRL — Πολύμετρο
+Totale radio	Σύνολο πομποδέκτη
+TX a zero RF	TX χωρίς RF

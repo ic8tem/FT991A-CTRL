@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	Įspėti žemiau 20 %, tik nuo
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Esant mažai galiai tiesinės galinės pakopos efektyvumas iš prigimties mažas: nuo 5 iki 100 W
 W in su	W
 Corrente in ricezione	Srovė priimant
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = nuskaityta iš stoties (RM7). Jei išmatavai ją ampermetru, įrašyk čia, pvz., 1,8
-A  (0 = dalla radio)	A  (0 = iš stoties)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Efektyvumas = RF galia ÷ (V·I siunčiant − 1,05 × V·I priimant). Viena eilutė vienam siuntimui. Virš 10 A srovė apytikslė (Hamlib lentelė).
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Efektyvumas = RF galia ÷ (VDD × ID). Viena eilutė vienam siuntimui. Virš 10 A srovė apytikslė (Hamlib lentelė).
 Ultime 200 trasmissioni, la più recente a destra	Paskutiniai 200 siuntimų, naujausias dešinėje
 Banda	Juosta
 Modo	Režimas
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Ciklas {0:
 Errore: {0}	Klaida: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	AGC {0} laiko konstanta (meniu {1:D3}): nuo 20 iki 4000 ms. Lieka stoties atmintyje.
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Laiko konstanta: veikia su AGC FAST, MID arba SLOW (su AGC OFF jos nėra)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF galia, padalyta iš vien galinės pakopos naudojamos galios:\nV·I siunčiant minus 1,05 × V·I priimant.\nŽalia virš 55 %, geltona 45–55 %, raudona žemiau 45 %. Spustelėjimas: istorija.
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF galia, padalyta iš vien galinės pakopos naudojamos galios:\nP RF ÷ (VDD × ID).\nŽalia virš 55 %, geltona 45–55 %, raudona žemiau 45 %. Spustelėjimas: istorija.
 {0}\nRicezione: {1:0.0} W	{0}\nPriėmimas: {1:0.0} W
 {0} · finale: {1:0} W	{0} · galinė pakopa: {1:0} W
 Frequenza fuori gamma: {0} Hz	Dažnis už ribų: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	Jau 2 s nėra garso iš „{0}“
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Garsas PERKRAUTAS: sumažink meniu 073 DATA OUT LEVEL
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Garsas nebylus (vien nuliai): ne ta plokštė arba mikrofoną blokuoja Windows privatumo nustatymai
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Garsas labai tylus (žemiau −50 dBFS): padidink meniu 073 DATA OUT LEVEL arba patikrink plokštę
+Multimetro ad ago in una finestra separata	Rodyklinis multimetras atskirame lange
+FT-991A CTRL — Multimetro	FT-991A CTRL — Multimetras
+Totale radio	Iš viso stotis
+TX a zero RF	TX be RF

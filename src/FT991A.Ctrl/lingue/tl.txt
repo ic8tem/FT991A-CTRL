@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	Magbabala kapag mababa sa 20%, mula lang sa
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Sa mababang power, likas na mababa ang kahusayan ng linear na final stage: mula 5 hanggang 100 W
 W in su	W pataas
 Corrente in ricezione	Kuryente sa pagtanggap
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = ang nabasa mula sa radyo (RM7). Kung nasukat mo ito gamit ang ammeter, isulat dito, hal. 1,8
-A  (0 = dalla radio)	A  (0 = mula sa radyo)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Kahusayan = RF power ÷ (V·I sa pagpapadala − 1,05 × V·I sa pagtanggap). Isang hilera bawat pagpapadala. Tantiya ang kuryente kapag lampas sa 10 A (talahanayan ng Hamlib).
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Kahusayan = RF power ÷ (VDD × ID). Isang hilera bawat pagpapadala. Tantiya ang kuryente kapag lampas sa 10 A (talahanayan ng Hamlib).
 Ultime 200 trasmissioni, la più recente a destra	Huling 200 pagpapadala, pinakabago sa kanan
 Banda	Banda
 Modo	Mode
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Siklo {0:0
 Errore: {0}	Error: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Time constant ng AGC {0} (menu {1:D3}): mula 20 hanggang 4000 ms. Nananatiling naka-save sa radyo.
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Time constant: aktibo sa AGC FAST, MID o SLOW (wala nito sa AGC OFF)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF power na hinati sa power na hinihila ng final stage lang:\nV·I sa pagpapadala bawas ang 1,05 × V·I sa pagtanggap.\nBerde kapag higit sa 55%, dilaw 45–55%, pula kapag mababa sa 45%. Click: kasaysayan.
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF power na hinati sa power na hinihila ng final stage lang:\nP RF ÷ (VDD × ID).\nBerde kapag higit sa 55%, dilaw 45–55%, pula kapag mababa sa 45%. Click: kasaysayan.
 {0}\nRicezione: {1:0.0} W	{0}\nPagtanggap: {1:0.0} W
 {0} · finale: {1:0} W	{0} · final stage: {1:0} W
 Frequenza fuori gamma: {0} Hz	Wala sa saklaw ang frequency: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	Walang audio mula sa “{0}” sa loob ng 2 s
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	SOBRA ang audio: babaan ang menu 073 DATA OUT LEVEL
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Walang tunog (puro zero): maling card o hinarang ng privacy ng Windows ang mikropono
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Napakahina ng audio (mababa sa −50 dBFS): itaas ang menu 073 DATA OUT LEVEL o suriin ang card
+Multimetro ad ago in una finestra separata	Multimeter na may karayom sa hiwalay na window
+FT-991A CTRL — Multimetro	FT-991A CTRL — Multimeter
+Totale radio	Kabuuan ng radyo
+TX a zero RF	TX na walang RF

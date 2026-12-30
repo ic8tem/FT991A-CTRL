@@ -1,0 +1,39 @@
+<Window x:Class="FT991A.Ctrl.MultimeterWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:local="clr-namespace:FT991A.Ctrl"
+ Icon="app.ico" Title="FT-991A CTRL — Multimetro" Width="460" Height="430" MinWidth="330" MinHeight="330"
+ Background="{StaticResource WindowBrush}" Foreground="{StaticResource TextBrush}"
+ FontFamily="Segoe UI" FontSize="12">
+ <DockPanel Margin="8">
+
+  <!-- Grandezza della lancetta: in ricezione S-meter, tranne ID e VDD che si vedono sempre -->
+  <UniformGrid x:Name="Scales" DockPanel.Dock="Top" Rows="1" Margin="0,0,0,6">
+   <ToggleButton Content="PO" Tag="Po" Click="Scale_Click"/>
+   <ToggleButton Content="ROS" Tag="Swr" Click="Scale_Click"/>
+   <ToggleButton Content="ALC" Tag="Alc" Click="Scale_Click"/>
+   <ToggleButton Content="ID" Tag="Id" Click="Scale_Click" ToolTip="ID (RM7) 0–25 A"/>
+   <ToggleButton Content="VDD" Tag="Vdd" Click="Scale_Click" ToolTip="VDD (RM8) 10–16 V"/>
+   <ToggleButton Content="η %" Tag="Eff" Click="Scale_Click" ToolTip="Efficienza RF"/>
+  </UniformGrid>
+
+  <Border DockPanel.Dock="Bottom" Background="{StaticResource PanelBrush}" CornerRadius="6" Padding="10,6" Margin="0,6,0,0">
+   <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+    <DockPanel Margin="0,2"><TextBlock Text="VDD" Style="{StaticResource Lbl}"/><TextBlock x:Name="VoltsText" Text="—" HorizontalAlignment="Right" FontWeight="SemiBold"/></DockPanel>
+    <DockPanel Grid.Row="1" Margin="0,2"><TextBlock Text="ID" Style="{StaticResource Lbl}"/><TextBlock x:Name="AmpsText" Text="—" HorizontalAlignment="Right" FontWeight="SemiBold"/></DockPanel>
+    <DockPanel Grid.Row="2" Margin="0,2"><TextBlock Text="Finale W" Style="{StaticResource Lbl}"/><TextBlock x:Name="FinalText" Text="—" HorizontalAlignment="Right" FontWeight="SemiBold"/></DockPanel>
+    <DockPanel Grid.Column="2" Margin="0,2"><TextBlock Text="RF W" Style="{StaticResource Lbl}"/><TextBlock x:Name="RfText" Text="—" HorizontalAlignment="Right" FontWeight="SemiBold"/></DockPanel>
+    <DockPanel Grid.Row="1" Grid.Column="2" Margin="0,2"><TextBlock Text="Totale radio" Style="{StaticResource Lbl}"/><TextBlock x:Name="TotalText" Text="—" HorizontalAlignment="Right" FontWeight="SemiBold"/></DockPanel>
+    <DockPanel Grid.Row="2" Grid.Column="2" Margin="0,2"><TextBlock Text="TX a zero RF" Style="{StaticResource Lbl}"/><TextBlock x:Name="IdleText" Text="—" HorizontalAlignment="Right" FontWeight="SemiBold"/></DockPanel>
+    <DockPanel Grid.Row="3" Grid.ColumnSpan="3" Margin="0,4,0,0">
+     <TextBlock Text="Efficienza RF" Style="{StaticResource Lbl}" FontSize="14"/>
+     <TextBlock x:Name="EffText" Text="—" HorizontalAlignment="Right" FontSize="20" FontWeight="Bold"/>
+    </DockPanel>
+   </Grid>
+  </Border>
+
+  <local:NeedleMeter x:Name="Needle" IsHitTestVisible="False"/>
+ </DockPanel>
+</Window>

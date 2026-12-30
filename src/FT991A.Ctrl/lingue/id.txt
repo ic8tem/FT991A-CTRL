@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	Peringatkan di bawah 20%, hanya mulai
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Pada daya rendah tingkat akhir linear memang tidak efisien: dari 5 sampai 100 W
 W in su	W ke atas
 Corrente in ricezione	Arus saat menerima
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = yang dibaca dari radio (RM7). Jika Anda mengukurnya dengan amperemeter, tulis di sini, mis. 1,8
-A  (0 = dalla radio)	A  (0 = dari radio)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Efisiensi = daya RF ÷ (V·I saat memancar − 1,05 × V·I saat menerima). Satu baris per pancaran. Di atas 10 A arus adalah perkiraan (tabel Hamlib).
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Efisiensi = daya RF ÷ (VDD × ID). Satu baris per pancaran. Di atas 10 A arus adalah perkiraan (tabel Hamlib).
 Ultime 200 trasmissioni, la più recente a destra	200 pancaran terakhir, yang terbaru di kanan
 Banda	Pita
 Modo	Mode
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Siklus {0:
 Errore: {0}	Kesalahan: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Konstanta waktu AGC {0} (menu {1:D3}): 20 sampai 4000 ms. Tetap tersimpan di radio.
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Konstanta waktu: aktif dengan AGC FAST, MID, atau SLOW (tidak ada pada AGC OFF)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	Daya RF dibagi daya yang diserap tingkat akhir saja:\nV·I saat memancar dikurangi 1,05 × V·I saat menerima.\nHijau di atas 55%, kuning 45–55%, merah di bawah 45%. Klik: riwayat.
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	Daya RF dibagi daya yang diserap tingkat akhir saja:\nP RF ÷ (VDD × ID).\nHijau di atas 55%, kuning 45–55%, merah di bawah 45%. Klik: riwayat.
 {0}\nRicezione: {1:0.0} W	{0}\nTerima: {1:0.0} W
 {0} · finale: {1:0} W	{0} · tingkat akhir: {1:0} W
 Frequenza fuori gamma: {0} Hz	Frekuensi di luar jangkauan: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	Tidak ada audio dari “{0}” selama 2 s
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Audio JENUH: turunkan menu 073 DATA OUT LEVEL
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Audio bisu (hanya nol): kartu salah atau mikrofon diblokir privasi Windows
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Audio sangat rendah (di bawah −50 dBFS): naikkan menu 073 DATA OUT LEVEL atau periksa kartu
+Multimetro ad ago in una finestra separata	Multimeter jarum di jendela terpisah
+FT-991A CTRL — Multimetro	FT-991A CTRL — Multimeter
+Totale radio	Total radio
+TX a zero RF	TX tanpa RF

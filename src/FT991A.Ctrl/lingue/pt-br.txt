@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	Avisar abaixo de 20%, só a partir de
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Com pouca potência um estágio final linear rende pouco por natureza: de 5 a 100 W
 W in su	W
 Corrente in ricezione	Corrente na recepção
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = a lida do rádio (RM7). Se você a mediu com um amperímetro, escreva aqui, ex. 1,8
-A  (0 = dalla radio)	A  (0 = do rádio)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Eficiência = potência RF ÷ (V·I na transmissão − 1,05 × V·I na recepção). Uma linha por transmissão. Acima de 10 A a corrente é estimada (tabela Hamlib).
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Eficiência = potência RF ÷ (VDD × ID). Uma linha por transmissão. Acima de 10 A a corrente é estimada (tabela Hamlib).
 Ultime 200 trasmissioni, la più recente a destra	Últimas 200 transmissões, a mais recente à direita
 Banda	Banda
 Modo	Modo
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Ciclo {0:0
 Errore: {0}	Erro: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Tempo de atuação do AGC {0} (menu {1:D3}): de 20 a 4000 ms. Fica memorizado no rádio.
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Tempo de atuação: ativo com AGC FAST, MID ou SLOW (com AGC OFF não existe)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	Potência RF dividida pela potência consumida só pelo estágio final:\nV·I na transmissão menos 1,05 × V·I na recepção.\nVerde acima de 55%, amarelo 45–55%, vermelho abaixo de 45%. Clique: histórico.
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	Potência RF dividida pela potência consumida só pelo estágio final:\nP RF ÷ (VDD × ID).\nVerde acima de 55%, amarelo 45–55%, vermelho abaixo de 45%. Clique: histórico.
 {0}\nRicezione: {1:0.0} W	{0}\nRecepção: {1:0.0} W
 {0} · finale: {1:0} W	{0} · estágio final: {1:0} W
 Frequenza fuori gamma: {0} Hz	Frequência fora da faixa: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	Sem áudio de “{0}” há 2 s
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Áudio SATURADO: reduza o menu 073 DATA OUT LEVEL
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Áudio mudo (só zeros): placa errada ou microfone bloqueado pela privacidade do Windows
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Áudio muito baixo (abaixo de −50 dBFS): aumente o menu 073 DATA OUT LEVEL ou verifique a placa
+Multimetro ad ago in una finestra separata	Multímetro de ponteiro em uma janela separada
+FT-991A CTRL — Multimetro	FT-991A CTRL — Multímetro
+Totale radio	Total do rádio
+TX a zero RF	TX sem RF

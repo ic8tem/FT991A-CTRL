@@ -26,11 +26,11 @@ public class EfficiencyTests
     [Fact]
     public void Formula_di_IC8TEM()
     {
-        // 13,8 V: RX 2 A = 27,6 W; TX 20 A = 276 W; finale = 276 − 1,05 × 27,6 = 247,02 W; 100 W RF → 40,5%
-        Assert.Equal(40.48, EfficiencyMeter.Compute(100, 276, 27.6)!.Value, 2);
-        Assert.Null(EfficiencyMeter.Compute(0, 276, 27.6));
-        Assert.Null(EfficiencyMeter.Compute(50, 20, 27.6));      // finale negativo
-        Assert.Null(EfficiencyMeter.Compute(300, 276, 27.6));    // oltre il 100%
+        // 13,8 V × 20 A = 276 W al finale; 100 W RF → 36,2%
+        Assert.Equal(36.23, EfficiencyMeter.Compute(100, 276)!.Value, 2);
+        Assert.Null(EfficiencyMeter.Compute(0, 276));
+        Assert.Null(EfficiencyMeter.Compute(50, 0));       // finale senza assorbimento
+        Assert.Null(EfficiencyMeter.Compute(300, 276));    // oltre il 100%
     }
 
     [Fact]
@@ -48,18 +48,56 @@ public class EfficiencyTests
     }
 
     [Fact]
-    public void La_ricezione_si_sottrae_con_il_cinque_per_cento()
+    public void Se_RM7_misura_il_totale_si_tolgono_i_circuiti()
     {
-        var (m, done, _) = Run(rxId: 53, txId: 107, po: 100, txSeconds: 5);    // RX 5 A = 69 W; finale = 138 − 72,45
-        Assert.Equal(69, m.RxWatts!.Value, 3);
-        Assert.Equal(138 - 1.05 * 69, Assert.Single(done).FinalWatts, 3);
+        var (m, done, _) = Run(rxId: 23, txId: 107, po: 100, txSeconds: 5);    // RX ≈ 2,2 A: RM7 non è il solo finale
+        Assert.True(m.MeasuresTotal);
+        var r = Assert.Single(done);
+        Assert.Equal(13.8 * (10 - 2.2), r.FinalWatts, 3);
+        Assert.Equal(138, r.AbsorbedWatts, 3);
     }
 
     [Fact]
-    public void Corrente_in_ricezione_scritta_a_mano()
+    public void Con_RM7_del_solo_finale_i_circuiti_entrano_solo_nel_totale()
     {
-        var (m, _, _) = Run(rxId: 0, txId: 107, po: 150, txSeconds: 3, m => m.ManualRxAmps = 2);
-        Assert.Equal(27.6, m.RxWatts!.Value, 3);
+        var (m, done, _) = Run(rxId: 0, txId: 107, po: 150, txSeconds: 5);
+        Assert.False(m.MeasuresTotal);
+        var r = Assert.Single(done);
+        Assert.Equal(138, r.FinalWatts, 3);
+        Assert.Equal(13.8 * 12.2, r.AbsorbedWatts, 3);
+        Assert.Equal(13.8 * 2.2, r.RxWatts, 3);
+    }
+
+    [Fact]
+    public void Assorbimento_a_zero_RF_solo_in_HF_e_50_MHz()
+    {
+        var m = new EfficiencyMeter();
+        Assert.Equal(13.8 * 5.2, m.IdleWatts(13.8, 14_200_000)!.Value, 6);     // 2,2 A + 3,0 A
+        Assert.NotNull(m.IdleWatts(13.8, 50_313_000));
+        Assert.Null(m.IdleWatts(13.8, 144_300_000));
+        Assert.Null(m.IdleWatts(13.8, null));
+    }
+
+    [Fact]
+    public void Letture_del_multimetro()
+    {
+        var m = new EfficiencyMeter();
+        var rx = m.Read(new RadioState { VddRaw = 192, IdRxRaw = 0, VfoA = 14_074_000 });
+        Assert.Equal(0, rx.FinalWatts!.Value, 6);
+        Assert.Equal(13.8 * 2.2, rx.TotalWatts!.Value, 6);
+        Assert.Null(rx.RfWatts);
+
+        // split: conta la banda del VFO B; oltre 10 A la corrente è una stima
+        var tx = m.Read(new RadioState { Tx = true, Split = true, VddRaw = 192, IdRaw = 180, PoRaw = 150, VfoA = 14_074_000, VfoB = 145_000_000 });
+        Assert.True(tx.AmpsEstimated);
+        Assert.Null(tx.IdleWatts);
+        Assert.Equal(54, tx.RfWatts!.Value, 3);
+
+        // appena in trasmissione RM7 non è ancora arrivato: niente numeri inventati
+        var start = m.Read(new RadioState { Tx = true, VddRaw = 192, IdRxRaw = 0 });
+        Assert.Null(start.Amps);
+        Assert.Null(start.FinalWatts);
+        Assert.Null(start.TotalWatts);
     }
 
     [Fact]

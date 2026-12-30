@@ -34,6 +34,7 @@ Copia
 Pulisci
 Connetti
 Finestra CW decoder indipendente
+Multimetro ad ago in una finestra separata
 Legge tutti i menu EX001–153 (sola lettura)
 ⚙ Impostazioni
 Porta e velocità CAT, server rigctld, ribaltamento su COM virtuali
@@ -117,6 +118,11 @@ Valore
 Grezzo
 Prima
 Valori ammessi
+FT-991A CTRL — Multimetro
+ROS
+Finale W
+Totale radio
+TX a zero RF
 FT-991A CTRL — Impostazioni
 Cambia subito in tutte le finestre, con OK
 Lingua
@@ -177,14 +183,10 @@ Avvisa sotto il 20%, solo da
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W
 W in su
 Corrente in ricezione
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8
-A  (0 = dalla radio)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).
 Ultime 200 trasmissioni, la più recente a destra
 Banda
 Modo
-Finale W
-ROS
 Efficienza
 Cancella storico…
 Apri il file
@@ -245,7 +247,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)
 Errore: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.
 {0}\nRicezione: {1:0.0} W
 {0} · finale: {1:0} W
 Frequenza fuori gamma: {0} Hz

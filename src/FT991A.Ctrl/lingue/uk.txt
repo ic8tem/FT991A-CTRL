@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	Попереджати нижче 20 %, лише в
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	На малій потужності лінійний вихідний каскад за своєю природою має низький ККД: від 5 до 100 Вт
 W in su	Вт
 Corrente in ricezione	Струм під час приймання
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = показ трансивера (RM7). Якщо ви виміряли його амперметром, впишіть сюди, напр. 1,8
-A  (0 = dalla radio)	А  (0 = з трансивера)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	ККД = потужність ВЧ ÷ (V·I під час передавання − 1,05 × V·I під час приймання). Один рядок на передавання. Понад 10 А струм оцінний (таблиця Hamlib).
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	ККД = потужність ВЧ ÷ (VDD × ID). Один рядок на передавання. Понад 10 А струм оцінний (таблиця Hamlib).
 Ultime 200 trasmissioni, la più recente a destra	Останні 200 передавань, найновіше праворуч
 Banda	Діапазон
 Modo	Режим
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Цикл {
 Errore: {0}	Помилка: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Стала часу АРП {0} (меню {1:D3}): від 20 до 4000 мс. Зберігається в трансивері.
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Стала часу: діє з AGC FAST, MID або SLOW (з AGC OFF її немає)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	Потужність ВЧ, поділена на потужність, яку споживає лише вихідний каскад:\nV·I під час передавання мінус 1,05 × V·I під час приймання.\nЗелений понад 55 %, жовтий 45–55 %, червоний нижче 45 %. Клацання: історія.
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	Потужність ВЧ, поділена на потужність, яку споживає лише вихідний каскад:\nP RF ÷ (VDD × ID).\nЗелений понад 55 %, жовтий 45–55 %, червоний нижче 45 %. Клацання: історія.
 {0}\nRicezione: {1:0.0} W	{0}\nПриймання: {1:0.0} Вт
 {0} · finale: {1:0} W	{0} · вихідний каскад: {1:0} Вт
 Frequenza fuori gamma: {0} Hz	Частота поза діапазоном: {0} Гц
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	Немає звуку від «{0}» уже 2 с
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Звук ПЕРЕВАНТАЖЕНО: зменште меню 073 DATA OUT LEVEL
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Звуку немає (самі нулі): не та карта або мікрофон заблоковано налаштуваннями приватності Windows
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Звук дуже тихий (нижче −50 dBFS): збільште меню 073 DATA OUT LEVEL або перевірте карту
+Multimetro ad ago in una finestra separata	Стрілковий мультиметр в окремому вікні
+FT-991A CTRL — Multimetro	FT-991A CTRL — Мультиметр
+Totale radio	Трансивер загалом
+TX a zero RF	TX без ВЧ

@@ -74,7 +74,7 @@ public partial class CwWindow : Window
         _loading = false;
     }
 
-    private static bool OnScreen(double left, double top) =>
+    internal static bool OnScreen(double left, double top) =>
         left > SystemParameters.VirtualScreenLeft - 50 && left < SystemParameters.VirtualScreenLeft + SystemParameters.VirtualScreenWidth - 80 &&
         top > SystemParameters.VirtualScreenTop - 20 && top < SystemParameters.VirtualScreenTop + SystemParameters.VirtualScreenHeight - 60;
 

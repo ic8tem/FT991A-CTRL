@@ -2,10 +2,10 @@
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  xmlns:local="clr-namespace:FT991A.Ctrl"
- Icon="app.ico" Title="FT-991A CTRL" Width="940" SizeToContent="Height" ResizeMode="CanMinimize"
+ Icon="app.ico" Title="FT-991A CTRL" Width="980" SizeToContent="Height" ResizeMode="CanMinimize"
  Background="{StaticResource WindowBrush}" Foreground="{StaticResource TextBrush}"
  FontFamily="Segoe UI" FontSize="12">
- <!-- Compatta per schermi 1366×768: circa 940×430 (1170 con lo strumento a lancetta, facoltativo). -->
+ <!-- Compatta per schermi 1366×768: circa 980×430 (1210 con lo strumento a lancetta, facoltativo). -->
  <StackPanel Margin="8,6,8,6">
 
   <!-- Barra di collegamento -->
@@ -15,6 +15,7 @@
    <Button x:Name="ConnectButton" Content="Connetti" Click="Connect_Click" MinWidth="86"/>
    <TextBlock x:Name="PortInfo" Style="{StaticResource Lbl}" Margin="8,0,0,0"/>
    <Button DockPanel.Dock="Right" Content="CW" Click="OpenCw_Click" MinWidth="40" ToolTip="Finestra CW decoder indipendente"/>
+   <Button DockPanel.Dock="Right" Content="METER" Click="OpenMeter_Click" ToolTip="Multimetro ad ago in una finestra separata"/>
    <Button DockPanel.Dock="Right" Content="LOG / TEST" Click="OpenLog_Click"/>
    <Button DockPanel.Dock="Right" Content="MENU" Click="OpenMenu_Click" ToolTip="Legge tutti i menu EX001–153 (sola lettura)"/>
    <Button DockPanel.Dock="Right" Content="⚙ Impostazioni" Click="OpenSettings_Click"

@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	低于 20% 时提醒，仅从
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	小功率时线性末级的效率本来就低：5 到 100 W
 W in su	W 起
 Corrente in ricezione	接收电流
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = 从电台读取的值（RM7）。如果您用电流表测过，请写在这里，例如 1,8
-A  (0 = dalla radio)	A  (0 = 来自电台)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	效率 = 射频功率 ÷（发射时 V·I − 1.05 × 接收时 V·I）。每次发射一行。超过 10 A 时电流为估计值（Hamlib 表）。
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	效率 = 射频功率 ÷ (VDD × ID)。每次发射一行。超过 10 A 时电流为估计值（Hamlib 表）。
 Ultime 200 trasmissioni, la più recente a destra	最近 200 次发射，最新的在右侧
 Banda	波段
 Modo	模式
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	周期 {0:
 Errore: {0}	错误：{0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	AGC {0} 的时间常数（菜单 {1:D3}）：20 到 4000 ms。保存在电台中。
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	时间常数：在 AGC FAST、MID 或 SLOW 时有效（AGC OFF 时没有）
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	射频功率除以仅末级消耗的功率：\n发射时 V·I 减去 1.05 × 接收时 V·I。\n高于 55% 为绿色，45–55% 为黄色，低于 45% 为红色。单击：历史。
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	射频功率除以仅末级消耗的功率：\nP RF ÷ (VDD × ID).\n高于 55% 为绿色，45–55% 为黄色，低于 45% 为红色。单击：历史。
 {0}\nRicezione: {1:0.0} W	{0}\n接收：{1:0.0} W
 {0} · finale: {1:0} W	{0} · 末级：{1:0} W
 Frequenza fuori gamma: {0} Hz	频率超出范围：{0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	“{0}”已 2 秒没有音频
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	音频过载：请降低菜单 073 DATA OUT LEVEL
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	音频静音（全为零）：声卡不对，或话筒被 Windows 隐私设置阻止
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	音频非常低（低于 −50 dBFS）：请提高菜单 073 DATA OUT LEVEL 或检查声卡
+Multimetro ad ago in una finestra separata	独立窗口中的指针式万用表
+FT-991A CTRL — Multimetro	FT-991A CTRL — 万用表
+Totale radio	电台总计
+TX a zero RF	无射频 TX

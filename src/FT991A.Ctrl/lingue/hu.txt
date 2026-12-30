@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	Figyelmeztessen 20% alatt, csak
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Kis teljesítménynél a lineáris végfok hatásfoka természeténél fogva rossz: 5 és 100 W között
 W in su	W-tól
 Corrente in ricezione	Vételi áram
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = a rádióból olvasott érték (RM7). Ha ampermérővel megmérted, írd ide, pl. 1,8
-A  (0 = dalla radio)	A  (0 = a rádióból)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Hatásfok = RF-teljesítmény ÷ (V·I adásnál − 1,05 × V·I vételnél). Adásonként egy sor. 10 A fölött az áram becsült (Hamlib-táblázat).
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Hatásfok = RF-teljesítmény ÷ (VDD × ID). Adásonként egy sor. 10 A fölött az áram becsült (Hamlib-táblázat).
 Ultime 200 trasmissioni, la più recente a destra	Az utolsó 200 adás, a legújabb jobbra
 Banda	Sáv
 Modo	Mód
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Ciklus {0:
 Errore: {0}	Hiba: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Az AGC {0} időállandója ({1:D3} menü): 20 és 4000 ms között. A rádió megőrzi.
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Időállandó: AGC FAST, MID vagy SLOW esetén aktív (AGC OFF esetén nincs)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	Az RF-teljesítmény osztva a végfok által felvett teljesítménnyel:\nV·I adásnál mínusz 1,05 × V·I vételnél.\nZöld 55% fölött, sárga 45–55%, piros 45% alatt. Kattintás: előzmények.
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	Az RF-teljesítmény osztva a végfok által felvett teljesítménnyel:\nP RF ÷ (VDD × ID).\nZöld 55% fölött, sárga 45–55%, piros 45% alatt. Kattintás: előzmények.
 {0}\nRicezione: {1:0.0} W	{0}\nVétel: {1:0.0} W
 {0} · finale: {1:0} W	{0} · végfok: {1:0} W
 Frequenza fuori gamma: {0} Hz	Tartományon kívüli frekvencia: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	2 s óta nincs hang innen: „{0}”
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	TÚLVEZÉRELT hang: csökkentsd a 073 DATA OUT LEVEL menüt
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Néma hang (csak nullák): rossz kártya, vagy a Windows adatvédelme letiltotta a mikrofont
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Nagyon halk hang (−50 dBFS alatt): növeld a 073 DATA OUT LEVEL menüt, vagy ellenőrizd a kártyát
+Multimetro ad ago in una finestra separata	Mutatós multiméter külön ablakban
+FT-991A CTRL — Multimetro	FT-991A CTRL — Multiméter
+Totale radio	Rádió összesen
+TX a zero RF	TX RF nélkül

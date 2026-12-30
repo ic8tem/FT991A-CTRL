@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	Brīdināt zem 20%, tikai no
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Pie mazas jaudas lineārai gala pakāpei pēc būtības ir zema lietderība: no 5 līdz 100 W
 W in su	W
 Corrente in ricezione	Strāva uztveršanā
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = no radio nolasītā (RM7). Ja izmērīji to ar ampērmetru, ieraksti šeit, piem., 1,8
-A  (0 = dalla radio)	A  (0 = no radio)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Lietderība = RF jauda ÷ (V·I raidīšanā − 1,05 × V·I uztveršanā). Viena rinda katrai raidīšanai. Virs 10 A strāva ir aptuvena (Hamlib tabula).
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Lietderība = RF jauda ÷ (VDD × ID). Viena rinda katrai raidīšanai. Virs 10 A strāva ir aptuvena (Hamlib tabula).
 Ultime 200 trasmissioni, la più recente a destra	Pēdējās 200 raidīšanas, jaunākā pa labi
 Banda	Josla
 Modo	Režīms
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Cikls {0:0
 Errore: {0}	Kļūda: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	AGC {0} laika konstante (izvēlne {1:D3}): no 20 līdz 4000 ms. Paliek radio atmiņā.
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Laika konstante: aktīva ar AGC FAST, MID vai SLOW (ar AGC OFF tās nav)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF jauda, dalīta ar jaudu, ko patērē tikai gala pakāpe:\nV·I raidīšanā mīnus 1,05 × V·I uztveršanā.\nZaļš virs 55%, dzeltens 45–55%, sarkans zem 45%. Klikšķis: vēsture.
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF jauda, dalīta ar jaudu, ko patērē tikai gala pakāpe:\nP RF ÷ (VDD × ID).\nZaļš virs 55%, dzeltens 45–55%, sarkans zem 45%. Klikšķis: vēsture.
 {0}\nRicezione: {1:0.0} W	{0}\nUztveršana: {1:0.0} W
 {0} · finale: {1:0} W	{0} · gala pakāpe: {1:0} W
 Frequenza fuori gamma: {0} Hz	Frekvence ārpus diapazona: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	Jau 2 s nav skaņas no “{0}”
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Skaņa PĀRSLOGOTA: samazini izvēlni 073 DATA OUT LEVEL
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Skaņa klusē (tikai nulles): nepareiza karte vai mikrofonu bloķē Windows privātuma iestatījumi
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Skaņa ļoti klusa (zem −50 dBFS): palielini izvēlni 073 DATA OUT LEVEL vai pārbaudi karti
+Multimetro ad ago in una finestra separata	Rādītāja multimetrs atsevišķā logā
+FT-991A CTRL — Multimetro	FT-991A CTRL — Multimetrs
+Totale radio	Stacija kopā
+TX a zero RF	TX bez RF

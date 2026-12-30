@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	התרע מתחת ל-20%, רק החל מ-
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	בהספק נמוך דרגת מוצא לינארית היא מטבעה בעלת נצילות נמוכה: מ-5 עד 100 W
 W in su	W ומעלה
 Corrente in ricezione	זרם בקליטה
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = הערך שנקרא מהמכשיר (RM7). אם מדדת במד זרם כתוב אותו כאן, למשל 1,8
-A  (0 = dalla radio)	A  (0 = מהמכשיר)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	נצילות = הספק RF ÷ (V·I בשידור − 1.05 × V·I בקליטה). שורה לכל שידור. מעל 10 A הזרם משוער (טבלת Hamlib).
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	נצילות = הספק RF ÷ (VDD × ID). שורה לכל שידור. מעל 10 A הזרם משוער (טבלת Hamlib).
 Ultime 200 trasmissioni, la più recente a destra	200 השידורים האחרונים, החדש ביותר מימין
 Banda	תחום
 Modo	מצב
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	מחזור
 Errore: {0}	שגיאה: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	קבוע הזמן של AGC {0} (תפריט {1:D3}): מ-20 עד 4000 ms. נשמר במכשיר.
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	קבוע זמן: פעיל עם AGC FAST, MID או SLOW (אין כזה עם AGC OFF)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	הספק RF חלקי ההספק שצורכת דרגת המוצא בלבד:\nV·I בשידור פחות 1.05 × V·I בקליטה.\nירוק מעל 55%, צהוב 45–55%, אדום מתחת ל-45%. לחיצה: היסטוריה.
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	הספק RF חלקי ההספק שצורכת דרגת המוצא בלבד:\nP RF ÷ (VDD × ID).\nירוק מעל 55%, צהוב 45–55%, אדום מתחת ל-45%. לחיצה: היסטוריה.
 {0}\nRicezione: {1:0.0} W	{0}\nקליטה: {1:0.0} W
 {0} · finale: {1:0} W	{0} · דרגת מוצא: {1:0} W
 Frequenza fuori gamma: {0} Hz	תדר מחוץ לטווח: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	אין שמע מ-״{0}״ כבר 2 שניות
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	השמע ברוויה: הנמך את תפריט 073 DATA OUT LEVEL
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	השמע דומם (אפסים בלבד): כרטיס שגוי או מיקרופון חסום בהגדרות הפרטיות של Windows
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	השמע נמוך מאוד (מתחת ל-−50 dBFS): הגבר את תפריט 073 DATA OUT LEVEL או בדוק את הכרטיס
+Multimetro ad ago in una finestra separata	רב-מודד מחוג בחלון נפרד
+FT-991A CTRL — Multimetro	FT-991A CTRL — רב-מודד
+Totale radio	סה"כ מכשיר
+TX a zero RF	TX ללא RF

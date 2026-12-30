@@ -33,7 +33,8 @@ public partial class SettingsWindow : Window
         NeedleBox.IsChecked = settings.Needle;
         EffAlarmBox.IsChecked = settings.EfficiencyAlarm;
         EffMinBox.Text = settings.EfficiencyMinWatts.ToString("0", CultureInfo.InvariantCulture);
-        RxAmpsBox.Text = settings.RxAmps.ToString("0.##", CultureInfo.GetCultureInfo("it-IT"));
+        CircuitBox.Text = settings.CircuitAmps.ToString("0.##", CultureInfo.GetCultureInfo("it-IT"));
+        IdqBox.Text = settings.IdqAmps.ToString("0.##", CultureInfo.GetCultureInfo("it-IT"));
         LoadEfficiency();
         if (history) Pages.SelectedItem = EfficiencyPage;
 
@@ -101,8 +102,8 @@ public partial class SettingsWindow : Window
 
         if (!int.TryParse(EffMinBox.Text, NumberStyles.None, CultureInfo.InvariantCulture, out var effMin) || effMin is < 5 or > 100)
         { Ui.Set(ErrorText, Lang.M("Avviso di efficienza: da 5 a 100 W")); return; }
-        if (!double.TryParse(RxAmpsBox.Text.Trim().Replace(',', '.'), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var rxAmps) || rxAmps > 5)
-        { Ui.Set(ErrorText, Lang.M("Corrente in ricezione: da 0 a 5 A")); return; }
+        if (!Amps(CircuitBox, 5, out var circuitAmps)) { Ui.Set(ErrorText, Lang.M("Corrente in ricezione: da 0 a 5 A")); return; }
+        if (!Amps(IdqBox, 10, out var idqAmps)) { Ui.Set(ErrorText, Lang.M("IDQ: 0–10 A")); return; }
 
         var b1 = Bridge1Port.Text.Trim().ToUpperInvariant();
         var b2 = Bridge2Port.Text.Trim().ToUpperInvariant();
@@ -115,7 +116,8 @@ public partial class SettingsWindow : Window
         _settings.Needle = NeedleBox.IsChecked == true;
         _settings.EfficiencyAlarm = EffAlarmBox.IsChecked == true;
         _settings.EfficiencyMinWatts = effMin;
-        _settings.RxAmps = rxAmps;
+        _settings.CircuitAmps = circuitAmps;
+        _settings.IdqAmps = idqAmps;
         _settings.Port = radioPort;
         _settings.Baud = BaudCombo.SelectedItem is int baud ? baud : 38400;
         _settings.RtsCts = RtsCombo.SelectedIndex == 1;
@@ -141,6 +143,9 @@ public partial class SettingsWindow : Window
         _settings.Save();
         DialogResult = true;
     }
+
+    private static bool Amps(TextBox box, double max, out double value) =>
+        double.TryParse(box.Text.Trim().Replace(',', '.'), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out value) && value <= max;
 
     // ---- Efficienza del finale -------------------------------------------------------------------------
 

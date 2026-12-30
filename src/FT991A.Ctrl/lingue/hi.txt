@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	20% से नीचे चेतावनी, क�
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	कम पावर पर लीनियर फ़ाइनल स्टेज की दक्षता स्वभाव से कम होती है: 5 से 100 W
 W in su	W या अधिक पर
 Corrente in ricezione	अभिग्रहण में करंट
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = रेडियो से पढ़ा गया (RM7)। यदि एमीटर से मापा है तो यहाँ लिखें, जैसे 1,8
-A  (0 = dalla radio)	A  (0 = रेडियो से)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	दक्षता = RF पावर ÷ (प्रसारण में V·I − 1.05 × अभिग्रहण में V·I)। हर प्रसारण की एक पंक्ति। 10 A से ऊपर करंट अनुमानित है (Hamlib तालिका)।
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	दक्षता = RF पावर ÷ (VDD × ID)। हर प्रसारण की एक पंक्ति। 10 A से ऊपर करंट अनुमानित है (Hamlib तालिका)।
 Ultime 200 trasmissioni, la più recente a destra	अंतिम 200 प्रसारण, सबसे नया दाईं ओर
 Banda	बैंड
 Modo	मोड
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	चक्�
 Errore: {0}	त्रुटि: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	AGC {0} का समय स्थिरांक (मेनू {1:D3}): 20 से 4000 ms। रेडियो में सहेजा रहता है।
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	समय स्थिरांक: AGC FAST, MID या SLOW में सक्रिय (AGC OFF में नहीं होता)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF पावर को केवल फ़ाइनल स्टेज की खपत से भाग:\nप्रसारण में V·I घटा 1.05 × अभिग्रहण में V·I।\n55% से ऊपर हरा, 45–55% पीला, 45% से नीचे लाल। क्लिक: इतिहास।
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF पावर को केवल फ़ाइनल स्टेज की खपत से भाग:\nP RF ÷ (VDD × ID).\n55% से ऊपर हरा, 45–55% पीला, 45% से नीचे लाल। क्लिक: इतिहास।
 {0}\nRicezione: {1:0.0} W	{0}\nअभिग्रहण: {1:0.0} W
 {0} · finale: {1:0} W	{0} · फ़ाइनल स्टेज: {1:0} W
 Frequenza fuori gamma: {0} Hz	सीमा से बाहर आवृत्ति: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	“{0}” से 2 सेकंड से को�
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	ऑडियो सीमा से अधिक: मेनू 073 DATA OUT LEVEL घटाएँ
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	ऑडियो मौन (केवल शून्य): ग़लत कार्ड या माइक्रोफ़ोन Windows की गोपनीयता से अवरुद्ध
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	ऑडियो बहुत कम (−50 dBFS से नीचे): मेनू 073 DATA OUT LEVEL बढ़ाएँ या कार्ड जाँचें
+Multimetro ad ago in una finestra separata	अलग विंडो में सुई वाला मल्टीमीटर
+FT-991A CTRL — Multimetro	FT-991A CTRL — मल्टीमीटर
+Totale radio	रेडियो कुल
+TX a zero RF	बिना RF के TX

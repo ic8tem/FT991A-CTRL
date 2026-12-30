@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	Upozorniť pod 20 %, len od
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Pri malom výkone má lineárny koncový stupeň zo svojej podstaty nízku účinnosť: od 5 do 100 W
 W in su	W vyššie
 Corrente in ricezione	Prúd pri príjme
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = hodnota z rádia (RM7). Ak si ho zmeral ampérmetrom, zapíš ho sem, napr. 1,8
-A  (0 = dalla radio)	A  (0 = z rádia)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Účinnosť = výkon RF ÷ (V·I pri vysielaní − 1,05 × V·I pri príjme). Jeden riadok na reláciu. Nad 10 A je prúd odhadnutý (tabuľka Hamlib).
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Účinnosť = výkon RF ÷ (VDD × ID). Jeden riadok na reláciu. Nad 10 A je prúd odhadnutý (tabuľka Hamlib).
 Ultime 200 trasmissioni, la più recente a destra	Posledných 200 relácií, najnovšia vpravo
 Banda	Pásmo
 Modo	Režim
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Cyklus {0:
 Errore: {0}	Chyba: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Časová konštanta AGC {0} (menu {1:D3}): od 20 do 4000 ms. Zostane uložená v rádiu.
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Časová konštanta: aktívna s AGC FAST, MID alebo SLOW (s AGC OFF neexistuje)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	Výkon RF delený príkonom samotného koncového stupňa:\nV·I pri vysielaní mínus 1,05 × V·I pri príjme.\nZelená nad 55 %, žltá 45–55 %, červená pod 45 %. Klik: história.
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	Výkon RF delený príkonom samotného koncového stupňa:\nP RF ÷ (VDD × ID).\nZelená nad 55 %, žltá 45–55 %, červená pod 45 %. Klik: história.
 {0}\nRicezione: {1:0.0} W	{0}\nPríjem: {1:0.0} W
 {0} · finale: {1:0} W	{0} · koncový stupeň: {1:0} W
 Frequenza fuori gamma: {0} Hz	Frekvencia mimo rozsahu: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	Už 2 s žiadny zvuk z „{0}“
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Zvuk PREBUDENÝ: zníž menu 073 DATA OUT LEVEL
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Zvuk nemý (samé nuly): nesprávna karta alebo mikrofón blokovaný nastavením súkromia Windows
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Zvuk veľmi slabý (pod −50 dBFS): zvýš menu 073 DATA OUT LEVEL alebo skontroluj kartu
+Multimetro ad ago in una finestra separata	Ručičkový multimeter v samostatnom okne
+FT-991A CTRL — Multimetro	FT-991A CTRL — Multimeter
+Totale radio	Rádio spolu
+TX a zero RF	TX bez RF

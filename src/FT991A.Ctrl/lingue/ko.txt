@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	20% 미만이면 경고, 단
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	낮은 출력에서 선형 종단부의 효율은 본래 낮습니다: 5~100 W
 W in su	W 이상
 Corrente in ricezione	수신 전류
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = 무전기에서 읽은 값 (RM7). 전류계로 쟀다면 여기에 적으세요. 예: 1,8
-A  (0 = dalla radio)	A  (0 = 무전기 값)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	효율 = RF 전력 ÷ (송신 시 V·I − 1.05 × 수신 시 V·I). 송신마다 한 줄. 10 A를 넘는 전류는 추정값입니다 (Hamlib 표).
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	효율 = RF 전력 ÷ (VDD × ID). 송신마다 한 줄. 10 A를 넘는 전류는 추정값입니다 (Hamlib 표).
 Ultime 200 trasmissioni, la più recente a destra	최근 200회 송신, 가장 최근이 오른쪽
 Banda	대역
 Modo	모드
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	주기 {0:
 Errore: {0}	오류: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	AGC {0}의 시정수 (메뉴 {1:D3}): 20~4000 ms. 무전기에 저장됩니다.
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	시정수: AGC FAST, MID, SLOW에서 사용 가능 (AGC OFF에는 없음)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF 전력을 종단부만의 소비 전력으로 나눈 값:\n송신 시 V·I에서 1.05 × 수신 시 V·I를 뺀 값.\n55% 초과 녹색, 45–55% 노란색, 45% 미만 빨간색. 클릭: 기록.
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF 전력을 종단부만의 소비 전력으로 나눈 값:\nP RF ÷ (VDD × ID).\n55% 초과 녹색, 45–55% 노란색, 45% 미만 빨간색. 클릭: 기록.
 {0}\nRicezione: {1:0.0} W	{0}\n수신: {1:0.0} W
 {0} · finale: {1:0} W	{0} · 종단부: {1:0} W
 Frequenza fuori gamma: {0} Hz	범위를 벗어난 주파수: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	“{0}”에서 2초 동안 오디오 없음
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	오디오 과대: 메뉴 073 DATA OUT LEVEL을 낮추세요
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	오디오 무음 (모두 0): 카드가 다르거나 Windows 개인 정보 설정이 마이크를 차단함
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	오디오가 매우 낮음 (−50 dBFS 미만): 메뉴 073 DATA OUT LEVEL을 높이거나 카드를 확인하세요
+Multimetro ad ago in una finestra separata	별도 창의 바늘식 멀티미터
+FT-991A CTRL — Multimetro	FT-991A CTRL — 멀티미터
+Totale radio	무전기 합계
+TX a zero RF	RF 없는 TX

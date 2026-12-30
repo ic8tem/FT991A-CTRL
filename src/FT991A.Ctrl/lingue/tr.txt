@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	%20 altında uyar, yalnızca en az
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Düşük güçte doğrusal bir çıkış katının verimi doğası gereği düşüktür: 5 ile 100 W arası
 W in su	W için
 Corrente in ricezione	Alma akımı
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = telsizden okunan (RM7). Ampermetreyle ölçtüysen buraya yaz, ör. 1,8
-A  (0 = dalla radio)	A  (0 = telsizden)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Verim = RF gücü ÷ (göndermede V·I − almada 1,05 × V·I). Her gönderme için bir satır. 10 A üzerinde akım tahminidir (Hamlib tablosu).
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Verim = RF gücü ÷ (VDD × ID). Her gönderme için bir satır. 10 A üzerinde akım tahminidir (Hamlib tablosu).
 Ultime 200 trasmissioni, la più recente a destra	Son 200 gönderme, en yenisi sağda
 Banda	Bant
 Modo	Mod
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Döngü {0
 Errore: {0}	Hata: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	AGC {0} zaman sabiti (menü {1:D3}): 20 ile 4000 ms arası. Telsizde kayıtlı kalır.
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Zaman sabiti: AGC FAST, MID veya SLOW ile etkindir (AGC OFF'ta yoktur)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF gücünün yalnızca çıkış katının çektiği güce oranı:\ngöndermede V·I eksi almada 1,05 × V·I.\nYeşil %55 üzeri, sarı %45–55, kırmızı %45 altı. Tıklama: geçmiş.
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	RF gücünün yalnızca çıkış katının çektiği güce oranı:\nP RF ÷ (VDD × ID).\nYeşil %55 üzeri, sarı %45–55, kırmızı %45 altı. Tıklama: geçmiş.
 {0}\nRicezione: {1:0.0} W	{0}\nAlma: {1:0.0} W
 {0} · finale: {1:0} W	{0} · çıkış katı: {1:0} W
 Frequenza fuori gamma: {0} Hz	Frekans aralık dışında: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	“{0}” aygıtından 2 s'dir ses yok
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Ses DOYUMDA: menü 073 DATA OUT LEVEL değerini düşür
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Ses yok (yalnızca sıfırlar): yanlış kart veya mikrofon Windows gizlilik ayarlarınca engellenmiş
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Ses çok düşük (−50 dBFS altında): menü 073 DATA OUT LEVEL değerini yükselt veya kartı kontrol et
+Multimetro ad ago in una finestra separata	Ayrı pencerede ibreli multimetre
+FT-991A CTRL — Multimetro	FT-991A CTRL — Multimetre
+Totale radio	Telsiz toplam
+TX a zero RF	RF'siz TX

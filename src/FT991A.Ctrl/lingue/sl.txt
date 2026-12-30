@@ -177,9 +177,7 @@ Avvisa sotto il 20%, solo da	Opozori pod 20 %, samo od
 A bassa potenza un finale lineare rende poco per natura: da 5 a 100 W	Pri majhni moči ima linearna končna stopnja po naravi slab izkoristek: od 5 do 100 W
 W in su	W navzgor
 Corrente in ricezione	Tok pri sprejemu
-0 = quella letta dalla radio (RM7). Se l'hai misurata con un amperometro scrivila qui, es. 1,8	0 = tok, prebran iz radia (RM7). Če si ga izmeril z ampermetrom, ga vpiši sem, npr. 1,8
-A  (0 = dalla radio)	A  (0 = iz radia)
-Efficienza = potenza RF ÷ (V·I in trasmissione − 1,05 × V·I in ricezione). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Izkoristek = moč RF ÷ (V·I pri oddaji − 1,05 × V·I pri sprejemu). Ena vrstica na oddajo. Nad 10 A je tok ocenjen (tabela Hamlib).
+Efficienza = potenza RF ÷ (VDD × ID). Una riga per trasmissione. Oltre 10 A la corrente è stimata (tabella Hamlib).	Izkoristek = moč RF ÷ (VDD × ID). Ena vrstica na oddajo. Nad 10 A je tok ocenjen (tabela Hamlib).
 Ultime 200 trasmissioni, la più recente a destra	Zadnjih 200 oddaj, najnovejša na desni
 Banda	Pas
 Modo	Način
@@ -245,7 +243,7 @@ Ciclo {0:0} ms · timeout {1} · errori {2}  (dettagli in LOG / TEST)	Cikel {0:0
 Errore: {0}	Napaka: {0}
 Tempo di intervento dell'AGC {0} (menu {1:D3}): da 20 a 4000 ms. Resta memorizzato nella radio.	Čas zakasnitve AGC {0} (meni {1:D3}): od 20 do 4000 ms. Ostane shranjen v radiu.
 Tempo di intervento: attivo con AGC FAST, MID o SLOW (con AGC OFF non c'è)	Čas zakasnitve: na voljo z AGC FAST, MID ali SLOW (z AGC OFF ga ni)
-Potenza RF divisa per la potenza assorbita dal solo finale:\nV·I in trasmissione meno 1,05 × V·I in ricezione.\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	Moč RF, deljena z močjo, ki jo porabi samo končna stopnja:\nV·I pri oddaji minus 1,05 × V·I pri sprejemu.\nZeleno nad 55 %, rumeno 45–55 %, rdeče pod 45 %. Klik: zgodovina.
+Potenza RF divisa per la potenza assorbita dal solo finale:\nP RF ÷ (VDD × ID).\nVerde oltre 55%, giallo 45–55%, rosso sotto 45%. Clic: storico.	Moč RF, deljena z močjo, ki jo porabi samo končna stopnja:\nP RF ÷ (VDD × ID).\nZeleno nad 55 %, rumeno 45–55 %, rdeče pod 45 %. Klik: zgodovina.
 {0}\nRicezione: {1:0.0} W	{0}\nSprejem: {1:0.0} W
 {0} · finale: {1:0} W	{0} · končna stopnja: {1:0} W
 Frequenza fuori gamma: {0} Hz	Frekvenca zunaj območja: {0} Hz
@@ -338,3 +336,7 @@ Nessun audio da «{0}» da 2 s	Ni zvoka iz »{0}« že 2 s
 Audio SATURO: abbassa il menu 073 DATA OUT LEVEL	Zvok PREKRMILJEN: znižaj meni 073 DATA OUT LEVEL
 Audio muto (solo zeri): scheda sbagliata o microfono bloccato dalla privacy di Windows	Zvok je nem (same ničle): napačna kartica ali mikrofon, ki ga blokira zasebnost sistema Windows
 Audio molto basso (sotto −50 dBFS): alza il menu 073 DATA OUT LEVEL o controlla la scheda	Zvok zelo tih (pod −50 dBFS): zvišaj meni 073 DATA OUT LEVEL ali preveri kartico
+Multimetro ad ago in una finestra separata	Multimeter s kazalcem v ločenem oknu
+FT-991A CTRL — Multimetro	FT-991A CTRL — Multimeter
+Totale radio	Radio skupaj
+TX a zero RF	TX brez RF

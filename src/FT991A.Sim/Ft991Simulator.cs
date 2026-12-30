@@ -24,7 +24,7 @@ public sealed partial class Ft991Simulator
     public int SwrMeter { get; set; } = 20;     // RM6
     public int AlcMeter { get; set; } = 40;     // RM4
     public int IdMeter { get; set; } = 98;      // RM7 (≈ 9 A)
-    public int IdRxMeter { get; set; } = 16;    // RM7 in ricezione (≈ 1,5 A)
+    public int IdRxMeter { get; set; } = 0;     // RM7 in ricezione: solo i finali, fermi (dai manuali, da verificare)
     public int VddMeter { get; set; } = 192;    // RM8 (≈ 13,8 V)
     public int AfGain { get; set; } = 80;       // AG0, 0-255
     public int RfGain { get; set; } = 255;      // RG0, 0-255

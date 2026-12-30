@@ -161,6 +161,9 @@ public static class Ft991
         return raw <= r1 ? Interpolate(IdCal, raw) : v1 + (v1 - v0) * (raw - r1) / (double)(r1 - r0);
     }
 
+    /// <summary>RM7 oltre l'ultimo punto misurato (10 A): la corrente è una stima.</summary>
+    public static bool CurrentIsEstimated(int raw) => raw > IdCal[^1].Raw;
+
     // Tensione RM8 (Hamlib ft991.h, FT991_VD_CAL, «TBC»): retta per 0 → 0 V e 192 → 13,8 V.
     private static readonly (int Raw, double Value)[] VddCal = { (0, 0.0), (192, 13.8) };
 
@@ -225,7 +228,7 @@ public static class Ft991
         var parts = new List<string>();
         if (vddRaw is int v) parts.Add(SupplyVolts(v).ToString("0.0", CultureInfo.InvariantCulture) + " V");
         if (idRaw is int i)
-            parts.Add((i > IdCal[^1].Raw ? "≈" : "") + CurrentAmps(i).ToString("0.0", CultureInfo.InvariantCulture) + " A");
+            parts.Add((CurrentIsEstimated(i) ? "≈" : "") + CurrentAmps(i).ToString("0.0", CultureInfo.InvariantCulture) + " A");
         return parts.Count == 0 ? "—" : string.Join(" · ", parts);
     }
 
